@@ -55,10 +55,8 @@ body { font-family: Arial, sans-serif; color: #f5f3ed; }
 .form-field { display: flex; flex-direction: column; gap: 7px; }
 .form-field.full { grid-column: 1 / -1; }
 label { font-weight: 600; color: #f0dfb7; }
-input, textarea, select { width: 100%; padding: 12px; border: 1px solid rgba(201,166,91,.75); border-radius: 6px; font: inherit; color: #fff; background: rgba(1,8,20,.72); }
+input, textarea { width: 100%; padding: 12px; border: 1px solid rgba(201,166,91,.75); border-radius: 6px; font: inherit; color: #fff; background: rgba(1,8,20,.72); }
 input::placeholder, textarea::placeholder { color: #b9c0ca; }
-select { padding: 12px; border: 1px solid rgba(201,166,91,.75); border-radius: 6px; font: inherit; color: #fff; background: rgba(1,8,20,.92); }
-select option { color: #172033; background: #fff; }
 textarea { min-height: 120px; resize: vertical; }
 /* Betreff- und Beschreibungsfeld innen weiß */
 #requestSubject, #requestDescription { background: #ffffff !important; color: #172033 !important; border: 1px solid rgba(201,166,91,.75); }
@@ -130,12 +128,6 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
 <form id="requestForm">
 <div class="form-grid">
 <div class="form-field full">
-<label for="requestBusinessArea">Geschäftsbereich *</label>
-<select id="requestBusinessArea" name="business_area_id" required>
-<option value="">Geschäftsbereich auswählen</option>
-</select>
-</div>
-<div class="form-field full">
 <label for="requestSubject">Betreff *</label>
 <input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required=""/>
 </div>
@@ -146,6 +138,24 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
 </div>
 <p aria-live="polite" id="requestFormMessage"></p>
 <button class="gold-button" id="submitRequestButton" type="submit">Anfrage absenden</button>
+</form>
+</section>
+<section class="card" hidden="" id="businessSuggestionCard">
+<h2>Neuen Geschäftsbereich vorschlagen</h2>
+<p class="muted">Fehlt ein Geschäftsbereich auf PARTNERKONTOR? Teile uns deinen Vorschlag mit. Nach einer Prüfung durch die Administration kann er in die Plattform aufgenommen werden.</p>
+<form id="businessSuggestionForm">
+<div class="form-grid">
+<div class="form-field full">
+<label for="suggestionName">Name des Geschäftsbereichs *</label>
+<input id="suggestionName" name="proposed_name" maxlength="100" placeholder="z. B. Garten- und Landschaftsbau" required="" />
+</div>
+<div class="form-field full">
+<label for="suggestionDescription">Beschreibung *</label>
+<textarea id="suggestionDescription" name="description" maxlength="2000" placeholder="Beschreibe kurz, welche Leistungen zu diesem Geschäftsbereich gehören." required=""></textarea>
+</div>
+</div>
+<p aria-live="polite" id="businessSuggestionMessage"></p>
+<button class="gold-button" id="submitBusinessSuggestionButton" type="submit">Vorschlag einreichen</button>
 </form>
 </section>
 <section class="card" hidden="" id="requestsCard">
@@ -229,37 +239,10 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
       customer.email ? "E-Mail: " + customer.email : "";
 
     document.getElementById("newRequestCard").hidden = false;
+    document.getElementById("businessSuggestionCard").hidden = false;
     document.getElementById("requestsCard").hidden = false;
 
-    await loadBusinessAreas();
     await loadRequests();
-  }
-
-  // Vorhandene Geschäftsbereiche aus Supabase für das Anfrageformular laden.
-  async function loadBusinessAreas() {
-    const select = document.getElementById("requestBusinessArea");
-    select.disabled = true;
-
-    const { data, error } = await supabaseClient
-      .from("business_areas")
-      .select("id, name")
-      .order("name", { ascending: true });
-
-    if (error) {
-      console.error("Geschäftsbereiche konnten nicht geladen werden:", error);
-      select.innerHTML = '<option value="">Geschäftsbereiche konnten nicht geladen werden</option>';
-      return;
-    }
-
-    select.innerHTML = '<option value="">Geschäftsbereich auswählen</option>';
-    (data || []).forEach((area) => {
-      const option = document.createElement("option");
-      option.value = area.id;
-      option.textContent = area.name;
-      select.appendChild(option);
-    });
-
-    select.disabled = false;
   }
 
   // Eigene Anfragen laden. Die Datenbank-RLS muss den Zugriff
@@ -325,7 +308,6 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
     const message = document.getElementById("requestFormMessage");
     const subject = document.getElementById("requestSubject").value.trim();
     const description = document.getElementById("requestDescription").value.trim();
-    const businessAreaId = document.getElementById("requestBusinessArea").value;
 
     if (!currentCustomer || !currentUser) {
       message.className = "error-message";
@@ -333,9 +315,9 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
       return;
     }
 
-    if (!businessAreaId || !subject || !description) {
+    if (!subject || !description) {
       message.className = "error-message";
-      message.textContent = "Bitte wähle einen Geschäftsbereich aus und fülle Betreff und Beschreibung aus.";
+      message.textContent = "Bitte fülle Betreff und Beschreibung aus.";
       return;
     }
 
@@ -350,7 +332,6 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
       email: currentCustomer.email || currentUser.email || "",
       phone: currentCustomer.phone || null,
       postal_code: currentCustomer.postal_code || null,
-      business_area_id: businessAreaId,
       subject,
       description
     };
@@ -374,6 +355,54 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
     message.textContent = "Deine Anfrage wurde erfolgreich übermittelt.";
     document.getElementById("requestForm").reset();
     await loadRequests();
+  });
+
+  document.getElementById("businessSuggestionForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const button = document.getElementById("submitBusinessSuggestionButton");
+    const message = document.getElementById("businessSuggestionMessage");
+    const proposedName = document.getElementById("suggestionName").value.trim();
+    const description = document.getElementById("suggestionDescription").value.trim();
+
+    if (!currentCustomer || !currentUser) {
+      message.className = "error-message";
+      message.textContent = "Dein Kundenkonto ist noch nicht vollständig geladen.";
+      return;
+    }
+    if (proposedName.length < 2 || !description) {
+      message.className = "error-message";
+      message.textContent = "Bitte gib einen Namen und eine Beschreibung ein.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Vorschlag wird gesendet ...";
+    message.className = "";
+    message.textContent = "";
+
+    const { error } = await supabaseClient
+      .from("business_area_suggestions")
+      .insert({
+        proposed_name: proposedName,
+        description,
+        customer_id: currentUser.id,
+        status: "pending"
+      });
+
+    button.disabled = false;
+    button.textContent = "Vorschlag einreichen";
+
+    if (error) {
+      console.error("Geschäftsbereich-Vorschlag konnte nicht gespeichert werden:", error);
+      message.className = "error-message";
+      message.textContent = "Der Vorschlag konnte nicht gespeichert werden: " + error.message;
+      return;
+    }
+
+    message.className = "success-message";
+    message.textContent = "Dein Vorschlag wurde übermittelt und wird von der Administration geprüft.";
+    document.getElementById("businessSuggestionForm").reset();
   });
 
   document.getElementById("reloadRequestsButton").addEventListener("click", loadRequests);
