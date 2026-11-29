@@ -422,7 +422,17 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
     line-height: 1.4;
   }
 }
-</style></head>
+</style>
+<style id="pk-dynamic-business-areas">
+#pk-page-content #bereiche .business-content-row{display:block;}
+#pk-page-content #bereiche .business-left-column{gap:14px;}
+#pk-page-content #bereiche .business-side-list{grid-template-columns:repeat(3,minmax(0,1fr));}
+#pk-page-content #bereiche .business-areas-status{margin:0;text-align:center;color:#35475a;font-size:13px;}
+@media(max-width:900px){#pk-page-content #bereiche .business-side-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:600px){#pk-page-content #bereiche .business-side-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a></nav>
@@ -442,50 +452,14 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
       </p>
 </div>
 <div class="business-content-row">
-<div class="business-left-column">
-<div class="business-banner-heading">
-<div class="business-banner-title">PARTNERKONTOR</div>
-<div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
-</div>
-<div class="business-left-under-grid">
-<div class="card">
-<div class="card-number">03 / WERBUNG</div>
-<h3>Werbetechnik</h3>
-<p>Von professionellen Beschriftungen über Schilder und Werbeanlagen bis hin zu individuellen Lösungen und Lasergravuren.</p>
-</div><div class="card">
-<div class="card-number">04 / BODEN</div>
-<h3>Bodenbeschichtungen</h3>
-<p>Vermittlung kompetenter Ansprechpartner für hochwertige Bodenbeschichtungen, Industrieböden und professionelle Bodenarbeiten.</p>
-</div>
-</div>
-</div>
-<div aria-label="Weitere Geschäftsbereiche" class="business-side-list">
-<div class="card">
-<div class="card-number">01 / AUTOMOTIVE</div>
-<h3>Automotive</h3>
-<p>Alles rund ums Fahrzeug: Kfz-Teile, Zubehör, Fahrzeugbedarf und die Vermittlung passender Ansprechpartner und Anbieter.</p>
-</div><div class="card">
-<div class="card-number">02 / LOGISTIK</div>
-<h3>Transport &amp; Logistik</h3>
-<p>Wir verbinden Kunden mit geeigneten Transport- und Logistikpartnern für individuelle Transportlösungen und zuverlässige Abläufe.</p>
-</div><div class="card">
-<div class="card-number">05 / HANDEL</div>
-<h3>Handel</h3>
-<p>Neue Kontakte, interessante Produkte und vielseitige Handelsmöglichkeiten. Wir bringen Anbieter, Unternehmen und Interessenten zusammen.</p>
-</div><div class="card">
-<div class="card-number">06 / SACHWERTE</div>
-<h3>Edelmetalle &amp; Investment</h3>
-<p>Kontakte und Informationen rund um Gold, Silber, Platin und weitere Sachwerte sowie interessante Möglichkeiten im Investmentbereich.</p>
-</div><div class="card">
-<div class="card-number">07 / ABSICHERUNG</div>
-<h3>Versicherungen</h3>
-<p>Wir vermitteln Kontakte zu qualifizierten Versicherungspartnern für individuelle Absicherungs- und Vorsorgelösungen.</p>
-</div><div class="card">
-<div class="card-number">08 / RÜCKBAU</div>
-<h3>Abbruch &amp; Rückbau</h3>
-<p>Vermittlung geeigneter Ansprechpartner für Abbrucharbeiten, Entkernung, Gebäuderückbau und weitere Rückbauleistungen.</p>
-</div>
-</div>
+  <div class="business-left-column">
+    <div class="business-banner-heading">
+      <div class="business-banner-title">PARTNERKONTOR</div>
+      <div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
+    </div>
+    <div id="businessAreasStatus" class="business-areas-status" aria-live="polite">Geschäftsbereiche werden geladen ...</div>
+    <div id="businessAreasList" class="business-side-list" aria-label="Geschäftsbereiche"></div>
+  </div>
 </div>
 </section></div>
 </main><footer>
@@ -570,5 +544,57 @@ body > footer {
   }
 }
 </style>
+
+<script>
+(() => {
+  const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+  const beschreibungen = {
+    "Automotive": "Alles rund ums Fahrzeug: Kfz-Teile, Zubehör, Fahrzeugbedarf und die Vermittlung passender Ansprechpartner und Anbieter.",
+    "Transport & Logistik": "Wir verbinden Kunden mit geeigneten Transport- und Logistikpartnern für individuelle Transportlösungen und zuverlässige Abläufe.",
+    "Werbetechnik": "Von professionellen Beschriftungen über Schilder und Werbeanlagen bis hin zu individuellen Lösungen und Lasergravuren.",
+    "Bodenbeschichtungen": "Vermittlung kompetenter Ansprechpartner für hochwertige Bodenbeschichtungen, Industrieböden und professionelle Bodenarbeiten.",
+    "Handel": "Neue Kontakte, interessante Produkte und vielseitige Handelsmöglichkeiten. Wir bringen Anbieter, Unternehmen und Interessenten zusammen.",
+    "Edelmetalle & Investment": "Kontakte und Informationen rund um Gold, Silber, Platin und weitere Sachwerte sowie interessante Möglichkeiten im Investmentbereich.",
+    "Versicherungen": "Wir vermitteln Kontakte zu qualifizierten Versicherungspartnern für individuelle Absicherungs- und Vorsorgelösungen.",
+    "Abbruch & Rückbau": "Vermittlung geeigneter Ansprechpartner für Abbrucharbeiten, Entkernung, Gebäuderückbau und weitere Rückbauleistungen."
+  };
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  }
+  async function ladeGeschaeftsbereiche() {
+    const list = document.getElementById("businessAreasList");
+    const status = document.getElementById("businessAreasStatus");
+    if (!list || !status) return;
+    if (!window.supabase) {
+      status.textContent = "Die Verbindung zur Datenbank konnte nicht gestartet werden.";
+      return;
+    }
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data, error } = await client.from("business_areas").select("id,name").order("name");
+    if (error) {
+      status.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + error.message;
+      return;
+    }
+    const areas = data || [];
+    if (!areas.length) {
+      status.textContent = "Aktuell sind keine Geschäftsbereiche freigegeben.";
+      list.innerHTML = "";
+      return;
+    }
+    status.textContent = "";
+    list.innerHTML = areas.map(area => {
+      const name = String(area.name || "");
+      const description = beschreibungen[name] || "Weitere Informationen und passende Ansprechpartner zu diesem Geschäftsbereich finden Sie über PARTNERKONTOR.";
+      return `<article class="card"><h3>${escapeHTML(name)}</h3><p>${escapeHTML(description)}</p></article>`;
+    }).join("");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ladeGeschaeftsbereiche);
+  } else {
+    ladeGeschaeftsbereiche();
+  }
+})();
+</script>
 </body>
 </html>
