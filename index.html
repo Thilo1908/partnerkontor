@@ -2075,20 +2075,20 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   justify-content: center;
   overflow-y: auto;
   padding: 22px 14px;
-  background: transparent; /* Startseiten-Hintergrund bleibt sichtbar */
+  background: linear-gradient(145deg, #eaf7ff 0%, #d5effc 48%, #c6e6f6 100%); /* vollständig deckender Iceblue-Hintergrund */
   -webkit-overflow-scrolling: touch;
 }
 #pk-registration-modal .registration-card{
   position: relative;
   transform: translateX(1cm); /* Fenster weiter nach rechts setzen */
-  width: min(100%, 760px);
+  width: min(100%, 1062px); /* große Registrierungs-Kachel um ca. 4 cm verbreitert */
   margin: auto;
   padding: 34px 30px 30px;
   border: 1px solid rgba(225, 184, 98, .72);
   border-radius: 22px;
-  background: transparent;
-  box-shadow: 0 0 28px rgba(224, 177, 76, .18), inset 0 0 22px rgba(255,255,255,.025);
-  color: #f5f1e8;
+  background: linear-gradient(145deg, #b9e2f7 0%, #a8d6ef 52%, #cceafa 100%);
+  box-shadow: 0 0 28px rgba(83, 166, 207, .28), 0 0 22px rgba(224, 177, 76, .18), inset 0 0 22px rgba(255,255,255,.55);
+  color: #172b3d;
   text-align: center;
   box-sizing: border-box;
 }
@@ -2101,7 +2101,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 }
 #pk-registration-modal .intro{
   margin: 0 0 28px;
-  color: #d5deea;
+  color: #263f52;
   font-size: 16px;
   line-height: 1.55;
 }
@@ -2140,7 +2140,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   padding: 24px 18px;
   border: 1px solid rgba(221, 188, 122, .42);
   border-radius: 17px;
-  background: rgba(255,255,255,.035);
+  background: #d7effb;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2153,7 +2153,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 #pk-registration-modal .choice p{
   flex: 1;
   margin: 0 0 22px;
-  color: #d7e0ec;
+  color: #263f52;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -2283,8 +2283,8 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   min-height: 270px !important;
   padding: 25px 20px 20px !important;
   border-color: rgba(225,184,98,.58) !important;
-  background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.025)) !important;
-  box-shadow: inset 0 0 18px rgba(225,184,98,.035) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(239,249,255,.62)) !important;
+  box-shadow: inset 0 0 18px rgba(255,255,255,.55), 0 3px 12px rgba(56,112,145,.08) !important;
   box-sizing: border-box !important;
 }
 #pk-registration-modal .choice h2{
@@ -2480,8 +2480,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   background:#ffffff !important;
 }
 </style>
-
-
 <style id="pk-register-iceblue-in-card">
 /* Registrieren: vollständig innerhalb der weißen Banner-Kachel */
 #pk-page-content .hero-label-wrap .hero-label{
@@ -2530,8 +2528,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 }
 @media(prefers-reduced-motion:reduce){#pk-page-content .hero-label-wrap .hero-label .pk-register-script{animation:none !important;}}
 </style>
-
-
 <style id="pk-info-texte-endgueltig-linksbundig">
 /* Infotexte beginnen direkt rechts neben dem Symbol und laufen linksbündig */
 #pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body{
@@ -2561,8 +2557,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   text-indent:0 !important;
 }
 </style>
-
-
 <style id="pk-infokacheln-text-sichtbar-final">
 /* Infokacheln: Symbol links, Text sichtbar und linksbündig daneben */
 #pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body {
@@ -2603,17 +2597,183 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   line-height: 1.5 !important;
 }
 </style>
+<style id="pk-register-hover-iceblue-only">
+/* Registrieren: Hover-Effekt bleibt gleich, nur die Leuchtfarbe wechselt zu Iceblue. */
+#pk-page-content .hero-label-wrap .hero-label .pk-register-script:hover,
+#pk-page-content .hero-label-wrap .hero-label .pk-register-script:focus-visible{
+  color:#dff7ff !important;
+  text-shadow:0 0 5px rgba(220,247,255,1), 0 0 12px rgba(117,213,245,1), 0 0 24px rgba(66,185,232,.98), 0 0 36px rgba(66,185,232,.8) !important;
+  filter:brightness(1.28) !important;
+}
+</style>
+<style id="pk-info-texte-linksbuendig-korrektur">
+/* Alle sechs Beschreibungstexte in den Infokacheln linksbündig ausrichten. */
+#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-body,
+#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-copy {
+  text-align: left !important;
+}
+#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-copy p {
+  display: block !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  text-align: left !important;
+  text-align-last: left !important;
+}
+</style>
+<style id="pk-info-kacheln-helles-iceblue-ohne-nummern">
+/* Sechs Infokacheln: helle Iceblue-Fläche und keine Nummern an Überschriften. */
+#pk-page-content .pk-info-grid > .pk-info-tile{
+  position:relative !important;
+  padding:12px !important;
+  border:1px solid rgba(190,155,78,.48) !important;
+  border-radius:16px !important;
+  background:linear-gradient(140deg,#eef9fd 0%,#dff1f9 55%,#eaf7fc 100%) !important;
+  box-shadow:0 4px 13px rgba(37,83,110,.09) !important;
+}
+#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading::before,
+#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading::after{
+  content:none !important;
+  display:none !important;
+}
+#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading{
+  background:linear-gradient(145deg,#f7fcff 0%,#e5f4fb 100%) !important;
+}
+#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body{
+  background:linear-gradient(145deg,#f8fdff 0%,#edf8fc 100%) !important;
+}
+</style>
+
+<style id="pk-top-kachel-ueberschriften-zentriert">
+/* Nur die drei Überschriften der oberen Prozesskacheln zentrieren. */
+#pk-page-content > .pk-steps-top > .pk-compact-step p > strong{
+  display:block !important;
+  width:100% !important;
+  margin:0 0 3px !important;
+  text-align:center !important;
+}
+</style>
+
+
+<style id="pk-banner-hauptueberschrift-zentriert">
+/* Hauptüberschrift im Registrierungsbanner mittig ausrichten. */
+#pk-page-content .hero-label-wrap .hero-label > span:first-child{
+  display:block !important;
+  width:100% !important;
+  text-align:center !important;
+}
+</style>
+
+
+<style id="pk-geschaeftsbereiche-ueberschrift-zentriert">
+/* Überschrift „Unsere Geschäftsbereiche“ mittig in ihrem Abschnitt ausrichten. */
+#pk-page-content .pk-industries > #pk-industries-title,
+#pk-page-content .pk-industries > .pk-section-title{
+  display:flex !important;
+  justify-content:center !important;
+  align-items:center !important;
+  width:100% !important;
+  text-align:center !important;
+}
+#pk-page-content .pk-industries > .pk-section-title > span{
+  display:block !important;
+  width:100% !important;
+  text-align:center !important;
+}
+</style>
+
+
+<style id="pk-geschaeftsbereiche-kacheln-kompakt">
+/* Geschäftsbereich-Kacheln: nur so breit und hoch wie für Inhalt und Beschriftung nötig. */
+#pk-page-content .pk-industries .pk-industry-grid{
+  display:grid !important;
+  grid-template-columns:repeat(4, max-content) !important;
+  justify-content:center !important;
+  align-items:start !important;
+  gap:10px 12px !important;
+}
+#pk-page-content .pk-industries .pk-industry-card{
+  width:max-content !important;
+  min-width:160px !important;
+  max-width:240px !important;
+  height:auto !important;
+  min-height:0 !important;
+  padding:0 !important;
+}
+#pk-page-content .pk-industries .pk-industry-art{
+  height:58px !important;
+  min-height:58px !important;
+  font-size:36px !important;
+}
+#pk-page-content .pk-industries .pk-industry-card strong{
+  display:block !important;
+  padding:9px 13px 10px !important;
+  line-height:1.25 !important;
+  text-align:center !important;
+  white-space:nowrap !important;
+}
+@media(max-width:760px){
+  #pk-page-content .pk-industries .pk-industry-grid{
+    grid-template-columns:repeat(2, minmax(0, max-content)) !important;
+    gap:10px !important;
+  }
+  #pk-page-content .pk-industries .pk-industry-card{
+    min-width:0 !important;
+    max-width:calc((100vw - 90px)/2) !important;
+  }
+  #pk-page-content .pk-industries .pk-industry-card strong{
+    white-space:normal !important;
+    overflow-wrap:anywhere !important;
+  }
+}
+</style>
+
+
+<style id="pk-prozess-ueberschrift-zentriert">
+/* Überschrift „So einfach funktioniert PARTNERKONTOR“ mittig ausrichten. */
+#pk-page-content .pk-process > #pk-process-title,
+#pk-page-content .pk-process > .pk-section-title{
+  display:block !important;
+  width:100% !important;
+  margin-left:auto !important;
+  margin-right:auto !important;
+  text-align:center !important;
+}
+#pk-page-content .pk-process > .pk-section-title > span{
+  display:block !important;
+  width:100% !important;
+  text-align:center !important;
+}
+</style>
+
+
+<style id="pk-startseitentext-zweizeilig">
+/* Die beiden Sätze stehen auf Desktop jeweils in einer eigenen Zeile. */
+#pk-page-content > section.hero#start > p{
+  font-size:clamp(15px,1.4vw,18px) !important;
+  line-height:1.45 !important;
+}
+</style>
+
+
+<style id="pk-einleitungskachel-breiter">
+/* Einleitungskachel verbreitern, damit jeder Satz in einer eigenen Zeile steht. */
+@media (min-width: 769px) {
+  #pk-page-content > section.hero#start > p{
+    width:82% !important;
+    max-width:1000px !important;
+    margin-left:auto !important;
+    margin-right:auto !important;
+    white-space:normal !important;
+  }
+}
+</style>
 
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <nav><a aria-current="page" href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a></nav>
 </header><main id="pk-main-kachel">
-<!--
-    FESTE PARTNERKONTOR-GRUNDKACHEL:
-    Künftig wird ausschließlich der jeweilige Seiteninhalt in
-    #pk-page-content eingefügt. Kopfzeile, Fußzeile und Kachel bleiben bestehen.
-  -->
 <div class="pk-page-content" id="pk-page-content"><div class="pk-compact-steps pk-steps-top">
 <div class="pk-compact-step"><p><strong>Vernetzen</strong><br/>Menschen und Unternehmen zusammenbringen.</p></div>
 <div class="pk-compact-step"><p><strong>Vermitteln</strong><br/>Anfragen gezielt an passende Partner vermitteln.</p></div>
@@ -2626,7 +2786,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 </div>
 </div><section class="hero" id="start">
 <p>
-      Wir bringen Menschen, Unternehmen und passende Partner zusammen.
+      Wir bringen Menschen, Unternehmen und passende Partner zusammen.<br>
       Entdecken Sie ein Netzwerk mit vielfältigen Leistungen und neuen Möglichkeiten.
     </p>
 </section><section aria-label="PARTNERKONTOR – Plattform und Möglichkeiten" id="pk-start-intro">
@@ -2634,82 +2794,79 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 <div class="pk-info-content" id="pk-start-info-content">
 <div class="pk-info-grid">
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Was ist PARTNERKONTOR?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">ⓘ</div>
-    <div class="pk-info-copy"><p>PARTNERKONTOR ist eine branchenübergreifende Plattform für Privatpersonen, Selbstständige, Dienstleister und Unternehmen. Wir bringen Menschen zusammen, vermitteln Anfragen und schaffen neue Verbindungen.</p></div>
-  </div>
+<h3 class="pk-info-heading">Was ist <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">ⓘ</div>
+<div class="pk-info-copy"><p><span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> ist eine branchenübergreifende Plattform für Privatpersonen, Selbstständige, Dienstleister und Unternehmen. Wir bringen Menschen zusammen, vermitteln Anfragen und schaffen neue Verbindungen.</p></div>
+</div>
 </article>
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Für wen ist die Plattform?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">♧</div>
-    <div class="pk-info-copy"><p>Ob Unterstützung im privaten Bereich, ein neuer Auftrag, eine passende Dienstleistung oder ein zuverlässiger Geschäftspartner – bei PARTNERKONTOR sollen Angebot und Nachfrage auf direktem Weg zusammenfinden.</p></div>
-  </div>
+<h3 class="pk-info-heading">Für wen ist die Plattform?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">♧</div>
+<div class="pk-info-copy"><p>Ob Unterstützung im privaten Bereich, ein neuer Auftrag, eine passende Dienstleistung oder ein zuverlässiger Geschäftspartner – bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> sollen Angebot und Nachfrage auf direktem Weg zusammenfinden.</p></div>
+</div>
 </article>
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Welche Möglichkeiten entstehen?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">↗</div>
-    <div class="pk-info-copy"><p>Aus einer Anfrage kann eine Zusammenarbeit werden. Aus einer Idee ein neues Geschäft. Und aus dem richtigen Kontakt eine langfristige Partnerschaft. Unser Ziel ist es, Wege zu verkürzen, neue Chancen zu eröffnen und Zusammenarbeit einfacher zu machen.</p></div>
-  </div>
+<h3 class="pk-info-heading">Welche Möglichkeiten entstehen?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">↗</div>
+<div class="pk-info-copy"><p>Aus einer Anfrage kann eine Zusammenarbeit werden. Aus einer Idee ein neues Geschäft. Und aus dem richtigen Kontakt eine langfristige Partnerschaft. Unser Ziel ist es, Wege zu verkürzen, neue Chancen zu eröffnen und Zusammenarbeit einfacher zu machen.</p></div>
+</div>
 </article>
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Welche Geschäftsbereiche gibt es?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">▱</div>
-    <div class="pk-info-copy"><p>Viele unterschiedliche Geschäftsbereiche finden unter einem Dach zusammen. Privatpersonen, Selbstständige und Unternehmen können Teil des Netzwerks werden.</p></div>
-  </div>
+<h3 class="pk-info-heading">Welche Geschäftsbereiche gibt es?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">▱</div>
+<div class="pk-info-copy"><p>Viele unterschiedliche Geschäftsbereiche finden unter einem Dach zusammen. Privatpersonen, Selbstständige und Unternehmen können Teil des Netzwerks werden.</p></div>
+</div>
 </article>
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Wie funktioniert die Vermittlung?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">⇄</div>
-    <div class="pk-info-copy"><p>Eine Anfrage kann den Weg zu passenden Ansprechpartnern und Lösungen öffnen. Neue Kontakte können Kooperationen und Geschäftsmöglichkeiten entstehen lassen.</p></div>
-  </div>
+<h3 class="pk-info-heading">Wie funktioniert die Vermittlung?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">⇄</div>
+<div class="pk-info-copy"><p>Eine Anfrage kann den Weg zu passenden Ansprechpartnern und Lösungen öffnen. Neue Kontakte können Kooperationen und Geschäftsmöglichkeiten entstehen lassen.</p></div>
+</div>
 </article>
 <article class="pk-compact-card pk-info-tile">
-  <h3 class="pk-info-heading">Was kostet die Teilnahme?</h3>
-  <div class="pk-info-body">
-    <div class="pk-info-icon" aria-hidden="true">€</div>
-    <div class="pk-info-copy"><p>Der Einstieg in das PARTNERKONTOR-Netzwerk ist kostenlos. Sie erstellen Ihr persönliches Konto, teilen Ihr Anliegen mit und können mit passenden Partnern ins Gespräch kommen. Erweiterte Funktionen können später über optionale Mitgliedschaften angeboten werden.</p></div>
-  </div>
+<h3 class="pk-info-heading">Was kostet die Teilnahme?</h3>
+<div class="pk-info-body">
+<div aria-hidden="true" class="pk-info-icon">€</div>
+<div class="pk-info-copy"><p>Der Einstieg in das <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>-Netzwerk ist kostenlos. Sie erstellen Ihr persönliches Konto, teilen Ihr Anliegen mit und können mit passenden Partnern ins Gespräch kommen. Erweiterte Funktionen können später über optionale Mitgliedschaften angeboten werden.</p></div>
+</div>
 </article>
 </div>
-<section class="pk-industries" aria-labelledby="pk-industries-title">
-  <h2 id="pk-industries-title" class="pk-section-title"><span>Unsere Geschäftsbereiche</span></h2>
-  <div class="pk-industry-grid">
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚘</span><strong>Automotive</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚚</span><strong>Transport &amp; Logistik</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">💡</span><strong>Werbetechnik</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">▦</span><strong>Bodenbeschichtungen</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🛒</span><strong>Handel</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◆</span><strong>Edelmetalle &amp; Investment</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◇</span><strong>Versicherungen</strong></a>
-    <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🏗</span><strong>Rückbau</strong></a>
-  </div>
-</section>
-
-<section class="pk-process" aria-labelledby="pk-process-title">
-  <h2 id="pk-process-title" class="pk-section-title"><span>So einfach funktioniert PARTNERKONTOR</span></h2>
-  <div class="pk-process-grid">
-    <article class="pk-process-card"><span class="pk-process-icon" aria-hidden="true">✎</span><div><h3>1. Anfrage stellen</h3><p>Teilen Sie uns Ihr Anliegen oder Ihr Projekt mit.</p></div></article>
-    <article class="pk-process-card"><span class="pk-process-icon" aria-hidden="true">⌕</span><div><h3>2. Passende Partner finden</h3><p>Wir vermitteln Ihre Anfrage an geeignete Partner.</p></div></article>
-    <article class="pk-process-card"><span class="pk-process-icon" aria-hidden="true">☏</span><div><h3>3. Kontakt aufnehmen</h3><p>Sie treten direkt miteinander in Kontakt.</p></div></article>
-    <article class="pk-process-card"><span class="pk-process-icon" aria-hidden="true">⇄</span><div><h3>4. Zusammenarbeit starten</h3><p>Aus dem Kontakt kann eine erfolgreiche Partnerschaft entstehen.</p></div></article>
-  </div>
-</section>
-
-<div class="pk-trust-row" aria-label="Vorteile von PARTNERKONTOR">
-  <span><b aria-hidden="true">✓</b> Transparente Partnervermittlung</span>
-  <span><b aria-hidden="true">⌂</b> Vielfältige Geschäftsbereiche</span>
-  <span><b aria-hidden="true">▣</b> Direkter Kontakt</span>
-  <span><b aria-hidden="true">↗</b> Neue Chancen &amp; Wachstum</span>
+<section aria-labelledby="pk-industries-title" class="pk-industries">
+<h2 class="pk-section-title" id="pk-industries-title"><span>Unsere Geschäftsbereiche</span></h2>
+<div class="pk-industry-grid">
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚘</span><strong>Automotive</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚚</span><strong>Transport &amp; Logistik</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">💡</span><strong>Werbetechnik</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">▦</span><strong>Bodenbeschichtungen</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🛒</span><strong>Handel</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◆</span><strong>Edelmetalle &amp; Investment</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◇</span><strong>Versicherungen</strong></a>
+<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🏗</span><strong>Rückbau</strong></a>
 </div>
-
+</section>
+<section aria-labelledby="pk-process-title" class="pk-process">
+<h2 class="pk-section-title" id="pk-process-title"><span>So einfach funktioniert <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span></span></h2>
+<div class="pk-process-grid">
+<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">✎</span><div><h3>Anfrage stellen</h3><p>Teilen Sie uns Ihr Anliegen oder Ihr Projekt mit.</p></div></article>
+<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">⌕</span><div><h3>Passende Partner finden</h3><p>Wir vermitteln Ihre Anfrage an geeignete Partner.</p></div></article>
+<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">☏</span><div><h3>Kontakt aufnehmen</h3><p>Sie treten direkt miteinander in Kontakt.</p></div></article>
+<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">⇄</span><div><h3>Zusammenarbeit starten</h3><p>Aus dem Kontakt kann eine erfolgreiche Partnerschaft entstehen.</p></div></article>
+</div>
+</section>
+<div aria-label="Vorteile von PARTNERKONTOR" class="pk-trust-row">
+<span><b aria-hidden="true">✓</b> Transparente Partnervermittlung</span>
+<span><b aria-hidden="true">⌂</b> Vielfältige Geschäftsbereiche</span>
+<span><b aria-hidden="true">▣</b> Direkter Kontakt</span>
+<span><b aria-hidden="true">↗</b> Neue Chancen &amp; Wachstum</span>
+</div>
 <div class="pk-compact-closing">
       Wir glauben daran, dass gute Verbindungen neue Möglichkeiten schaffen. Deshalb bringen wir Menschen zusammen, fördern Zusammenarbeit und machen Leistungen sichtbar.
-      <strong>PARTNERKONTOR – Gemeinsam mehr erreichen.</strong>
+      <strong><span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> – Gemeinsam mehr erreichen.</strong>
 </div>
 </div>
 </div>
@@ -2800,7 +2957,7 @@ body > footer {
 <main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
 <h1 id="pk-registration-title">Wie möchten Sie sich registrieren?</h1>
 <p class="intro">Wählen Sie den passenden Registrierungsweg bei
-      <span class="pk-brand-inline">PARTNER<span>KONTOR</span></span>.
+      <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>.
     </p>
 <div class="choices">
 <section class="choice">
@@ -2810,7 +2967,7 @@ body > footer {
 </section>
 <section class="choice">
 <h2>Partnerregistrierung</h2>
-<p>Möchten Sie Ihr Unternehmen vorstellen und Partner bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span></span> werden? Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus.</p>
+<p>Möchten Sie Ihr Unternehmen vorstellen und Partner bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> werden? Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus.</p>
 <a class="gold-button" href="partnerbewerbung.html">Partnerkonto erstellen</a>
 </section>
 </div>
@@ -2861,9 +3018,6 @@ document.addEventListener("DOMContentLoaded", function () {
   if (main) main.scrollTop = 0;
 });
 </script>
-
-
-
 <style id="pk-final-page-scroll-fix">
 /* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
 html, body {
@@ -2917,8 +3071,6 @@ body > footer {
   body { padding-top: 126px !important; }
 }
 </style>
-
-
 <style id="pk-banner-text-groesser">
 /* Banner-Slogan etwas größer, damit die weiße Kachel optisch besser gefüllt wird. */
 #pk-page-content .hero-label-wrap .hero-label > span:first-child{
@@ -2948,8 +3100,6 @@ body > footer {
   }
 }
 </style>
-
-
 <style id="pk-einleitung-iceblue-an-erste-kachel">
 /* Einleitungskachel: gleiche Iceblue-Gestaltung wie die drei oberen Kacheln.
    Linke Kante bündig mit dem goldenen Rand der ersten oberen Kachel. */
@@ -2985,22 +3135,21 @@ body > footer {
   }
 }
 </style>
-
-
 <style id="pk-korrektur-einleitungstextkachel-position">
+/* Einleitungskachel auf Desktop mittig ausrichten; Mobilansicht bleibt unverändert. */
 @media (min-width: 769px) {
   #pk-page-content > section.hero#start > p {
-    transform: translateX(calc(-150px - 3cm)) !important;
+    margin: 4px auto 8px !important;
+    transform: none !important;
   }
 }
 @media (max-width: 768px) {
   #pk-page-content > section.hero#start > p {
+    margin: 4px 0 8px !important;
     transform: none !important;
   }
 }
 </style>
-
-
 <style id="pk-infokacheln-weiss-lesbar">
 /* Informationskacheln: ruhiges Raster, heller Hintergrund und gut lesbare Schrift */
 #pk-page-content > section#pk-start-intro .pk-compact-grid{
@@ -3073,8 +3222,6 @@ body > footer {
   }
 }
 </style>
-
-
 <style id="pk-infokacheln-zentriert-ohne-punkte">
 #pk-page-content > section#pk-start-intro .pk-compact-mark{
   display:none !important;
@@ -3090,8 +3237,6 @@ body > footer {
   text-align:center !important;
 }
 </style>
-
-
 <style id="pk-letzte-kachel-iceblue">
 #pk-page-content > section#pk-start-intro .pk-compact-closing{
   background:linear-gradient(135deg,#eef9fd 0%,#dceff8 52%,#e8f6fb 100%) !important;
@@ -3104,15 +3249,11 @@ body > footer {
   color:#243746 !important;
 }
 </style>
-
-
 <style id="pk-letzte-kachel-iceblue-heller">
 #pk-page-content > section#pk-start-intro .pk-compact-closing{
   background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
 }
 </style>
-
-
 <style id="pk-homepage-muster-final">
 /* Informationskarten */
 #pk-page-content > section#pk-start-intro .pk-compact-grid{
@@ -3233,7 +3374,7 @@ body > footer {
   padding:14px 15px;
   border:1px solid rgba(190,155,78,.55);
   border-radius:15px;
-  background:linear-gradient(140deg,#fff,#f1f9fd);
+  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%);
   box-shadow:0 4px 12px rgba(37,83,110,.08);
 }
 #pk-page-content .pk-process-icon{
@@ -3299,8 +3440,6 @@ body > footer {
   #pk-page-content .pk-trust-row span{font-size:11px;padding:8px 11px;}
 }
 </style>
-
-
 <style id="pk-startseite-layout-bereinigt">
 /* Informationsbereich: ein einziger Raster-Container, keine verschachtelten oder überlagernden Kachelgruppen */
 #pk-page-content > section#pk-start-intro{
@@ -3452,8 +3591,6 @@ body > footer {
   }
 }
 </style>
-
-
 <style id="pk-info-heading-tiles">
 /* Jede Informationskachel besteht aus einer eigenen Überschriften- und Textkachel. */
 #pk-page-content .pk-info-grid{
@@ -3550,8 +3687,6 @@ body > footer {
   #pk-page-content .pk-info-tile .pk-info-body{min-height:0 !important;padding:15px !important;}
 }
 </style>
-
-
 <style id="pk-infokacheln-endgueltig-linksbundig">
 /* Korrektur: Symbol links, Textblock daneben und vollständig linksbündig */
 #pk-page-content .pk-info-tile .pk-info-body{
@@ -3578,6 +3713,187 @@ body > footer {
   text-align-last:left !important;
 }
 </style>
-
-</body>
+<style id="pk-registration-modal-solid-override">
+/* Registrierungs-Auswahlfenster: vollständig deckend, damit der Seiteninhalt nicht durchscheint */
+#pk-registration-modal {
+  background: transparent !important; /* außerhalb der großen Kachel bleibt der Seitenhintergrund sichtbar */
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate;
+}
+#pk-registration-modal > main.registration-card {
+  background: #eaf6fc !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  color: #172b3d !important;
+}
+#pk-registration-modal h1,
+#pk-registration-modal .choice h2 {
+  color: #8a6425 !important;
+}
+#pk-registration-modal .intro,
+#pk-registration-modal .choice p {
+  color: #20384b !important;
+}
+#pk-registration-modal .choice {
+  background: #f5fbff !important;
+  opacity: 1 !important;
+}
+#pk-registration-modal .back {
+  color: #76551f !important;
+}
+</style>
+<style id="pk-registration-modal-narrower">
+/* Auswahlfenster auf Desktop um etwa 8 cm schmaler */
+#pk-registration-modal > main.registration-card {
+  width: min(100%, 458px) !important;
+  max-width: 458px !important;
+}
+@media (max-width: 600px) {
+  #pk-registration-modal > main.registration-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+</style>
+<style id="pk-registration-modal-width-correction">
+/* Auswahlfenster nochmals um etwa 1,5 cm verbreitert. */
+@media (min-width: 601px) {
+  #pk-registration-modal > main.registration-card {
+    width: min(calc(100vw - 48px), 666px) !important;
+    max-width: 666px !important;
+  }
+}
+@media (max-width: 600px) {
+  #pk-registration-modal > main.registration-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+</style>
+<style id="pk-registration-buttons-iceblue-shadow">
+/* Einheitlicher Iceblue-Schatten für sämtliche Schaltflächen im Registrierungs-Auswahlfenster */
+#pk-registration-modal .gold-button,
+#pk-registration-modal .back {
+  box-shadow: 0 4px 14px rgba(65, 160, 211, .38), 0 0 7px rgba(112, 194, 231, .22) !important;
+  transition: box-shadow .2s ease, filter .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+#pk-registration-modal .gold-button:hover,
+#pk-registration-modal .gold-button:focus-visible,
+#pk-registration-modal .back:hover,
+#pk-registration-modal .back:focus-visible {
+  box-shadow: 0 0 12px rgba(79, 177, 225, .78), 0 0 25px rgba(79, 177, 225, .55), 0 5px 16px rgba(65, 160, 211, .42) !important;
+  border-color: #8ed8f5 !important;
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  outline: none;
+}
+</style>
+<style id="pk-prozesskarten-exakt-hell-wie-abschlusskachel">
+#pk-page-content .pk-process-grid > .pk-process-card{
+  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
+  background-color:#f8fdff !important;
+  opacity:1 !important;
+}
+</style>
+<style id="pk-all-brand-swooshes">
+/* Goldener Schweif unter jedem PARTNERKONTOR-Schriftzug im Seiteninhalt. */
+#pk-page-content .pk-brand-inline{
+  position:relative !important;
+  display:inline-block !important;
+  padding-bottom:8px !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+  vertical-align:baseline !important;
+  color:inherit !important;
+}
+#pk-page-content .pk-brand-inline > span{color:#d5ad68 !important;}
+#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
+  display:block !important;
+  position:absolute !important;
+  left:1px !important;
+  bottom:1px !important;
+  width:92% !important;
+  height:2px !important;
+  border:0 !important;
+  border-radius:100% 12% 100% 12% !important;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform:skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin:left center !important;
+  box-shadow:0 1px 6px rgba(226,177,83,.4) !important;
+  pointer-events:none !important;
+}
+</style></body>
 </html>
+<style id="pk-registration-brand-swoosh-final">
+#pk-registration-modal .pk-brand-inline {
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 11px !important;
+  overflow: visible !important;
+  vertical-align: baseline;
+}
+#pk-registration-modal .pk-brand-inline::after { display: none !important; }
+#pk-registration-modal .pk-brand-inline > .pk-logo-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 2px !important;
+  width: 92% !important;
+  height: 3px !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
+  pointer-events: none !important;
+}
+</style>
+<style id="pk-register-hover-gold">
+/* Beim Darüberfahren wird nur der Schriftzug REGISTRIEREN gold. */
+#pk-page-content .hero-label-wrap .hero-label .pk-register-script:hover,
+#pk-page-content .hero-label-wrap .hero-label .pk-register-script:focus-visible{
+  color:#f2bd55 !important;
+  text-shadow:0 0 5px rgba(255,224,153,.95), 0 0 12px rgba(242,189,85,.85), 0 0 24px rgba(230,158,45,.65) !important;
+}
+</style>
+
+<style id="pk-inline-brand-swoosh-layout-fix">
+/* Inline-Schriftzüge: Schweif direkt unter dem Wort, ohne den Textfluss zu verschieben. */
+#pk-page-content .pk-brand-inline{
+  position:relative !important;
+  display:inline-block !important;
+  padding:0 !important;
+  margin:0 !important;
+  line-height:inherit !important;
+  vertical-align:baseline !important;
+  white-space:nowrap !important;
+}
+#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
+  position:absolute !important;
+  display:block !important;
+  left:0 !important;
+  bottom:-3px !important;
+  width:92% !important;
+  height:1.5px !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+  border:0 !important;
+  border-radius:100% 12% 100% 12% !important;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform:skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin:left center !important;
+  box-shadow:0 1px 4px rgba(226,177,83,.28) !important;
+}
+/* Überschriften bleiben ein zusammenhängender, mittig ausgerichteter Text. */
+#pk-page-content .pk-info-tile .pk-info-heading{
+  display:block !important;
+  text-align:center !important;
+  line-height:1.3 !important;
+}
+</style>
