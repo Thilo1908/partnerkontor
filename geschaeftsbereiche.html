@@ -571,7 +571,7 @@ body > footer {
       return;
     }
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data, error } = await client.from("business_areas").select("id,name").order("name");
+    const { data, error } = await client.from("business_areas").select("id,name").eq("active", true).order("name");
     if (error) {
       status.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + error.message;
       return;
