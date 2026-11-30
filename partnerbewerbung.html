@@ -388,14 +388,6 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 <button aria-label="Schließen" class="branch-close" id="closeBranchModal" type="button">×</button>
 </div>
 <div class="branch-options">
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Automotive"/> Automotive</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Logistik"/> Logistik</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Werbetechnik"/> Werbetechnik</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Bodenbeschichtungen"/> Bodenbeschichtungen</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Handel"/> Handel</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Sachwerte"/> Sachwerte</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Versicherungen"/> Versicherungen</label>
-<label class="branch-option"><input name="industryChoice" type="checkbox" value="Rückbau"/> Rückbau</label>
 <label class="branch-option branch-other"><input id="otherIndustryToggle" name="industryChoice" type="checkbox" value="Sonstiges"/> Sonstiges – neue Branche vorschlagen</label>
 <div hidden="" id="otherIndustryBox" style="padding:10px 12px 14px;margin:4px 0 8px;border:1px solid rgba(196,155,85,.4);border-radius:8px;background:rgba(196,155,85,.08)">
 <label for="otherIndustry">Name der neuen Branche</label>
@@ -617,11 +609,56 @@ branchModal.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape" && !branchModal.hidden) hideBranchModal();
 });
-document.querySelectorAll('input[name="industryChoice"]').forEach(item => {
-  item.addEventListener("change", updateBranchSelectionHint);
+const branchOptions = document.querySelector(".branch-options");
+
+/* Aktive Branchen direkt aus Supabase laden – keine fest eingetragene Liste mehr. */
+async function ladeAktiveBranchen() {
+  const sonstigesLabel = otherIndustryToggle.closest("label");
+  branchOptions.querySelectorAll("label.branch-option:not(.branch-other)").forEach(label => label.remove());
+
+  const { data, error } = await supabaseClient
+    .from("business_areas")
+    .select("id,name")
+    .eq("active", true)
+    .order("name", { ascending: true });
+
+  if (error) {
+    console.error("Aktive Branchen konnten nicht geladen werden:", error);
+    branchSelectionHint.textContent = "Die Branchen konnten gerade nicht geladen werden. Bitte laden Sie die Seite neu.";
+    openBranchModal.disabled = true;
+    return;
+  }
+
+  (data || []).forEach(area => {
+    const label = document.createElement("label");
+    label.className = "branch-option";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.name = "industryChoice";
+    checkbox.value = area.name;
+
+    label.append(checkbox, document.createTextNode(" " + area.name));
+    branchOptions.insertBefore(label, sonstigesLabel);
+  });
+
+  if (!data || data.length === 0) {
+    branchSelectionHint.textContent = "Aktuell sind keine Branchen freigegeben.";
+    openBranchModal.disabled = true;
+    return;
+  }
+
+  openBranchModal.disabled = false;
+  updateBranchSelectionHint();
+}
+
+branchOptions.addEventListener("change", function(event) {
+  if (event.target.matches('input[name="industryChoice"]')) {
+    updateBranchSelectionHint();
+  }
 });
 
-const branchOptions = document.querySelector(".branch-options");
+ladeAktiveBranchen();
 
 otherIndustryToggle.addEventListener("change", function() {
   otherIndustryBox.hidden = !otherIndustryToggle.checked;
