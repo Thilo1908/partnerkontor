@@ -277,6 +277,149 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
   margin-top: 0;
 }
 </style>
+
+<style id="pk-branch-list-design">
+/* Kompakte, durchsuchbare Branchen-Auswahlliste */
+.branch-open-button{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #bd984f;border-radius:10px;background:linear-gradient(110deg,#ffffff,#e7f5fc);color:#17384a;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(70,120,150,.10)}
+.branch-open-button::after{content:"▾";color:#b99045;font-size:16px}
+#branchSelectionHint{margin:9px 0 0;padding:10px 12px;border:1px solid rgba(189,152,79,.35);border-radius:9px;background:rgba(255,255,255,.72);color:#26364a;line-height:1.5;min-height:42px}
+.branch-modal{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,30,46,.58)}
+.branch-modal[hidden]{display:none!important}
+.branch-modal-panel{width:min(560px,100%);max-height:min(82vh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #bd984f;border-radius:16px;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.28)}
+.branch-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(189,152,79,.35);background:linear-gradient(110deg,#f7fcff,#e4f4fb)}
+.branch-modal-header h3{margin:0;color:#17384a}
+.branch-close{width:34px;height:34px;border:1px solid #d7c08f;border-radius:50%;background:#fff;color:#26364a;font-size:22px;cursor:pointer}
+.branch-search{display:block;width:calc(100% - 32px);margin:14px 16px 8px;padding:11px 13px;border:1px solid #b9d6e5;border-radius:9px;background:#f8fcff;font-size:15px;outline:none}
+.branch-search:focus{border-color:#bd984f;box-shadow:0 0 0 3px rgba(189,152,79,.14)}
+.branch-options{display:flex;flex-direction:column;gap:0;margin:0 16px 12px;padding:4px;overflow-y:auto;overscroll-behavior:contain;max-height:48vh;border:1px solid #d6e6ee;border-radius:10px;background:#f8fcff}
+.branch-option{display:flex;align-items:center;gap:10px;padding:11px 10px;border-bottom:1px solid #e5eef3;color:#26364a;cursor:pointer;line-height:1.35}
+.branch-option:last-child{border-bottom:0}
+.branch-option:hover{background:#eaf6fc}
+.branch-option input{width:17px;height:17px;flex:0 0 auto;accent-color:#bd984f}
+.branch-option.branch-other{margin-top:4px;border-top:1px solid rgba(189,152,79,.4);background:#fffaf0;font-weight:600}
+.branch-modal-panel>div:last-child{padding:12px 16px 16px!important;border-top:1px solid rgba(189,152,79,.25)}
+#confirmBranchSelection{padding:10px 18px;border:1px solid #bd984f;border-radius:9px;background:#17384a;color:#fff;font-weight:700;cursor:pointer}
+@media(max-width:600px){.branch-modal{padding:10px}.branch-modal-panel{max-height:88vh}.branch-options{max-height:52vh}.branch-option{padding:12px 9px}}
+</style>
+
+<style id="pk-partnerbewerbung-premium-design">
+:root{--pk-ink:#142b3b;--pk-muted:#607485;--pk-gold:#bd984f;--pk-gold-light:#f2d99b;--pk-ice:#e8f5fb;--pk-ice-deep:#d5edf8;--pk-line:#c8dfea;--pk-white:#fff}
+body{font-family:Arial,Helvetica,sans-serif!important;color:var(--pk-ink)!important;background:radial-gradient(ellipse at 18% 8%,rgba(205,237,250,.55),transparent 38%),linear-gradient(135deg,#f8fcff 0%,#edf7fc 52%,#fff 100%)!important}
+body>main#pk-main-kachel{width:min(calc(100% - 48px),1420px)!important;max-width:1420px!important;margin:18px auto 22px!important;padding:clamp(18px,3vw,38px)!important;border:1px solid var(--pk-gold)!important;border-radius:26px!important;background:linear-gradient(145deg,#eaf7fc 0%,#dceff8 48%,#f2faff 100%)!important;box-shadow:0 14px 42px rgba(30,76,102,.10),inset 0 1px 0 rgba(255,255,255,.9)!important}
+#pk-page-content{max-width:1240px;margin:0 auto}
+.page-intro{position:relative;margin:0 0 24px;padding:clamp(22px,3vw,38px);overflow:hidden;border:1px solid rgba(189,152,79,.62);border-radius:20px;background:linear-gradient(112deg,rgba(255,255,255,.98),rgba(231,246,253,.96) 62%,rgba(214,238,249,.95));box-shadow:0 8px 24px rgba(40,91,118,.08)}
+.page-intro:after{content:"";position:absolute;right:-70px;top:-115px;width:300px;height:300px;border:1px solid rgba(189,152,79,.32);border-radius:50%;box-shadow:0 0 0 18px rgba(189,152,79,.045),0 0 0 38px rgba(189,152,79,.035);pointer-events:none}
+.page-intro .eyebrow{margin:0 0 10px;color:#9b7939;font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
+.page-intro h1{margin:0 0 10px;color:#142b3b;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.7px}
+.page-intro .intro{max-width:760px;margin:0;color:#536b7c;font-size:16px;line-height:1.7}
+.form-heading{margin:0 0 18px;padding:0 2px;color:#526b7b;font-size:14px;font-weight:600;letter-spacing:.2px}
+.brand-word{position:relative;display:inline-flex;gap:0;margin-left:4px;padding-bottom:7px;font-weight:800;letter-spacing:1px;overflow:visible}.brand-word>.pk-logo-swoosh{display:block!important;visibility:visible!important;position:absolute!important;left:1px!important;bottom:1px!important;width:96%!important;height:3px!important;opacity:1!important;z-index:20!important;border:0!important;border-radius:100% 12% 100% 12%!important;background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%)!important;transform:skewX(-28deg) rotate(-1.5deg)!important;transform-origin:left center!important;box-shadow:0 1px 7px rgba(226,177,83,.48)!important;pointer-events:none!important}.brand-word::after{content:"";position:absolute;left:1px;bottom:1px;width:96%;height:3px;border:0;border-radius:100% 12% 100% 12%;background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%);transform:skewX(-28deg) rotate(-1.5deg);transform-origin:left center;box-shadow:0 1px 7px rgba(226,177,83,.48);pointer-events:none}.brand-partner{color:#142b3b}.brand-kontor{color:#bd984f}
+.application-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+.panel{min-width:0;padding:clamp(18px,2.2vw,28px);border:1px solid rgba(189,152,79,.58);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(32,77,100,.07)}
+.section-title{display:flex;align-items:center;gap:11px;margin:0 0 20px;padding:0 0 13px;border-bottom:1px solid #e2edf3;color:#18384c;font-size:20px;font-weight:750}
+.section-title:before{content:"";width:4px;height:23px;border-radius:4px;background:linear-gradient(180deg,#e2c47e,#ad8740);box-shadow:0 0 9px rgba(189,152,79,.25)}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px;margin-bottom:16px}
+.field{min-width:0}#applicationForm label:not(.branch-option):not(.privacy-check){display:block;margin:0 0 7px;color:#294355;font-size:13px;font-weight:700;line-height:1.45}
+.required{color:#b1812d;font-weight:800}.optional{color:#8193a0;font-size:11px;font-weight:500}
+#applicationForm input:not([type=checkbox]):not([type=file]),#applicationForm select,#applicationForm textarea{display:block;width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid #cbdde7;border-radius:9px;background:#fbfdff;color:#183246;font:14px Arial,sans-serif;box-shadow:inset 0 1px 2px rgba(20,55,75,.025);transition:border-color .18s,box-shadow .18s,background .18s}
+#applicationForm textarea{min-height:112px;resize:vertical;line-height:1.55}
+#applicationForm input:focus,#applicationForm select:focus,#applicationForm textarea:focus{outline:none;border-color:#b99550;background:#fff;box-shadow:0 0 0 3px rgba(189,152,79,.14),0 3px 10px rgba(32,77,100,.05)}
+#applicationForm input[type=file]{width:100%;padding:10px;border:1px dashed #b9d2df;border-radius:9px;background:#f7fbfe;color:#496274;font-size:13px}
+.hint{margin:7px 0 15px;color:#728696;font-size:12px;line-height:1.55}
+.branch-open-button{min-height:46px;padding:11px 18px;border:1px solid #b99550;border-radius:10px;background:linear-gradient(110deg,#17384a,#24566d);color:#fff;font-size:14px;font-weight:700;box-shadow:0 5px 13px rgba(23,56,74,.17);transition:transform .18s,box-shadow .18s}
+.branch-open-button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(23,56,74,.22)}.branch-open-button::after{color:#f0d48e}
+#branchSelectionHint{min-height:44px;margin:10px 0 18px;padding:12px 14px;border:1px solid #d4e5ee;border-radius:10px;background:#f5fbfe;color:#526b7b;font-size:13px}
+#applicationForm #serviceArea{margin-bottom:15px}
+.privacy-check{display:flex;align-items:flex-start;gap:10px;margin:22px 0 18px;padding:14px;border:1px solid #d9e8ef;border-radius:10px;background:#f5fbfe;color:#405b6c;font-size:12px;line-height:1.6}
+.privacy-check input{width:17px;height:17px;flex:0 0 auto;margin:2px 0 0;accent-color:#bd984f}.privacy-check a{color:#9a7637;font-weight:700}
+.review-button,.review-actions button{min-height:46px;padding:12px 20px;border:1px solid #b99550;border-radius:10px;background:linear-gradient(110deg,#17384a,#24566d);color:#fff;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 5px 14px rgba(23,56,74,.15)}
+.review-button{width:100%;margin-top:4px}.review-button:hover,.review-actions button:hover{filter:brightness(1.08)}
+#message{margin:10px 0 0;color:#496274;font-size:13px;line-height:1.5}
+.branch-modal{background:rgba(8,26,40,.68);backdrop-filter:blur(5px)}.branch-modal-panel,.review-panel{border:1px solid #c3a15d;border-radius:18px;box-shadow:0 22px 70px rgba(0,0,0,.30)}
+.branch-modal-header{background:linear-gradient(110deg,#fff,#e5f4fb)}.branch-modal-header h3{color:#17384a;font-size:19px}.branch-search{min-height:46px}.branch-option{font-size:14px}.branch-option input{accent-color:#bd984f}
+#confirmBranchSelection{min-height:43px;background:linear-gradient(110deg,#17384a,#24566d);border-color:#bd984f}
+.review-modal{background:rgba(8,26,40,.68);backdrop-filter:blur(5px)}.review-panel{max-width:760px;padding:clamp(20px,3vw,32px);background:#fff}.review-panel h2{color:#17384a}.review-summary{color:#294355}.review-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}.review-actions .review-edit{background:#edf6fa;color:#17384a;border-color:#c8dfea}.review-actions .submit{background:linear-gradient(110deg,#17384a,#24566d)}
+@media(max-width:900px){.application-columns{grid-template-columns:1fr;gap:16px}.panel{padding:22px}}
+@media(max-width:600px){body>main#pk-main-kachel{width:calc(100% - 14px)!important;margin:8px auto 12px!important;padding:10px!important;border-radius:18px!important}.page-intro{padding:22px 18px;margin-bottom:15px;border-radius:15px}.page-intro .intro{font-size:14px}.form-heading{margin-bottom:12px}.panel{padding:17px 13px;border-radius:14px}.section-title{font-size:18px;margin-bottom:16px}.field-grid{grid-template-columns:1fr;gap:13px}.application-columns{gap:13px}#applicationForm input:not([type=checkbox]):not([type=file]),#applicationForm select,#applicationForm textarea{font-size:16px;min-height:46px}.branch-open-button{width:100%;justify-content:center}.review-actions{flex-direction:column}.review-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){#applicationForm *,#pk-main-kachel *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+
+<style id="pk-panels-iceblue-fields-white">
+/* Die beiden grossen Formularbereiche in hellem Eisblau; Eingabefelder bleiben weiss. */
+#pk-page-content .application-columns > .panel {
+  background: linear-gradient(145deg, #e4f3fa 0%, #d8edf7 52%, #eaf6fb 100%) !important;
+  border: 1px solid rgba(189, 152, 79, .68) !important;
+}
+#applicationForm input:not([type="checkbox"]):not([type="file"]),
+#applicationForm select,
+#applicationForm textarea,
+#applicationForm input[type="file"] {
+  background: #ffffff !important;
+}
+#applicationForm input:focus,
+#applicationForm select:focus,
+#applicationForm textarea:focus {
+  background: #ffffff !important;
+}
+</style>
+
+
+<style id="pk-navigation-button-style">
+/* Formular- und Aktionsbuttons im gleichen Stil wie die Navigation */
+#pk-page-content button:not(.branch-close),
+.branch-modal-panel button:not(.branch-close),
+.review-panel button {
+  appearance:none !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-height:42px !important;
+  padding:9px 16px !important;
+  border:1px solid rgba(135,190,220,.42) !important;
+  border-radius:30px !important;
+  background:rgba(255,255,255,.72) !important;
+  color:#000000 !important;
+  font-family:Arial,sans-serif !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:1.25 !important;
+  text-decoration:none !important;
+  box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important;
+  cursor:pointer !important;
+  transition:all .22s ease !important;
+}
+#pk-page-content button:not(.branch-close):hover,
+.branch-modal-panel button:not(.branch-close):hover,
+.review-panel button:hover {
+  color:#17384a !important;
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+  border-color:#9bd2ed !important;
+  box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58) !important;
+  transform:translateY(-2px) !important;
+  filter:none !important;
+}
+#pk-page-content button:focus-visible,
+.branch-modal-panel button:focus-visible,
+.review-panel button:focus-visible {
+  outline:2px solid #bd984f !important;
+  outline-offset:3px !important;
+}
+#pk-page-content button:disabled,
+.branch-modal-panel button:disabled,
+.review-panel button:disabled {
+  opacity:.55 !important;
+  cursor:not-allowed !important;
+  transform:none !important;
+}
+#pk-page-content .review-button {width:100% !important;margin-top:4px !important;}
+#pk-page-content .branch-open-button {min-height:46px !important;}
+#confirmBranchSelection {background:rgba(255,255,255,.72) !important;color:#000 !important;}
+.review-actions .review-edit {background:rgba(255,255,255,.72) !important;color:#000 !important;}
+.review-actions .submit {background:rgba(255,255,255,.72) !important;color:#000 !important;}
+@media(max-width:600px){#pk-page-content button:not(.branch-close),.branch-modal-panel button:not(.branch-close),.review-panel button{width:100% !important;}}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -293,7 +436,7 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 <h1>Partnerbewerbung</h1>
 <p class="intro">Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus. Wir prüfen jede Bewerbung persönlich.</p>
 </section>
-<div class="form-heading">Ihre Angaben für <span class="brand-word"><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></span></div>
+<div class="form-heading">Ihre Angaben für <span class="brand-word"><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span></div>
 <form id="applicationForm">
 <div class="application-columns">
 <section class="panel">
@@ -387,6 +530,7 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 <h3 id="branchModalTitle">Branchen auswählen</h3>
 <button aria-label="Schließen" class="branch-close" id="closeBranchModal" type="button">×</button>
 </div>
+<input id="branchSearch" class="branch-search" type="search" placeholder="Branche suchen …" aria-label="Branche suchen"/>
 <div class="branch-options">
 <label class="branch-option branch-other"><input id="otherIndustryToggle" name="industryChoice" type="checkbox" value="Sonstiges"/> Sonstiges – neue Branche vorschlagen</label>
 <div hidden="" id="otherIndustryBox" style="padding:10px 12px 14px;margin:4px 0 8px;border:1px solid rgba(196,155,85,.4);border-radius:8px;background:rgba(196,155,85,.08)">
@@ -522,6 +666,9 @@ body > footer {
     margin: 8px auto !important;
   }
 }
+
+/* Gewünschte weiße Hintergrundfläche der oberen Einführungskachel */
+.page-intro{background:#fff!important;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 /* Mobile Textfelder wachsen mit dem eingegebenen Text; die Seite bleibt dabei normal scrollbar. */
@@ -588,6 +735,8 @@ serviceAreaSelect.addEventListener("change", function() {
 
 function showBranchModal() {
   branchModal.hidden = false;
+  branchSearch.value = "";
+  branchOptions.querySelectorAll("label.branch-option").forEach(label => label.hidden = false);
 }
 function hideBranchModal() {
   branchModal.hidden = true;
@@ -610,6 +759,14 @@ document.addEventListener("keydown", function(event) {
   if (event.key === "Escape" && !branchModal.hidden) hideBranchModal();
 });
 const branchOptions = document.querySelector(".branch-options");
+const branchSearch = document.getElementById("branchSearch");
+branchSearch.addEventListener("input", function() {
+  const query = branchSearch.value.trim().toLocaleLowerCase("de");
+  branchOptions.querySelectorAll("label.branch-option").forEach(label => {
+    const matches = label.textContent.toLocaleLowerCase("de").includes(query);
+    label.hidden = !matches;
+  });
+});
 
 /* Aktive Branchen direkt aus Supabase laden – keine fest eingetragene Liste mehr. */
 async function ladeAktiveBranchen() {
