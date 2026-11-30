@@ -355,6 +355,7 @@ Zentrale Verwaltung der PARTNERKONTOR-Plattform
   <button type="button" data-page="customers" disabled>Kundenverwaltung</button>
   <button type="button" data-page="inquiries">Anfragenverwaltung</button>
   <button type="button" data-page="areaSuggestions">Branchenvorschläge</button>
+  <button type="button" data-page="businessAreas">Branchenverwaltung</button>
     
 <button type="button" id="openNotebook">Notizbuch</button>
 
@@ -402,6 +403,12 @@ Partnerverwaltung öffnen
 <button class="primary" id="openAreaSuggestions">
   Vorschläge prüfen
 </button>
+</div>
+
+<div class="card">
+<h2>Branchenverwaltung</h2>
+<p>Geschäftsbereiche aktivieren, deaktivieren und sicher entfernen.</p>
+<button class="primary" id="openBusinessAreas">Branchen verwalten</button>
 </div>
 
 <div class="card">
@@ -709,6 +716,27 @@ Abbrechen
   </div>
 </section>
 
+<section id="businessAreasSection" class="hidden">
+  <div class="toolbar">
+    <h2>Branchenverwaltung</h2>
+    <button class="secondary" id="backDashboardFromBusinessAreas">Zurück zur Übersicht</button>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <h2>Vorhandene Geschäftsbereiche</h2>
+      <button class="secondary" id="reloadBusinessAreas">Aktualisieren</button>
+    </div>
+    <div class="message">Deaktivierte Branchen bleiben gespeichert und können später reaktiviert werden. Endgültiges Löschen ist nur möglich, wenn keine Partnerzuordnungen bestehen.</div>
+    <div id="businessAreasManagementMessage" class="message">Geschäftsbereiche werden geladen ...</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Geschäftsbereich</th><th>Status</th><th>Partnerzuordnungen</th><th>Aktionen</th></tr></thead>
+        <tbody id="businessAreasManagementTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 <section id="notebookSection" class="hidden notebook-window" aria-label="Notizbuch">
   <div class="notebook-titlebar" id="notebookDragHandle">
     <h2>PARTNERKONTOR – Notizbuch</h2>
@@ -847,6 +875,7 @@ async function navigateAdmin(page, remember = true) {
   const applicationSection = document.getElementById("applicationSection");
   const inquirySection = document.getElementById("inquirySection");
   const areaSuggestionsSection = document.getElementById("areaSuggestionsSection");
+  const businessAreasSection = document.getElementById("businessAreasSection");
 const notebookSection = document.getElementById("notebookSection");
   
   dashboardGrid.classList.add("hidden");
@@ -854,6 +883,7 @@ const notebookSection = document.getElementById("notebookSection");
   applicationSection.classList.add("hidden");
   inquirySection.classList.add("hidden");
   areaSuggestionsSection.classList.add("hidden");
+  businessAreasSection.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
     .forEach(button => {
@@ -893,6 +923,11 @@ const notebookSection = document.getElementById("notebookSection");
   if (page === "areaSuggestions") {
     areaSuggestionsSection.classList.remove("hidden");
     await ladeBranchenvorschlaege();
+  }
+
+  if (page === "businessAreas") {
+    businessAreasSection.classList.remove("hidden");
+    await ladeBranchenverwaltung();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -938,6 +973,109 @@ document.getElementById("navBack")
       navigateAdmin("home", false);
     }
   });
+async function ladeBranchenverwaltung() {
+  const message = document.getElementById("businessAreasManagementMessage");
+  const table = document.getElementById("businessAreasManagementTable");
+  message.textContent = "Geschäftsbereiche werden geladen ...";
+  table.innerHTML = "";
+
+  const { data: areas, error } = await supabaseClient
+    .from("business_areas")
+    .select("id, name, active, sort_order")
+    .order("sort_order", { ascending: true });
+
+  if (error) {
+    message.textContent = "Fehler beim Laden: " + error.message;
+    return;
+  }
+  if (!areas || areas.length === 0) {
+    message.textContent = "Es sind keine Geschäftsbereiche vorhanden.";
+    return;
+  }
+
+  const { data: assignments, error: assignmentError } = await supabaseClient
+    .from("partner_business_areas")
+    .select("business_area_id");
+  if (assignmentError) {
+    message.textContent = "Partnerzuordnungen konnten nicht geprüft werden: " + assignmentError.message;
+    return;
+  }
+
+  const counts = {};
+  (assignments || []).forEach(row => {
+    counts[row.business_area_id] = (counts[row.business_area_id] || 0) + 1;
+  });
+
+  message.textContent = areas.length + " Geschäftsbereich(e) gefunden.";
+  table.innerHTML = areas.map(area => {
+    const isActive = area.active === true;
+    const count = counts[area.id] || 0;
+    return `<tr>
+      <td>${escapeHTML(area.name)}</td>
+      <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
+      <td>${count}</td>
+      <td>
+        <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
+        ${count === 0
+          ? `<button class="danger" data-area-delete="${escapeHTML(area.id)}">Endgültig löschen</button>`
+          : `<button class="danger" disabled title="Es bestehen noch Partnerzuordnungen">Löschen nicht möglich</button>`}
+      </td>
+    </tr>`;
+  }).join("");
+}
+
+async function schalteBranche(id, currentlyActive) {
+  const action = currentlyActive ? "deaktivieren" : "wieder aktivieren";
+  if (!confirm("Möchtest du diesen Geschäftsbereich wirklich " + action + "?")) return;
+  const { error } = await supabaseClient
+    .from("business_areas")
+    .update({ active: !currentlyActive })
+    .eq("id", id);
+  if (error) {
+    alert("Der Status konnte nicht geändert werden: " + error.message);
+    return;
+  }
+  await ladeBranchenverwaltung();
+}
+
+async function entferneBranche(id) {
+  const { data: assignments, error: checkError } = await supabaseClient
+    .from("partner_business_areas")
+    .select("partner_id")
+    .eq("business_area_id", id)
+    .limit(1);
+  if (checkError) {
+    alert("Partnerzuordnungen konnten nicht geprüft werden: " + checkError.message);
+    return;
+  }
+  if (assignments && assignments.length > 0) {
+    alert("Dieser Geschäftsbereich kann nicht gelöscht werden, weil noch Partner zugeordnet sind. Bitte zuerst die Zuordnungen klären oder den Bereich deaktivieren.");
+    await ladeBranchenverwaltung();
+    return;
+  }
+  if (!confirm("Diesen Geschäftsbereich endgültig löschen? Diese Aktion kann nicht rückgängig gemacht werden.")) return;
+  const { error } = await supabaseClient
+    .from("business_areas")
+    .delete()
+    .eq("id", id);
+  if (error) {
+    alert("Der Geschäftsbereich konnte nicht gelöscht werden: " + error.message);
+    return;
+  }
+  alert("Geschäftsbereich wurde endgültig gelöscht.");
+  await ladeBranchenverwaltung();
+}
+
+document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
+  const toggle = event.target.closest("[data-area-toggle]");
+  const remove = event.target.closest("[data-area-delete]");
+  if (toggle) schalteBranche(toggle.dataset.areaToggle, toggle.dataset.active === "true");
+  if (remove) entferneBranche(remove.dataset.areaDelete);
+});
+document.getElementById("openBusinessAreas").addEventListener("click", () => navigateAdmin("businessAreas"));
+document.getElementById("reloadBusinessAreas").addEventListener("click", ladeBranchenverwaltung);
+document.getElementById("backDashboardFromBusinessAreas").addEventListener("click", () => navigateAdmin("home"));
+
 async function pruefeZugang() {
   const status = document.getElementById("status");
 
