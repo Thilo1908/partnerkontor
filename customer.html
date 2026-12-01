@@ -81,6 +81,12 @@ button:hover:not(:disabled), .gold-button:hover:not(:disabled) {
 }
 /* Der aktive Button-Zustand ist weiter unten zentral definiert. */
 button:disabled { opacity: .6; cursor: wait; }
+.wallet-balance { display:inline-block; margin:4px 0 18px; padding:14px 20px; border:1px solid #c9a65b; border-radius:8px; color:#f0d58d; background:rgba(1,8,20,.62); font-size:26px; font-weight:700; }
+.wallet-history-heading { color:#e0bf73; margin:8px 0 12px; font-size:17px; }
+.wallet-transaction { border:1px solid rgba(201,166,91,.45); border-radius:7px; padding:12px 14px; background:rgba(1,8,20,.48); }
+.wallet-transaction-title { color:#e0bf73; font-weight:600; }
+.wallet-transaction-meta { color:#c4cbd5; font-size:13px; margin-top:5px; }
+.wallet-amount { font-weight:700; }
 .request-list { display: grid; gap: 12px; }
 .request-item { border: 1px solid rgba(201,166,91,.6); border-left: 4px solid #c9a65b; border-radius: 8px; padding: 15px; background: rgba(1,8,20,.58); }
 .request-item h3 { margin: 0 0 8px; color: #e0bf73; }
@@ -122,6 +128,15 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
 <p class="muted" id="customerEmail"></p>
 <button id="logoutButton">Abmelden</button>
 </div>
+<section class="card" hidden id="walletCard">
+<h2>Mein Guthaben</h2>
+<p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
+<div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
+<h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
+<div class="request-list" id="walletTransactions"><p class="empty-state">Buchungen werden geladen ...</p></div>
+<p aria-live="polite" id="walletMessage"></p>
+<button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
+</section>
 <section class="card" hidden="" id="newRequestCard">
 <h2>Neue Anfrage stellen</h2>
 <p class="muted">Beschreibe kurz, wobei du Unterstützung benötigst. Deine Anfrage wird deinem Kundenkonto zugeordnet.</p>
@@ -242,7 +257,59 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
     document.getElementById("businessSuggestionCard").hidden = false;
     document.getElementById("requestsCard").hidden = false;
 
+    await loadWallet();
     await loadRequests();
+  }
+
+  // Eigenes Wallet und die eigenen Buchungen laden.
+  async function loadWallet() {
+    const card = document.getElementById("walletCard");
+    const balanceElement = document.getElementById("walletBalance");
+    const transactionsElement = document.getElementById("walletTransactions");
+    const message = document.getElementById("walletMessage");
+    if (!currentUser) return;
+    card.hidden = false;
+    balanceElement.textContent = "Guthaben wird geladen ...";
+    transactionsElement.replaceChildren();
+    message.textContent = "";
+
+    const { data: wallet, error: walletError } = await supabaseClient
+      .from("user_wallets").select("balance_cents, currency")
+      .eq("user_id", currentUser.id).maybeSingle();
+    if (walletError) {
+      console.error("Wallet konnte nicht geladen werden:", walletError);
+      balanceElement.textContent = "Guthaben nicht verfügbar";
+      message.className = "error-message";
+      message.textContent = "Das Guthaben konnte nicht geladen werden. Bitte prüfe die Wallet-Leseberechtigung.";
+      return;
+    }
+    const currency = wallet?.currency || "EUR";
+    balanceElement.textContent = (Number(wallet?.balance_cents || 0) / 100).toLocaleString("de-DE", { style: "currency", currency });
+
+    const { data: transactions, error: transactionsError } = await supabaseClient
+      .from("wallet_transactions")
+      .select("id, transaction_type, amount_cents, status, source, description, created_at")
+      .eq("user_id", currentUser.id).order("created_at", { ascending: false }).limit(30);
+    if (transactionsError) {
+      console.error("Wallet-Buchungen konnten nicht geladen werden:", transactionsError);
+      transactionsElement.innerHTML = '<p class="error-message">Die Buchungshistorie konnte nicht geladen werden.</p>';
+      return;
+    }
+    if (!transactions || transactions.length === 0) {
+      transactionsElement.innerHTML = '<p class="empty-state">Bisher liegen keine Wallet-Buchungen vor.</p>';
+      return;
+    }
+    transactions.forEach((transaction) => {
+      const item = document.createElement("article"); item.className = "wallet-transaction";
+      const title = document.createElement("div"); title.className = "wallet-transaction-title";
+      title.textContent = transaction.description || transaction.transaction_type || "Wallet-Buchung";
+      const amount = document.createElement("div"); amount.className = "wallet-amount";
+      amount.textContent = (Number(transaction.amount_cents || 0) / 100).toLocaleString("de-DE", { style: "currency", currency });
+      const meta = document.createElement("div"); meta.className = "wallet-transaction-meta";
+      const date = transaction.created_at ? new Date(transaction.created_at).toLocaleString("de-DE") : "Datum nicht verfügbar";
+      meta.textContent = date + " · " + (transaction.status || "Status unbekannt") + (transaction.source ? " · " + transaction.source : "");
+      item.append(title, amount, meta); transactionsElement.appendChild(item);
+    });
   }
 
   // Eigene Anfragen laden. Die Datenbank-RLS muss den Zugriff
@@ -406,6 +473,7 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) {
   });
 
   document.getElementById("reloadRequestsButton").addEventListener("click", loadRequests);
+  document.getElementById("reloadWalletButton").addEventListener("click", loadWallet);
 
 
   // LOGOUT MIT PROTOKOLLIERUNG
