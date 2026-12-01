@@ -761,6 +761,49 @@ Abbrechen
       Beim Löschen wird ausschließlich der Kundendatensatz entfernt. Ein eventuell vorhandenes Partnerkonto und das zugehörige Login bleiben bestehen. Kundenanfragen bleiben erhalten; die Kundenverknüpfung wird gelöst.
     </div>
   </div>
+
+  <div id="customerEditPanel" class="panel hidden" style="margin-top:25px">
+    <h2 id="customerEditTitle">Kundendaten bearbeiten</h2>
+    <form id="customerEditForm">
+      <input type="hidden" id="customerEditId">
+      <div class="form-grid">
+        <label>Kundennummer
+          <input id="customerEditNumber" readonly>
+        </label>
+        <label>E-Mail / Login-Adresse
+          <input id="customerEditEmail" type="email" readonly>
+        </label>
+        <label>Vorname
+          <input id="customerEditFirstName" autocomplete="given-name">
+        </label>
+        <label>Nachname
+          <input id="customerEditLastName" autocomplete="family-name">
+        </label>
+        <label>Telefon
+          <input id="customerEditPhone" type="tel" autocomplete="tel">
+        </label>
+        <label>Geburtsdatum
+          <input id="customerEditBirthDate" type="date">
+        </label>
+        <label>Straße und Hausnummer
+          <input id="customerEditStreet" autocomplete="street-address">
+        </label>
+        <label>Postleitzahl
+          <input id="customerEditPostalCode" autocomplete="postal-code">
+        </label>
+        <label>Wohnort
+          <input id="customerEditCity" autocomplete="address-level2">
+        </label>
+      </div>
+      <label>Kundenanliegen / Angaben
+        <textarea id="customerEditRequest" rows="4"></textarea>
+      </label>
+      <div id="customerEditMessage" class="message hidden"></div>
+      <button class="primary" type="submit" id="saveCustomerButton">Änderungen speichern</button>
+      <button class="secondary" type="button" id="cancelCustomerEdit">Abbrechen</button>
+      <p class="subtitle">Die E-Mail-Adresse ist hier schreibgeschützt, da sie zugleich als Login-Adresse in Supabase Auth geführt wird.</p>
+    </form>
+  </div>
 </section>
 
 <section id="notebookSection" class="hidden notebook-window" aria-label="Notizbuch">
@@ -1662,9 +1705,94 @@ function renderKunden() {
       <td>${escapeHTML(customer.email || "–")}</td>
       <td>${escapeHTML(date)}</td>
       <td>${customer.hasPartnerAccount ? "Ja – bleibt erhalten" : "Nein"}</td>
-      <td><button class="danger" data-customer-delete="${escapeHTML(customer.id)}">Kundendatensatz löschen</button></td>
+      <td>
+        <button class="secondary" data-customer-edit="${escapeHTML(customer.id)}">Bearbeiten</button>
+        <button class="danger" data-customer-delete="${escapeHTML(customer.id)}">Kundendatensatz löschen</button>
+      </td>
     </tr>`;
   }).join("");
+}
+
+function oeffneKundenBearbeitung(id) {
+  const customer = customers.find(item => item.id === id);
+  if (!customer) {
+    alert("Der ausgewählte Kunde wurde nicht gefunden. Bitte Liste aktualisieren.");
+    return;
+  }
+
+  document.getElementById("customerEditForm").reset();
+  document.getElementById("customerEditId").value = customer.id;
+  document.getElementById("customerEditNumber").value =
+    customer.customer_number || customer.customer_no || "";
+  document.getElementById("customerEditEmail").value = customer.email || "";
+  document.getElementById("customerEditFirstName").value = customer.first_name || "";
+  document.getElementById("customerEditLastName").value = customer.last_name || "";
+  document.getElementById("customerEditPhone").value = customer.phone || "";
+  document.getElementById("customerEditBirthDate").value =
+    customer.birth_date ? String(customer.birth_date).slice(0, 10) : "";
+  document.getElementById("customerEditStreet").value = customer.street || "";
+  document.getElementById("customerEditPostalCode").value = customer.postal_code || "";
+  document.getElementById("customerEditCity").value = customer.city || "";
+  document.getElementById("customerEditRequest").value = customer.customer_request || "";
+
+  const message = document.getElementById("customerEditMessage");
+  message.classList.add("hidden");
+  message.textContent = "";
+  document.getElementById("customerEditPanel").classList.remove("hidden");
+  document.getElementById("customerEditPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+async function speichereKundenAenderungen(event) {
+  event.preventDefault();
+
+  const id = document.getElementById("customerEditId").value;
+  const customer = customers.find(item => item.id === id);
+  if (!customer) {
+    alert("Der Kunde wurde nicht gefunden. Bitte Kundenliste aktualisieren.");
+    return;
+  }
+
+  const button = document.getElementById("saveCustomerButton");
+  const message = document.getElementById("customerEditMessage");
+  const updateData = {
+    first_name: document.getElementById("customerEditFirstName").value.trim(),
+    last_name: document.getElementById("customerEditLastName").value.trim(),
+    phone: document.getElementById("customerEditPhone").value.trim(),
+    birth_date: document.getElementById("customerEditBirthDate").value || null,
+    street: document.getElementById("customerEditStreet").value.trim(),
+    postal_code: document.getElementById("customerEditPostalCode").value.trim(),
+    city: document.getElementById("customerEditCity").value.trim(),
+    customer_request: document.getElementById("customerEditRequest").value.trim(),
+    updated_at: new Date().toISOString()
+  };
+
+  button.disabled = true;
+  button.textContent = "Wird gespeichert ...";
+  message.classList.remove("hidden");
+  message.textContent = "Änderungen werden gespeichert ...";
+
+  try {
+    const { data, error } = await supabaseClient
+      .from("customers")
+      .update(updateData)
+      .eq("id", id)
+      .select("id")
+      .single();
+
+    if (error) throw error;
+    if (!data || data.id !== id) {
+      throw new Error("Die Änderung wurde nicht bestätigt.");
+    }
+
+    message.textContent = "Kundendaten wurden gespeichert.";
+    await ladeKunden();
+    document.getElementById("customerEditPanel").classList.add("hidden");
+  } catch (error) {
+    message.textContent = "Speichern fehlgeschlagen: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Änderungen speichern";
+  }
 }
 
 async function loescheKunde(id) {
@@ -1713,8 +1841,16 @@ document.getElementById("reloadCustomers").addEventListener("click", ladeKunden)
 document.getElementById("backDashboardFromCustomers").addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("searchCustomers").addEventListener("input", renderKunden);
 document.getElementById("customersTable").addEventListener("click", event => {
-  const button = event.target.closest("[data-customer-delete]");
-  if (button) loescheKunde(button.dataset.customerDelete);
+  const editButton = event.target.closest("[data-customer-edit]");
+  const deleteButton = event.target.closest("[data-customer-delete]");
+  if (editButton) oeffneKundenBearbeitung(editButton.dataset.customerEdit);
+  if (deleteButton) loescheKunde(deleteButton.dataset.customerDelete);
+});
+
+document.getElementById("customerEditForm")
+  .addEventListener("submit", speichereKundenAenderungen);
+document.getElementById("cancelCustomerEdit").addEventListener("click", () => {
+  document.getElementById("customerEditPanel").classList.add("hidden");
 });
 
 const inquiryStatusNames = {
