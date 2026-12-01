@@ -79,7 +79,18 @@
     .empty-state { color: #536579; padding: 12px 0; }
     .error { color: #a12b2b; }
     .success { color: #246b43; }
-    @media (max-width: 600px) {
+
+    .grid-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .field { display:grid; gap:7px; margin:12px 0; }
+    .field label { font-weight:600; color:#26364a; }
+    input, select, textarea { width:100%; padding:11px 12px; border:1px solid #cbd5df; border-radius:6px; font:inherit; background:#fff; color:#26364a; }
+    textarea { min-height:100px; resize:vertical; }
+    .muted { color:#536579; font-size:14px; }
+    .area-list { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
+    .area-chip { display:flex; align-items:center; gap:8px; border:1px solid #dce2e9; border-radius:20px; padding:7px 11px; background:#f7f9fb; }
+    .area-chip button { padding:4px 8px; font-size:12px; background:#596575; }
+    .quota { font-weight:600; color:#102943; }
+\n    @media (max-width: 600px) {
       main { margin: 22px auto; padding: 0 14px 28px; }
       .card { padding: 20px 17px; }
       header { padding: 18px 20px; font-size: 21px; }
@@ -99,7 +110,47 @@
       <p id="status" aria-live="polite"></p>
     </section>
 
-    <section class="card" id="offersSection" hidden>
+
+    <section class="card" id="subscriptionSection" hidden>
+      <h2>Mein Tarif</h2>
+      <p id="subscriptionInfo" class="muted">Tarifdaten werden geladen ...</p>
+      <p id="subscriptionQuota" class="quota"></p>
+    </section>
+
+    <section class="card" id="businessAreasSection" hidden>
+      <h2>Meine Geschäftsbereiche</h2>
+      <p class="muted">Hier verwaltest du die Branchen, in denen du tätig bist. Die zulässige Anzahl richtet sich nach deinem Tarif.</p>
+      <p id="businessAreasStatus" aria-live="polite"></p>
+      <div id="businessAreasList" class="area-list"></div>
+      <div class="field">
+        <label for="businessAreaSelect">Geschäftsbereich hinzufügen</label>
+        <select id="businessAreaSelect"><option value="">Bitte auswählen</option></select>
+      </div>
+      <button id="addBusinessAreaButton" type="button">Geschäftsbereich hinzufügen</button>
+    </section>
+
+    <section class="card" id="ownOffersSection" hidden>
+      <h2>Meine eigenen Angebote</h2>
+      <p class="muted">Diese Angebote sind von deinen Vermittlungsanfragen getrennt. Neue Angebote werden zunächst zur Prüfung eingereicht.</p>
+      <p id="ownOffersStatus" aria-live="polite"></p>
+      <form id="ownOfferForm">
+        <div class="field">
+          <label for="ownOfferArea">Geschäftsbereich</label>
+          <select id="ownOfferArea" required><option value="">Bitte auswählen</option></select>
+        </div>
+        <div class="field">
+          <label for="ownOfferTitle">Angebotstitel</label>
+          <input id="ownOfferTitle" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="ownOfferDescription">Beschreibung</label>
+          <textarea id="ownOfferDescription" maxlength="5000" required></textarea>
+        </div>
+        <button id="saveOwnOfferButton" type="submit">Angebot zur Prüfung einreichen</button>
+      </form>
+      <div id="ownOfferList" class="offer-list"></div>
+    </section>
+\n    <section class="card" id="offersSection" hidden>
       <h2>Meine Vermittlungsangebote</h2>
       <p>Hier findest du passende Kundenanfragen. Kundentelefonnummer und E-Mail-Adresse werden erst später freigegeben.</p>
       <p id="offersStatus" aria-live="polite">Angebote werden geladen ...</p>
@@ -120,6 +171,22 @@
     const offersSection = document.getElementById("offersSection");
     const offersStatus = document.getElementById("offersStatus");
     const offerList = document.getElementById("offerList");
+    const subscriptionSection = document.getElementById("subscriptionSection");
+    const subscriptionInfo = document.getElementById("subscriptionInfo");
+    const subscriptionQuota = document.getElementById("subscriptionQuota");
+    const businessAreasSection = document.getElementById("businessAreasSection");
+    const businessAreasStatus = document.getElementById("businessAreasStatus");
+    const businessAreasList = document.getElementById("businessAreasList");
+    const businessAreaSelect = document.getElementById("businessAreaSelect");
+    const ownOffersSection = document.getElementById("ownOffersSection");
+    const ownOffersStatus = document.getElementById("ownOffersStatus");
+    const ownOfferList = document.getElementById("ownOfferList");
+    const ownOfferArea = document.getElementById("ownOfferArea");
+    let currentUserId = null;
+    let currentPartnerId = null;
+    let currentPlan = null;
+    let availableBusinessAreas = [];
+    let assignedBusinessAreas = [];
 
     function setOffersMessage(message, type = "") {
       offersStatus.textContent = message;
@@ -238,6 +305,184 @@
       await ladeVermittlungsangebote();
     }
 
+
+    function setMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = type;
+    }
+
+    async function ladeTarif(userId) {
+      const { data, error } = await supabaseClient
+        .from("user_subscriptions")
+        .select("status, starts_at, expires_at, subscription_plans(code, name, plan_tier, max_business_areas, max_offers)")
+        .eq("user_id", userId)
+        .eq("account_type", "partner")
+        .in("status", ["trial", "active"])
+        .gt("expires_at", new Date().toISOString())
+        .order("expires_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      subscriptionSection.hidden = false;
+      if (error || !data || !data.subscription_plans) {
+        currentPlan = null;
+        subscriptionInfo.textContent = error
+          ? "Tarif konnte nicht geladen werden: " + error.message
+          : "Kein gültiges Partnerabo gefunden. Tarifgebundene Funktionen sind gesperrt.";
+        subscriptionQuota.textContent = "";
+        return;
+      }
+
+      currentPlan = data.subscription_plans;
+      subscriptionInfo.textContent =
+        currentPlan.name + " (" + (data.status === "trial" ? "Testphase" : "Aktiv") +
+        ") – gültig bis " + formatDate(data.expires_at);
+      subscriptionQuota.textContent =
+        "Geschäftsbereiche: " + (currentPlan.max_business_areas == null ? "unbegrenzt" : currentPlan.max_business_areas) +
+        " · Angebote: " + (currentPlan.max_offers == null ? "unbegrenzt" : currentPlan.max_offers);
+    }
+
+    async function ladeGeschaeftsbereiche() {
+      businessAreasSection.hidden = false;
+      const [areasResult, assignedResult] = await Promise.all([
+        supabaseClient.from("business_areas").select("id, name").eq("active", true).order("sort_order"),
+        supabaseClient.from("partner_business_areas").select("id, business_area_id, business_areas(name)").eq("partner_id", currentPartnerId)
+      ]);
+
+      if (areasResult.error || assignedResult.error) {
+        setMessage(businessAreasStatus, "Geschäftsbereiche konnten nicht geladen werden: " +
+          (areasResult.error || assignedResult.error).message, "error");
+        return;
+      }
+
+      availableBusinessAreas = areasResult.data || [];
+      assignedBusinessAreas = assignedResult.data || [];
+      renderGeschaeftsbereiche();
+    }
+
+    function renderGeschaeftsbereiche() {
+      businessAreasList.replaceChildren();
+      assignedBusinessAreas.forEach((entry) => {
+        const chip = document.createElement("span");
+        chip.className = "area-chip";
+        const name = document.createElement("span");
+        name.textContent = entry.business_areas?.name || "Geschäftsbereich";
+        chip.appendChild(name);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Entfernen";
+        remove.addEventListener("click", () => entferneGeschaeftsbereich(entry.id));
+        chip.appendChild(remove);
+        businessAreasList.appendChild(chip);
+      });
+
+      const used = assignedBusinessAreas.length;
+      const limit = currentPlan?.max_business_areas;
+      setMessage(businessAreasStatus,
+        used + " Geschäftsbereiche zugeordnet" +
+        (limit == null ? " · unbegrenzt" : " · Tariflimit: " + limit));
+
+      businessAreaSelect.replaceChildren(new Option("Bitte auswählen", ""));
+      ownOfferArea.replaceChildren(new Option("Bitte auswählen", ""));
+      availableBusinessAreas
+        .filter(area => !assignedBusinessAreas.some(entry => entry.business_area_id === area.id))
+        .forEach(area => {
+          businessAreaSelect.add(new Option(area.name, area.id));
+        });
+      availableBusinessAreas
+        .filter(area => assignedBusinessAreas.some(entry => entry.business_area_id === area.id))
+        .forEach(area => ownOfferArea.add(new Option(area.name, area.id)));
+
+      document.getElementById("addBusinessAreaButton").disabled =
+        !currentPlan || (limit != null && used >= limit) || businessAreaSelect.options.length <= 1;
+    }
+
+    async function fuegeGeschaeftsbereichHinzu() {
+      const businessAreaId = businessAreaSelect.value;
+      if (!businessAreaId) return;
+      const button = document.getElementById("addBusinessAreaButton");
+      button.disabled = true;
+      const { error } = await supabaseClient.from("partner_business_areas").insert({
+        partner_id: currentPartnerId,
+        business_area_id: businessAreaId
+      });
+      if (error) {
+        setMessage(businessAreasStatus, "Hinzufügen nicht möglich: " + error.message, "error");
+      } else {
+        setMessage(businessAreasStatus, "Geschäftsbereich hinzugefügt.", "success");
+      }
+      await ladeGeschaeftsbereiche();
+    }
+
+    async function entferneGeschaeftsbereich(id) {
+      if (!window.confirm("Möchtest du diesen Geschäftsbereich entfernen?")) return;
+      const { error } = await supabaseClient.from("partner_business_areas").delete().eq("id", id);
+      if (error) {
+        setMessage(businessAreasStatus, "Entfernen nicht möglich: " + error.message, "error");
+      } else {
+        setMessage(businessAreasStatus, "Geschäftsbereich entfernt.", "success");
+      }
+      await ladeGeschaeftsbereiche();
+    }
+
+    async function ladeEigeneAngebote() {
+      ownOffersSection.hidden = false;
+      const { data, error } = await supabaseClient
+        .from("user_offers")
+        .select("id, offer_title, description, status, business_area_id, business_areas(name), created_at")
+        .eq("user_id", currentUserId)
+        .order("created_at", { ascending: false });
+      if (error) {
+        setMessage(ownOffersStatus, "Eigene Angebote konnten nicht geladen werden: " + error.message, "error");
+        return;
+      }
+      ownOfferList.replaceChildren();
+      const counted = (data || []).filter(item => item.status !== "rejected").length;
+      const limit = currentPlan?.max_offers;
+      setMessage(ownOffersStatus,
+        counted + " von " + (limit == null ? "unbegrenzt" : limit) + " Angeboten belegt.");
+      (data || []).forEach(item => {
+        const article = document.createElement("article");
+        article.className = "offer";
+        const title = document.createElement("h3");
+        title.textContent = item.offer_title;
+        const area = document.createElement("p");
+        area.className = "offer-meta";
+        area.textContent = "Geschäftsbereich: " + (item.business_areas?.name || "–");
+        const description = document.createElement("p");
+        description.textContent = item.description || "";
+        const status = document.createElement("p");
+        status.className = "offer-meta";
+        status.textContent = "Status: " + item.status;
+        article.append(title, area, description, status);
+        ownOfferList.appendChild(article);
+      });
+      const saveButton = document.getElementById("saveOwnOfferButton");
+      saveButton.disabled = !currentPlan || (limit != null && counted >= limit);
+    }
+
+    document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
+
+    document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("saveOwnOfferButton");
+      button.disabled = true;
+      const { error } = await supabaseClient.from("user_offers").insert({
+        user_id: currentUserId,
+        business_area_id: ownOfferArea.value,
+        offer_title: document.getElementById("ownOfferTitle").value.trim(),
+        description: document.getElementById("ownOfferDescription").value.trim(),
+        status: "pending"
+      });
+      if (error) {
+        setMessage(ownOffersStatus, "Angebot konnte nicht eingereicht werden: " + error.message, "error");
+      } else {
+        document.getElementById("ownOfferForm").reset();
+        setMessage(ownOffersStatus, "Angebot wurde zur Prüfung eingereicht.", "success");
+      }
+      await ladeEigeneAngebote();
+    });
+
     async function pruefePartner() {
       const { data: sessionData, error: sessionError } =
         await supabaseClient.auth.getSession();
@@ -250,7 +495,7 @@
       const user = sessionData.session.user;
       const { data: partner, error } = await supabaseClient
         .from("partners")
-        .select("partner_number, first_name, last_name, status")
+        .select("id, partner_number, first_name, last_name, status")
         .eq("auth_user_id", user.id)
         .maybeSingle();
 
