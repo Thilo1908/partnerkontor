@@ -150,6 +150,14 @@ th {
   color: white;
 }
 
+.badge.test-account-badge {
+  margin-left: 6px;
+  background: #fff2cc;
+  color: #76520b;
+  border: 1px solid #c49b55;
+  font-weight: bold;
+}
+
 .badge {
   display: inline-block;
   padding: 5px 9px;
@@ -777,6 +785,7 @@ Abbrechen
   </div>
   <div class="panel">
     <p>Hier werden vorhandene Abonnements und Wallet-Guthaben angezeigt. Änderungen erfolgen ausschließlich über geschützte Admin-Funktionen.</p>
+    <div class="message">Kennzeichnung: KD-00002 ist als Kundentestkonto markiert. Alle anderen Konten bleiben zunächst unverändert und werden nicht automatisch als Testkonten eingestuft.</div>
     <div class="toolbar">
       <h3>Konten und Abonnements</h3>
       <button class="secondary" id="reloadSubscriptions">Daten aktualisieren</button>
@@ -784,7 +793,7 @@ Abbrechen
     <input type="search" id="subscriptionSearch" placeholder="E-Mail, Name oder Benutzer-ID suchen ...">
     <div id="subscriptionMessage" class="message">Daten werden geladen ...</div>
     <div class="table-wrap">
-      <table><thead><tr><th>Kontoinhaber</th><th>Rolle</th><th>Benutzer-ID</th><th>Tarif</th><th>Status</th><th>Gültig bis</th><th>Wallet</th></tr></thead>
+      <table><thead><tr><th>Kontoinhaber</th><th>Kontoart / Nummer</th><th>Benutzer-ID</th><th>Tarif</th><th>Status</th><th>Gültig bis</th><th>Wallet</th></tr></thead>
       <tbody id="subscriptionTable"></tbody></table>
     </div>
   </div>
@@ -912,6 +921,16 @@ const supabaseClient = window.supabase.createClient(
 let partners = [];
 let customers = [];
 let businessAreas = [];
+
+// Explizit bestätigte Testkonten. Weitere Konten werden nicht automatisch
+// als Testkonten eingestuft.
+const TEST_CUSTOMER_NUMBERS = new Set(["KD-00002"]);
+
+function testkontoKennzeichnung(number) {
+  return TEST_CUSTOMER_NUMBERS.has(String(number || "").trim().toUpperCase())
+    ? '<span class="badge test-account-badge">Kundentestkonto</span>'
+    : "";
+}
 
 const statusNames = {
   pending: "Offen",
@@ -1193,8 +1212,28 @@ async function ladeSubscriptionAdmin() {
   subscriptionPlans = plans.data || [];
   const planMap = new Map(subscriptionPlans.map(p => [p.id, p]));
   const people = new Map();
-  (partnerRows.data || []).forEach(p => { if (p.auth_user_id) people.set(p.auth_user_id, {name:p.company_name || "Partner", email:p.email || "", role:"Partner", number:p.partner_number || ""}); });
-  (customerRows.data || []).forEach(c => { if (c.auth_user_id) { const old=people.get(c.auth_user_id); people.set(c.auth_user_id, {name:[c.first_name,c.last_name].filter(Boolean).join(" ") || old?.name || "Kunde", email:c.email || old?.email || "", role:old ? "Kunde + Partner" : "Kunde", number:c.customer_number || old?.number || ""}); }});
+  (partnerRows.data || []).forEach(p => {
+    if (!p.auth_user_id) return;
+    const old = people.get(p.auth_user_id) || {};
+    people.set(p.auth_user_id, {
+      ...old,
+      name: p.company_name || old.name || "Partner",
+      email: p.email || old.email || "",
+      hasPartner: true,
+      partnerNumber: p.partner_number || ""
+    });
+  });
+  (customerRows.data || []).forEach(c => {
+    if (!c.auth_user_id) return;
+    const old = people.get(c.auth_user_id) || {};
+    people.set(c.auth_user_id, {
+      ...old,
+      name: [c.first_name,c.last_name].filter(Boolean).join(" ") || old.name || "Kunde",
+      email: c.email || old.email || "",
+      hasCustomer: true,
+      customerNumber: c.customer_number || ""
+    });
+  });
   const walletMap = new Map((wallets.data || []).map(w => [w.user_id, w]));
   // Alle Kunden- und Partnerkonten berücksichtigen – auch ohne bisheriges Abo oder Wallet.
   const userIds = new Set([
@@ -1206,10 +1245,11 @@ async function ladeSubscriptionAdmin() {
   subscriptionRows = [...userIds].map(uid => {
     const userSubs = (subs.data || []).filter(x => x.user_id === uid);
     const wallet = walletMap.get(uid);
-    return {uid, person:people.get(uid) || {name:"Kein Profil zugeordnet",email:"",role:"Unbekannt",number:""}, wallet, subs:userSubs};
+    const person = people.get(uid) || {name:"Kein Profil zugeordnet",email:"",hasCustomer:false,hasPartner:false};
+    return {uid, person, wallet, subs:userSubs};
   });
   renderSubscriptionAdmin();
-  msg.textContent = `${subscriptionRows.length} Benutzerkonten mit Abonnement oder Wallet gefunden. Konten ohne Auth-Benutzer-ID können hier nicht angemeldet werden.`;
+  msg.textContent = `${subscriptionRows.length} Benutzerkonten gefunden. Enthalten sind auch Konten ohne bisheriges Abonnement oder Wallet. Konten ohne Auth-Benutzer-ID können hier nicht angemeldet werden.`;
 }
 
 function renderSubscriptionAdmin() {
@@ -1224,7 +1264,11 @@ function renderSubscriptionAdmin() {
   });
   body.innerHTML = rows.map(({row,sub}) => {
     const plan = sub ? subscriptionPlans.find(p => p.id === sub.plan_id) : null;
-    return `<tr><td>${escapeHTML(row.person.name)}<br><small>${escapeHTML(row.person.email)}</small></td><td>${escapeHTML(sub?.account_type || row.person.role)}</td><td><button type="button" class="secondary" data-copy-uid="${escapeHTML(row.uid)}">ID kopieren</button><br><small>${escapeHTML(row.uid)}</small></td><td>${escapeHTML(plan?.name || "Kein Tarif")}</td><td>${escapeHTML(sub?.status || "Kein Abo")}</td><td>${dateText(sub?.expires_at)}</td><td>${row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €"}</td></tr>`;
+    const accountType = sub?.account_type || (row.person.hasCustomer && row.person.hasPartner ? "both" : row.person.hasPartner ? "partner" : row.person.hasCustomer ? "customer" : "unknown");
+    const accountLabel = accountType === "customer" ? "Kunde" : accountType === "partner" ? "Partner" : accountType === "both" ? "Kunde + Partner" : "Nicht zugeordnet";
+    const accountNumber = accountType === "partner" ? row.person.partnerNumber : accountType === "customer" ? row.person.customerNumber : "";
+    const testBadge = accountType !== "partner" ? testkontoKennzeichnung(row.person.customerNumber) : "";
+    return `<tr><td>${escapeHTML(row.person.name)}<br><small>${escapeHTML(row.person.email)}</small></td><td><strong>${accountLabel}</strong>${accountNumber ? `<br><small>${escapeHTML(accountNumber)}</small>` : ""}${testBadge}</td><td><button type="button" class="secondary" data-copy-uid="${escapeHTML(row.uid)}">ID kopieren</button><br><small>${escapeHTML(row.uid)}</small></td><td>${escapeHTML(plan?.name || "Kein Tarif")}</td><td>${escapeHTML(sub?.status || "Kein Abo")}</td><td>${dateText(sub?.expires_at)}</td><td>${row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €"}</td></tr>`;
   }).join("") || `<tr><td colspan="7">Keine passenden Konten gefunden.</td></tr>`;
 }
 
@@ -1809,7 +1853,7 @@ function renderKunden() {
     const date = customer.created_at
       ? new Date(customer.created_at).toLocaleDateString("de-DE") : "–";
     return `<tr>
-      <td>${escapeHTML(number)}</td>
+      <td>${escapeHTML(number)}${testkontoKennzeichnung(number)}</td>
       <td>${escapeHTML(name)}</td>
       <td>${escapeHTML(customer.email || "–")}</td>
       <td>${escapeHTML(date)}</td>
