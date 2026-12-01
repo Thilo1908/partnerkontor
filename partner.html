@@ -150,7 +150,8 @@
       </form>
       <div id="ownOfferList" class="offer-list"></div>
     </section>
-\n    <section class="card" id="offersSection" hidden>
+
+    <section class="card" id="offersSection" hidden>
       <h2>Meine Vermittlungsangebote</h2>
       <p>Hier findest du passende Kundenanfragen. Kundentelefonnummer und E-Mail-Adresse werden erst später freigegeben.</p>
       <p id="offersStatus" aria-live="polite">Angebote werden geladen ...</p>
@@ -371,6 +372,7 @@
         const remove = document.createElement("button");
         remove.type = "button";
         remove.textContent = "Entfernen";
+        remove.disabled = !currentPlan;
         remove.addEventListener("click", () => entferneGeschaeftsbereich(entry.id));
         chip.appendChild(remove);
         businessAreasList.appendChild(chip);
@@ -378,9 +380,10 @@
 
       const used = assignedBusinessAreas.length;
       const limit = currentPlan?.max_business_areas;
-      setMessage(businessAreasStatus,
-        used + " Geschäftsbereiche zugeordnet" +
-        (limit == null ? " · unbegrenzt" : " · Tariflimit: " + limit));
+      setMessage(businessAreasStatus, !currentPlan
+        ? used + " Geschäftsbereiche zugeordnet · kein aktiver Partnertarif; Änderungen gesperrt."
+        : used + " Geschäftsbereiche zugeordnet" +
+          (limit == null ? " · unbegrenzt" : " · Tariflimit: " + limit));
 
       businessAreaSelect.replaceChildren(new Option("Bitte auswählen", ""));
       ownOfferArea.replaceChildren(new Option("Bitte auswählen", ""));
@@ -439,8 +442,9 @@
       ownOfferList.replaceChildren();
       const counted = (data || []).filter(item => item.status !== "rejected").length;
       const limit = currentPlan?.max_offers;
-      setMessage(ownOffersStatus,
-        counted + " von " + (limit == null ? "unbegrenzt" : limit) + " Angeboten belegt.");
+      setMessage(ownOffersStatus, !currentPlan
+        ? counted + " eigene Angebote vorhanden · kein aktiver Partnertarif; neue Angebote gesperrt."
+        : counted + " von " + (limit == null ? "unbegrenzt" : limit) + " Angeboten belegt.");
       (data || []).forEach(item => {
         const article = document.createElement("article");
         article.className = "offer";
@@ -509,8 +513,20 @@
         return;
       }
 
+      currentUserId = user.id;
+      currentPartnerId = partner.id;
+
       info.textContent = "Willkommen " + partner.first_name + " " + partner.last_name +
         " (" + partner.partner_number + ").";
+
+      // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
+      await ladeTarif(currentUserId);
+      await Promise.all([
+        ladeGeschaeftsbereiche(),
+        ladeEigeneAngebote()
+      ]);
+
+      // Bestehende Vermittlungsanfragen bleiben unverändert.
       offersSection.hidden = false;
       await ladeVermittlungsangebote();
     }
