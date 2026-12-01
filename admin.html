@@ -1196,7 +1196,13 @@ async function ladeSubscriptionAdmin() {
   (partnerRows.data || []).forEach(p => { if (p.auth_user_id) people.set(p.auth_user_id, {name:p.company_name || "Partner", email:p.email || "", role:"Partner", number:p.partner_number || ""}); });
   (customerRows.data || []).forEach(c => { if (c.auth_user_id) { const old=people.get(c.auth_user_id); people.set(c.auth_user_id, {name:[c.first_name,c.last_name].filter(Boolean).join(" ") || old?.name || "Kunde", email:c.email || old?.email || "", role:old ? "Kunde + Partner" : "Kunde", number:c.customer_number || old?.number || ""}); }});
   const walletMap = new Map((wallets.data || []).map(w => [w.user_id, w]));
-  const userIds = new Set([...(subs.data || []).map(x => x.user_id), ...(wallets.data || []).map(x => x.user_id)]);
+  // Alle Kunden- und Partnerkonten berücksichtigen – auch ohne bisheriges Abo oder Wallet.
+  const userIds = new Set([
+    ...(subs.data || []).map(x => x.user_id),
+    ...(wallets.data || []).map(x => x.user_id),
+    ...(partnerRows.data || []).map(x => x.auth_user_id),
+    ...(customerRows.data || []).map(x => x.auth_user_id)
+  ].filter(Boolean));
   subscriptionRows = [...userIds].map(uid => {
     const userSubs = (subs.data || []).filter(x => x.user_id === uid);
     const wallet = walletMap.get(uid);
@@ -1218,7 +1224,7 @@ function renderSubscriptionAdmin() {
   });
   body.innerHTML = rows.map(({row,sub}) => {
     const plan = sub ? subscriptionPlans.find(p => p.id === sub.plan_id) : null;
-    return `<tr><td>${escapeHTML(row.person.name)}<br><small>${escapeHTML(row.person.email)}</small></td><td>${escapeHTML(sub?.account_type || row.person.role)}</td><td><button type="button" class="secondary" data-copy-uid="${escapeHTML(row.uid)}">ID kopieren</button><br><small>${escapeHTML(row.uid)}</small></td><td>${escapeHTML(plan?.name || "Kein Tarif")}</td><td>${escapeHTML(sub?.status || "–")}</td><td>${dateText(sub?.expires_at)}</td><td>${row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €"}</td></tr>`;
+    return `<tr><td>${escapeHTML(row.person.name)}<br><small>${escapeHTML(row.person.email)}</small></td><td>${escapeHTML(sub?.account_type || row.person.role)}</td><td><button type="button" class="secondary" data-copy-uid="${escapeHTML(row.uid)}">ID kopieren</button><br><small>${escapeHTML(row.uid)}</small></td><td>${escapeHTML(plan?.name || "Kein Tarif")}</td><td>${escapeHTML(sub?.status || "Kein Abo")}</td><td>${dateText(sub?.expires_at)}</td><td>${row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €"}</td></tr>`;
   }).join("") || `<tr><td colspan="7">Keine passenden Konten gefunden.</td></tr>`;
 }
 
