@@ -1153,35 +1153,83 @@ document.getElementById("openBusinessAreas").addEventListener("click", () => nav
 document.getElementById("reloadBusinessAreas").addEventListener("click", ladeBranchenverwaltung);
 document.getElementById("backDashboardFromBusinessAreas").addEventListener("click", () => navigateAdmin("home"));
 
+let adminAccessGranted = false;
+let manualLogoutInProgress = false;
+let sessionCheckRunning = false;
+
 async function pruefeZugang() {
   const status = document.getElementById("status");
-
   const { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
 
   if (sessionError || !sessionData.session) {
-    window.location.href = "login.html";
+    window.location.replace("login.html");
     return;
   }
 
   const { data: admin, error: adminError } =
     await supabaseClient.rpc("is_app_admin");
 
-  if (adminError || !admin) {
+  if (adminError || admin !== true) {
+    adminAccessGranted = false;
     status.textContent =
       "Zugriff verweigert. Keine Administratorberechtigung.";
+    document.getElementById("dashboard").classList.add("hidden");
     await supabaseClient.auth.signOut();
     return;
   }
 
-  status.textContent =
-    "Administratorzugang erfolgreich geprüft.";
-
+  adminAccessGranted = true;
+  status.textContent = "Administratorzugang erfolgreich geprüft.";
   document.getElementById("dashboard").classList.remove("hidden");
-  ladeSuchradius();
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
+  ladeSuchradius();
 }
+
+function beendeAdminAnsichtBeiSitzungsende() {
+  if (!adminAccessGranted || manualLogoutInProgress) return;
+  adminAccessGranted = false;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("notebookSection").classList.add("hidden");
+  document.getElementById("notebookLauncher").classList.add("hidden");
+  document.getElementById("logout").style.display = "none";
+  document.getElementById("status").textContent =
+    "Die Anmeldung ist abgelaufen. Bitte erneut anmelden.";
+  window.location.replace("login.html");
+}
+
+// Supabase meldet eine abgelaufene oder anderweitig beendete Sitzung.
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT" || event === "USER_DELETED") {
+    beendeAdminAnsichtBeiSitzungsende();
+  }
+});
+
+// Zusätzliche Prüfung, wenn die Admin-Seite nach längerer Inaktivität
+// wieder in den Vordergrund kommt.
+async function kontrolliereAktiveAdminsitzung() {
+  if (!adminAccessGranted || sessionCheckRunning || document.hidden) return;
+  sessionCheckRunning = true;
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data.session) {
+      beendeAdminAnsichtBeiSitzungsende();
+      return;
+    }
+    const { data: isAdmin, error: adminError } =
+      await supabaseClient.rpc("is_app_admin");
+    if (adminError || isAdmin !== true) {
+      beendeAdminAnsichtBeiSitzungsende();
+      await supabaseClient.auth.signOut();
+    }
+  } finally {
+    sessionCheckRunning = false;
+  }
+}
+
+window.addEventListener("focus", kontrolliereAktiveAdminsitzung);
+document.addEventListener("visibilitychange", kontrolliereAktiveAdminsitzung);
 
 async function ladeSuchradius() {
   const input = document.getElementById("matchingRadius");
@@ -1421,7 +1469,7 @@ async function zeigeForm(partner = null) {
   document.getElementById("partnerFormPanel")
     .scrollIntoView({ behavior: "smooth" });
 }
-  async function speicherePartner(event) {
+async function speicherePartner(event) {
   event.preventDefault();
 
   const button = document.getElementById("savePartnerButton");
@@ -1429,8 +1477,7 @@ async function zeigeForm(partner = null) {
   button.textContent = "Wird gespeichert ...";
 
   try {
-    const id = document.getElementById("partnerId").value;
-
+    const id = document.getElementById("partnerId").value || null;
     const partnerData = {
       company_name: document.getElementById("companyName").value.trim(),
       first_name: document.getElementById("firstName").value.trim(),
@@ -1451,57 +1498,26 @@ async function zeigeForm(partner = null) {
       return;
     }
 
-    let partnerId = id;
-
-    if (id) {
-      const { error } = await supabaseClient
-        .from("partners")
-        .update(partnerData)
-        .eq("id", id);
-
-      if (error) throw error;
-
-    } else {
-      const { data, error } = await supabaseClient
-        .from("partners")
-        .insert(partnerData)
-        .select("id, partner_number")
-        .single();
-
-      if (error) throw error;
-      partnerId = data.id;
-    }
-
-    const { error: deleteError } = await supabaseClient
-      .from("partner_business_areas")
-      .delete()
-      .eq("partner_id", partnerId);
-
-    if (deleteError) throw deleteError;
-
     const selectedAreas = ausgewaehlteGeschaeftsbereiche();
+    const { data: savedPartner, error } = await supabaseClient.rpc(
+      "admin_save_partner",
+      {
+        p_partner_id: id,
+        p_partner: partnerData,
+        p_business_area_ids: selectedAreas
+      }
+    );
 
-    if (selectedAreas.length > 0) {
-      const assignments = selectedAreas.map(areaId => ({
-        partner_id: partnerId,
-        business_area_id: areaId
-      }));
-
-      const { error: insertError } = await supabaseClient
-        .from("partner_business_areas")
-        .insert(assignments);
-
-      if (insertError) throw insertError;
+    if (error) throw error;
+    if (!savedPartner?.id) {
+      throw new Error("Die Datenbank hat keine Partner-ID zurückgegeben.");
     }
 
     alert(id
       ? "Partner und Geschäftsbereiche erfolgreich aktualisiert."
       : "Partner erfolgreich angelegt."
     );
-
-    document.getElementById("partnerFormPanel")
-      .classList.add("hidden");
-
+    document.getElementById("partnerFormPanel").classList.add("hidden");
     await ladePartner();
 
   } catch (error) {
@@ -1513,50 +1529,33 @@ async function zeigeForm(partner = null) {
 }
 
 async function aendereStatus(id, neuerStatus) {
-  const { error } = await supabaseClient
-    .from("partners")
-    .update({
-      status: neuerStatus,
-      updated_at: new Date().toISOString()
-    })
-    .eq("id", id);
+  const { error } = await supabaseClient.rpc("admin_change_partner_status", {
+    p_partner_id: id,
+    p_new_status: neuerStatus
+  });
 
   if (error) {
     alert("Status konnte nicht geändert werden: " + error.message);
     await ladePartner();
     return;
   }
-
   await ladePartner();
 }
 
 async function loeschePartner(id) {
   const bestaetigt = confirm(
-    "Möchtest du diesen Partner wirklich löschen?"
+    "Möchtest du diesen Partner wirklich löschen? Zugehörige Partnerdaten und Zuordnungen werden entsprechend der Datenbankfunktion entfernt."
   );
-
   if (!bestaetigt) return;
 
-  const { error: deleteAreasError } = await supabaseClient
-    .from("partner_business_areas")
-    .delete()
-    .eq("partner_id", id);
-
-  if (deleteAreasError) {
-    alert("Geschäftsbereiche konnten nicht entfernt werden: " + deleteAreasError.message);
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("partners")
-    .delete()
-    .eq("id", id);
+  const { error } = await supabaseClient.rpc("admin_delete_partner", {
+    p_partner_id: id
+  });
 
   if (error) {
     alert("Fehler beim Löschen: " + error.message);
     return;
   }
-
   alert("Partner erfolgreich gelöscht.");
   await ladePartner();
 }
@@ -1617,6 +1616,8 @@ document.getElementById("logout")
 
     button.disabled = true;
     button.textContent = "Abmeldung läuft ...";
+    manualLogoutInProgress = true;
+    adminAccessGranted = false;
 
     // Logout-Ereignis zuerst protokollieren.
     const { error: auditError } = await supabaseClient.rpc(
