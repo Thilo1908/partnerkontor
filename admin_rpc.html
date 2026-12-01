@@ -352,7 +352,7 @@ Zentrale Verwaltung der PARTNERKONTOR-Plattform
   <button type="button" data-page="home" class="active">Verwaltungsbereich</button>
   <button type="button" data-page="partners">Partnerverwaltung</button>
   <button type="button" data-page="applications">Partnerbewerbungen</button>
-  <button type="button" data-page="customers" disabled>Kundenverwaltung</button>
+  <button type="button" data-page="customers">Kundenverwaltung</button>
   <button type="button" data-page="inquiries">Anfragenverwaltung</button>
   <button type="button" data-page="areaSuggestions">Branchenvorschläge</button>
   <button type="button" data-page="businessAreas">Branchenverwaltung</button>
@@ -386,7 +386,7 @@ Partnerverwaltung öffnen
 <div class="card">
 <h2>Kundenverwaltung</h2>
 <p>Kunden und ihre Anfragen zentral verwalten.</p>
-<button class="secondary" disabled>In Vorbereitung</button>
+<button class="primary" id="openCustomers">Kundenverwaltung öffnen</button>
 </div>
 
 <div class="card">
@@ -655,6 +655,39 @@ Abbrechen
   </div>
 
 </section>
+<section id="customerSection" class="hidden">
+  <div class="toolbar">
+    <h2>Kundenverwaltung</h2>
+    <button class="secondary" id="backDashboardFromCustomers">Zurück zur Übersicht</button>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <h2>Registrierte Kunden</h2>
+      <button class="secondary" id="reloadCustomers">Kunden aktualisieren</button>
+    </div>
+    <input type="search" id="searchCustomer" placeholder="Kunde, E-Mail oder Kundennummer suchen ...">
+    <div id="customerMessage" class="message">Kunden werden geladen ...</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kundennummer</th>
+            <th>Kunde</th>
+            <th>E-Mail</th>
+            <th>Registriert am</th>
+            <th>Zusätzliches Partnerkonto</th>
+            <th>Aktion</th>
+          </tr>
+        </thead>
+        <tbody id="customerTable"></tbody>
+      </table>
+    </div>
+    <div class="message">
+      Beim Löschen wird ausschließlich der Kundendatensatz entfernt. Ein vorhandenes Partnerkonto und das gemeinsame Login bleiben erhalten. Kundenanfragen bleiben bestehen; die Kundenzuordnung wird entfernt.
+    </div>
+  </div>
+</section>
+
 <section id="inquirySection" class="hidden">
 
   <div class="toolbar">
@@ -841,6 +874,7 @@ const supabaseClient = window.supabase.createClient(
 );
 
 let partners = [];
+let customers = [];
 let businessAreas = [];
 
 const statusNames = {
@@ -873,6 +907,7 @@ async function navigateAdmin(page, remember = true) {
   const dashboardGrid = document.getElementById("dashboardGrid");
   const partnerSection = document.getElementById("partnerSection");
   const applicationSection = document.getElementById("applicationSection");
+  const customerSection = document.getElementById("customerSection");
   const inquirySection = document.getElementById("inquirySection");
   const areaSuggestionsSection = document.getElementById("areaSuggestionsSection");
   const businessAreasSection = document.getElementById("businessAreasSection");
@@ -880,6 +915,7 @@ const notebookSection = document.getElementById("notebookSection");
   
   dashboardGrid.classList.add("hidden");
   partnerSection.classList.add("hidden");
+  customerSection.classList.add("hidden");
   applicationSection.classList.add("hidden");
   inquirySection.classList.add("hidden");
   areaSuggestionsSection.classList.add("hidden");
@@ -898,6 +934,11 @@ const notebookSection = document.getElementById("notebookSection");
     partnerSection.classList.remove("hidden");
     await ladePartner();
     await ladeGeschaeftsbereiche();
+  }
+
+  if (page === "customers") {
+    customerSection.classList.remove("hidden");
+    await ladeKunden();
   }
 
   if (page === "applications") {
@@ -1633,6 +1674,128 @@ if (bereicheError) {
   message.textContent =
     anfragen.length + " Kundenanfrage(n) gefunden.";
 }
+
+document.getElementById("openCustomers")
+  .addEventListener("click", () => navigateAdmin("customers"));
+document.getElementById("backDashboardFromCustomers")
+  .addEventListener("click", () => navigateAdmin("home"));
+document.getElementById("reloadCustomers")
+  .addEventListener("click", ladeKunden);
+document.getElementById("searchCustomer")
+  .addEventListener("input", renderKunden);
+
+async function ladeKunden() {
+  const message = document.getElementById("customerMessage");
+  const table = document.getElementById("customerTable");
+  message.textContent = "Kunden werden geladen ...";
+  table.innerHTML = "";
+
+  const [{ data: customerData, error: customerError },
+         { data: partnerData, error: partnerError }] = await Promise.all([
+    supabaseClient.from("customers").select("*").order("created_at", { ascending: false }),
+    supabaseClient.from("partners").select("auth_user_id")
+  ]);
+
+  if (customerError) {
+    message.textContent = "Kunden konnten nicht geladen werden: " + customerError.message;
+    return;
+  }
+  if (partnerError) {
+    message.textContent = "Partnerkonten konnten nicht abgeglichen werden: " + partnerError.message;
+    return;
+  }
+
+  customers = customerData || [];
+  const partnerAuthIds = new Set((partnerData || []).map(p => p.auth_user_id).filter(Boolean));
+  customers = customers.map(customer => ({
+    ...customer,
+    hasPartnerAccount: Boolean(customer.auth_user_id && partnerAuthIds.has(customer.auth_user_id))
+  }));
+  renderKunden();
+}
+
+function renderKunden() {
+  const message = document.getElementById("customerMessage");
+  const table = document.getElementById("customerTable");
+  const search = document.getElementById("searchCustomer").value.trim().toLocaleLowerCase("de-DE");
+
+  const filtered = customers.filter(customer => {
+    const name = [customer.first_name, customer.last_name].filter(Boolean).join(" ");
+    const number = customer.customer_number || customer.customer_no || "";
+    return [name, customer.email, number, customer.id]
+      .some(value => String(value || "").toLocaleLowerCase("de-DE").includes(search));
+  });
+
+  if (!filtered.length) {
+    table.innerHTML = "";
+    message.textContent = customers.length
+      ? "Keine passenden Kunden gefunden."
+      : "Es sind keine Kundendatensätze vorhanden.";
+    return;
+  }
+
+  message.textContent = filtered.length + " Kunde(n) angezeigt.";
+  table.innerHTML = filtered.map(customer => {
+    const name = [customer.first_name, customer.last_name].filter(Boolean).join(" ").trim() || "–";
+    const number = customer.customer_number || customer.customer_no || "–";
+    const date = customer.created_at
+      ? new Date(customer.created_at).toLocaleDateString("de-DE")
+      : "–";
+    const partnerLabel = customer.hasPartnerAccount ? "Ja – bleibt erhalten" : "Nein";
+    return `<tr>
+      <td>${escapeHTML(number)}</td>
+      <td>${escapeHTML(name)}</td>
+      <td>${escapeHTML(customer.email || "–")}</td>
+      <td>${escapeHTML(date)}</td>
+      <td>${escapeHTML(partnerLabel)}</td>
+      <td><button class="danger" data-customer-delete="${escapeHTML(customer.id)}">Kunde löschen</button></td>
+    </tr>`;
+  }).join("");
+}
+
+async function loescheKunde(id) {
+  const customer = customers.find(item => item.id === id);
+  if (!customer) {
+    alert("Der Kundendatensatz wurde in der aktuellen Liste nicht gefunden. Bitte aktualisieren.");
+    return;
+  }
+
+  const name = [customer.first_name, customer.last_name].filter(Boolean).join(" ").trim()
+    || customer.email || "dieser Kunde";
+  const hasPartner = customer.hasPartnerAccount;
+
+  const confirmed = confirm(
+    `Soll der Kundendatensatz von "${name}" wirklich gelöscht werden?\n\n` +
+    (hasPartner
+      ? "WICHTIG: Das zusätzliche Partnerkonto und das gemeinsame Login bleiben erhalten."
+      : "Das Login-Konto bleibt ebenfalls bestehen. Gelöscht wird nur der Kundendatensatz.")
+  );
+  if (!confirmed) return;
+
+  const typed = prompt('Zur endgültigen Bestätigung bitte LÖSCHEN eingeben.');
+  if (typed !== "LÖSCHEN") {
+    alert("Löschung abgebrochen. Die Bestätigung war nicht korrekt.");
+    return;
+  }
+
+  const { data, error } = await supabaseClient.rpc("admin_delete_customer", {
+    p_customer_id: id
+  });
+
+  if (error) {
+    alert("Kunde konnte nicht gelöscht werden: " + error.message);
+    return;
+  }
+
+  alert(data?.message || "Kundendatensatz wurde gelöscht.");
+  await ladeKunden();
+}
+
+document.getElementById("customerTable")
+  .addEventListener("click", event => {
+    const button = event.target.closest("[data-customer-delete]");
+    if (button) loescheKunde(button.dataset.customerDelete);
+  });
 
 document.getElementById("openInquiries")
   .addEventListener("click", () => {
