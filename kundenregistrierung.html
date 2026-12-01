@@ -623,6 +623,30 @@ postalCodeInput.addEventListener("input", async function() {
 });
 
 
+// Datenschutz-Einwilligung: verständlichen Hinweis beim Absenden anzeigen
+const privacyAccepted = document.getElementById("privacyAccepted");
+const privacyMessage = document.getElementById("message");
+
+privacyAccepted.setCustomValidity(
+  "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben."
+);
+
+privacyAccepted.addEventListener("change", function () {
+  privacyAccepted.setCustomValidity(
+    privacyAccepted.checked
+      ? ""
+      : "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben."
+  );
+  if (privacyAccepted.checked) {
+    privacyMessage.textContent = "";
+  }
+});
+
+privacyAccepted.addEventListener("invalid", function () {
+  privacyMessage.textContent =
+    "Bitte bestätigen Sie vor dem Absenden, dass Sie die Datenschutzerklärung gelesen haben.";
+});
+
 // Kundenregistrierung
 
 document.getElementById("registrationForm")
