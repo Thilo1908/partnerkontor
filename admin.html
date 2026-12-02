@@ -347,153 +347,17 @@ footer {
   cursor:pointer;
   user-select:none;
 }
-/* Äußere Plus-/Minuszeichen entfernt; der runde Schalter bleibt erhalten. */
+#dashboardGrid > .card > h2::after {
+  content:"−";
+  color:#b18a3d;
+  font-weight:700;
+  font-size:1.15em;
+}
+#dashboardGrid > .card.is-collapsed > h2::after {
+  content:"+";
+}
 #dashboardGrid > .card.is-collapsed > h2 ~ * {
   display:none !important;
-}
-</style>
-
-
-<style id="partnerkontor-iceblue-style">
-/* PARTNERKONTOR: einheitlicher Iceblue-Weiss-Gold-Stil */
-body {
-  background: linear-gradient(135deg, #eaf5fb 0%, #f7fbfe 48%, #e5f1f8 100%) !important;
-  color: #172b3d !important;
-}
-main { color: #172b3d; }
-h1, h2, h3, label { color: #172b3d; }
-.subtitle, .card p { color: #526579 !important; }
-
-.admin-navigation {
-  background: linear-gradient(135deg, #e4f2fa, #f8fcff) !important;
-  border: 1px solid #c49b55 !important;
-  border-bottom: 2px solid #c49b55 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 5px 18px rgba(32, 70, 95, .10);
-  padding: 12px !important;
-}
-.admin-navigation button {
-  background: linear-gradient(180deg, #ffffff, #eaf5fb) !important;
-  color: #795f2e !important;
-  border: 1px solid #c9ad72 !important;
-  border-radius: 9px !important;
-  box-shadow: 0 2px 6px rgba(32, 70, 95, .07);
-}
-.admin-navigation button.active {
-  background: linear-gradient(180deg, #fff8e8, #f2e4c5) !important;
-  color: #59451f !important;
-  border-color: #b58b3e !important;
-  box-shadow: 0 0 10px rgba(196, 155, 85, .22);
-}
-.admin-navigation button:hover,
-.primary:hover, .secondary:hover {
-  box-shadow: 0 0 12px rgba(196, 155, 85, .30) !important;
-  opacity: 1 !important;
-}
-
-.card, .panel {
-  background: rgba(255,255,255,.96) !important;
-  border: 1px solid #d8c28f !important;
-  border-top: 4px solid #c49b55 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 5px 18px rgba(35, 69, 91, .09) !important;
-}
-#dashboardGrid > .card > h2 { color: #172b3d !important; }
-
-button.primary, button.secondary,
-#dashboardGrid .card button {
-  background: linear-gradient(180deg, #ffffff, #e8f4fa) !important;
-  color: #795f2e !important;
-  border: 1px solid #c9ad72 !important;
-  border-radius: 9px !important;
-  font-weight: 600;
-}
-button.danger {
-  background: #a83232 !important;
-  color: #ffffff !important;
-  border: 1px solid #922727 !important;
-}
-input, select, textarea {
-  background: #ffffff !important;
-  color: #172b3d !important;
-  border: 1px solid #cbd9e2 !important;
-  border-radius: 8px !important;
-}
-.message { background: #edf6fb !important; border: 1px solid #d7e8f1; border-radius: 9px !important; }
-table { border-color: #dce5eb; }
-th { background: #e6f2f8 !important; color: #172b3d !important; }
-td { color: #26394a; }
-</style>
-
-
-<style id="partnerkontor-finish-style">
-/* Dezente PARTNERKONTOR-Kacheln */
-#dashboardGrid > .card {
-  background: rgba(255,255,255,.92) !important;
-  border: 1px solid #dce8ee !important;
-  border-top: 2px solid #c6a665 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 3px 11px rgba(37, 68, 88, .055) !important;
-  padding: 20px !important;
-}
-#dashboardGrid > .card > h2.tile-toggle-heading {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 12px !important;
-  width: 100%;
-  margin: 0 !important;
-  cursor: pointer;
-  user-select: none;
-  color: #20384b !important;
-  font-size: 1.12rem !important;
-}
-#dashboardGrid > .card > h2 .tile-toggle-icon {
-  display: inline-flex !important;
-  flex: 0 0 25px;
-  width: 25px;
-  height: 25px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #d7c69f;
-  border-radius: 50%;
-  color: #987638;
-  background: #fbfaf6;
-  font-size: 18px;
-  line-height: 1;
-  font-weight: 500;
-}
-#dashboardGrid > .card.is-collapsed > h2 ~ * {
-  display: none !important;
-}
-
-/* Einheitliche helle Iceblue-Buttons mit feinem Goldrahmen */
-html body button:not(.danger),
-html body .admin-navigation button:not(:disabled) {
-  background: linear-gradient(180deg, #ffffff 0%, #edf6fb 100%) !important;
-  color: #765d31 !important;
-  border: 1px solid #c9b27e !important;
-  border-radius: 9px !important;
-  box-shadow: 0 1px 3px rgba(36, 67, 87, .07) !important;
-  font-weight: 600 !important;
-  text-shadow: none !important;
-}
-html body button:not(.danger):hover,
-html body .admin-navigation button:not(:disabled):hover {
-  background: linear-gradient(180deg, #fffdf7 0%, #f4ead5 100%) !important;
-  border-color: #b89550 !important;
-  box-shadow: 0 0 8px rgba(190, 157, 91, .18) !important;
-  opacity: 1 !important;
-}
-html body .admin-navigation button.active {
-  background: linear-gradient(180deg, #fff8e9 0%, #f2e5c8 100%) !important;
-  color: #654d25 !important;
-  border-color: #b89550 !important;
-}
-html body button.danger {
-  background: #a83232 !important;
-  color: #fff !important;
-  border: 1px solid #922727 !important;
 }
 </style>
 
@@ -3372,42 +3236,25 @@ async function starteNotizbuch() {
 
 
 <script id="admin-dashboard-klappkacheln-js">
-(() => {
-  const cards = document.querySelectorAll("#dashboardGrid > .card");
-  cards.forEach((card) => {
-    const heading = card.querySelector(":scope > h2");
-    if (!heading || heading.querySelector(".tile-toggle-icon")) return;
+document.querySelectorAll("#dashboardGrid > .card > h2").forEach((heading) => {
+  heading.setAttribute("role", "button");
+  heading.setAttribute("tabindex", "0");
+  heading.setAttribute("aria-expanded", "true");
 
-    heading.classList.add("tile-toggle-heading");
-    heading.setAttribute("role", "button");
-    heading.setAttribute("tabindex", "0");
+  const toggleCard = () => {
+    const card = heading.parentElement;
+    const collapsed = card.classList.toggle("is-collapsed");
+    heading.setAttribute("aria-expanded", String(!collapsed));
+  };
 
-    const icon = document.createElement("span");
-    icon.className = "tile-toggle-icon";
-    icon.setAttribute("aria-hidden", "true");
-    heading.appendChild(icon);
-
-    const update = () => {
-      const collapsed = card.classList.contains("is-collapsed");
-      heading.setAttribute("aria-expanded", String(!collapsed));
-      icon.textContent = collapsed ? "+" : "−";
-    };
-
-    const toggle = () => {
-      card.classList.toggle("is-collapsed");
-      update();
-    };
-
-    heading.addEventListener("click", toggle);
-    heading.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        toggle();
-      }
-    });
-    update();
+  heading.addEventListener("click", toggleCard);
+  heading.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleCard();
+    }
   });
-})();
+});
 </script>
 
 </body>
