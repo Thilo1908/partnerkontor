@@ -277,8 +277,20 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
     document.getElementById("businessSuggestionCard").hidden = false;
     document.getElementById("requestsCard").hidden = false;
 
+    // Tarifbereich sofort nach erfolgreicher Kundenprüfung anzeigen.
+    // Das Laden der Tarifdaten darf die Sichtbarkeit nicht verhindern.
+    document.getElementById("subscriptionCard").hidden = false;
+
     await loadWallet();
-    await loadCustomerPlans();
+    try {
+      await loadCustomerPlans();
+    } catch (planLoadError) {
+      console.error("Kundentarife konnten nicht geladen werden:", planLoadError);
+      document.getElementById("currentSubscription").textContent = "Tarifdaten konnten nicht geladen werden.";
+      document.getElementById("customerPlanDetails").textContent = "Bitte später erneut aktualisieren.";
+      document.getElementById("customerPlanMessage").textContent = planLoadError.message || "Unbekannter Fehler beim Laden der Tarife.";
+      document.getElementById("customerPlanMessage").className = "error-message";
+    }
     await loadRequests();
   }
 
