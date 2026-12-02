@@ -44,6 +44,12 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
 #walletCheckoutStatus { margin-top: 14px; }
 .wallet-balance { display: inline-block; margin: 4px 0 18px; padding: 14px 20px; border: 1px solid #c9a65b; border-radius: 8px; background: #eaf3f9; color: #76591f; font-size: 26px; font-weight: 700; }
 .wallet-history-heading { margin: 8px 0 12px; color: #8c6b2e; font-size: 17px; }
+
+.subscription-plan { padding:14px; border:1px solid rgba(201,166,91,.5); border-radius:8px; background:#f5f9fc; margin:10px 0; }
+.subscription-plan strong { color:#8c6b2e; }
+.subscription-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+.subscription-current { padding:10px 12px; background:#eaf3f9; border-left:4px solid #c9a65b; border-radius:6px; }
+
 .wallet-transaction { padding: 12px 14px; border: 1px solid rgba(201,166,91,.45); border-radius: 7px; background: #f5f9fc; }
 .wallet-transaction-title { color: #8c6b2e; font-weight: 600; }
 .wallet-transaction-meta, .request-meta { margin-top: 5px; color: #53677a; font-size: 13px; }
@@ -73,6 +79,22 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
 <p class="muted" id="customerEmail"></p>
 <button id="logoutButton">Abmelden</button>
 </div>
+
+<section class="card" hidden id="subscriptionCard">
+  <h2>Mein Tarif</h2>
+  <p class="muted">Wähle einen verfügbaren Kundentarif. Der Preis wird aus der Tarifverwaltung geladen und bei der Buchung direkt vom Wallet-Guthaben abgezogen.</p>
+  <div id="currentSubscription" class="subscription-current">Aktueller Tarif wird geladen ...</div>
+  <div class="form-field" style="margin-top:14px">
+    <label for="customerPlanSelect">Verfügbarer Tarif</label>
+    <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+  </div>
+  <div id="customerPlanDetails" class="subscription-plan" aria-live="polite">Tarifdetails werden geladen ...</div>
+  <div class="subscription-actions">
+    <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+    <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
+  </div>
+  <p id="customerPlanMessage" aria-live="polite"></p>
+</section>
 <section class="card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
@@ -178,6 +200,7 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
   let currentCustomer = null;
   let currentUser = null;
   let walletSimulationReference = null;
+  let customerPlans = [];
 
   function neueWalletReferenz() {
     if (window.crypto && typeof window.crypto.randomUUID === "function") return "sim_" + window.crypto.randomUUID();
@@ -256,6 +279,116 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
 
     await loadWallet();
     await loadRequests();
+  }
+
+
+  function euroAusCentTarif(value) {
+    return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
+  }
+
+  async function loadCustomerPlans() {
+    const card = document.getElementById("subscriptionCard");
+    const select = document.getElementById("customerPlanSelect");
+    const details = document.getElementById("customerPlanDetails");
+    const message = document.getElementById("customerPlanMessage");
+    const current = document.getElementById("currentSubscription");
+    card.hidden = false;
+    message.textContent = "";
+    select.innerHTML = '<option value="">Tarife werden geladen ...</option>';
+
+    const [plansResult, subscriptionResult] = await Promise.all([
+      supabaseClient.from("subscription_plans")
+        .select("id,code,name,account_type,plan_tier,duration_months,price_cents,is_trial,active")
+        .eq("account_type", "customer").eq("active", true)
+        .order("price_cents", {ascending:true}),
+      supabaseClient.from("user_subscriptions")
+        .select("id,plan_id,status,starts_at,expires_at,auto_renew")
+        .eq("user_id", currentUser.id)
+        .in("status", ["active","trial"])
+        .limit(1).maybeSingle()
+    ]);
+
+    if (plansResult.error) {
+      select.innerHTML = '<option value="">Tarife konnten nicht geladen werden</option>';
+      details.textContent = "Fehler beim Laden der Kundentarife: " + plansResult.error.message;
+      message.className = "error-message";
+      return;
+    }
+    customerPlans = plansResult.data || [];
+    select.innerHTML = "";
+    if (!customerPlans.length) {
+      select.innerHTML = '<option value="">Keine aktiven Kundentarife vorhanden</option>';
+      details.textContent = "In der Tarifverwaltung ist derzeit kein aktiver Kundentarif hinterlegt.";
+      document.getElementById("purchaseCustomerPlanButton").disabled = true;
+    } else {
+      customerPlans.forEach(plan => {
+        const option = document.createElement("option");
+        option.value = plan.id;
+        option.textContent = `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}`;
+        select.appendChild(option);
+      });
+      document.getElementById("purchaseCustomerPlanButton").disabled = false;
+      showCustomerPlanDetails();
+    }
+
+    if (subscriptionResult.error) {
+      current.textContent = "Aktueller Tarif konnte nicht geladen werden.";
+    } else if (subscriptionResult.data) {
+      const active = subscriptionResult.data;
+      const plan = customerPlans.find(p => p.id === active.plan_id);
+      const expiry = active.expires_at ? new Date(active.expires_at).toLocaleDateString("de-DE") : "ohne Enddatum";
+      current.textContent = "Aktueller Tarif: " + (plan?.name || "Tarif") + " · Status: " + active.status + " · gültig bis: " + expiry;
+    } else {
+      current.textContent = "Aktuell ist kein aktives Kundenabonnement hinterlegt.";
+    }
+  }
+
+  function showCustomerPlanDetails() {
+    const plan = customerPlans.find(p => p.id === document.getElementById("customerPlanSelect").value);
+    const details = document.getElementById("customerPlanDetails");
+    if (!plan) {
+      details.textContent = "Bitte wähle einen Tarif.";
+      return;
+    }
+    details.textContent = `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}${plan.is_trial ? " · Testtarif" : ""}`;
+  }
+
+  async function purchaseCustomerPlan() {
+    const button = document.getElementById("purchaseCustomerPlanButton");
+    const message = document.getElementById("customerPlanMessage");
+    const planId = document.getElementById("customerPlanSelect").value;
+    const plan = customerPlans.find(p => p.id === planId);
+    if (!currentUser || !plan) {
+      message.className = "error-message";
+      message.textContent = "Bitte wähle einen verfügbaren Kundentarif.";
+      return;
+    }
+    const price = euroAusCentTarif(plan.price_cents);
+    if (!confirm(`Möchtest du den Tarif „${plan.name}“ für ${price} aus deinem Wallet kaufen?`)) return;
+
+    button.disabled = true;
+    message.className = "";
+    message.textContent = "Tarifkauf wird über Supabase verarbeitet ...";
+    const reference = "sub_customer_" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+    try {
+      const {data, error} = await supabaseClient.rpc("purchase_subscription_with_wallet", {
+        p_plan_id: plan.id,
+        p_reference: reference
+      });
+      if (error) throw error;
+      if (!data || data.success !== true) {
+        throw new Error(data?.message || data?.error || "Der Tarifkauf wurde vom Server nicht bestätigt.");
+      }
+      message.className = "success-message";
+      message.textContent = "Tarif erfolgreich gebucht. " + (data.message || "");
+      await loadWallet();
+      await loadCustomerPlans();
+    } catch (error) {
+      message.className = "error-message";
+      message.textContent = "Tarifkauf fehlgeschlagen: " + (error.message || "Unbekannter Fehler");
+    } finally {
+      button.disabled = false;
+    }
   }
 
   // Eigenes Wallet und die eigenen Buchungen laden.
@@ -471,6 +604,9 @@ button:active:not(:disabled), .gold-button:active:not(:disabled) { transform: tr
 
   document.getElementById("reloadRequestsButton").addEventListener("click", loadRequests);
   document.getElementById("reloadWalletButton").addEventListener("click", loadWallet);
+  document.getElementById("customerPlanSelect").addEventListener("change", showCustomerPlanDetails);
+  document.getElementById("reloadCustomerPlansButton").addEventListener("click", loadCustomerPlans);
+  document.getElementById("purchaseCustomerPlanButton").addEventListener("click", purchaseCustomerPlan);
 
   document.getElementById("walletTopupButton").addEventListener("click", () => {
     walletSimulationReference = neueWalletReferenz();
