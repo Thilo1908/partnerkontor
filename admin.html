@@ -198,31 +198,43 @@ th {
 }
 
 .hidden { display: none !important; }
-  /* ZENTRALE ADMIN-NAVIGATION */
+  /* ZENTRALE ADMIN-NAVIGATION – heller PARTNERKONTOR-Stil */
 .admin-navigation {
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: #102943;
+  background: linear-gradient(135deg, #eaf5fb 0%, #dcecf6 100%);
   padding: 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
+  border: 1px solid #c49b55;
   border-bottom: 3px solid #c49b55;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(16, 41, 67, 0.08);
 }
 
 .admin-navigation button {
-  background: #203e59;
-  color: white;
-  border: 1px solid #52677b;
+  background: #ffffff;
+  color: #102943;
+  border: 1px solid #c49b55;
   padding: 10px 13px;
-  border-radius: 5px;
+  border-radius: 7px;
   font-weight: bold;
+  box-shadow: 0 1px 3px rgba(16, 41, 67, 0.08);
+  transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.admin-navigation button:hover:not(:disabled) {
+  background: #f3f9fd;
+  box-shadow: 0 0 0 2px rgba(196, 155, 85, 0.18), 0 3px 9px rgba(16, 41, 67, 0.12);
 }
 
 .admin-navigation button.active {
-  background: #c49b55;
+  background: #fff2cc;
   color: #102943;
+  border-color: #b28a43;
+  box-shadow: inset 0 0 0 1px rgba(178, 138, 67, 0.18);
 }
 
 .admin-navigation button:disabled {
