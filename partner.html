@@ -869,7 +869,22 @@
     document.getElementById("walletRefreshButton").addEventListener("click", ladeWallet);
     document.getElementById("partnerPlanSelect").addEventListener("change", zeigePartnertarifDetails);
     document.getElementById("purchasePartnerPlanButton").addEventListener("click", kaufePartnertarif);
-    document.getElementById("reloadPartnerPlansButton").addEventListener("click", ladePartnertarife);
+    document.getElementById("reloadPartnerPlansButton").addEventListener("click", async () => {
+      const button = document.getElementById("reloadPartnerPlansButton");
+      if (!currentUserId) return;
+
+      button.disabled = true;
+      try {
+        await ladeTarif(currentUserId);
+        await Promise.all([
+          ladePartnertarife(),
+          ladeGeschaeftsbereiche(),
+          ladeEigeneAngebote()
+        ]);
+      } finally {
+        button.disabled = false;
+      }
+    });
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
 
     document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
