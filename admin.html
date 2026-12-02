@@ -11,7 +11,8 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #f2f4f7;
+  background: linear-gradient(180deg, #dcecf7 0%, #eaf4fb 48%, #f5f9fc 100%);
+  background-attachment: fixed;
   color: #26364a;
 }
 
@@ -34,7 +35,37 @@ main {
 
 h1, h2 { color: #102943; }
 
-.subtitle { color: #667085; }
+.subtitle { color: #526579; }
+
+/* Aufklappbare Kacheln im Verwaltungs-Dashboard */
+#dashboardGrid .card { background: rgba(255,255,255,.97); border: 1px solid #d5e4ef; border-top: 4px solid #c49b55; }
+#dashboardGrid .tile-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #102943;
+  text-align: left;
+  font: inherit;
+  font-size: 19px;
+  font-weight: bold;
+  cursor: pointer;
+}
+#dashboardGrid .tile-toggle::after {
+  content: "＋";
+  flex: 0 0 auto;
+  color: #b28a43;
+  font-size: 22px;
+  line-height: 1;
+}
+#dashboardGrid .tile-toggle[aria-expanded="true"]::after { content: "−"; }
+#dashboardGrid .tile-content { margin-top: 12px; }
+#dashboardGrid .tile-content[hidden] { display: none !important; }
 
 #logout {
   float: right;
@@ -917,6 +948,45 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+
+// Dashboard-Kacheln: Inhalt über die jeweilige Überschrift ein- und ausklappen.
+(function setupDashboardTiles() {
+  const grid = document.getElementById("dashboardGrid");
+  if (!grid) return;
+
+  grid.querySelectorAll(":scope > .card").forEach((card, index) => {
+    const heading = card.querySelector(":scope > h2");
+    if (!heading || card.querySelector(":scope > .tile-toggle")) return;
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "tile-toggle";
+    toggle.id = `dashboardTileToggle${index + 1}`;
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.textContent = heading.textContent.trim();
+
+    const content = document.createElement("div");
+    content.className = "tile-content";
+    content.id = `dashboardTileContent${index + 1}`;
+    toggle.setAttribute("aria-controls", content.id);
+
+    let node = heading.nextSibling;
+    while (node) {
+      const next = node.nextSibling;
+      content.appendChild(node);
+      node = next;
+    }
+
+    heading.replaceWith(toggle);
+    card.appendChild(content);
+
+    toggle.addEventListener("click", () => {
+      const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!isExpanded));
+      content.hidden = isExpanded;
+    });
+  });
+})();
 
 let partners = [];
 let customers = [];
