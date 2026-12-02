@@ -124,6 +124,16 @@
       <h2>Mein Tarif</h2>
       <p id="subscriptionInfo" class="muted">Tarifdaten werden geladen ...</p>
       <p id="subscriptionQuota" class="quota"></p>
+      <div class="field" style="margin-top:14px">
+        <label for="partnerPlanSelect">Verfügbarer Partnertarif</label>
+        <select id="partnerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+      </div>
+      <div id="partnerPlanDetails" class="wallet-note" aria-live="polite">Tarifdetails werden geladen ...</div>
+      <div class="wallet-actions">
+        <button id="purchasePartnerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+        <button id="reloadPartnerPlansButton" type="button">Tarife aktualisieren</button>
+      </div>
+      <p id="partnerPlanMessage" aria-live="polite"></p>
     </section>
 
     <section class="card" id="walletSection" hidden>
@@ -252,6 +262,7 @@
     let currentUserId = null;
     let currentPartnerId = null;
     let currentPlan = null;
+    let partnerPlans = [];
     let availableBusinessAreas = [];
     let assignedBusinessAreas = [];
 
@@ -407,6 +418,95 @@
       subscriptionQuota.textContent =
         "Geschäftsbereiche: " + (currentPlan.max_business_areas == null ? "unbegrenzt" : currentPlan.max_business_areas) +
         " · Angebote: " + (currentPlan.max_offers == null ? "unbegrenzt" : currentPlan.max_offers);
+    }
+
+    async function ladePartnertarife() {
+      const select = document.getElementById("partnerPlanSelect");
+      const details = document.getElementById("partnerPlanDetails");
+      const message = document.getElementById("partnerPlanMessage");
+      const purchaseButton = document.getElementById("purchasePartnerPlanButton");
+      message.textContent = "";
+      select.innerHTML = '<option value="">Tarife werden geladen ...</option>';
+      purchaseButton.disabled = true;
+
+      const { data, error } = await supabaseClient
+        .from("subscription_plans")
+        .select("id, code, name, account_type, plan_tier, duration_months, price_cents, is_trial, active")
+        .eq("account_type", "partner")
+        .eq("active", true)
+        .order("price_cents", { ascending: true });
+
+      if (error) {
+        select.innerHTML = '<option value="">Tarife konnten nicht geladen werden</option>';
+        details.textContent = "Fehler beim Laden der Partnertarife: " + error.message;
+        message.className = "error";
+        return;
+      }
+
+      partnerPlans = data || [];
+      select.innerHTML = "";
+      if (!partnerPlans.length) {
+        select.innerHTML = '<option value="">Keine aktiven Partnertarife vorhanden</option>';
+        details.textContent = "In der Tarifverwaltung ist derzeit kein aktiver Partnertarif hinterlegt.";
+        return;
+      }
+
+      partnerPlans.forEach(plan => {
+        const option = document.createElement("option");
+        option.value = plan.id;
+        option.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " + formatEuroFromCents(plan.price_cents);
+        select.appendChild(option);
+      });
+      purchaseButton.disabled = false;
+      zeigePartnertarifDetails();
+    }
+
+    function zeigePartnertarifDetails() {
+      const plan = partnerPlans.find(item => item.id === document.getElementById("partnerPlanSelect").value);
+      const details = document.getElementById("partnerPlanDetails");
+      if (!plan) {
+        details.textContent = "Bitte wähle einen Partnertarif.";
+        return;
+      }
+      details.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " +
+        formatEuroFromCents(plan.price_cents) + (plan.is_trial ? " · Testtarif" : "");
+    }
+
+    async function kaufePartnertarif() {
+      const button = document.getElementById("purchasePartnerPlanButton");
+      const message = document.getElementById("partnerPlanMessage");
+      const planId = document.getElementById("partnerPlanSelect").value;
+      const plan = partnerPlans.find(item => item.id === planId);
+      if (!currentUserId || !plan) {
+        message.className = "error";
+        message.textContent = "Bitte wähle einen verfügbaren Partnertarif.";
+        return;
+      }
+      const price = formatEuroFromCents(plan.price_cents);
+      if (!window.confirm("Möchtest du den Tarif „" + plan.name + "“ für " + price + " aus deinem Wallet kaufen?")) return;
+
+      button.disabled = true;
+      message.className = "";
+      message.textContent = "Tarifkauf wird über Supabase verarbeitet ...";
+      const reference = "sub_partner_" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+      try {
+        const { data, error } = await supabaseClient.rpc("purchase_subscription_with_wallet", {
+          p_plan_id: plan.id,
+          p_reference: reference
+        });
+        if (error) throw error;
+        if (!data || data.success !== true) {
+          throw new Error(data?.message || data?.error || "Der Tarifkauf wurde vom Server nicht bestätigt.");
+        }
+        message.className = "success";
+        message.textContent = "Tarif erfolgreich gebucht. " + (data.message || "");
+        await Promise.all([ladeWallet(), ladeTarif(currentUserId), ladePartnertarife()]);
+      } catch (error) {
+        message.className = "error";
+        message.textContent = "Tarifkauf fehlgeschlagen: " + (error.message || "Unbekannter Fehler");
+      } finally {
+        button.disabled = false;
+      }
     }
 
     function formatEuroFromCents(value) {
@@ -687,6 +787,9 @@
     });
 
     document.getElementById("walletRefreshButton").addEventListener("click", ladeWallet);
+    document.getElementById("partnerPlanSelect").addEventListener("change", zeigePartnertarifDetails);
+    document.getElementById("purchasePartnerPlanButton").addEventListener("click", kaufePartnertarif);
+    document.getElementById("reloadPartnerPlansButton").addEventListener("click", ladePartnertarife);
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
 
     document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
@@ -742,7 +845,7 @@
         " (" + partner.partner_number + ").";
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
-      await ladeTarif(currentUserId);
+      await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
       await Promise.all([
         ladeWallet(),
         ladeGeschaeftsbereiche(),
