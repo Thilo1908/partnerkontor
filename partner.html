@@ -132,15 +132,45 @@
       <div id="walletBalance" class="wallet-balance" aria-live="polite">Guthaben wird geladen ...</div>
       <div class="wallet-actions">
         <button id="walletRefreshButton" type="button">Guthaben aktualisieren</button>
-        <button id="walletTopupButton" type="button" disabled>Über Stripe aufladen – folgt</button>
+        <button id="walletTopupButton" type="button">Wallet aufladen (Simulation)</button>
       </div>
       <p id="walletStatus" class="muted" aria-live="polite"></p>
       <div class="wallet-note">
-        <strong>Stripe-Testzahlung wird vorbereitet.</strong><br>
-        Die automatische Aufladung wird erst aktiviert, wenn Stripe Checkout und der sichere Webhook eingerichtet und getestet sind. Bis dahin kann Testguthaben ausschließlich durch die Administration gutgeschrieben werden. Es wird keine echte Zahlung ausgelöst.
+        <strong>Interne Zahlungssimulation – kein echtes Geld.</strong><br>
+        Die folgenden Testzahlungen buchen nur nach serverseitiger Prüfung über Supabase. Es werden keine echten Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.
       </div>
       <h3>Buchungshistorie</h3>
       <div id="walletTransactions" class="wallet-scroll"><p class="empty-state">Buchungen werden geladen ...</p></div>
+    </section>
+
+    <section class="card" id="walletCheckoutSection" hidden aria-labelledby="walletCheckoutTitle">
+      <h2 id="walletCheckoutTitle">Wallet aufladen – Testzahlung</h2>
+      <p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Umgebung bewegt kein echtes Geld.</p>
+      <div class="grid-two">
+        <div class="field">
+          <label for="walletTopupAmount">Aufladebetrag</label>
+          <select id="walletTopupAmount">
+            <option value="1000">10,00 €</option>
+            <option value="2500">25,00 €</option>
+            <option value="5000">50,00 €</option>
+            <option value="10000">100,00 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
+          <select id="walletPaymentScenario">
+            <option value="success">Zahlung erfolgreich</option>
+            <option value="declined">Zahlung abgelehnt</option>
+            <option value="cancel">Zahlung abgebrochen</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
+      <div class="wallet-actions">
+        <button id="walletPayButton" type="button">Testzahlung durchführen</button>
+        <button id="walletCancelButton" type="button" class="reject-button">Zurück</button>
+      </div>
+      <p id="walletCheckoutStatus" aria-live="polite"></p>
     </section>
 
     <section class="card" id="businessAreasSection" hidden>
@@ -205,6 +235,12 @@
     const walletBalance = document.getElementById("walletBalance");
     const walletStatus = document.getElementById("walletStatus");
     const walletTransactions = document.getElementById("walletTransactions");
+    const walletCheckoutSection = document.getElementById("walletCheckoutSection");
+    const walletCheckoutStatus = document.getElementById("walletCheckoutStatus");
+    const walletTopupAmount = document.getElementById("walletTopupAmount");
+    const walletPaymentScenario = document.getElementById("walletPaymentScenario");
+    const walletCheckoutReference = document.getElementById("walletCheckoutReference");
+    let walletSimulationReference = null;
     const businessAreasSection = document.getElementById("businessAreasSection");
     const businessAreasStatus = document.getElementById("businessAreasStatus");
     const businessAreasList = document.getElementById("businessAreasList");
@@ -575,6 +611,80 @@
       const saveButton = document.getElementById("saveOwnOfferButton");
       saveButton.disabled = !currentPlan || (limit != null && counted >= limit);
     }
+
+    function neueWalletReferenz() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return "sim_" + window.crypto.randomUUID();
+      }
+      return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+    }
+
+    function setCheckoutMessage(message, type = "") {
+      walletCheckoutStatus.textContent = message;
+      walletCheckoutStatus.className = type;
+    }
+
+    document.getElementById("walletTopupButton").addEventListener("click", () => {
+      walletSimulationReference = neueWalletReferenz();
+      walletCheckoutReference.textContent = walletSimulationReference;
+      setCheckoutMessage("");
+      walletCheckoutSection.hidden = false;
+      walletCheckoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("walletCancelButton").addEventListener("click", () => {
+      walletCheckoutSection.hidden = true;
+      setCheckoutMessage("Zahlungssimulation geschlossen.");
+    });
+
+    document.getElementById("walletPayButton").addEventListener("click", async () => {
+      const button = document.getElementById("walletPayButton");
+      const scenario = walletPaymentScenario.value;
+      const amountCents = Number(walletTopupAmount.value);
+
+      if (!currentUserId || !walletSimulationReference) {
+        setCheckoutMessage("Die Sitzung ist nicht vollständig. Bitte lade die Partnerseite neu.", "error");
+        return;
+      }
+      if (![1000, 2500, 5000, 10000].includes(amountCents)) {
+        setCheckoutMessage("Ungültiger Testbetrag.", "error");
+        return;
+      }
+      if (scenario === "cancel") {
+        setCheckoutMessage("Zahlung wurde abgebrochen. Es wurde kein Guthaben gutgeschrieben.");
+        walletSimulationReference = null;
+        return;
+      }
+      if (scenario === "declined") {
+        setCheckoutMessage("Testzahlung abgelehnt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        walletSimulationReference = null;
+        return;
+      }
+
+      if (!window.confirm("Testzahlung über " + formatEuroFromCents(amountCents) + " simulieren? Es wird kein echtes Geld bewegt.")) return;
+
+      button.disabled = true;
+      setCheckoutMessage("Testzahlung wird serverseitig verarbeitet ...");
+      const { data, error } = await supabaseClient.rpc("simulate_partner_wallet_topup", {
+        p_amount_cents: amountCents,
+        p_reference: walletSimulationReference
+      });
+      button.disabled = false;
+
+      if (error) {
+        setCheckoutMessage("Testzahlung nicht gutgeschrieben: " + error.message, "error");
+        return;
+      }
+      if (!data || data.success !== true) {
+        setCheckoutMessage("Die Testzahlung wurde nicht bestätigt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        return;
+      }
+
+      setCheckoutMessage("Testzahlung erfolgreich. " + formatEuroFromCents(amountCents) +
+        " wurden gutgeschrieben. Neuer Kontostand: " + formatEuroFromCents(data.balance_cents) + ".", "success");
+      walletSimulationReference = null;
+      await ladeWallet();
+    });
 
     document.getElementById("walletRefreshButton").addEventListener("click", ladeWallet);
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
