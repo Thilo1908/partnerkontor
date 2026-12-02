@@ -2062,19 +2062,55 @@ async function ladePartnerangebote() {
 
 async function setzePartnerangebotStatus(offerId, status) {
   const actionText = status === "approved" ? "freigeben" : "ablehnen";
+  const statusText = offerStatusNames[status] || status;
+
   if (!window.confirm(`Möchtest du dieses Partnerangebot wirklich ${actionText}?`)) return;
 
-  const { error } = await supabaseClient
-    .from("user_offers")
-    .update({ status })
-    .eq("id", offerId);
+  const message = document.getElementById("offerMessage");
+  message.textContent = `Angebot wird auf „${statusText}“ gesetzt ...`;
 
-  if (error) {
-    alert("Angebotsstatus konnte nicht gespeichert werden: " + error.message);
-    return;
+  try {
+    const { data, error } = await supabaseClient
+      .from("user_offers")
+      .update({ status })
+      .eq("id", offerId)
+      .select("id, status");
+
+    if (error) {
+      message.textContent = `Änderung fehlgeschlagen: ${error.message}`;
+      alert("Angebotsstatus konnte nicht gespeichert werden: " + error.message);
+      return;
+    }
+
+    // Supabase kann bei fehlender UPDATE-Berechtigung auch ohne SQL-Fehler
+    // null Zeilen zurückgeben. Das wird hier ausdrücklich geprüft.
+    if (!data || data.length === 0) {
+      message.textContent =
+        "Keine Datenbankzeile geändert. Prüfe die UPDATE-Richtlinie (RLS) für user_offers und die Admin-Berechtigung.";
+      alert(
+        "Der Status wurde nicht geändert. Supabase hat keine betroffene Zeile zurückgegeben. " +
+        "Wahrscheinlich blockiert eine UPDATE-RLS-Richtlinie den Zugriff."
+      );
+      await ladePartnerangebote();
+      return;
+    }
+
+    const savedOffer = data.find(row => row.id === offerId);
+    if (!savedOffer || savedOffer.status !== status) {
+      message.textContent =
+        "Die Datenbank hat nicht den erwarteten Status zurückgegeben. Bitte Angebot aktualisieren.";
+      alert("Der gespeicherte Status stimmt nicht mit der gewünschten Änderung überein.");
+      await ladePartnerangebote();
+      return;
+    }
+
+    await ladePartnerangebote();
+    message.textContent = `Angebot erfolgreich auf „${statusText}“ gesetzt.`;
+  } catch (err) {
+    const detail = err?.message || String(err);
+    message.textContent = "Unerwarteter Fehler beim Ändern des Angebotsstatus: " + detail;
+    alert("Unerwarteter Fehler: " + detail);
   }
-
-  await ladePartnerangebote();
 }
 
 document.getElementById("openOffers")
