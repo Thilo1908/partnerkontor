@@ -72,6 +72,19 @@
       cursor: not-allowed;
       box-shadow: none !important;
     }
+
+    /* Aufklappbare Partner-Kacheln; die erste Kachel Partnerbereich bleibt statisch */
+    .card-toggle {
+      display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
+      margin:0 0 16px; padding:0; border:0 !important; border-radius:0;
+      background:transparent !important; box-shadow:none !important;
+      color:#102943 !important; text-align:left; cursor:pointer;
+      font-size:21px; font-weight:700;
+    }
+    .card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
+    .card-toggle-icon { color:#b89550; font-size:20px; line-height:1; }
+    .card-content[hidden] { display:none !important; }
+
     #logoutButton { margin-top: 8px; }
     #status, #offersStatus { margin-top: 16px; }
     .offer-list { display: grid; gap: 16px; }
@@ -245,6 +258,52 @@
       <div id="offerList" class="offer-list"></div>
     </section>
   </main>
+
+
+  <script>
+    // Alle Partner-Kacheln außer "Partnerbereich" lassen sich ein- und ausklappen.
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = Array.from(document.querySelectorAll("main > section.card"));
+      cards.slice(1).forEach((card, index) => {
+        const heading = card.querySelector("h2");
+        if (!heading) return;
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "card-toggle";
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-controls", `partner-card-content-${index}`);
+
+        const title = document.createElement("span");
+        title.textContent = heading.textContent.trim();
+        const icon = document.createElement("span");
+        icon.className = "card-toggle-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "−";
+        toggle.append(title, icon);
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+        content.id = `partner-card-content-${index}`;
+
+        let node = heading.nextSibling;
+        while (node) {
+          const next = node.nextSibling;
+          content.appendChild(node);
+          node = next;
+        }
+        heading.replaceWith(toggle);
+        card.appendChild(content);
+
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          content.hidden = expanded;
+          icon.textContent = expanded ? "+" : "−";
+        });
+      });
+    });
+  </script>
 
   <script>
     const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
