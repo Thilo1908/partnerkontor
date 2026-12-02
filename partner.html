@@ -38,25 +38,40 @@
     h1, h2 { margin-top: 0; color: #102943; }
     h1 { font-size: 27px; }
     h2 { font-size: 21px; }
-    button {
-      background: linear-gradient(180deg, #ffffff 0%, #f2f7fb 100%);
-      color: #80652f;
-      border: 1px solid #c9b47e;
+    /* Einheitliche helle PARTNERKONTOR-Buttons – mit Vorrang vor älteren Stilregeln */
+    button,
+    button:link,
+    button:visited,
+    button:not(:disabled) {
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3fa 100%) !important;
+      background-color: #ffffff !important;
+      color: #80652f !important;
+      border: 1px solid #c9b47e !important;
       padding: 12px 20px;
       border-radius: 7px;
       cursor: pointer;
       font-size: 15px;
       font-weight: 600;
-      box-shadow: 0 2px 6px #10294312;
+      box-shadow: 0 2px 6px #10294312 !important;
       transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
-    button:hover {
-      background: #eaf4fb;
-      border-color: #b89550;
-      box-shadow: 0 0 0 2px #d9eaf5, 0 3px 10px #10294318;
+    button:hover:not(:disabled) {
+      background: #dcecf7 !important;
+      background-color: #dcecf7 !important;
+      color: #705522 !important;
+      border-color: #b89550 !important;
+      box-shadow: 0 0 0 2px #d9eaf5, 0 3px 10px #10294318 !important;
     }
     button:focus-visible { outline: 2px solid #b89550; outline-offset: 2px; }
-    button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+    button:disabled {
+      background: #edf2f6 !important;
+      background-color: #edf2f6 !important;
+      color: #8a806b !important;
+      border-color: #d7cfbd !important;
+      opacity: .75;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
     #logoutButton { margin-top: 8px; }
     #status, #offersStatus { margin-top: 16px; }
     .offer-list { display: grid; gap: 16px; }
