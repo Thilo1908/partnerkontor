@@ -715,10 +715,19 @@ button:disabled { opacity: .6; cursor: wait; }
       return;
     }
 
-    // Anfragen als eine durchgehende Liste anzeigen, ohne Gruppenkacheln.
-    // Die Detailansicht wird weiter unten so gesteuert, dass immer nur
-    // eine Anfrage gleichzeitig geöffnet sein kann.
+    // Anfragen über ein Auswahlfeld wie "Bitte Angebot auswählen" anbieten.
+    // Erst nach Auswahl wird genau eine Detailkachel eingeblendet.
     requestList.replaceChildren();
+    const inquirySelect = document.createElement("select");
+    inquirySelect.className = "form-control";
+    inquirySelect.setAttribute("aria-label", "Anfrage auswählen");
+    inquirySelect.style.cssText = "width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid #cbdde8;border-radius:7px;background:#fff;color:#243746";
+    const inquiryPlaceholder = document.createElement("option");
+    inquiryPlaceholder.value = "";
+    inquiryPlaceholder.textContent = "Bitte Anfrage auswählen";
+    inquirySelect.appendChild(inquiryPlaceholder);
+    requestList.appendChild(inquirySelect);
+    const inquiryDetails = [];
     const { data: initialUnreadRows, error: initialUnreadError } =
       await supabaseClient.rpc("get_my_unread_message_counts");
     const unreadByInquiry = {};
@@ -758,6 +767,14 @@ button:disabled { opacity: .6; cursor: wait; }
     for (const request of data) {
       const item = document.createElement("details");
       item.className = "entry-details request-item";
+      item.hidden = true;
+      const option = document.createElement("option");
+      option.value = request.id;
+      option.textContent = request.subject || "Anfrage";
+      const unreadForOption = Number(unreadByInquiry[request.id] || 0);
+      if (unreadForOption > 0) option.textContent += " (" + unreadForOption + " ungelesen)";
+      inquirySelect.appendChild(option);
+      inquiryDetails.push({ item, request });
       const summary = document.createElement("summary");
       const summaryTitle = document.createElement("span");
       summaryTitle.className = "entry-summary-title";
@@ -940,6 +957,18 @@ button:disabled { opacity: .6; cursor: wait; }
       item.appendChild(detailBody);
       requestList.appendChild(item);
     }
+
+    inquirySelect.addEventListener("change", async () => {
+      inquiryDetails.forEach(({ item }) => {
+        item.open = false;
+        item.hidden = true;
+      });
+      const selected = inquiryDetails.find(({ request }) => request.id === inquirySelect.value);
+      if (selected) {
+        selected.item.hidden = false;
+        selected.item.open = true;
+      }
+    });
     requestList.classList.toggle("compact", data.length > 3);
   }
 
