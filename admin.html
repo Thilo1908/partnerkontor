@@ -2075,7 +2075,7 @@ async function setzePartnerangebotStatus(offerId, status) {
 
   try {
     // Statusänderung über eine geschützte Admin-RPC statt direktem Tabellen-UPDATE.
-    const { data: savedOffer, error } = await supabaseClient.rpc(
+    const { data: rpcResult, error } = await supabaseClient.rpc(
       "admin_set_partner_offer_status",
       {
         p_offer_id: offerId,
@@ -2089,10 +2089,17 @@ async function setzePartnerangebotStatus(offerId, status) {
       return;
     }
 
+    // RETURNS TABLE wird von Supabase als Array zurückgegeben.
+    const savedOffer = Array.isArray(rpcResult) ? rpcResult[0] : rpcResult;
+
     if (!savedOffer || savedOffer.status !== status) {
       message.textContent =
-        "Die Datenbank hat nicht den erwarteten Status zurückgegeben. Bitte Angebot aktualisieren.";
-      alert("Der gespeicherte Status stimmt nicht mit der gewünschten Änderung überein.");
+        "Die Datenbank hat den erwarteten Status nicht zurückgegeben. Rückgabe: " +
+        JSON.stringify(rpcResult);
+      alert(
+        "Der Status konnte nicht eindeutig bestätigt werden. " +
+        "Datenbank-Rückgabe: " + JSON.stringify(rpcResult)
+      );
       await ladePartnerangebote();
       return;
     }
