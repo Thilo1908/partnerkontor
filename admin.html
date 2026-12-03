@@ -375,6 +375,105 @@ main { border:1px solid #c5a15b !important; border-radius:16px !important; paddi
 @media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} }
 </style>
 
+<style id="pk-kundenstil-adminbereich">
+
+/* Einheitliche Kundenseiten-Gestaltung für den Verwaltungsbereich */
+html { min-height:100%; }
+body {
+  min-height:100vh !important;
+  font-family:Arial, sans-serif !important;
+  color:#20364a !important;
+  background:#eaf4fb !important;
+}
+main {
+  width:min(1200px, calc(100% - 32px)) !important;
+  max-width:1200px !important;
+  min-height:calc(100vh - 24px) !important;
+  margin:12px auto !important;
+  padding:32px 18px 48px !important;
+  border:1.5px solid #c9a65b !important;
+  border-radius:18px !important;
+  background:rgba(247,251,254,.42) !important;
+  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06) !important;
+}
+#dashboardGrid > .card,
+.panel {
+  margin:0 0 18px !important;
+  padding:22px !important;
+  color:#20364a !important;
+  background:#f7fbfe !important;
+  border:1.5px solid #c9a65b !important;
+  border-radius:12px !important;
+  border-top:1.5px solid #c9a65b !important;
+  box-shadow:none !important;
+}
+#dashboardGrid > .card p { color:#52677b !important; line-height:1.55; }
+#dashboardGrid > .card > h2 {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  margin:0 0 14px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#102943 !important;
+  font:700 21px Arial,sans-serif !important;
+  cursor:pointer !important;
+  user-select:none;
+}
+#dashboardGrid > .card > h2::after {
+  content:"+" !important;
+  display:inline-block !important;
+  flex:0 0 auto !important;
+  color:#b89550 !important;
+  font-size:20px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  position:static !important;
+  transform:none !important;
+  width:auto !important;
+  height:auto !important;
+}
+#dashboardGrid > .card:not(.is-collapsed) > h2::after { content:"−" !important; }
+#dashboardGrid > .card.is-collapsed > h2 ~ * { display:none !important; }
+#dashboardGrid > .card > h2:focus-visible { outline:2px solid #8a6825; outline-offset:4px; }
+/* Admin-Aktionsbuttons im hellen Iceblue-Stil; Löschbuttons bleiben bewusst rot. */
+.primary, .secondary {
+  color:#173b57 !important;
+  background:#dceefa !important;
+  border:1px solid #b7d4e8 !important;
+  border-radius:7px !important;
+  font-weight:600 !important;
+  box-shadow:none !important;
+}
+.primary:hover:not(:disabled), .secondary:hover:not(:disabled) {
+  background:#c9e3f4 !important;
+  border-color:#9fc8e2 !important;
+}
+.danger { background:#a83232 !important; color:#fff !important; border-color:#a83232 !important; }
+input, select, textarea {
+  border:1px solid #b9d1e2 !important;
+  border-radius:7px !important;
+  color:#20364a !important;
+  background:#fff !important;
+}
+@media(max-width:600px) {
+  main {
+    width:calc(100% - 16px) !important;
+    margin:8px auto !important;
+    padding:22px 10px 32px !important;
+    border-radius:14px !important;
+  }
+  #dashboardGrid > .card, .panel { padding:17px !important; }
+  #dashboardGrid > .card > h2 { font-size:19px !important; }
+}
+
+</style>
 </head>
 
 <body>
@@ -3407,10 +3506,11 @@ async function starteNotizbuch() {
 document.querySelectorAll("#dashboardGrid > .card > h2").forEach((heading) => {
   heading.setAttribute("role", "button");
   heading.setAttribute("tabindex", "0");
-  heading.setAttribute("aria-expanded", "true");
+  const card = heading.parentElement;
+  card.classList.add("is-collapsed");
+  heading.setAttribute("aria-expanded", "false");
 
   const toggleCard = () => {
-    const card = heading.parentElement;
     const collapsed = card.classList.toggle("is-collapsed");
     heading.setAttribute("aria-expanded", String(!collapsed));
   };
