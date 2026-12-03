@@ -698,6 +698,10 @@ Abbrechen
     <button class="danger" id="rejectApplication">
       Bewerbung ablehnen
     </button>
+
+    <button class="primary" id="createPartnerAccessLink" type="button" style="display:none">
+      Zugangslink erstellen
+    </button>
   </div>
 
 </section>
@@ -2583,6 +2587,86 @@ function zeigeBewerbungsdetails(id) {
 
   document.getElementById("approveApplication").disabled = a.status !== "pending";
   document.getElementById("rejectApplication").disabled = a.status !== "pending";
+
+  const accessButton = document.getElementById("createPartnerAccessLink");
+  accessButton.style.display = a.status === "approved" ? "inline-block" : "none";
+  accessButton.disabled = false;
+  accessButton.textContent = "Zugangslink erstellen";
+
+  const oldLinkBox = document.getElementById("partnerAccessLinkBox");
+  if (oldLinkBox) oldLinkBox.remove();
+}
+
+async function erstellePartnerZugangslink() {
+  if (!selectedApplication || selectedApplication.status !== "approved") return;
+
+  const button = document.getElementById("createPartnerAccessLink");
+  const content = document.getElementById("applicationDetailsContent");
+  button.disabled = true;
+  button.textContent = "Zugangslink wird erstellt ...";
+
+  try {
+    const { data: partner, error: partnerError } = await supabaseClient
+      .from("partners")
+      .select("id, auth_user_id")
+      .eq("email", selectedApplication.email)
+      .maybeSingle();
+
+    if (partnerError || !partner) {
+      throw new Error(partnerError?.message || "Kein Partnerdatensatz zu dieser E-Mail-Adresse gefunden.");
+    }
+
+    if (partner.auth_user_id) {
+      throw new Error("Für diesen Partner ist bereits ein Auth-Zugang verknüpft. Es wird kein neuer Link erzeugt.");
+    }
+
+    const { data, error } = await supabaseClient.functions.invoke("invite-partner", {
+      body: { partner_id: partner.id }
+    });
+
+    if (error || !data || data.success !== true || !data.action_link) {
+      throw new Error(error?.message || data?.error || "Die Funktion hat keinen Zugangslink zurückgegeben.");
+    }
+
+    const box = document.createElement("div");
+    box.id = "partnerAccessLinkBox";
+    box.style.marginTop = "14px";
+    box.style.display = "grid";
+    box.style.gap = "8px";
+
+    const info = document.createElement("p");
+    info.textContent = "Persönlicher Zugangslink für " + selectedApplication.email + ":";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.readOnly = true;
+    input.value = data.action_link;
+    input.style.width = "100%";
+    input.setAttribute("aria-label", "Persönlicher Partner-Zugangslink");
+
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "primary";
+    copy.textContent = "Zugangslink kopieren";
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(data.action_link);
+        copy.textContent = "Link kopiert";
+      } catch (_) {
+        input.focus();
+        input.select();
+        copy.textContent = "Link markieren und manuell kopieren";
+      }
+    });
+
+    box.append(info, input, copy);
+    content.appendChild(box);
+    button.textContent = "Zugangslink erstellt";
+  } catch (error) {
+    alert("Zugangslink konnte nicht erstellt werden: " + error.message);
+    button.disabled = false;
+    button.textContent = "Zugangslink erneut erstellen";
+  }
 }
 
 async function bearbeiteBewerbung(entscheidung) {
@@ -2711,6 +2795,10 @@ document.getElementById("approveApplication")
   .addEventListener("click", () => {
     bearbeiteBewerbung("approved");
   });
+
+// Zugangslink für bereits freigegebene Partner erstellen
+document.getElementById("createPartnerAccessLink")
+  .addEventListener("click", erstellePartnerZugangslink);
 
 // Bewerbung ablehnen
 document.getElementById("rejectApplication")
