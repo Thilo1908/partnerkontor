@@ -220,6 +220,19 @@ button:disabled { opacity: .6; cursor: wait; }
     .card-toggle-icon { color:#b89550; font-size:20px; line-height:1; }
     .card-content[hidden] { display:none !important; }
 
+
+    .entry-list { display:flex; flex-direction:column; gap:8px; }
+    .entry-list.compact { gap:5px; }
+    .entry-details { border:1px solid #d5e5ef; border-radius:9px; background:#fff; overflow:hidden; }
+    .entry-details > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 13px; color:#17344d; font-weight:650; }
+    .entry-details > summary::-webkit-details-marker { display:none; }
+    .entry-details > summary::after { content:"＋"; color:#b89550; font-size:17px; }
+    .entry-details[open] > summary::after { content:"−"; }
+    .entry-detail-body { padding:0 13px 13px; }
+    .unread-count-circle { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; line-height:1; }
+    .unread-count-circle[hidden] { display:none !important; }
+    .entry-summary-title { flex:1; min-width:0; }
+
 </style>
 </head>
 <body>
@@ -509,10 +522,37 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     list.replaceChildren();
+    const { data: offerUnreadRows } = await supabaseClient.rpc("get_my_unread_message_counts");
+    const unreadCounts = {};
+    (offerUnreadRows || []).forEach(row => {
+      unreadCounts[row.inquiry_id] = Number(row.unread_count || 0);
+    });
+    const { data: customerInquiries } = await supabaseClient
+      .from("inquiries")
+      .select("id, business_area_id")
+      .eq("customer_id", currentCustomer.id);
+    const unreadByArea = {};
+    (customerInquiries || []).forEach(inquiry => {
+      unreadByArea[inquiry.business_area_id] = (unreadByArea[inquiry.business_area_id] || 0) + (unreadCounts[inquiry.id] || 0);
+    });
     approvedOffersCache.forEach(offer => {
       const partner = partnerByUser[offer.user_id];
-      const article = document.createElement("article");
-      article.className = "request-item";
+      const article = document.createElement("details");
+      article.className = "entry-details request-item";
+      const summary = document.createElement("summary");
+      const summaryTitle = document.createElement("span");
+      summaryTitle.className = "entry-summary-title";
+      summaryTitle.textContent = offer.offer_title || "Partnerangebot";
+      const unreadBadge = document.createElement("span");
+      unreadBadge.className = "unread-count-circle";
+      const areaUnread = unreadByArea[offer.business_area_id] || 0;
+      unreadBadge.textContent = String(areaUnread);
+      unreadBadge.hidden = areaUnread === 0;
+      unreadBadge.setAttribute("aria-label", "Ungelesene Nachrichten zu diesem Gewerk");
+      summary.append(summaryTitle, unreadBadge);
+      article.appendChild(summary);
+      const detailBody = document.createElement("div");
+      detailBody.className = "entry-detail-body";
       const title = document.createElement("h3");
       title.textContent = offer.offer_title || "Partnerangebot";
       const meta = document.createElement("div");
@@ -539,10 +579,12 @@ button:disabled { opacity: .6; cursor: wait; }
         updateSelectedOfferInfo();
         document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
       });
-      article.append(title, meta, price, description, button);
+      detailBody.append(title, meta, price, description, button);
+      article.appendChild(detailBody);
       list.appendChild(article);
     });
 
+    list.classList.toggle("compact", approvedOffersCache.length > 3);
     message.textContent = approvedOffersCache.length + " freigegebene(s) Angebot/Angebote gefunden.";
   }
 
@@ -640,7 +682,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
     const { data, error } = await supabaseClient
       .from("inquiries")
-      .select("id, subject, description, status, created_at, updated_at, partner_id, partner_user_id")
+      .select("id, subject, description, status, created_at, updated_at, partner_id, partner_user_id, business_area_id")
       .eq("customer_id", currentCustomer.id)
       .order("created_at", { ascending: false });
 
@@ -658,6 +700,17 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     requestList.replaceChildren();
+    const { data: initialUnreadRows, error: initialUnreadError } =
+      await supabaseClient.rpc("get_my_unread_message_counts");
+    const unreadByInquiry = {};
+    if (initialUnreadError) {
+      console.error("Ungelesene Nachrichten konnten nicht geladen werden:", initialUnreadError);
+    } else {
+      (initialUnreadRows || []).forEach(row => {
+        unreadByInquiry[row.inquiry_id] = Number(row.unread_count || 0);
+      });
+      updateUnreadCircle(initialUnreadRows || []);
+    }
 
     // Partnernamen nur für tatsächlich angenommene Anfragen auflösen.
     // Die vorhandene RPC gibt nur Daten zu freigegebenen Partnerangeboten zurück.
@@ -684,8 +737,21 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     for (const request of data) {
-      const item = document.createElement("article");
-      item.className = "request-item";
+      const item = document.createElement("details");
+      item.className = "entry-details request-item";
+      const summary = document.createElement("summary");
+      const summaryTitle = document.createElement("span");
+      summaryTitle.className = "entry-summary-title";
+      summaryTitle.textContent = request.subject || "Anfrage";
+      const unreadBadge = document.createElement("span");
+      unreadBadge.className = "unread-count-circle";
+      unreadBadge.textContent = String(unreadByInquiry[request.id] || 0);
+      unreadBadge.hidden = !(unreadByInquiry[request.id] > 0);
+      unreadBadge.setAttribute("aria-label", "Ungelesene Nachrichten");
+      summary.append(summaryTitle, unreadBadge);
+      item.appendChild(summary);
+      const detailBody = document.createElement("div");
+      detailBody.className = "entry-detail-body";
 
       const title = document.createElement("h3");
       title.textContent = request.subject || "Anfrage";
@@ -701,7 +767,7 @@ button:disabled { opacity: .6; cursor: wait; }
       description.className = "request-description";
       description.textContent = request.description || "";
 
-      item.append(title, meta, description);
+      detailBody.append(title, meta, description);
 
       if (request.status === "partner_found") {
         const partner = partnerByUser[request.partner_user_id];
@@ -711,7 +777,7 @@ button:disabled { opacity: .6; cursor: wait; }
           ? "Angenommen von: " + (partner.company_name || "Partner") +
             (partner.partner_number ? " · " + partner.partner_number : "")
           : "Ein Partner hat deine Anfrage angenommen.";
-        item.appendChild(partnerInfo);
+        detailBody.appendChild(partnerInfo);
 
         const chat = document.createElement("section");
         chat.className = "inquiry-chat";
@@ -740,7 +806,7 @@ button:disabled { opacity: .6; cursor: wait; }
         const chatStatus = document.createElement("p");
         chatStatus.setAttribute("aria-live", "polite");
         chat.append(chatTitle, conversationStatus, chatMessages, chatForm, chatStatus);
-        item.appendChild(chat);
+        detailBody.appendChild(chat);
 
         const loadChatMessages = async () => {
           chatMessages.textContent = "Nachrichten werden geladen ...";
@@ -816,7 +882,14 @@ button:disabled { opacity: .6; cursor: wait; }
           updateUnreadCircle(unreadRows);
           const unread = (unreadRows || []).find(row => row.inquiry_id === request.id);
           const count = Number(unread?.unread_count || 0);
-          if (count > 0) {
+          unreadBadge.textContent = String(count);
+          unreadBadge.hidden = count === 0;
+          if (item.open && count > 0) {
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+            unreadBadge.hidden = true;
+            unreadBadge.textContent = "0";
+          }
+          if (count > 0 && !item.open) {
             conversationStatus.dataset.newMessage = "true";
             conversationStatus.textContent = count === 1 ? "1 neue Nachricht" : count + " neue Nachrichten";
             conversationStatus.style.background = "#fff2d6";
@@ -827,8 +900,17 @@ button:disabled { opacity: .6; cursor: wait; }
         }, 20000);
       }
 
+      item.addEventListener("toggle", async () => {
+        if (item.open && request.status === "partner_found") {
+          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+          unreadBadge.hidden = true;
+          unreadBadge.textContent = "0";
+        }
+      });
+      item.appendChild(detailBody);
       requestList.appendChild(item);
     }
+    requestList.classList.toggle("compact", data.length > 3);
   }
 
   // Anfrage zu einem konkreten freigegebenen Angebot speichern.
@@ -1000,12 +1082,12 @@ button:disabled { opacity: .6; cursor: wait; }
   loadCustomer();
 
 
-  // Kunden-Kacheln wie im Partnerbereich ein- und ausklappen.
-  document.addEventListener("DOMContentLoaded", () => {
+  // Hauptkacheln direkt initialisieren; funktioniert auch bei zunächst verstecktem Wallet.
+  (function initCustomerAccordions() {
     const cards = Array.from(document.querySelectorAll("main > section.card"));
     cards.forEach((card, index) => {
       const heading = card.querySelector("h2");
-      if (!heading) return;
+      if (!heading || card.querySelector(":scope > .card-content")) return;
       const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "card-toggle";
@@ -1030,13 +1112,15 @@ button:disabled { opacity: .6; cursor: wait; }
       heading.replaceWith(toggle);
       card.appendChild(content);
       toggle.addEventListener("click", () => {
-        const expanded = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!expanded));
-        content.hidden = expanded;
-        icon.textContent = expanded ? "+" : "−";
+        const open = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!open));
+        content.hidden = open;
+        icon.textContent = open ? "+" : "−";
       });
     });
-  });
+  })();
+
+
 
 </script>
 </body>
