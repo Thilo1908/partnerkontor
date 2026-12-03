@@ -270,6 +270,22 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <button id="logoutButton">Abmelden</button>
 </div>
+
+<section class="card" hidden id="subscriptionCard">
+  <h2>Mein Tarif</h2>
+  <p class="muted">Wähle einen verfügbaren Kundentarif. Der Preis wird aus der Tarifverwaltung geladen und bei der Buchung direkt vom Wallet-Guthaben abgezogen.</p>
+  <div id="currentSubscription" class="form-note">Aktueller Tarif wird geladen ...</div>
+  <div class="form-field" style="margin-top:14px">
+    <label for="customerPlanSelect">Verfügbarer Tarif</label>
+    <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+  </div>
+  <div id="customerPlanDetails" class="form-note" aria-live="polite">Tarifdetails werden geladen ...</div>
+  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+    <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+    <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
+  </div>
+  <p id="customerPlanMessage" aria-live="polite"></p>
+</section>
 <section class="card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
@@ -282,7 +298,40 @@ button:disabled { opacity: .6; cursor: wait; }
 <div id="walletTransactionDetails" class="entry-detail-body" hidden></div>
 </div>
 <p aria-live="polite" id="walletMessage"></p>
+<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
 <button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
+<button id="walletTopupButton" type="button">Guthaben aufladen</button>
+</div>
+<div id="walletCheckoutCard" hidden style="margin-top:16px;padding:16px;border:1px solid #c8ddeb;border-radius:10px;background:#fff">
+  <h3>Guthaben aufladen – Testzahlung</h3>
+  <p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Testumgebung bewegt kein echtes Geld.</p>
+  <div class="form-grid">
+    <div class="form-field">
+      <label for="walletTopupAmount">Aufladebetrag</label>
+      <select id="walletTopupAmount">
+        <option value="1000">10,00 €</option>
+        <option value="2500">25,00 €</option>
+        <option value="5000">50,00 €</option>
+        <option value="10000">100,00 €</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
+      <select id="walletPaymentScenario">
+        <option value="success">Zahlung erfolgreich</option>
+        <option value="declined">Zahlung abgelehnt</option>
+        <option value="cancel">Zahlung abgebrochen</option>
+      </select>
+    </div>
+  </div>
+  <p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
+  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px">
+    <button id="walletPayButton" type="button">Testzahlung durchführen</button>
+    <button id="walletCancelButton" type="button">Zurück</button>
+  </div>
+  <p id="walletCheckoutStatus" aria-live="polite"></p>
+  <p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
+</div>
 </section>
 <section class="card" hidden id="approvedOffersCard">
 <h2>Freigegebene Partnerangebote</h2>
@@ -378,6 +427,23 @@ button:disabled { opacity: .6; cursor: wait; }
 
   let currentCustomer = null;
   let currentUser = null;
+  let customerPlans = [];
+  let walletSimulationReference = null;
+
+  function neueWalletReferenz() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return "sim_" + window.crypto.randomUUID();
+    return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+  }
+
+  function euroAusCent(value) {
+    return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
+  }
+
+  function checkoutMeldung(text, type="") {
+    const el = document.getElementById("walletCheckoutStatus");
+    el.textContent = text;
+    el.className = type;
+  }
 
   function updateUnreadCircle(rows) {
     let badge = document.getElementById("pkUnreadCircle");
@@ -475,6 +541,7 @@ button:disabled { opacity: .6; cursor: wait; }
     document.getElementById("requestsCard").hidden = false;
 
     await loadWallet();
+    await loadCustomerPlans();
     await loadRequests();
     await loadApprovedOffers();
   }
@@ -644,6 +711,117 @@ button:disabled { opacity: .6; cursor: wait; }
   }
 
   document.getElementById("requestOffer").addEventListener("change", updateSelectedOfferInfo);
+
+
+  function euroAusCentTarif(value) {
+    return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
+  }
+
+  async function loadCustomerPlans() {
+    const card = document.getElementById("subscriptionCard");
+    const select = document.getElementById("customerPlanSelect");
+    const details = document.getElementById("customerPlanDetails");
+    const message = document.getElementById("customerPlanMessage");
+    const current = document.getElementById("currentSubscription");
+    card.hidden = false;
+    message.textContent = "";
+    select.replaceChildren(new Option("Tarife werden geladen ...", ""));
+
+    const [plansResult, subscriptionResult] = await Promise.all([
+      supabaseClient.from("subscription_plans")
+        .select("id,code,name,account_type,plan_tier,duration_months,price_cents,is_trial,active")
+        .eq("account_type", "customer").eq("active", true)
+        .order("price_cents", {ascending:true}),
+      supabaseClient.from("user_subscriptions")
+        .select("id,plan_id,status,starts_at,expires_at,auto_renew")
+        .eq("user_id", currentUser.id)
+        .in("status", ["active","trial"])
+        .limit(1).maybeSingle()
+    ]);
+
+    if (plansResult.error) {
+      select.replaceChildren(new Option("Tarife konnten nicht geladen werden", ""));
+      details.textContent = "Fehler beim Laden der Kundentarife: " + plansResult.error.message;
+      message.className = "error-message";
+      message.textContent = "Tarife konnten nicht geladen werden.";
+      return;
+    }
+    customerPlans = plansResult.data || [];
+    select.replaceChildren();
+    if (!customerPlans.length) {
+      select.add(new Option("Keine aktiven Kundentarife vorhanden", ""));
+      details.textContent = "In der Tarifverwaltung ist derzeit kein aktiver Kundentarif hinterlegt.";
+      document.getElementById("purchaseCustomerPlanButton").disabled = true;
+    } else {
+      customerPlans.forEach(plan => {
+        select.add(new Option(
+          `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}`,
+          plan.id
+        ));
+      });
+      document.getElementById("purchaseCustomerPlanButton").disabled = false;
+      showCustomerPlanDetails();
+    }
+
+    if (subscriptionResult.error) {
+      current.textContent = "Aktueller Tarif konnte nicht geladen werden.";
+    } else if (subscriptionResult.data) {
+      const active = subscriptionResult.data;
+      const plan = customerPlans.find(p => p.id === active.plan_id);
+      const expiry = active.expires_at ? new Date(active.expires_at).toLocaleDateString("de-DE") : "ohne Enddatum";
+      current.textContent = "Aktueller Tarif: " + (plan?.name || "Tarif") + " · Status: " + active.status + " · gültig bis: " + expiry;
+    } else {
+      current.textContent = "Aktuell ist kein aktives Kundenabonnement hinterlegt.";
+    }
+  }
+
+  function showCustomerPlanDetails() {
+    const plan = customerPlans.find(p => p.id === document.getElementById("customerPlanSelect").value);
+    const details = document.getElementById("customerPlanDetails");
+    if (!plan) {
+      details.textContent = "Bitte wähle einen Tarif.";
+      return;
+    }
+    details.textContent = `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}${plan.is_trial ? " · Testtarif" : ""}`;
+  }
+
+  async function purchaseCustomerPlan() {
+    const button = document.getElementById("purchaseCustomerPlanButton");
+    const message = document.getElementById("customerPlanMessage");
+    const planId = document.getElementById("customerPlanSelect").value;
+    const plan = customerPlans.find(p => p.id === planId);
+    if (!currentUser || !plan) {
+      message.className = "error-message";
+      message.textContent = "Bitte wähle einen verfügbaren Kundentarif.";
+      return;
+    }
+    const price = euroAusCentTarif(plan.price_cents);
+    if (!confirm(`Möchtest du den Tarif „${plan.name}“ für ${price} aus deinem Wallet kaufen?`)) return;
+
+    button.disabled = true;
+    message.className = "";
+    message.textContent = "Tarifkauf wird über Supabase verarbeitet ...";
+    const reference = "sub_customer_" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+    try {
+      const {data, error} = await supabaseClient.rpc("purchase_subscription_with_wallet", {
+        p_plan_id: plan.id,
+        p_reference: reference
+      });
+      if (error) throw error;
+      if (!data || data.success !== true) {
+        throw new Error(data?.message || data?.error || "Der Tarifkauf wurde vom Server nicht bestätigt.");
+      }
+      message.className = "success-message";
+      message.textContent = "Tarif erfolgreich gebucht. " + (data.message || "");
+      await loadWallet();
+      await loadCustomerPlans();
+    } catch (error) {
+      message.className = "error-message";
+      message.textContent = "Tarifkauf fehlgeschlagen: " + (error.message || "Unbekannter Fehler");
+    } finally {
+      button.disabled = false;
+    }
+  }
 
   // Eigenes Wallet und die eigenen Buchungen laden.
   async function loadWallet() {
@@ -1139,6 +1317,67 @@ button:disabled { opacity: .6; cursor: wait; }
     message.className = "success-message";
     message.textContent = "Dein Vorschlag wurde übermittelt und wird von der Administration geprüft.";
     document.getElementById("businessSuggestionForm").reset();
+  });
+
+
+  document.getElementById("customerPlanSelect").addEventListener("change", showCustomerPlanDetails);
+  document.getElementById("reloadCustomerPlansButton").addEventListener("click", loadCustomerPlans);
+  document.getElementById("purchaseCustomerPlanButton").addEventListener("click", purchaseCustomerPlan);
+
+  document.getElementById("walletTopupButton").addEventListener("click", () => {
+    walletSimulationReference = neueWalletReferenz();
+    document.getElementById("walletCheckoutReference").textContent = walletSimulationReference;
+    checkoutMeldung("");
+    document.getElementById("walletCheckoutCard").hidden = false;
+    document.getElementById("walletCheckoutCard").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  document.getElementById("walletCancelButton").addEventListener("click", () => {
+    document.getElementById("walletCheckoutCard").hidden = true;
+    walletSimulationReference = null;
+    checkoutMeldung("Aufladung geschlossen.");
+  });
+
+  document.getElementById("walletPayButton").addEventListener("click", async () => {
+    const button = document.getElementById("walletPayButton");
+    const amountCents = Number(document.getElementById("walletTopupAmount").value);
+    const scenario = document.getElementById("walletPaymentScenario").value;
+    if (!currentUser || !walletSimulationReference) {
+      checkoutMeldung("Die Sitzung ist nicht vollständig. Bitte lade die Kundenseite neu.", "error-message");
+      return;
+    }
+    if (![1000,2500,5000,10000].includes(amountCents)) {
+      checkoutMeldung("Ungültiger Testbetrag.", "error-message");
+      return;
+    }
+    if (scenario === "cancel") {
+      checkoutMeldung("Zahlung wurde abgebrochen. Es wurde kein Guthaben gutgeschrieben.");
+      walletSimulationReference = null;
+      return;
+    }
+    if (scenario === "declined") {
+      checkoutMeldung("Testzahlung abgelehnt. Es wurde kein Guthaben gutgeschrieben.", "error-message");
+      walletSimulationReference = null;
+      return;
+    }
+    if (!window.confirm("Testzahlung über " + euroAusCent(amountCents) + " simulieren? Es wird kein echtes Geld bewegt.")) return;
+    button.disabled = true;
+    checkoutMeldung("Testzahlung wird serverseitig verarbeitet ...");
+    try {
+      const {data, error} = await supabaseClient.rpc("simulate_customer_wallet_topup", {
+        p_amount_cents: amountCents,
+        p_reference: walletSimulationReference
+      });
+      if (error) throw error;
+      if (!data || data.success !== true) throw new Error("Die Testzahlung wurde nicht bestätigt.");
+      checkoutMeldung("Testzahlung erfolgreich. " + euroAusCent(amountCents) + " wurden gutgeschrieben. Neuer Kontostand: " + euroAusCent(data.balance_cents) + ".", "success-message");
+      walletSimulationReference = null;
+      await loadWallet();
+    } catch (error) {
+      checkoutMeldung("Testzahlung nicht gutgeschrieben: " + (error.message || "Unbekannter Fehler"), "error-message");
+    } finally {
+      button.disabled = false;
+    }
   });
 
   document.getElementById("reloadApprovedOffersButton").addEventListener("click", loadApprovedOffers);
