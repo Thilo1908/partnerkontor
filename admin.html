@@ -361,6 +361,20 @@ footer {
 }
 </style>
 
+
+<style id="pk-goldrahmen-einheitlich">
+/* Einheitlicher PARTNERKONTOR-Rahmen und klar erkennbare Klappfunktionen */
+html { min-height:100%; border:1px solid #c5a15b; }
+body { min-height:100vh; background:#eaf4fc !important; }
+main { border:1px solid #c5a15b !important; border-radius:16px !important; padding:22px !important; background:rgba(255,255,255,.34) !important; box-shadow:0 0 0 3px rgba(197,161,91,.08) !important; }
+.card, .panel { border:1px solid #c5a15b !important; border-radius:12px !important; box-shadow:0 3px 14px rgba(20,45,70,.07) !important; }
+#dashboardGrid > .card > h2 { cursor:pointer !important; position:relative; padding:11px 42px 11px 13px !important; border:1px solid #c5a15b !important; border-radius:9px !important; background:linear-gradient(180deg,#f8fcff,#e6f2fb) !important; color:#80652f !important; }
+#dashboardGrid > .card > h2::after { content:'＋'; position:absolute; right:12px; top:50%; transform:translateY(-50%); width:25px; height:25px; display:flex; align-items:center; justify-content:center; border:1px solid #c5a15b; border-radius:50%; background:#fff; color:#9b7838; font-size:18px; }
+#dashboardGrid > .card:not(.is-collapsed) > h2::after { content:'−'; }
+#adminNavigation button { border:1px solid #c5a15b !important; border-radius:8px !important; }
+@media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} }
+</style>
+
 </head>
 
 <body>
@@ -2074,14 +2088,11 @@ async function setzePartnerangebotStatus(offerId, status) {
   message.textContent = `Angebot wird auf „${statusText}“ gesetzt ...`;
 
   try {
-    // Statusänderung über eine geschützte Admin-RPC statt direktem Tabellen-UPDATE.
-    const { data: rpcResult, error } = await supabaseClient.rpc(
-      "admin_set_partner_offer_status",
-      {
-        p_offer_id: offerId,
-        p_status: status
-      }
-    );
+    const { data, error } = await supabaseClient
+      .from("user_offers")
+      .update({ status })
+      .eq("id", offerId)
+      .select("id, status");
 
     if (error) {
       message.textContent = `Änderung fehlgeschlagen: ${error.message}`;
@@ -2089,17 +2100,24 @@ async function setzePartnerangebotStatus(offerId, status) {
       return;
     }
 
-    // RETURNS TABLE wird von Supabase als Array zurückgegeben.
-    const savedOffer = Array.isArray(rpcResult) ? rpcResult[0] : rpcResult;
+    // Supabase kann bei fehlender UPDATE-Berechtigung auch ohne SQL-Fehler
+    // null Zeilen zurückgeben. Das wird hier ausdrücklich geprüft.
+    if (!data || data.length === 0) {
+      message.textContent =
+        "Keine Datenbankzeile geändert. Prüfe die UPDATE-Richtlinie (RLS) für user_offers und die Admin-Berechtigung.";
+      alert(
+        "Der Status wurde nicht geändert. Supabase hat keine betroffene Zeile zurückgegeben. " +
+        "Wahrscheinlich blockiert eine UPDATE-RLS-Richtlinie den Zugriff."
+      );
+      await ladePartnerangebote();
+      return;
+    }
 
+    const savedOffer = data.find(row => row.id === offerId);
     if (!savedOffer || savedOffer.status !== status) {
       message.textContent =
-        "Die Datenbank hat den erwarteten Status nicht zurückgegeben. Rückgabe: " +
-        JSON.stringify(rpcResult);
-      alert(
-        "Der Status konnte nicht eindeutig bestätigt werden. " +
-        "Datenbank-Rückgabe: " + JSON.stringify(rpcResult)
-      );
+        "Die Datenbank hat nicht den erwarteten Status zurückgegeben. Bitte Angebot aktualisieren.";
+      alert("Der gespeicherte Status stimmt nicht mit der gewünschten Änderung überein.");
       await ladePartnerangebote();
       return;
     }
