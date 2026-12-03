@@ -257,16 +257,8 @@ button:disabled { opacity: .6; cursor: wait; }
 
 
 
-    .customer-tariff-area { margin:18px 0 22px; padding:16px; border:1px solid #d5e4ed; border-radius:12px; background:#f7fbff; }
-    .customer-tariff-area h3 { margin:0 0 7px; color:#17344d; }
-    .customer-plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:12px; }
-    .customer-plan-card { display:flex; flex-direction:column; gap:9px; padding:15px; border:1px solid #c9b47e; border-radius:11px; background:#fff; }
-    .customer-plan-card h4 { margin:0; color:#80652f; font-size:17px; }
-    .customer-plan-price { color:#17344d; font-size:23px; font-weight:700; }
-    .customer-plan-meta { color:#526779; font-size:13px; }
-    .customer-plan-card button { margin-top:auto; width:100%; }
-    .customer-plan-card.is-current { border-width:2px; background:#f1f8fc; }
-    @media (max-width:600px) { .customer-plan-grid { grid-template-columns:1fr; } }
+.customer-tariff-area{margin:18px 0;padding:15px;border:1px solid #c9dce9;border-radius:10px;background:#f4f9fc}
+.customer-tariff-area h3{margin:0 0 8px;color:#80652f}
 
 </style>
 </head>
@@ -282,35 +274,26 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <button id="logoutButton">Abmelden</button>
 </div>
-
 <section class="card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
-<section class="card" hidden id="subscriptionCard">
-  <h2>Mein Tarif</h2>
-  <p class="muted">Wähle einen verfügbaren Kundentarif. Der Preis wird aus der Tarifverwaltung geladen und bei der Buchung direkt vom Wallet-Guthaben abgezogen.</p>
+
+<div id="subscriptionCard" class="customer-tariff-area">
+  <h3>Meine Tarife</h3>
+  <p class="muted">Verfügbare Kundentarife aus der Tarifverwaltung. BASIC, PRO und PREMIUM werden angezeigt, sofern sie dort als aktive Kundentarife hinterlegt sind.</p>
   <div id="currentSubscription" class="form-note">Aktueller Tarif wird geladen ...</div>
-  <div class="form-field" style="margin-top:14px" hidden>
+  <div class="form-field" style="margin-top:14px">
     <label for="customerPlanSelect">Verfügbarer Tarif</label>
     <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
   </div>
   <div id="customerPlanDetails" class="form-note" aria-live="polite">Tarifdetails werden geladen ...</div>
-  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px" hidden>
+  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
     <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
     <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
   </div>
   <p id="customerPlanMessage" aria-live="polite"></p>
-
-  <div class="customer-tariff-area">
-    <h3>Verfügbare Kundentarife</h3>
-    <p class="muted">Alle aktiven Kundentarife im direkten Vergleich. Der Tarifpreis wird bei der Buchung aus deinem Wallet-Guthaben bezahlt.</p>
-    <div id="customerPlanCards" class="customer-plan-grid">
-      <p class="muted">Tarife werden geladen ...</p>
-    </div>
-  </div>
-</section>
-
+</div>
 
 <h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
 <div class="request-list" id="walletTransactions">
@@ -320,6 +303,7 @@ button:disabled { opacity: .6; cursor: wait; }
 <div id="walletTransactionDetails" class="entry-detail-body" hidden></div>
 </div>
 <p aria-live="polite" id="walletMessage"></p>
+<button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
 <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
 <button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
 <button id="walletTopupButton" type="button">Guthaben aufladen</button>
@@ -449,23 +433,6 @@ button:disabled { opacity: .6; cursor: wait; }
 
   let currentCustomer = null;
   let currentUser = null;
-  let customerPlans = [];
-  let walletSimulationReference = null;
-
-  function neueWalletReferenz() {
-    if (window.crypto && typeof window.crypto.randomUUID === "function") return "sim_" + window.crypto.randomUUID();
-    return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
-  }
-
-  function euroAusCent(value) {
-    return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
-  }
-
-  function checkoutMeldung(text, type="") {
-    const el = document.getElementById("walletCheckoutStatus");
-    el.textContent = text;
-    el.className = type;
-  }
 
   function updateUnreadCircle(rows) {
     let badge = document.getElementById("pkUnreadCircle");
@@ -563,13 +530,15 @@ button:disabled { opacity: .6; cursor: wait; }
     document.getElementById("requestsCard").hidden = false;
 
     await loadWallet();
-    await loadCustomerPlans();
+      await loadCustomerPlans();
     await loadRequests();
     await loadApprovedOffers();
   }
 
   // Nur administrativ freigegebene Partnerangebote anzeigen.
   let approvedOffersCache = [];
+  let customerPlans = [];
+  let walletSimulationReference = null;
 
   async function loadApprovedOffers() {
     const list = document.getElementById("approvedOffersList");
@@ -734,12 +703,12 @@ button:disabled { opacity: .6; cursor: wait; }
 
   document.getElementById("requestOffer").addEventListener("change", updateSelectedOfferInfo);
 
-
+  // Eigenes Wallet und die eigenen Buchungen laden.
   function euroAusCentTarif(value) {
     return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
   }
 
-  async function loadCustomerPlans() {
+async function loadCustomerPlans() {
     const card = document.getElementById("subscriptionCard");
     const select = document.getElementById("customerPlanSelect");
     const details = document.getElementById("customerPlanDetails");
@@ -785,37 +754,6 @@ button:disabled { opacity: .6; cursor: wait; }
       showCustomerPlanDetails();
     }
 
-    const planCards = document.getElementById("customerPlanCards");
-    if (planCards) {
-      planCards.replaceChildren();
-      if (!customerPlans.length) {
-        planCards.innerHTML = '<p class="muted">Derzeit sind keine aktiven Kundentarife in der Tarifverwaltung hinterlegt.</p>';
-      } else {
-        customerPlans.forEach(plan => {
-          const tier = String(plan.plan_tier || plan.code || plan.name || "").toUpperCase();
-          const card = document.createElement("article");
-          card.className = "customer-plan-card";
-          card.dataset.planId = plan.id;
-          const title = document.createElement("h4");
-          title.textContent = plan.name || tier || "Kundentarif";
-          const price = document.createElement("div");
-          price.className = "customer-plan-price";
-          price.textContent = euroAusCentTarif(plan.price_cents);
-          const meta = document.createElement("div");
-          meta.className = "customer-plan-meta";
-          meta.textContent = `${Number(plan.duration_months || 0)} Monat(e)${plan.is_trial ? " · Testtarif" : ""}`;
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "customer-plan-buy";
-          button.dataset.planId = plan.id;
-          button.textContent = "Tarif auswählen";
-          button.addEventListener("click", () => purchaseCustomerPlan(plan.id));
-          card.append(title, price, meta, button);
-          planCards.appendChild(card);
-        });
-      }
-    }
-
     if (subscriptionResult.error) {
       current.textContent = "Aktueller Tarif konnte nicht geladen werden.";
     } else if (subscriptionResult.data) {
@@ -828,7 +766,7 @@ button:disabled { opacity: .6; cursor: wait; }
     }
   }
 
-  function showCustomerPlanDetails() {
+function showCustomerPlanDetails() {
     const plan = customerPlans.find(p => p.id === document.getElementById("customerPlanSelect").value);
     const details = document.getElementById("customerPlanDetails");
     if (!plan) {
@@ -838,10 +776,10 @@ button:disabled { opacity: .6; cursor: wait; }
     details.textContent = `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}${plan.is_trial ? " · Testtarif" : ""}`;
   }
 
-  async function purchaseCustomerPlan(selectedPlanId = null) {
+async function purchaseCustomerPlan() {
     const button = document.getElementById("purchaseCustomerPlanButton");
     const message = document.getElementById("customerPlanMessage");
-    const planId = selectedPlanId || document.getElementById("customerPlanSelect").value;
+    const planId = document.getElementById("customerPlanSelect").value;
     const plan = customerPlans.find(p => p.id === planId);
     if (!currentUser || !plan) {
       message.className = "error-message";
@@ -876,7 +814,21 @@ button:disabled { opacity: .6; cursor: wait; }
     }
   }
 
-  // Eigenes Wallet und die eigenen Buchungen laden.
+function neueWalletReferenz() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") return "sim_" + window.crypto.randomUUID();
+    return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+  }
+
+function euroAusCent(value) {
+    return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
+  }
+
+function checkoutMeldung(text, type="") {
+    const el = document.getElementById("walletCheckoutStatus");
+    el.textContent = text;
+    el.className = type;
+  }
+
   async function loadWallet() {
     const card = document.getElementById("walletCard");
     const balanceElement = document.getElementById("walletBalance");
@@ -1372,6 +1324,9 @@ button:disabled { opacity: .6; cursor: wait; }
     document.getElementById("businessSuggestionForm").reset();
   });
 
+  document.getElementById("reloadApprovedOffersButton").addEventListener("click", loadApprovedOffers);
+  document.getElementById("reloadRequestsButton").addEventListener("click", loadRequests);
+  document.getElementById("reloadWalletButton").addEventListener("click", loadWallet);
 
   document.getElementById("customerPlanSelect").addEventListener("change", showCustomerPlanDetails);
   document.getElementById("reloadCustomerPlansButton").addEventListener("click", loadCustomerPlans);
@@ -1433,11 +1388,7 @@ button:disabled { opacity: .6; cursor: wait; }
     }
   });
 
-  document.getElementById("reloadApprovedOffersButton").addEventListener("click", loadApprovedOffers);
-  document.getElementById("reloadRequestsButton").addEventListener("click", loadRequests);
-  document.getElementById("reloadWalletButton").addEventListener("click", loadWallet);
-
-  // LOGOUT MIT PROTOKOLLIERUNG
+    // LOGOUT MIT PROTOKOLLIERUNG
 
   document.getElementById("logoutButton").addEventListener("click", async () => {
     const logoutButton = document.getElementById("logoutButton");
