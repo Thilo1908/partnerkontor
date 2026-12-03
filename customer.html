@@ -179,6 +179,15 @@ button:disabled { opacity: .6; cursor: wait; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.request-partner {
+  margin-top: 10px;
+  padding: 9px 11px;
+  color: #24445c;
+  background: #edf6fc;
+  border-left: 3px solid #c3a15b;
+  border-radius: 5px;
+  font-size: 14px;
+}
 .offer-select-button { margin-top: 12px; }
 .offer-price { color: #40566b; font-weight: 600; }
 .form-note { padding: 12px; background: #e6f2fa; border: 1px solid #c4dbea; border-radius: 8px; }
@@ -584,7 +593,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
     const { data, error } = await supabaseClient
       .from("inquiries")
-      .select("id, subject, description, status, created_at, updated_at")
+      .select("id, subject, description, status, created_at, updated_at, partner_id, partner_user_id")
       .eq("customer_id", currentCustomer.id)
       .order("created_at", { ascending: false });
 
@@ -602,6 +611,30 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     requestList.replaceChildren();
+
+    // Partnernamen nur für tatsächlich angenommene Anfragen auflösen.
+    // Die vorhandene RPC gibt nur Daten zu freigegebenen Partnerangeboten zurück.
+    const acceptedPartnerUserIds = [...new Set(
+      data
+        .filter(request => request.status === "partner_found" && request.partner_user_id)
+        .map(request => request.partner_user_id)
+    )];
+    const partnerByUser = {};
+
+    if (acceptedPartnerUserIds.length) {
+      const { data: partnerRows, error: partnerLookupError } = await supabaseClient
+        .rpc("get_approved_offer_partners", {
+          p_partner_user_ids: acceptedPartnerUserIds
+        });
+
+      if (partnerLookupError) {
+        console.error("Angenommene Partner konnten nicht zugeordnet werden:", partnerLookupError);
+      } else {
+        (partnerRows || []).forEach(partner => {
+          partnerByUser[partner.partner_user_id] = partner;
+        });
+      }
+    }
 
     data.forEach((request) => {
       const item = document.createElement("article");
@@ -622,6 +655,18 @@ button:disabled { opacity: .6; cursor: wait; }
       description.textContent = request.description || "";
 
       item.append(title, meta, description);
+
+      if (request.status === "partner_found") {
+        const partner = partnerByUser[request.partner_user_id];
+        const partnerInfo = document.createElement("div");
+        partnerInfo.className = "request-partner";
+        partnerInfo.textContent = partner
+          ? "Angenommen von: " + (partner.company_name || "Partner") +
+            (partner.partner_number ? " · " + partner.partner_number : "")
+          : "Ein Partner hat deine Anfrage angenommen.";
+        item.appendChild(partnerInfo);
+      }
+
       requestList.appendChild(item);
     });
   }
