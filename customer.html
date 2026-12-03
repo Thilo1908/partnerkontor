@@ -228,6 +228,7 @@ button:disabled { opacity: .6; cursor: wait; }
     .entry-details > summary::-webkit-details-marker { display:none; }
     .entry-details > summary::after { content:"＋"; color:#b89550; font-size:17px; }
     .entry-details[open] > summary::after { content:"−"; }
+    .request-item[open] > summary::after { content:"×"; }
     .entry-detail-body { padding:0 13px 13px; }
     .unread-count-circle { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; line-height:1; }
     .unread-count-circle[hidden] { display:none !important; }
@@ -235,45 +236,6 @@ button:disabled { opacity: .6; cursor: wait; }
     .inquiry-chat-messages { height:300px; max-height:45vh; overflow-y:auto; overscroll-behavior:contain; padding:9px; border:1px solid #d5e5ef; border-radius:8px; background:#fff; }
     .inquiry-chat-form { position:sticky; bottom:0; z-index:1; padding-top:8px; background:#f5faff; }
     .inquiry-chat-form textarea { min-height:44px; max-height:120px; resize:vertical; }
-
-    /* Einheitliche Listenoptik für Gewerke, Angebote und Anfragen */
-    .request-item > summary,
-    .trade-group > summary,
-    .offer-entry > summary {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      min-height:46px;
-      padding:10px 14px;
-      cursor:pointer;
-      list-style:none;
-      background:#fff;
-      border:1px solid #d5e2e9;
-      border-radius:8px;
-      color:#243b50;
-      font-weight:600;
-    }
-    .request-item > summary::-webkit-details-marker,
-    .trade-group > summary::-webkit-details-marker,
-    .offer-entry > summary::-webkit-details-marker { display:none; }
-    .request-item > summary::after,
-    .trade-group > summary::after,
-    .offer-entry > summary::after {
-      content:"+";
-      color:#b79a53;
-      font-size:20px;
-      line-height:1;
-      font-weight:400;
-      margin-left:auto;
-    }
-    .request-item[open] > summary::after { content:"×"; }
-    .trade-group[open] > summary::after,
-    .offer-entry[open] > summary::after { content:"−"; }
-    .request-item,
-    .trade-group,
-    .offer-entry { margin:8px 0; }
-
     @media (max-width: 600px) { .inquiry-chat-messages { flex-basis:220px; height:220px; max-height:34vh; } }
 
 
@@ -796,7 +758,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
     for (const request of data) {
       const item = document.createElement("details");
-      item.className = "entry-details request-item offer-entry";
+      item.className = "entry-details request-item";
       const summary = document.createElement("summary");
       const summaryTitle = document.createElement("span");
       summaryTitle.className = "entry-summary-title";
