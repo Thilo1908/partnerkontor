@@ -409,7 +409,7 @@ button:disabled { opacity: .6; cursor: wait; }
     if (userIds.length) {
       const { data: partners, error: partnerError } = await supabaseClient
         .from("partners")
-        .select("auth_user_id, partner_number, company_name")
+        .select("id, auth_user_id, partner_number, company_name")
         .in("auth_user_id", userIds);
 
       if (partnerError) {
@@ -418,6 +418,12 @@ button:disabled { opacity: .6; cursor: wait; }
         (partners || []).forEach(partner => { partnerByUser[partner.auth_user_id] = partner; });
       }
     }
+
+    // Partner-ID direkt am Angebotsdatensatz hinterlegen, damit jede Anfrage
+    // neben der Auth-Benutzer-ID auch die interne partners.id erhält.
+    approvedOffersCache.forEach(offer => {
+      offer.partner_id = partnerByUser[offer.user_id]?.id || null;
+    });
 
     select.replaceChildren(new Option("Bitte Angebot auswählen", ""));
     approvedOffersCache.forEach(offer => {
@@ -635,6 +641,11 @@ button:disabled { opacity: .6; cursor: wait; }
       message.textContent = "Bitte wähle ein freigegebenes Partnerangebot aus.";
       return;
     }
+    if (!offer.partner_id) {
+      message.className = "error-message";
+      message.textContent = "Zum ausgewählten Angebot konnte kein aktiver Partnerdatensatz zugeordnet werden. Bitte informiere die Administration.";
+      return;
+    }
     if (!subject || !description || !consent) {
       message.className = "error-message";
       message.textContent = "Bitte fülle alle Pflichtfelder aus und bestätige die Weiterleitung.";
@@ -665,6 +676,7 @@ button:disabled { opacity: .6; cursor: wait; }
       subject,
       description,
       offer_id: offer.id,
+      partner_id: offer.partner_id,
       partner_user_id: offer.user_id,
       business_area_id: offer.business_area_id,
       pricing_type: pricingType,
