@@ -734,6 +734,23 @@ button:disabled { opacity: .6; cursor: wait; }
     // Die Detailansicht wird weiter unten so gesteuert, dass immer nur
     // eine Anfrage gleichzeitig geöffnet sein kann.
     requestList.replaceChildren();
+
+    // Eine einzige Auswahlzeile statt vieler dauerhaft sichtbarer Anfrage-Kacheln.
+    const requestSelector = document.createElement("select");
+    requestSelector.id = "customerRequestSelector";
+    requestSelector.setAttribute("aria-label", "Anfrage auswählen");
+    requestSelector.style.cssText = "width:100%;margin:0 0 12px;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit";
+    const placeholderOption = document.createElement("option");
+    placeholderOption.value = "";
+    placeholderOption.textContent = "Bitte Anfrage auswählen";
+    requestSelector.appendChild(placeholderOption);
+    requestList.appendChild(requestSelector);
+
+    const requestDetailsContainer = document.createElement("div");
+    requestDetailsContainer.className = "request-details-container";
+    requestDetailsContainer.style.cssText = "display:flex;flex-direction:column;gap:10px";
+    requestList.appendChild(requestDetailsContainer);
+
     const { data: initialUnreadRows, error: initialUnreadError } =
       await supabaseClient.rpc("get_my_unread_message_counts");
     const unreadByInquiry = {};
@@ -770,20 +787,21 @@ button:disabled { opacity: .6; cursor: wait; }
       }
     }
 
+    const requestItems = new Map();
+
     for (const request of data) {
       const item = document.createElement("details");
       item.className = "entry-details request-item";
-      const summary = document.createElement("summary");
-      const summaryTitle = document.createElement("span");
-      summaryTitle.className = "entry-summary-title";
-      summaryTitle.textContent = request.subject || "Anfrage";
-      const unreadBadge = document.createElement("span");
-      unreadBadge.className = "unread-count-circle";
-      unreadBadge.textContent = String(unreadByInquiry[request.id] || 0);
-      unreadBadge.hidden = !(unreadByInquiry[request.id] > 0);
-      unreadBadge.setAttribute("aria-label", "Ungelesene Nachrichten");
-      summary.append(summaryTitle, unreadBadge);
-      item.appendChild(summary);
+      item.open = true;
+      item.hidden = true;
+
+      const option = document.createElement("option");
+      option.value = request.id;
+      const unreadCount = unreadByInquiry[request.id] || 0;
+      option.textContent = (request.subject || "Anfrage") +
+        (unreadCount > 0 ? " · " + unreadCount + " ungelesen" : "");
+      requestSelector.appendChild(option);
+
       const detailBody = document.createElement("div");
       detailBody.className = "entry-detail-body";
 
@@ -950,8 +968,19 @@ button:disabled { opacity: .6; cursor: wait; }
         }
       });
       item.appendChild(detailBody);
-      requestList.appendChild(item);
+      requestDetailsContainer.appendChild(item);
+      requestItems.set(request.id, item);
     }
+
+    requestSelector.addEventListener("change", () => {
+      const selectedId = requestSelector.value;
+      requestItems.forEach((entry, id) => {
+        const selected = id === selectedId;
+        entry.hidden = !selected;
+        entry.open = selected;
+      });
+    });
+
     requestList.classList.toggle("compact", data.length > 3);
   }
 
