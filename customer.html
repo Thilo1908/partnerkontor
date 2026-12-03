@@ -533,6 +533,9 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     list.replaceChildren();
+
+    // Gewerke als Auswahlfeld darstellen. Erst nach Auswahl eines Gewerks
+    // werden dessen Angebote angezeigt; dadurch bleibt die Seite kompakt.
     const groups = new Map();
     approvedOffersCache.forEach(offer => {
       const areaId = offer.business_area_id || "no-area";
@@ -541,66 +544,89 @@ button:disabled { opacity: .6; cursor: wait; }
       groups.get(areaId).offers.push(offer);
     });
 
-    for (const [areaId, group] of groups) {
-      const groupDetails = document.createElement("details");
-      groupDetails.className = "entry-details trade-group";
-      const groupSummary = document.createElement("summary");
-      const groupTitle = document.createElement("span");
-      groupTitle.className = "entry-summary-title";
-      groupTitle.textContent = group.name;
-      const groupCount = document.createElement("span");
-      groupCount.className = "trade-count";
-      groupCount.textContent = String(group.offers.length);
-      groupSummary.append(groupTitle, groupCount);
-      groupDetails.appendChild(groupSummary);
+    const areaSelect = document.createElement("select");
+    areaSelect.className = "form-control";
+    areaSelect.setAttribute("aria-label", "Geschäftsbereich auswählen");
+    areaSelect.style.cssText = "width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid #cbdde8;border-radius:7px;background:#fff;color:#243746";
+    areaSelect.add(new Option("Bitte Geschäftsbereich auswählen", ""));
+    groups.forEach((group, areaId) => {
+      areaSelect.add(new Option(group.name + " (" + group.offers.length + ")", areaId));
+    });
+    list.appendChild(areaSelect);
 
-      const groupBody = document.createElement("div");
-      groupBody.className = "entry-detail-body entry-list";
+    const offerSelect = document.createElement("select");
+    offerSelect.className = "form-control";
+    offerSelect.setAttribute("aria-label", "Partnerangebot auswählen");
+    offerSelect.style.cssText = areaSelect.style.cssText;
+    offerSelect.disabled = true;
+    offerSelect.add(new Option("Bitte zuerst Geschäftsbereich auswählen", ""));
+    list.appendChild(offerSelect);
+
+    const offerDetail = document.createElement("div");
+    offerDetail.className = "entry-detail-body";
+    offerDetail.hidden = true;
+    list.appendChild(offerDetail);
+
+    function showSelectedOffer(offer) {
+      offerDetail.replaceChildren();
+      if (!offer) {
+        offerDetail.hidden = true;
+        return;
+      }
+      const partner = partnerByUser[offer.user_id];
+      const areaName = offer.business_areas?.name || "Geschäftsbereich";
+      const meta = document.createElement("div");
+      meta.className = "request-meta";
+      meta.textContent = [
+        partner?.company_name || partner?.partner_number || "Partner",
+        areaName
+      ].join(" · ");
+      const price = document.createElement("p");
+      price.className = "offer-price";
+      const type = offer.pricing_type || "on_request";
+      price.textContent = type === "fixed" && offer.fixed_price != null
+        ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
+        : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
+      const description = document.createElement("div");
+      description.className = "request-description";
+      description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "offer-select-button";
+      button.textContent = "Dieses Angebot anfragen";
+      button.addEventListener("click", () => {
+        select.value = offer.id;
+        updateSelectedOfferInfo();
+        document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      offerDetail.append(meta, price, description, button);
+      offerDetail.hidden = false;
+    }
+
+    areaSelect.addEventListener("change", () => {
+      offerSelect.replaceChildren();
+      offerDetail.replaceChildren();
+      offerDetail.hidden = true;
+      const group = groups.get(areaSelect.value);
+      if (!group) {
+        offerSelect.disabled = true;
+        offerSelect.add(new Option("Bitte zuerst Geschäftsbereich auswählen", ""));
+        return;
+      }
+      offerSelect.disabled = false;
+      offerSelect.add(new Option("Bitte Partnerangebot auswählen", ""));
       group.offers.forEach(offer => {
         const partner = partnerByUser[offer.user_id];
-        const article = document.createElement("details");
-        article.className = "entry-details offer-entry";
-        const summary = document.createElement("summary");
-        const summaryTitle = document.createElement("span");
-        summaryTitle.className = "entry-summary-title";
-        summaryTitle.textContent = offer.offer_title || "Partnerangebot";
-        summary.appendChild(summaryTitle);
-        article.appendChild(summary);
-
-        const detailBody = document.createElement("div");
-        detailBody.className = "entry-detail-body";
-        const meta = document.createElement("div");
-        meta.className = "request-meta";
-        meta.textContent = [
-          partner?.company_name || partner?.partner_number || "Partner",
-          group.name
-        ].join(" · ");
-        const price = document.createElement("p");
-        price.className = "offer-price";
-        const type = offer.pricing_type || "on_request";
-        price.textContent = type === "fixed" && offer.fixed_price != null
-          ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
-          : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
-        const description = document.createElement("div");
-        description.className = "request-description";
-        description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "offer-select-button";
-        button.textContent = "Dieses Angebot anfragen";
-        button.addEventListener("click", () => {
-          select.value = offer.id;
-          updateSelectedOfferInfo();
-          document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
-        });
-        detailBody.append(meta, price, description, button);
-        article.appendChild(detailBody);
-        groupBody.appendChild(article);
+        const partnerName = partner?.company_name || partner?.partner_number || "Partner";
+        offerSelect.add(new Option((offer.offer_title || "Partnerangebot") + " · " + partnerName, offer.id));
       });
-      groupDetails.appendChild(groupBody);
-      list.appendChild(groupDetails);
-    }
-    list.classList.toggle("compact", groups.size > 3);
+    });
+
+    offerSelect.addEventListener("change", () => {
+      const chosenOffer = approvedOffersCache.find(offer => offer.id === offerSelect.value);
+      showSelectedOffer(chosenOffer);
+    });
+
     message.textContent = approvedOffersCache.length + " freigegebene(s) Angebot/Angebote gefunden.";
   }
 
