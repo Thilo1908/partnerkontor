@@ -266,7 +266,12 @@ button:disabled { opacity: .6; cursor: wait; }
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
 <h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
-<div class="request-list" id="walletTransactions"><p class="empty-state">Buchungen werden geladen ...</p></div>
+<div class="request-list" id="walletTransactions">
+<select id="walletTransactionSelector" aria-label="Wallet-Buchung auswählen" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
+<option value="">Bitte Buchung auswählen</option>
+</select>
+<div id="walletTransactionDetails" class="entry-detail-body" hidden></div>
+</div>
 <p aria-live="polite" id="walletMessage"></p>
 <button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
 </section>
@@ -274,7 +279,10 @@ button:disabled { opacity: .6; cursor: wait; }
 <h2>Freigegebene Partnerangebote</h2>
 <p class="muted">Hier findest du Angebote, die von PARTNERKONTOR geprüft und freigegeben wurden.</p>
 <div class="request-list" id="approvedOffersList">
-<p class="empty-state">Freigegebene Angebote werden geladen ...</p>
+<select id="approvedOfferSelector" aria-label="Partnerangebot auswählen" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
+<option value="">Bitte Partnerangebot auswählen</option>
+</select>
+<div id="approvedOfferDetails" class="entry-detail-body" hidden></div>
 </div>
 <p aria-live="polite" id="approvedOffersMessage"></p>
 <button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
@@ -531,81 +539,66 @@ button:disabled { opacity: .6; cursor: wait; }
       select.add(option);
     });
 
+    const offerSelector = document.getElementById("approvedOfferSelector");
+    const offerDetails = document.getElementById("approvedOfferDetails");
+    offerSelector.replaceChildren(new Option("Bitte Partnerangebot auswählen", ""));
+    offerDetails.replaceChildren();
+    offerDetails.hidden = true;
+
     if (!approvedOffersCache.length) {
-      list.innerHTML = '<p class="empty-state">Aktuell gibt es noch keine freigegebenen Partnerangebote.</p>';
-      message.textContent = "Es werden ausschließlich geprüfte und freigegebene Angebote angezeigt.";
+      offerSelector.disabled = true;
+      message.textContent = "Aktuell gibt es noch keine freigegebenen Partnerangebote.";
       return;
     }
+    offerSelector.disabled = false;
 
-    list.replaceChildren();
-    const groups = new Map();
     approvedOffersCache.forEach(offer => {
-      const areaId = offer.business_area_id || "no-area";
-      const areaName = offer.business_areas?.name || "Sonstige Angebote";
-      if (!groups.has(areaId)) groups.set(areaId, { name: areaName, offers: [] });
-      groups.get(areaId).offers.push(offer);
+      const partner = partnerByUser[offer.user_id];
+      const partnerName = partner?.company_name || partner?.partner_number || "Partner";
+      const areaName = offer.business_areas?.name || "Geschäftsbereich";
+      offerSelector.add(new Option(
+        (offer.offer_title || "Partnerangebot") + " · " + partnerName + " · " + areaName,
+        offer.id
+      ));
     });
 
-    for (const [areaId, group] of groups) {
-      const groupDetails = document.createElement("details");
-      groupDetails.className = "entry-details trade-group";
-      const groupSummary = document.createElement("summary");
-      const groupTitle = document.createElement("span");
-      groupTitle.className = "entry-summary-title";
-      groupTitle.textContent = group.name;
-      const groupCount = document.createElement("span");
-      groupCount.className = "trade-count";
-      groupCount.textContent = String(group.offers.length);
-      groupSummary.append(groupTitle, groupCount);
-      groupDetails.appendChild(groupSummary);
+    function showSelectedOffer() {
+      const offer = approvedOffersCache.find(item => item.id === offerSelector.value);
+      offerDetails.replaceChildren();
+      offerDetails.hidden = !offer;
+      if (!offer) return;
 
-      const groupBody = document.createElement("div");
-      groupBody.className = "entry-detail-body entry-list";
-      group.offers.forEach(offer => {
-        const partner = partnerByUser[offer.user_id];
-        const article = document.createElement("details");
-        article.className = "entry-details offer-entry";
-        const summary = document.createElement("summary");
-        const summaryTitle = document.createElement("span");
-        summaryTitle.className = "entry-summary-title";
-        summaryTitle.textContent = offer.offer_title || "Partnerangebot";
-        summary.appendChild(summaryTitle);
-        article.appendChild(summary);
+      const partner = partnerByUser[offer.user_id];
+      const meta = document.createElement("div");
+      meta.className = "request-meta";
+      meta.textContent = [
+        partner?.company_name || partner?.partner_number || "Partner",
+        offer.business_areas?.name || "Geschäftsbereich"
+      ].join(" · ");
 
-        const detailBody = document.createElement("div");
-        detailBody.className = "entry-detail-body";
-        const meta = document.createElement("div");
-        meta.className = "request-meta";
-        meta.textContent = [
-          partner?.company_name || partner?.partner_number || "Partner",
-          group.name
-        ].join(" · ");
-        const price = document.createElement("p");
-        price.className = "offer-price";
-        const type = offer.pricing_type || "on_request";
-        price.textContent = type === "fixed" && offer.fixed_price != null
-          ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
-          : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
-        const description = document.createElement("div");
-        description.className = "request-description";
-        description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "offer-select-button";
-        button.textContent = "Dieses Angebot anfragen";
-        button.addEventListener("click", () => {
-          select.value = offer.id;
-          updateSelectedOfferInfo();
-          document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
-        });
-        detailBody.append(meta, price, description, button);
-        article.appendChild(detailBody);
-        groupBody.appendChild(article);
+      const price = document.createElement("p");
+      price.className = "offer-price";
+      const type = offer.pricing_type || "on_request";
+      price.textContent = type === "fixed" && offer.fixed_price != null
+        ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
+        : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
+
+      const description = document.createElement("div");
+      description.className = "request-description";
+      description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
+
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "offer-select-button";
+      button.textContent = "Dieses Angebot anfragen";
+      button.addEventListener("click", () => {
+        select.value = offer.id;
+        updateSelectedOfferInfo();
+        document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
       });
-      groupDetails.appendChild(groupBody);
-      list.appendChild(groupDetails);
+      offerDetails.append(meta, price, description, button);
     }
-    list.classList.toggle("compact", groups.size > 3);
+    offerSelector.onchange = showSelectedOffer;
     message.textContent = approvedOffersCache.length + " freigegebene(s) Angebot/Angebote gefunden.";
   }
 
@@ -673,31 +666,44 @@ button:disabled { opacity: .6; cursor: wait; }
       transactionsElement.innerHTML = '<p class="error-message">Die Buchungshistorie konnte nicht geladen werden.</p>';
       return;
     }
+    const transactionSelector = document.getElementById("walletTransactionSelector");
+    const transactionDetails = document.getElementById("walletTransactionDetails");
+    transactionSelector.replaceChildren(new Option("Bitte Buchung auswählen", ""));
+    transactionDetails.replaceChildren();
+    transactionDetails.hidden = true;
+
     if (!transactions || transactions.length === 0) {
-      transactionsElement.innerHTML = '<p class="empty-state">Bisher liegen keine Wallet-Buchungen vor.</p>';
+      transactionSelector.disabled = true;
+      message.textContent = "Bisher liegen keine Wallet-Buchungen vor.";
       return;
     }
-    transactions.forEach((transaction) => {
-      const item = document.createElement("details");
-      item.className = "entry-details wallet-transaction-entry";
-      const summary = document.createElement("summary");
-      summary.className = "entry-summary-title";
-      const title = document.createElement("span");
-      title.textContent = transaction.description || transaction.transaction_type || "Wallet-Buchung";
-      const amount = document.createElement("strong");
+    transactionSelector.disabled = false;
+
+    transactions.forEach((transaction, index) => {
+      const title = transaction.description || transaction.transaction_type || "Wallet-Buchung";
+      const amount = (Number(transaction.amount_cents || 0) / 100).toLocaleString("de-DE", { style: "currency", currency });
+      transactionSelector.add(new Option(title + " · " + amount, String(index)));
+    });
+
+    transactionSelector.onchange = () => {
+      const transaction = transactions[Number(transactionSelector.value)];
+      transactionDetails.replaceChildren();
+      transactionDetails.hidden = !transaction;
+      if (!transaction) return;
+
+      const amount = document.createElement("p");
       amount.className = "wallet-amount";
       amount.textContent = (Number(transaction.amount_cents || 0) / 100).toLocaleString("de-DE", { style: "currency", currency });
-      summary.append(title, amount);
-      const detail = document.createElement("div");
-      detail.className = "entry-detail-body";
+
       const meta = document.createElement("div");
       meta.className = "wallet-transaction-meta";
       const date = transaction.created_at ? new Date(transaction.created_at).toLocaleString("de-DE") : "Datum nicht verfügbar";
       meta.textContent = date + " · " + (transaction.status || "Status unbekannt") + (transaction.source ? " · " + transaction.source : "");
-      detail.appendChild(meta);
-      item.append(summary, detail);
-      transactionsElement.appendChild(item);
-    });
+
+      const description = document.createElement("p");
+      description.textContent = transaction.description || transaction.transaction_type || "Wallet-Buchung";
+      transactionDetails.append(description, amount, meta);
+    };
   }
 
   // Eigene Anfragen laden. Die Datenbank-RLS muss den Zugriff
