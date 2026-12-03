@@ -361,119 +361,6 @@ footer {
 }
 </style>
 
-
-<style id="pk-goldrahmen-einheitlich">
-/* Einheitlicher PARTNERKONTOR-Rahmen und klar erkennbare Klappfunktionen */
-html { min-height:100%; border:1px solid #c5a15b; }
-body { min-height:100vh; background:#eaf4fc !important; }
-main { border:1px solid #c5a15b !important; border-radius:16px !important; padding:22px !important; background:rgba(255,255,255,.34) !important; box-shadow:0 0 0 3px rgba(197,161,91,.08) !important; }
-.card, .panel { border:1px solid #c5a15b !important; border-radius:12px !important; box-shadow:0 3px 14px rgba(20,45,70,.07) !important; }
-#dashboardGrid > .card > h2 { cursor:pointer !important; position:relative; padding:11px 42px 11px 13px !important; border:1px solid #c5a15b !important; border-radius:9px !important; background:linear-gradient(180deg,#f8fcff,#e6f2fb) !important; color:#80652f !important; }
-#dashboardGrid > .card > h2::after { content:'＋'; position:absolute; right:12px; top:50%; transform:translateY(-50%); width:25px; height:25px; display:flex; align-items:center; justify-content:center; border:1px solid #c5a15b; border-radius:50%; background:#fff; color:#9b7838; font-size:18px; }
-#dashboardGrid > .card:not(.is-collapsed) > h2::after { content:'−'; }
-#adminNavigation button { border:1px solid #c5a15b !important; border-radius:8px !important; }
-@media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} }
-</style>
-
-<style id="pk-kundenstil-adminbereich">
-
-/* Einheitliche Kundenseiten-Gestaltung für den Verwaltungsbereich */
-html { min-height:100%; }
-body {
-  min-height:100vh !important;
-  font-family:Arial, sans-serif !important;
-  color:#20364a !important;
-  background:#eaf4fb !important;
-}
-main {
-  width:min(1200px, calc(100% - 32px)) !important;
-  max-width:1200px !important;
-  min-height:calc(100vh - 24px) !important;
-  margin:12px auto !important;
-  padding:32px 18px 48px !important;
-  border:1.5px solid #c9a65b !important;
-  border-radius:18px !important;
-  background:rgba(247,251,254,.42) !important;
-  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06) !important;
-}
-#dashboardGrid > .card,
-.panel {
-  margin:0 0 18px !important;
-  padding:22px !important;
-  color:#20364a !important;
-  background:#f7fbfe !important;
-  border:1.5px solid #c9a65b !important;
-  border-radius:12px !important;
-  border-top:1.5px solid #c9a65b !important;
-  box-shadow:none !important;
-}
-#dashboardGrid > .card p { color:#52677b !important; line-height:1.55; }
-#dashboardGrid > .card > h2 {
-  display:flex !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:16px !important;
-  margin:0 0 14px !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  color:#102943 !important;
-  font:700 21px Arial,sans-serif !important;
-  cursor:pointer !important;
-  user-select:none;
-}
-#dashboardGrid > .card > h2::after {
-  content:"+" !important;
-  display:inline-block !important;
-  flex:0 0 auto !important;
-  color:#b89550 !important;
-  font-size:20px !important;
-  font-weight:700 !important;
-  line-height:1 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  position:static !important;
-  transform:none !important;
-  width:auto !important;
-  height:auto !important;
-}
-#dashboardGrid > .card:not(.is-collapsed) > h2::after { content:"−" !important; }
-#dashboardGrid > .card.is-collapsed > h2 ~ * { display:none !important; }
-#dashboardGrid > .card > h2:focus-visible { outline:2px solid #8a6825; outline-offset:4px; }
-/* Admin-Aktionsbuttons im hellen Iceblue-Stil; Löschbuttons bleiben bewusst rot. */
-.primary, .secondary {
-  color:#173b57 !important;
-  background:#dceefa !important;
-  border:1px solid #b7d4e8 !important;
-  border-radius:7px !important;
-  font-weight:600 !important;
-  box-shadow:none !important;
-}
-.primary:hover:not(:disabled), .secondary:hover:not(:disabled) {
-  background:#c9e3f4 !important;
-  border-color:#9fc8e2 !important;
-}
-.danger { background:#a83232 !important; color:#fff !important; border-color:#a83232 !important; }
-input, select, textarea {
-  border:1px solid #b9d1e2 !important;
-  border-radius:7px !important;
-  color:#20364a !important;
-  background:#fff !important;
-}
-@media(max-width:600px) {
-  main {
-    width:calc(100% - 16px) !important;
-    margin:8px auto !important;
-    padding:22px 10px 32px !important;
-    border-radius:14px !important;
-  }
-  #dashboardGrid > .card, .panel { padding:17px !important; }
-  #dashboardGrid > .card > h2 { font-size:19px !important; }
-}
-
-</style>
 </head>
 
 <body>
@@ -507,7 +394,7 @@ Zentrale Verwaltung der PARTNERKONTOR-Plattform
 <button type="button" id="openNotebook">Notizbuch</button>
 
   <button type="button" data-page="placements" disabled>Vermittlungen</button>
-  <button type="button" data-page="commissions" disabled>Provisionen</button>
+  <button type="button" data-page="commissions">Provisionen</button>
   <button type="button" data-page="overview" disabled>Plattformübersicht</button>
   <button type="button" data-page="settings" disabled>Einstellungen</button>
   <button type="button" id="navBack">Zurück</button>
@@ -572,8 +459,8 @@ Partnerverwaltung öffnen
 
 <div class="card">
 <h2>Provisionen</h2>
-<p>Vermittlungsgebühren und Provisionen verwalten.</p>
-<button class="secondary" disabled>In Vorbereitung</button>
+<p>PARTNERKONTOR-Provisionskonto, bestätigte Zahlungen und Buchungsjournal verwalten.</p>
+<button class="primary" id="openCommissions">Provisionskonto öffnen</button>
 </div>
 
 <div class="card">
@@ -997,6 +884,52 @@ Abbrechen
   </div>
 </section>
 
+<section id="commissionSection" class="hidden">
+  <div class="toolbar">
+    <h2>PARTNERKONTOR-Provisionskonto</h2>
+    <button class="secondary" id="backDashboardFromCommissions">Zurück zur Übersicht</button>
+  </div>
+  <div class="panel">
+    <div class="toolbar">
+      <h3>Kontostand</h3>
+      <button class="secondary" id="reloadCommissions">Daten aktualisieren</button>
+    </div>
+    <div id="commissionAccountMessage" class="message">Kontostand wird geladen ...</div>
+    <div class="form-grid">
+      <div><strong>Kontoinhaber</strong><p id="commissionAccountName">–</p></div>
+      <div><strong>Kontostand</strong><p id="commissionBalance" style="font-size:1.5rem;font-weight:bold">–</p></div>
+      <div><strong>Buchungen</strong><p id="commissionBookingCount">–</p></div>
+      <div><strong>Währung</strong><p id="commissionCurrency">EUR</p></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <div class="toolbar"><h3>Vermittlungen zur Provisionsabrechnung</h3><button class="secondary" id="reloadCommissionReferrals">Vermittlungen laden</button></div>
+    <p>Nur angenommene oder abgeschlossene Vermittlungen können für eine Testsimulation ausgewählt werden.</p>
+    <div id="commissionReferralsMessage" class="message">Vermittlungen werden geladen ...</div>
+    <div class="table-wrap"><table><thead><tr><th>Vermittlungs-ID</th><th>Anfrage-ID</th><th>Partner-ID</th><th>Status</th><th>Aktion</th></tr></thead><tbody id="commissionReferralsTable"></tbody></table></div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <h3>Provision simulieren</h3>
+    <p>Nur für interne Tests. Diese Funktion simuliert eine bereits bestätigte Zahlung. Sie löst keine echte Stripe-Zahlung aus.</p>
+    <label for="commissionReferralId">Vermittlungs-ID (UUID)</label>
+    <input id="commissionReferralId" placeholder="UUID aus der Vermittlung">
+    <label for="commissionOrderAmount">Vereinbarter Auftragswert in Euro</label>
+    <input id="commissionOrderAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 1.250,00">
+    <label for="commissionPaymentReference">Zahlungs-/Simulationsvermerk</label>
+    <input id="commissionPaymentReference" placeholder="z. B. TEST-STRIPE-001">
+    <button class="primary" id="simulateCommissionPayment">Simulation bestätigen und Provision buchen</button>
+    <div id="commissionSimulationMessage" class="message">Die Simulation wird ausschließlich im Adminbereich ausgeführt.</div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <div class="toolbar"><h3>Provisionszahlungen</h3></div>
+    <div class="table-wrap"><table><thead><tr><th>Datum</th><th>Vermittlungs-ID</th><th>Partner-ID</th><th>Auftragswert</th><th>Provisionssatz</th><th>Provision</th><th>Status</th><th>Quelle</th><th>Referenz</th></tr></thead><tbody id="commissionPaymentsTable"></tbody></table></div>
+  </div>
+  <div class="panel" style="margin-top:22px">
+    <h3>Buchungsjournal</h3>
+    <div class="table-wrap"><table><thead><tr><th>Buchungsnummer</th><th>Datum</th><th>Typ</th><th>Betrag</th><th>Beschreibung</th></tr></thead><tbody id="commissionLedgerTable"></tbody></table></div>
+  </div>
+</section>
+
 <section id="notebookSection" class="hidden notebook-window" aria-label="Notizbuch">
   <div class="notebook-titlebar" id="notebookDragHandle">
     <h2>PARTNERKONTOR – Notizbuch</h2>
@@ -1150,6 +1083,7 @@ async function navigateAdmin(page, remember = true) {
   const businessAreasSection = document.getElementById("businessAreasSection");
   const customerSection = document.getElementById("customerSection");
   const subscriptionSection = document.getElementById("subscriptionSection");
+  const commissionSection = document.getElementById("commissionSection");
 const notebookSection = document.getElementById("notebookSection");
   
   dashboardGrid.classList.add("hidden");
@@ -1161,6 +1095,7 @@ const notebookSection = document.getElementById("notebookSection");
   businessAreasSection.classList.add("hidden");
   customerSection.classList.add("hidden");
   subscriptionSection.classList.add("hidden");
+  commissionSection.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
     .forEach(button => {
@@ -1220,6 +1155,11 @@ const notebookSection = document.getElementById("notebookSection");
   if (page === "subscriptions") {
     subscriptionSection.classList.remove("hidden");
     await ladeSubscriptionAdmin();
+  }
+
+  if (page === "commissions") {
+    commissionSection.classList.remove("hidden");
+    await ladeCommissionAdmin();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -1493,6 +1433,92 @@ document.getElementById("extendSubscription").addEventListener("click", async ()
   if (error) { alert("Verlängerung fehlgeschlagen: " + error.message); return; }
   alert("Abonnement wurde administrativ verlängert.");
   await ladeSubscriptionAdmin();
+});
+
+function commissionEuro(cents) {
+  return new Intl.NumberFormat("de-DE", {style:"currency",currency:"EUR"}).format((Number(cents)||0)/100);
+}
+
+async function ladeCommissionAdmin() {
+  const message = document.getElementById("commissionAccountMessage");
+  message.textContent = "Provisionskonto wird geladen ...";
+  const [accountResult, paymentsResult, ledgerResult, referralsResult] = await Promise.all([
+    supabaseClient.from("platform_commission_account_balance").select("*").single(),
+    supabaseClient.from("platform_commission_payments").select("*").order("created_at", {ascending:false}).limit(200),
+    supabaseClient.from("platform_commission_ledger").select("*").order("booking_number", {ascending:false}).limit(200),
+    supabaseClient.from("referrals").select("id,inquiry_id,partner_id,status,created_at").in("status", ["accepted", "completed"]).order("created_at", {ascending:false}).limit(200)
+  ]);
+  if (accountResult.error) {
+    message.textContent = "Kontostand konnte nicht geladen werden: " + accountResult.error.message;
+  } else {
+    const account = accountResult.data;
+    document.getElementById("commissionAccountName").textContent = account.account_name || "PARTNERKONTOR Provisionskonto";
+    document.getElementById("commissionBalance").textContent = commissionEuro(account.balance_cents);
+    document.getElementById("commissionBookingCount").textContent = String(account.booking_count ?? 0);
+    document.getElementById("commissionCurrency").textContent = account.currency || "EUR";
+    message.textContent = "Provisionskonto erfolgreich geladen.";
+  }
+  const referralsBody = document.getElementById("commissionReferralsTable");
+  const referralsMessage = document.getElementById("commissionReferralsMessage");
+  if (referralsResult.error) {
+    referralsMessage.textContent = "Vermittlungen konnten nicht geladen werden: " + referralsResult.error.message + " – bitte die Admin-Leseberechtigung für referrals ergänzen.";
+    referralsBody.innerHTML = `<tr><td colspan="5">Keine Berechtigung zum Laden der Vermittlungen.</td></tr>`;
+  } else {
+    referralsMessage.textContent = `${(referralsResult.data || []).length} angenommene oder abgeschlossene Vermittlungen gefunden.`;
+    referralsBody.innerHTML = (referralsResult.data || []).map(row => `<tr><td><small>${escapeHTML(row.id)}</small></td><td><small>${escapeHTML(row.inquiry_id)}</small></td><td><small>${escapeHTML(row.partner_id)}</small></td><td>${escapeHTML(row.status)}</td><td><button type="button" class="secondary" data-use-referral="${escapeHTML(row.id)}">Für Simulation auswählen</button></td></tr>`).join("") || `<tr><td colspan="5">Keine geeigneten Vermittlungen vorhanden.</td></tr>`;
+  }
+  const paymentsBody = document.getElementById("commissionPaymentsTable");
+  if (paymentsResult.error) {
+    paymentsBody.innerHTML = `<tr><td colspan="9">Fehler beim Laden: ${escapeHTML(paymentsResult.error.message)}</td></tr>`;
+  } else {
+    paymentsBody.innerHTML = (paymentsResult.data || []).map(row => `<tr><td>${escapeHTML(dateText(row.created_at))}</td><td><small>${escapeHTML(row.referral_id)}</small></td><td><small>${escapeHTML(row.partner_id)}</small></td><td>${commissionEuro(row.order_amount_cents)}</td><td>${escapeHTML(row.commission_percent)} %</td><td>${commissionEuro(row.commission_amount_cents)}</td><td>${escapeHTML(row.payment_status)}</td><td>${escapeHTML(row.confirmation_source || "–")}</td><td>${escapeHTML(row.payment_reference || "–")}</td></tr>`).join("") || `<tr><td colspan="9">Noch keine Provisionszahlungen vorhanden.</td></tr>`;
+  }
+  const ledgerBody = document.getElementById("commissionLedgerTable");
+  if (ledgerResult.error) {
+    ledgerBody.innerHTML = `<tr><td colspan="5">Fehler beim Laden: ${escapeHTML(ledgerResult.error.message)}</td></tr>`;
+  } else {
+    ledgerBody.innerHTML = (ledgerResult.data || []).map(row => `<tr><td>${escapeHTML(row.booking_number)}</td><td>${escapeHTML(dateText(row.created_at))}</td><td>${escapeHTML(row.entry_type)}</td><td>${commissionEuro(row.amount_cents)}</td><td>${escapeHTML(row.description)}</td></tr>`).join("") || `<tr><td colspan="5">Noch keine Buchungen vorhanden.</td></tr>`;
+  }
+}
+
+document.getElementById("openCommissions").addEventListener("click", () => navigateAdmin("commissions"));
+document.getElementById("backDashboardFromCommissions").addEventListener("click", () => navigateAdmin("home"));
+document.getElementById("reloadCommissions").addEventListener("click", ladeCommissionAdmin);
+document.getElementById("reloadCommissionReferrals").addEventListener("click", ladeCommissionAdmin);
+document.getElementById("commissionReferralsTable").addEventListener("click", event => {
+  const button = event.target.closest("[data-use-referral]");
+  if (!button) return;
+  document.getElementById("commissionReferralId").value = button.dataset.useReferral;
+  document.getElementById("commissionOrderAmount").focus();
+});
+document.getElementById("simulateCommissionPayment").addEventListener("click", async () => {
+  const referralId = document.getElementById("commissionReferralId").value.trim();
+  const amount = Number(document.getElementById("commissionOrderAmount").value);
+  const reference = document.getElementById("commissionPaymentReference").value.trim();
+  const result = document.getElementById("commissionSimulationMessage");
+  if (!referralId || !Number.isFinite(amount) || amount <= 0 || !reference) {
+    result.textContent = "Bitte Vermittlungs-ID, gültigen Auftragswert und Simulationsvermerk ausfüllen.";
+    return;
+  }
+  if (!confirm(`Eine TESTSIMULATION über ${amount.toFixed(2)} EUR bestätigen? Die Provision wird anhand der aktuellen Gebühreneinstellung berechnet und dem PARTNERKONTOR-Provisionskonto gutgeschrieben.`)) return;
+  const button = document.getElementById("simulateCommissionPayment");
+  button.disabled = true;
+  result.textContent = "Simulation wird verarbeitet ...";
+  const {data, error} = await supabaseClient.rpc("admin_simulate_commission_payment", {
+    p_referral_id: referralId,
+    p_order_amount_eur: amount,
+    p_payment_reference: reference
+  });
+  button.disabled = false;
+  if (error) {
+    result.textContent = "Simulation fehlgeschlagen: " + error.message;
+    return;
+  }
+  result.textContent = "Testsimulation erfolgreich gebucht. Zahlungsdatensatz: " + String(data);
+  document.getElementById("commissionReferralId").value = "";
+  document.getElementById("commissionOrderAmount").value = "";
+  document.getElementById("commissionPaymentReference").value = "";
+  await ladeCommissionAdmin();
 });
 
 async function pruefeZugang() {
@@ -3506,11 +3532,10 @@ async function starteNotizbuch() {
 document.querySelectorAll("#dashboardGrid > .card > h2").forEach((heading) => {
   heading.setAttribute("role", "button");
   heading.setAttribute("tabindex", "0");
-  const card = heading.parentElement;
-  card.classList.add("is-collapsed");
-  heading.setAttribute("aria-expanded", "false");
+  heading.setAttribute("aria-expanded", "true");
 
   const toggleCard = () => {
+    const card = heading.parentElement;
     const collapsed = card.classList.toggle("is-collapsed");
     heading.setAttribute("aria-expanded", String(!collapsed));
   };
