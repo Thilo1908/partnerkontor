@@ -1003,7 +1003,7 @@ button:disabled { opacity: .6; cursor: wait; }
   // Kunden-Kacheln wie im Partnerbereich ein- und ausklappen.
   document.addEventListener("DOMContentLoaded", () => {
     const cards = Array.from(document.querySelectorAll("main > section.card"));
-    cards.slice(1).forEach((card, index) => {
+    cards.forEach((card, index) => {
       const heading = card.querySelector("h2");
       if (!heading) return;
       const toggle = document.createElement("button");
