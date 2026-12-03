@@ -244,6 +244,10 @@ button:disabled { opacity: .6; cursor: wait; }
     .trade-count { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; }
     .offer-entry { margin-top:7px; }
     .offer-entry > summary { font-size:14px; }
+    .wallet-transaction-entry { margin:7px 0; }
+    .wallet-transaction-entry > summary { min-height:44px; }
+    .wallet-transaction-entry .wallet-amount { white-space:nowrap; margin-left:12px; }
+
 
 </style>
 </head>
@@ -674,15 +678,25 @@ button:disabled { opacity: .6; cursor: wait; }
       return;
     }
     transactions.forEach((transaction) => {
-      const item = document.createElement("article"); item.className = "wallet-transaction";
-      const title = document.createElement("div"); title.className = "wallet-transaction-title";
+      const item = document.createElement("details");
+      item.className = "entry-details wallet-transaction-entry";
+      const summary = document.createElement("summary");
+      summary.className = "entry-summary-title";
+      const title = document.createElement("span");
       title.textContent = transaction.description || transaction.transaction_type || "Wallet-Buchung";
-      const amount = document.createElement("div"); amount.className = "wallet-amount";
+      const amount = document.createElement("strong");
+      amount.className = "wallet-amount";
       amount.textContent = (Number(transaction.amount_cents || 0) / 100).toLocaleString("de-DE", { style: "currency", currency });
-      const meta = document.createElement("div"); meta.className = "wallet-transaction-meta";
+      summary.append(title, amount);
+      const detail = document.createElement("div");
+      detail.className = "entry-detail-body";
+      const meta = document.createElement("div");
+      meta.className = "wallet-transaction-meta";
       const date = transaction.created_at ? new Date(transaction.created_at).toLocaleString("de-DE") : "Datum nicht verfügbar";
       meta.textContent = date + " · " + (transaction.status || "Status unbekannt") + (transaction.source ? " · " + transaction.source : "");
-      item.append(title, amount, meta); transactionsElement.appendChild(item);
+      detail.appendChild(meta);
+      item.append(summary, detail);
+      transactionsElement.appendChild(item);
     });
   }
 
@@ -1112,21 +1126,21 @@ button:disabled { opacity: .6; cursor: wait; }
 
   // Hauptkacheln direkt initialisieren; funktioniert auch bei zunächst verstecktem Wallet.
   (function initCustomerAccordions() {
-    const cards = Array.from(document.querySelectorAll("main > section.card"));
+    const cards = Array.from(document.querySelectorAll("main > .card"));
     cards.forEach((card, index) => {
       const heading = card.querySelector("h2");
       if (!heading || card.querySelector(":scope > .card-content")) return;
       const toggle = document.createElement("button");
       toggle.type = "button";
       toggle.className = "card-toggle";
-      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-controls", `customer-card-content-${index}`);
       const title = document.createElement("span");
       title.textContent = heading.textContent.trim();
       const icon = document.createElement("span");
       icon.className = "card-toggle-icon";
       icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "−";
+      icon.textContent = "+";
       toggle.append(title, icon);
       const content = document.createElement("div");
       content.className = "card-content";
@@ -1138,6 +1152,7 @@ button:disabled { opacity: .6; cursor: wait; }
         node = next;
       }
       heading.replaceWith(toggle);
+      content.hidden = true;
       card.appendChild(content);
       toggle.addEventListener("click", () => {
         const open = toggle.getAttribute("aria-expanded") === "true";
