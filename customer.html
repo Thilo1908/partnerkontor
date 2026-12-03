@@ -232,6 +232,9 @@ button:disabled { opacity: .6; cursor: wait; }
     .unread-count-circle { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; line-height:1; }
     .unread-count-circle[hidden] { display:none !important; }
     .entry-summary-title { flex:1; min-width:0; }
+    .inquiry-chat-messages { height:300px; max-height:45vh; overflow-y:auto; overscroll-behavior:contain; padding:9px; border:1px solid #d5e5ef; border-radius:8px; background:#fff; }
+    .inquiry-chat-form { position:sticky; bottom:0; z-index:1; padding-top:8px; background:#f5faff; }
+    .inquiry-chat-form textarea { min-height:44px; max-height:120px; resize:vertical; }
 
 
     .trade-group { border-color:#c9b47e; background:#f7fbff; }
@@ -711,35 +714,10 @@ button:disabled { opacity: .6; cursor: wait; }
       return;
     }
 
+    // Anfragen als eine durchgehende Liste anzeigen, ohne Gruppenkacheln.
+    // Die Detailansicht wird weiter unten so gesteuert, dass immer nur
+    // eine Anfrage gleichzeitig geöffnet sein kann.
     requestList.replaceChildren();
-    const requestGroups = new Map();
-    data.forEach(request => {
-      const areaId = request.business_area_id || "no-area";
-      const areaName = request.business_areas?.name ||
-        approvedOffersCache.find(offer => offer.business_area_id === request.business_area_id)?.business_areas?.name ||
-        "Sonstige Anfragen";
-      if (!requestGroups.has(areaId)) requestGroups.set(areaId, { name: areaName, requests: [] });
-      requestGroups.get(areaId).requests.push(request);
-    });
-    const requestGroupElements = new Map();
-    for (const [areaId, group] of requestGroups) {
-      const groupDetails = document.createElement("details");
-      groupDetails.className = "entry-details trade-group";
-      const groupSummary = document.createElement("summary");
-      const groupTitle = document.createElement("span");
-      groupTitle.className = "entry-summary-title";
-      groupTitle.textContent = group.name;
-      const groupCount = document.createElement("span");
-      groupCount.className = "trade-count";
-      groupCount.textContent = String(group.requests.length);
-      groupSummary.append(groupTitle, groupCount);
-      groupDetails.appendChild(groupSummary);
-      const groupBody = document.createElement("div");
-      groupBody.className = "entry-detail-body entry-list";
-      groupDetails.appendChild(groupBody);
-      requestList.appendChild(groupDetails);
-      requestGroupElements.set(areaId, groupBody);
-    }
     const { data: initialUnreadRows, error: initialUnreadError } =
       await supabaseClient.rpc("get_my_unread_message_counts");
     const unreadByInquiry = {};
@@ -829,10 +807,11 @@ button:disabled { opacity: .6; cursor: wait; }
         conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
         const chatMessages = document.createElement("div");
         chatMessages.className = "inquiry-chat-messages";
-        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
+        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0;height:300px;max-height:45vh;overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #d5e5ef;border-radius:8px;background:#fff";
         chatMessages.textContent = "Nachrichten werden geladen ...";
         const chatForm = document.createElement("form");
-        chatForm.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+        chatForm.className = "inquiry-chat-form";
+        chatForm.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;background:#f5faff";
         const chatInput = document.createElement("textarea");
         chatInput.required = true;
         chatInput.maxLength = 5000;
@@ -874,7 +853,10 @@ button:disabled { opacity: .6; cursor: wait; }
             bubble.append(sender, body, stamp);
             chatMessages.appendChild(bubble);
           });
-          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+          if (item.open) {
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+          }
           conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
             ? "Neue Nachricht"
             : "Gespräch aktiv";
@@ -935,23 +917,29 @@ button:disabled { opacity: .6; cursor: wait; }
             conversationStatus.style.background = "#fff2d6";
             conversationStatus.style.color = "#76551b";
             showMessageNotice("Neue Nachricht von deinem Partner: " + (request.subject || "Anfrage"));
+          } else if (item.open) {
             await loadChatMessages();
           }
         }, 20000);
       }
 
       item.addEventListener("toggle", async () => {
-        if (item.open && request.status === "partner_found") {
-          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
-          unreadBadge.hidden = true;
-          unreadBadge.textContent = "0";
+        if (item.open) {
+          requestList.querySelectorAll("details.request-item").forEach(other => {
+            if (other !== item) other.open = false;
+          });
+          if (request.status === "partner_found") {
+            await loadChatMessages();
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+            unreadBadge.hidden = true;
+            unreadBadge.textContent = "0";
+          }
         }
       });
       item.appendChild(detailBody);
-      const areaId = request.business_area_id || "no-area";
-      (requestGroupElements.get(areaId) || requestList).appendChild(item);
+      requestList.appendChild(item);
     }
-    requestList.classList.toggle("compact", requestGroups.size > 3);
+    requestList.classList.toggle("compact", data.length > 3);
   }
 
   // Anfrage zu einem konkreten freigegebenen Angebot speichern.
