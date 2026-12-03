@@ -407,15 +407,23 @@ button:disabled { opacity: .6; cursor: wait; }
     let partnerByUser = {};
 
     if (userIds.length) {
+      // Die RPC liefert nur Partnerdaten zu tatsächlich freigegebenen Angeboten.
+      // So muss die Tabelle partners nicht allgemein für Kunden lesbar sein.
       const { data: partners, error: partnerError } = await supabaseClient
-        .from("partners")
-        .select("id, auth_user_id, partner_number, company_name")
-        .in("auth_user_id", userIds);
+        .rpc("get_approved_offer_partners", { p_partner_user_ids: userIds });
 
       if (partnerError) {
-        console.error("Partnernamen konnten nicht geladen werden:", partnerError);
+        console.error("Partnerzuordnung konnte nicht geladen werden:", partnerError);
+        message.textContent = "Die Partnerzuordnung konnte nicht geladen werden. Bitte später erneut versuchen.";
       } else {
-        (partners || []).forEach(partner => { partnerByUser[partner.auth_user_id] = partner; });
+        (partners || []).forEach(partner => {
+          partnerByUser[partner.partner_user_id] = {
+            id: partner.partner_id,
+            auth_user_id: partner.partner_user_id,
+            partner_number: partner.partner_number,
+            company_name: partner.company_name
+          };
+        });
       }
     }
 
