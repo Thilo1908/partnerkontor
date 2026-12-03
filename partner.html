@@ -480,9 +480,9 @@
         refresh.type = "button"; refresh.textContent = "Nachrichten aktualisieren";
         const load = async () => {
           messages.textContent = "Nachrichten werden geladen ...";
-          const { data, error: readError } = await supabaseClient.from("inquiry_messages")
-            .select("id, sender_user_id, message, created_at")
-            .eq("inquiry_id", inquiry.inquiry_id).order("created_at", { ascending: true });
+          const { data, error: readError } = await supabaseClient.rpc("get_inquiry_messages", {
+            p_inquiry_id: inquiry.inquiry_id
+          });
           if (readError) { messages.textContent = "Laden fehlgeschlagen: " + readError.message; return; }
           messages.replaceChildren();
           if (!data || !data.length) { messages.textContent = "Noch keine Nachrichten vorhanden."; return; }

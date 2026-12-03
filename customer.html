@@ -695,10 +695,7 @@ button:disabled { opacity: .6; cursor: wait; }
         const loadChatMessages = async () => {
           chatMessages.textContent = "Nachrichten werden geladen ...";
           const { data: messages, error: messagesError } = await supabaseClient
-            .from("inquiry_messages")
-            .select("id, sender_user_id, message, created_at")
-            .eq("inquiry_id", request.id)
-            .order("created_at", { ascending: true });
+            .rpc("get_inquiry_messages", { p_inquiry_id: request.id });
           if (messagesError) {
             chatMessages.textContent = "Nachrichten konnten nicht geladen werden: " + messagesError.message;
             return;
