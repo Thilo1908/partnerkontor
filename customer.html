@@ -721,7 +721,7 @@ async function loadCustomerPlans() {
     const [plansResult, subscriptionResult] = await Promise.all([
       supabaseClient.from("subscription_plans")
         .select("id,code,name,account_type,plan_tier,duration_months,price_cents,is_trial,active")
-        .eq("account_type", "customer").eq("active", true)
+        .eq("account_type", "customer").eq("active", true).eq("is_trial", false)
         .order("price_cents", {ascending:true}),
       supabaseClient.from("user_subscriptions")
         .select("id,plan_id,status,starts_at,expires_at,auto_renew")
