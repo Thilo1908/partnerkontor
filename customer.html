@@ -208,6 +208,13 @@ button:disabled { opacity: .6; cursor: wait; }
   .form-field.full { grid-column: auto; }
 }
 
+    .customer-account-details {
+      display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px;
+      color:#17344d;
+    }
+    .customer-account-details p { margin:0; color:#17344d; }
+    .customer-account-details #customerEmail { color:#17344d; }
+    #customerCard .card-toggle { display:none !important; }
     /* Aufklappbare Kunden-Kacheln – gleiche Bedienung wie im Partnerbereich */
     .card-toggle {
       display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
@@ -256,9 +263,11 @@ button:disabled { opacity: .6; cursor: wait; }
   <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
 <h2>Mein Kundenkonto</h2>
-<p id="welcome">Kundenkonto wird geladen ...</p>
-<p id="customerNumber"></p>
-<p class="muted" id="customerEmail"></p>
+<div class="customer-account-details">
+  <p id="welcome">Kundenkonto wird geladen ...</p>
+  <p id="customerNumber"></p>
+  <p class="muted" id="customerEmail"></p>
+</div>
 <button id="logoutButton">Abmelden</button>
 </div>
 <section class="card" hidden id="walletCard">
@@ -480,8 +489,13 @@ button:disabled { opacity: .6; cursor: wait; }
 
     if (!currentUser) return;
 
-    list.innerHTML = '<p class="empty-state">Freigegebene Angebote werden geladen ...</p>';
-    message.textContent = "";
+    const offerSelector = document.getElementById("approvedOfferSelector");
+    const offerDetails = document.getElementById("approvedOfferDetails");
+    offerSelector.replaceChildren(new Option("Angebote werden geladen ...", ""));
+    offerSelector.disabled = true;
+    offerDetails.replaceChildren();
+    offerDetails.hidden = true;
+    message.textContent = "Freigegebene Angebote werden geladen ...";
 
     const { data: offers, error } = await supabaseClient
       .from("user_offers")
@@ -491,7 +505,8 @@ button:disabled { opacity: .6; cursor: wait; }
 
     if (error) {
       console.error("Freigegebene Partnerangebote konnten nicht geladen werden:", error);
-      list.innerHTML = '<p class="error-message">Die Angebote konnten nicht geladen werden: ' + error.message + '</p>';
+      message.className = "error-message";
+      message.textContent = "Die Angebote konnten nicht geladen werden: " + error.message;
       return;
     }
 
@@ -539,8 +554,6 @@ button:disabled { opacity: .6; cursor: wait; }
       select.add(option);
     });
 
-    const offerSelector = document.getElementById("approvedOfferSelector");
-    const offerDetails = document.getElementById("approvedOfferDetails");
     offerSelector.replaceChildren(new Option("Bitte Partnerangebot auswählen", ""));
     offerDetails.replaceChildren();
     offerDetails.hidden = true;
@@ -641,7 +654,12 @@ button:disabled { opacity: .6; cursor: wait; }
     if (!currentUser) return;
     card.hidden = false;
     balanceElement.textContent = "Guthaben wird geladen ...";
-    transactionsElement.replaceChildren();
+    const transactionSelector = document.getElementById("walletTransactionSelector");
+    const transactionDetails = document.getElementById("walletTransactionDetails");
+    transactionSelector.replaceChildren(new Option("Bitte Buchung auswählen", ""));
+    transactionSelector.disabled = true;
+    transactionDetails.replaceChildren();
+    transactionDetails.hidden = true;
     message.textContent = "";
 
     const { data: wallet, error: walletError } = await supabaseClient
@@ -663,11 +681,10 @@ button:disabled { opacity: .6; cursor: wait; }
       .eq("user_id", currentUser.id).order("created_at", { ascending: false }).limit(30);
     if (transactionsError) {
       console.error("Wallet-Buchungen konnten nicht geladen werden:", transactionsError);
-      transactionsElement.innerHTML = '<p class="error-message">Die Buchungshistorie konnte nicht geladen werden.</p>';
+      message.className = "error-message";
+      message.textContent = "Die Buchungshistorie konnte nicht geladen werden.";
       return;
     }
-    const transactionSelector = document.getElementById("walletTransactionSelector");
-    const transactionDetails = document.getElementById("walletTransactionDetails");
     transactionSelector.replaceChildren(new Option("Bitte Buchung auswählen", ""));
     transactionDetails.replaceChildren();
     transactionDetails.hidden = true;
@@ -1161,7 +1178,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
   // Hauptkacheln direkt initialisieren; funktioniert auch bei zunächst verstecktem Wallet.
   (function initCustomerAccordions() {
-    const cards = Array.from(document.querySelectorAll("main > .card"));
+    const cards = Array.from(document.querySelectorAll("main > .card")).filter(card => card.id !== "customerCard");
     cards.forEach((card, index) => {
       const heading = card.querySelector("h2");
       if (!heading || card.querySelector(":scope > .card-content")) return;
