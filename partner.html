@@ -890,21 +890,59 @@
     document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = document.getElementById("saveOwnOfferButton");
-      button.disabled = true;
-      const { error } = await supabaseClient.from("user_offers").insert({
-        user_id: currentUserId,
-        business_area_id: ownOfferArea.value,
-        offer_title: document.getElementById("ownOfferTitle").value.trim(),
-        description: document.getElementById("ownOfferDescription").value.trim(),
-        status: "pending"
-      });
-      if (error) {
-        setMessage(ownOffersStatus, "Angebot konnte nicht eingereicht werden: " + error.message, "error");
-      } else {
-        document.getElementById("ownOfferForm").reset();
-        setMessage(ownOffersStatus, "Angebot wurde zur Prüfung eingereicht.", "success");
+
+      if (!currentUserId || !currentPlan) {
+        setMessage(ownOffersStatus, "Ohne aktiven Partnertarif können keine Angebote eingereicht werden.", "error");
+        button.disabled = true;
+        return;
       }
-      await ladeEigeneAngebote();
+
+      button.disabled = true;
+      button.textContent = "Limit wird geprüft ...";
+
+      try {
+        // Vor jedem Einreichen den aktuellen Bestand direkt aus Supabase laden.
+        // Abgelehnte Angebote belegen keinen Platz; pending und approved zählen.
+        const { data: existingOffers, error: countError } = await supabaseClient
+          .from("user_offers")
+          .select("id, status")
+          .eq("user_id", currentUserId);
+
+        if (countError) {
+          setMessage(ownOffersStatus, "Angebotslimit konnte nicht geprüft werden: " + countError.message, "error");
+          return;
+        }
+
+        const counted = (existingOffers || []).filter(item => item.status !== "rejected").length;
+        const limit = currentPlan.max_offers;
+
+        if (limit != null && counted >= Number(limit)) {
+          setMessage(ownOffersStatus, "Dein Angebotslimit ist erreicht (" + counted + " von " + limit + "). Bitte lehne ein bestehendes Angebot nicht nur ab, sondern beachte: Abgelehnte Angebote zählen nicht zum Limit.", "error");
+          await ladeEigeneAngebote();
+          return;
+        }
+
+        const { error: insertError } = await supabaseClient.from("user_offers").insert({
+          user_id: currentUserId,
+          business_area_id: ownOfferArea.value,
+          offer_title: document.getElementById("ownOfferTitle").value.trim(),
+          description: document.getElementById("ownOfferDescription").value.trim(),
+          status: "pending"
+        });
+
+        if (insertError) {
+          setMessage(ownOffersStatus, "Angebot konnte nicht eingereicht werden: " + insertError.message, "error");
+        } else {
+          document.getElementById("ownOfferForm").reset();
+          setMessage(ownOffersStatus, "Angebot wurde zur Prüfung eingereicht.", "success");
+        }
+        await ladeEigeneAngebote();
+      } catch (unexpectedError) {
+        setMessage(ownOffersStatus, "Unerwarteter Fehler bei der Angebotseinreichung: " + unexpectedError.message, "error");
+      } finally {
+        button.textContent = "Angebot zur Prüfung einreichen";
+        await ladeEigeneAngebote();
+      }
     });
 
     async function pruefePartner() {
