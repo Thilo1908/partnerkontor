@@ -320,6 +320,22 @@ button:disabled { opacity: .6; cursor: wait; }
   let currentCustomer = null;
   let currentUser = null;
 
+  function updateUnreadCircle(rows) {
+    let badge = document.getElementById("pkUnreadCircle");
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = "pkUnreadCircle";
+      badge.setAttribute("role", "status");
+      badge.setAttribute("aria-live", "polite");
+      badge.setAttribute("aria-label", "Ungelesene Nachrichten");
+      badge.style.cssText = "position:fixed;top:14px;right:16px;z-index:9998;width:34px;height:34px;border:1px solid #c9b47e;border-radius:50%;background:#eaf4fb;color:#80652f;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 1px 4px #17344d12;pointer-events:none";
+      document.body.appendChild(badge);
+    }
+    const total = (rows || []).reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
+    badge.textContent = total > 99 ? "99+" : String(total);
+    badge.style.display = total > 0 ? "flex" : "none";
+  }
+
   function showMessageNotice(text) {
     let notice = document.getElementById("messageNotice");
     if (!notice) {
@@ -784,6 +800,7 @@ button:disabled { opacity: .6; cursor: wait; }
             console.error("Neue Nachrichten konnten nicht geprüft werden:", unreadError);
             return;
           }
+          updateUnreadCircle(unreadRows);
           const unread = (unreadRows || []).find(row => row.inquiry_id === request.id);
           const count = Number(unread?.unread_count || 0);
           if (count > 0) {
