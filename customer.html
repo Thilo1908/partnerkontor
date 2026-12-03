@@ -92,7 +92,7 @@ label { color: #263f54; font-weight: 600; }
 
 .form-field.full { grid-column: 1 / -1; }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   padding: 12px;
   color: #20364a;
@@ -179,6 +179,11 @@ button:disabled { opacity: .6; cursor: wait; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.offer-select-button { margin-top: 12px; }
+.offer-price { color: #40566b; font-weight: 600; }
+.form-note { padding: 12px; background: #e6f2fa; border: 1px solid #c4dbea; border-radius: 8px; }
+.checkbox-line { display: flex; align-items: flex-start; gap: 9px; font-weight: 400; }
+.checkbox-line input { width: auto; margin-top: 4px; }
 
 .success-message { color: #24734b; }
 .error-message { color: #a33131; }
@@ -223,18 +228,41 @@ button:disabled { opacity: .6; cursor: wait; }
 <p aria-live="polite" id="approvedOffersMessage"></p>
 <button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
 </section>
-<section class="card" hidden="" id="newRequestCard">
-<h2>Neue Anfrage stellen</h2>
-<p class="muted">Beschreibe kurz, wobei du Unterstützung benötigst. Deine Anfrage wird deinem Kundenkonto zugeordnet.</p>
+<section class="card" hidden id="newRequestCard">
+<h2>Anfrage zu einem Partnerangebot</h2>
+<p class="muted">Wähle zuerst das Angebot und den gewünschten Partner aus. Deine Anfrage wird deinem Kundenkonto und genau diesem Angebot zugeordnet.</p>
 <form id="requestForm">
 <div class="form-grid">
 <div class="form-field full">
-<label for="requestSubject">Betreff *</label>
-<input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required=""/>
+<label for="requestOffer">Partnerangebot auswählen *</label>
+<select id="requestOffer" name="offer_id" required>
+<option value="">Bitte zuerst ein freigegebenes Angebot auswählen</option>
+</select>
+<p class="muted" id="selectedOfferInfo">Wähle ein Angebot aus der Liste oben oder hier im Formular.</p>
+</div>
+<div class="form-field full" id="priceProposalField" hidden>
+<label for="requestPriceProposal">Dein Preisvorschlag in Euro</label>
+<input id="requestPriceProposal" name="price_proposal" type="number" min="0.01" step="0.01" placeholder="z. B. 250,00"/>
 </div>
 <div class="form-field full">
-<label for="requestDescription">Beschreibung *</label>
-<textarea id="requestDescription" name="description" placeholder="Beschreibe dein Anliegen möglichst genau." required=""></textarea>
+<label for="requestSubject">Betreff *</label>
+<input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required/>
+</div>
+<div class="form-field full">
+<label for="requestDescription">Beschreibung / gewünschter Leistungsumfang *</label>
+<textarea id="requestDescription" name="description" maxlength="5000" placeholder="Beschreibe dein Anliegen möglichst genau." required></textarea>
+</div>
+<div class="form-field full">
+<div class="form-note">
+<strong>So geht es weiter:</strong>
+<p>Deine Anfrage ist noch kein verbindlicher Auftrag. Die weitere Kommunikation und Preisverhandlung erfolgen zunächst anonym über PARTNERKONTOR. Deine Kontaktdaten werden erst sichtbar, wenn du und der Partner dasselbe endgültige Angebot verbindlich bestätigt habt.</p>
+</div>
+</div>
+<div class="form-field full">
+<label class="checkbox-line">
+<input id="requestPrivacyConsent" type="checkbox" required/>
+<span>Ich bestätige, dass meine Anfrage zur Bearbeitung an den ausgewählten Partner über PARTNERKONTOR weitergeleitet werden darf. Mir ist bekannt, dass die Anfrage noch keinen verbindlichen Auftrag darstellt. *</span>
+</label>
 </div>
 </div>
 <p aria-live="polite" id="requestFormMessage"></p>
@@ -349,10 +377,13 @@ button:disabled { opacity: .6; cursor: wait; }
     await loadApprovedOffers();
   }
 
-  // Nur administrativ freigegebene Partnerangebote im Kundenbereich anzeigen.
+  // Nur administrativ freigegebene Partnerangebote anzeigen.
+  let approvedOffersCache = [];
+
   async function loadApprovedOffers() {
     const list = document.getElementById("approvedOffersList");
     const message = document.getElementById("approvedOffersMessage");
+    const select = document.getElementById("requestOffer");
 
     if (!currentUser) return;
 
@@ -361,53 +392,119 @@ button:disabled { opacity: .6; cursor: wait; }
 
     const { data: offers, error } = await supabaseClient
       .from("user_offers")
-      .select("id, offer_title, description, created_at, business_areas(name)")
+      .select("id, user_id, offer_title, description, created_at, business_area_id, business_areas(name), pricing_type, fixed_price")
       .eq("status", "approved")
       .order("created_at", { ascending: false });
 
     if (error) {
       console.error("Freigegebene Partnerangebote konnten nicht geladen werden:", error);
-      list.innerHTML =
-        '<p class="error-message">Die Angebote konnten nicht geladen werden. Bitte prüfe die Leseberechtigung für freigegebene Angebote.</p>';
+      list.innerHTML = '<p class="error-message">Die Angebote konnten nicht geladen werden: ' + error.message + '</p>';
       return;
     }
 
-    if (!offers || offers.length === 0) {
-      list.innerHTML =
-        '<p class="empty-state">Aktuell gibt es noch keine freigegebenen Partnerangebote.</p>';
+    approvedOffersCache = offers || [];
+    const userIds = [...new Set(approvedOffersCache.map(offer => offer.user_id).filter(Boolean))];
+    let partnerByUser = {};
+
+    if (userIds.length) {
+      const { data: partners, error: partnerError } = await supabaseClient
+        .from("partners")
+        .select("auth_user_id, partner_number, company_name")
+        .in("auth_user_id", userIds);
+
+      if (partnerError) {
+        console.error("Partnernamen konnten nicht geladen werden:", partnerError);
+      } else {
+        (partners || []).forEach(partner => { partnerByUser[partner.auth_user_id] = partner; });
+      }
+    }
+
+    select.replaceChildren(new Option("Bitte Angebot auswählen", ""));
+    approvedOffersCache.forEach(offer => {
+      const partner = partnerByUser[offer.user_id];
+      const partnerName = partner?.company_name || partner?.partner_number || "Partner";
+      const areaName = offer.business_areas?.name || "Geschäftsbereich";
+      const priceType = offer.pricing_type || "on_request";
+      const priceLabel = priceType === "fixed" && offer.fixed_price != null
+        ? Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
+        : priceType === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
+      const option = new Option(offer.offer_title + " · " + partnerName + " · " + areaName, offer.id);
+      select.add(option);
+    });
+
+    if (!approvedOffersCache.length) {
+      list.innerHTML = '<p class="empty-state">Aktuell gibt es noch keine freigegebenen Partnerangebote.</p>';
       message.textContent = "Es werden ausschließlich geprüfte und freigegebene Angebote angezeigt.";
       return;
     }
 
     list.replaceChildren();
-
-    offers.forEach((offer) => {
-      const item = document.createElement("article");
-      item.className = "request-item";
-
+    approvedOffersCache.forEach(offer => {
+      const partner = partnerByUser[offer.user_id];
+      const article = document.createElement("article");
+      article.className = "request-item";
       const title = document.createElement("h3");
       title.textContent = offer.offer_title || "Partnerangebot";
-
       const meta = document.createElement("div");
       meta.className = "request-meta";
-      const date = offer.created_at
-        ? new Date(offer.created_at).toLocaleDateString("de-DE")
-        : "";
       meta.textContent = [
-        offer.business_areas?.name || "Geschäftsbereich nicht angegeben",
-        date
-      ].filter(Boolean).join(" · ");
-
+        partner?.company_name || partner?.partner_number || "Partner",
+        offer.business_areas?.name || "Geschäftsbereich nicht angegeben"
+      ].join(" · ");
+      const price = document.createElement("p");
+      price.className = "offer-price";
+      const type = offer.pricing_type || "on_request";
+      price.textContent = type === "fixed" && offer.fixed_price != null
+        ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
+        : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
       const description = document.createElement("div");
       description.className = "request-description";
       description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
-
-      item.append(title, meta, description);
-      list.appendChild(item);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "offer-select-button";
+      button.textContent = "Dieses Angebot anfragen";
+      button.addEventListener("click", () => {
+        select.value = offer.id;
+        updateSelectedOfferInfo();
+        document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      article.append(title, meta, price, description, button);
+      list.appendChild(article);
     });
 
-    message.textContent = offers.length + " freigegebene(s) Angebot/Angebote gefunden.";
+    message.textContent = approvedOffersCache.length + " freigegebene(s) Angebot/Angebote gefunden.";
   }
+
+  function updateSelectedOfferInfo() {
+    const offer = approvedOffersCache.find(item => item.id === document.getElementById("requestOffer").value);
+    const info = document.getElementById("selectedOfferInfo");
+    const priceField = document.getElementById("priceProposalField");
+    const priceInput = document.getElementById("requestPriceProposal");
+    if (!offer) {
+      info.textContent = "Wähle ein Angebot aus der Liste oben oder hier im Formular.";
+      priceField.hidden = true;
+      priceInput.required = false;
+      return;
+    }
+    const type = offer.pricing_type || "on_request";
+    if (type === "fixed") {
+      info.textContent = "Der Partner hat einen Festpreis hinterlegt: " +
+        (offer.fixed_price == null ? "Preisangabe fehlt" : Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"}));
+      priceField.hidden = true;
+      priceInput.required = false;
+    } else if (type === "negotiable") {
+      info.textContent = "Der Preis ist verhandelbar. Du kannst einen unverbindlichen Preisvorschlag eintragen.";
+      priceField.hidden = false;
+      priceInput.required = false;
+    } else {
+      info.textContent = "Der Preis wird auf Anfrage mitgeteilt.";
+      priceField.hidden = true;
+      priceInput.required = false;
+    }
+  }
+
+  document.getElementById("requestOffer").addEventListener("change", updateSelectedOfferInfo);
 
   // Eigenes Wallet und die eigenen Buchungen laden.
   async function loadWallet() {
@@ -515,25 +612,43 @@ button:disabled { opacity: .6; cursor: wait; }
     });
   }
 
-  // Neue Anfrage mit den Daten des angemeldeten Kunden speichern.
+  // Anfrage zu einem konkreten freigegebenen Angebot speichern.
   document.getElementById("requestForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const submitButton = document.getElementById("submitRequestButton");
     const message = document.getElementById("requestFormMessage");
+    const offerId = document.getElementById("requestOffer").value;
+    const offer = approvedOffersCache.find(item => item.id === offerId);
     const subject = document.getElementById("requestSubject").value.trim();
     const description = document.getElementById("requestDescription").value.trim();
+    const consent = document.getElementById("requestPrivacyConsent").checked;
+    const priceValue = document.getElementById("requestPriceProposal").value.trim();
 
     if (!currentCustomer || !currentUser) {
       message.className = "error-message";
       message.textContent = "Dein Kundenkonto ist noch nicht vollständig geladen.";
       return;
     }
-
-    if (!subject || !description) {
+    if (!offer) {
       message.className = "error-message";
-      message.textContent = "Bitte fülle Betreff und Beschreibung aus.";
+      message.textContent = "Bitte wähle ein freigegebenes Partnerangebot aus.";
       return;
+    }
+    if (!subject || !description || !consent) {
+      message.className = "error-message";
+      message.textContent = "Bitte fülle alle Pflichtfelder aus und bestätige die Weiterleitung.";
+      return;
+    }
+    const pricingType = offer.pricing_type || "on_request";
+    let priceProposal = null;
+    if (pricingType === "negotiable" && priceValue) {
+      priceProposal = Number(priceValue.replace(",", "."));
+      if (!Number.isFinite(priceProposal) || priceProposal <= 0) {
+        message.className = "error-message";
+        message.textContent = "Bitte gib einen gültigen Preisvorschlag ein.";
+        return;
+      }
     }
 
     submitButton.disabled = true;
@@ -548,12 +663,16 @@ button:disabled { opacity: .6; cursor: wait; }
       phone: currentCustomer.phone || null,
       postal_code: currentCustomer.postal_code || null,
       subject,
-      description
+      description,
+      offer_id: offer.id,
+      partner_user_id: offer.user_id,
+      business_area_id: offer.business_area_id,
+      pricing_type: pricingType,
+      price_proposal: priceProposal,
+      contact_release_consent: true
     };
 
-    const { error } = await supabaseClient
-      .from("inquiries")
-      .insert(inquiry);
+    const { error } = await supabaseClient.from("inquiries").insert(inquiry);
 
     submitButton.disabled = false;
     submitButton.textContent = "Anfrage absenden";
@@ -561,14 +680,15 @@ button:disabled { opacity: .6; cursor: wait; }
     if (error) {
       console.error("Anfrage konnte nicht gespeichert werden:", error);
       message.className = "error-message";
-      message.textContent =
-        "Die Anfrage konnte nicht gespeichert werden: " + error.message;
+      message.textContent = "Die Anfrage konnte nicht gespeichert werden: " + error.message +
+        ". Falls die neuen Anfragefelder noch nicht in Supabase angelegt wurden, führe zuerst die bereitgestellte SQL-Datei aus.";
       return;
     }
 
     message.className = "success-message";
-    message.textContent = "Deine Anfrage wurde erfolgreich übermittelt.";
+    message.textContent = "Deine Anfrage wurde übermittelt. Sie ist noch kein verbindlicher Auftrag. Die Kommunikation erfolgt zunächst anonym über PARTNERKONTOR.";
     document.getElementById("requestForm").reset();
+    updateSelectedOfferInfo();
     await loadRequests();
   });
 
