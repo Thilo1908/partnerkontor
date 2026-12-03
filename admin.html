@@ -2074,11 +2074,14 @@ async function setzePartnerangebotStatus(offerId, status) {
   message.textContent = `Angebot wird auf „${statusText}“ gesetzt ...`;
 
   try {
-    const { data, error } = await supabaseClient
-      .from("user_offers")
-      .update({ status })
-      .eq("id", offerId)
-      .select("id, status");
+    // Statusänderung über eine geschützte Admin-RPC statt direktem Tabellen-UPDATE.
+    const { data: savedOffer, error } = await supabaseClient.rpc(
+      "admin_set_partner_offer_status",
+      {
+        p_offer_id: offerId,
+        p_status: status
+      }
+    );
 
     if (error) {
       message.textContent = `Änderung fehlgeschlagen: ${error.message}`;
@@ -2086,20 +2089,6 @@ async function setzePartnerangebotStatus(offerId, status) {
       return;
     }
 
-    // Supabase kann bei fehlender UPDATE-Berechtigung auch ohne SQL-Fehler
-    // null Zeilen zurückgeben. Das wird hier ausdrücklich geprüft.
-    if (!data || data.length === 0) {
-      message.textContent =
-        "Keine Datenbankzeile geändert. Prüfe die UPDATE-Richtlinie (RLS) für user_offers und die Admin-Berechtigung.";
-      alert(
-        "Der Status wurde nicht geändert. Supabase hat keine betroffene Zeile zurückgegeben. " +
-        "Wahrscheinlich blockiert eine UPDATE-RLS-Richtlinie den Zugriff."
-      );
-      await ladePartnerangebote();
-      return;
-    }
-
-    const savedOffer = data.find(row => row.id === offerId);
     if (!savedOffer || savedOffer.status !== status) {
       message.textContent =
         "Die Datenbank hat nicht den erwarteten Status zurückgegeben. Bitte Angebot aktualisieren.";
