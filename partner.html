@@ -421,6 +421,56 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       <div id="ownOfferList" class="offer-list"></div>
     </section>
 
+
+    <section class="card" id="productSection" hidden>
+      <h2>Meine Produkte</h2>
+      <p class="muted">Hier verwaltest du deine eigenen Produkte getrennt von deinen Vermittlungsangeboten. Vollständige Produkte werden automatisch veröffentlicht.</p>
+      <p id="productStatus" aria-live="polite"></p>
+      <form id="productForm">
+        <div class="field">
+          <label for="productTitle">Produktname</label>
+          <input id="productTitle" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="productDescription">Produktbeschreibung</label>
+          <textarea id="productDescription" maxlength="5000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="productCategory">Kategorie / Geschäftsbereich</label>
+          <input id="productCategory" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="productPriceType">Preisangabe</label>
+          <select id="productPriceType" required>
+            <option value="fixed">Festpreis</option>
+            <option value="negotiable">Verhandlungsbasis</option>
+            <option value="on_request">Preis auf Anfrage</option>
+          </select>
+        </div>
+        <div class="field" id="productPriceField">
+          <label for="productPrice">Preis in Euro</label>
+          <input id="productPrice" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label for="productAvailability">Verfügbarkeit</label>
+          <select id="productAvailability">
+            <option value="available">Verfügbar</option>
+            <option value="on_request">Auf Anfrage</option>
+            <option value="unavailable">Derzeit nicht verfügbar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productImages">Produktbilder (JPG, PNG oder WebP; maximal 5 MB je Bild)</label>
+          <input id="productImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <small class="muted">Bis zu 5 Bilder pro Produkt. Bereits hochgeladene Bilder bleiben beim Bearbeiten erhalten.</small>
+        </div>
+        <button id="saveProductButton" type="submit">Produkt speichern</button>
+        <button id="cancelProductEditButton" type="button" hidden>Bearbeitung abbrechen</button>
+      </form>
+      <h3>Meine Produktübersicht</h3>
+      <div id="productList" class="offer-list"></div>
+    </section>
+
     <section class="card" id="offersSection" hidden>
       <h2>Meine Vermittlungsangebote</h2>
       <p>Hier findest du passende Kundenanfragen. Kundentelefonnummer und E-Mail-Adresse werden erst später freigegeben.</p>
@@ -517,6 +567,14 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
     const ownOffersStatus = document.getElementById("ownOffersStatus");
     const ownOfferList = document.getElementById("ownOfferList");
     const ownOfferArea = document.getElementById("ownOfferArea");
+    const productSection = document.getElementById("productSection");
+    const productStatus = document.getElementById("productStatus");
+    const productList = document.getElementById("productList");
+    const productForm = document.getElementById("productForm");
+    const productPriceType = document.getElementById("productPriceType");
+    const productPriceField = document.getElementById("productPriceField");
+    const productPrice = document.getElementById("productPrice");
+    let editingProductId = null;
     let currentUserId = null;
     let currentPartnerId = null;
 
@@ -1107,6 +1165,290 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       saveButton.disabled = !currentPlan || (limit != null && counted >= limit);
     }
 
+
+    function setProductMessage(message, type = "") {
+      productStatus.textContent = message;
+      productStatus.className = type;
+    }
+
+    function updateProductPriceField() {
+      const needsPrice = productPriceType.value === "fixed";
+      productPriceField.hidden = !needsPrice;
+      productPrice.required = needsPrice;
+      if (!needsPrice) productPrice.value = "";
+    }
+
+    function resetProductForm() {
+      productForm.reset();
+      editingProductId = null;
+      document.getElementById("saveProductButton").textContent = "Produkt speichern";
+      document.getElementById("cancelProductEditButton").hidden = true;
+      updateProductPriceField();
+    }
+
+    async function ladeProdukte() {
+      productSection.hidden = false;
+      const { data, error } = await supabaseClient
+        .from("partner_products")
+        .select("id, title, description, category, price_type, price, currency, availability_status, status, moderation_reason, created_at, updated_at, partner_product_images(id, storage_path, alt_text, sort_order)")
+        .eq("partner_id", currentPartnerId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setProductMessage("Produkte konnten nicht geladen werden: " + error.message, "error");
+        return;
+      }
+
+      productList.replaceChildren();
+      if (!data || data.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Du hast bisher noch keine Produkte angelegt.";
+        productList.appendChild(empty);
+        return;
+      }
+
+      data.forEach(product => {
+        const article = document.createElement("article");
+        article.className = "offer";
+
+        const title = document.createElement("h3");
+        title.textContent = product.title;
+
+        const category = document.createElement("p");
+        category.className = "offer-meta";
+        category.textContent = "Kategorie: " + (product.category || "–");
+
+        const price = document.createElement("p");
+        price.className = "offer-meta";
+        if (product.price_type === "fixed") {
+          price.textContent = "Preis: " + Number(product.price).toLocaleString("de-DE", { style: "currency", currency: product.currency || "EUR" });
+        } else {
+          price.textContent = product.price_type === "negotiable" ? "Preis: Verhandlungsbasis" : "Preis: auf Anfrage";
+        }
+
+        const availability = document.createElement("p");
+        availability.className = "offer-meta";
+        const availabilityLabels = {
+          available: "Verfügbar",
+          on_request: "Auf Anfrage",
+          unavailable: "Derzeit nicht verfügbar"
+        };
+        availability.textContent = "Verfügbarkeit: " + (availabilityLabels[product.availability_status] || product.availability_status);
+
+        const status = document.createElement("p");
+        status.className = "offer-meta";
+        const statusLabels = {
+          draft: "Entwurf – Pflichtangaben fehlen",
+          published: "Veröffentlicht",
+          needs_review: "Wird geprüft",
+          rejected: "Abgelehnt",
+          inactive: "Inaktiv"
+        };
+        status.textContent = "Status: " + (statusLabels[product.status] || product.status);
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;margin:10px 0";
+        (product.partner_product_images || []).sort((a,b) => a.sort_order - b.sort_order).forEach(item => {
+          const { data: urlData } = supabaseClient.storage
+            .from("partner-product-images")
+            .getPublicUrl(item.storage_path);
+          if (urlData?.publicUrl) {
+            const img = document.createElement("img");
+            img.src = urlData.publicUrl;
+            img.alt = item.alt_text || product.title;
+            img.loading = "lazy";
+            img.style.cssText = "width:104px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #c9b47e";
+            imageWrap.appendChild(img);
+          }
+        });
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "Bearbeiten";
+        edit.addEventListener("click", () => {
+          editingProductId = product.id;
+          document.getElementById("productTitle").value = product.title || "";
+          document.getElementById("productDescription").value = product.description || "";
+          document.getElementById("productCategory").value = product.category || "";
+          productPriceType.value = product.price_type || "fixed";
+          productPrice.value = product.price ?? "";
+          document.getElementById("productAvailability").value = product.availability_status || "available";
+          document.getElementById("saveProductButton").textContent = "Änderungen speichern";
+          document.getElementById("cancelProductEditButton").hidden = false;
+          updateProductPriceField();
+          setProductMessage("Bearbeitung: " + product.title);
+          productForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Löschen";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Möchtest du das Produkt „" + product.title + "“ wirklich löschen?")) return;
+          remove.disabled = true;
+          const imageRows = product.partner_product_images || [];
+          const paths = imageRows.map(row => row.storage_path);
+          if (paths.length) {
+            const { error: storageError } = await supabaseClient.storage
+              .from("partner-product-images").remove(paths);
+            if (storageError) {
+              setProductMessage("Produktbilder konnten nicht gelöscht werden: " + storageError.message, "error");
+              remove.disabled = false;
+              return;
+            }
+          }
+          const { error: deleteError } = await supabaseClient
+            .from("partner_products")
+            .delete()
+            .eq("id", product.id)
+            .eq("partner_id", currentPartnerId);
+          if (deleteError) {
+            setProductMessage("Produkt konnte nicht gelöscht werden: " + deleteError.message, "error");
+            remove.disabled = false;
+            return;
+          }
+          if (editingProductId === product.id) resetProductForm();
+          setProductMessage("Produkt wurde gelöscht.", "success");
+          await ladeProdukte();
+        });
+
+        actions.append(edit, remove);
+        article.append(title, category, price, availability, status, description);
+        if (imageWrap.childNodes.length) article.appendChild(imageWrap);
+        article.appendChild(actions);
+        productList.appendChild(article);
+      });
+    }
+
+    async function speichereProdukt(event) {
+      event.preventDefault();
+      const button = document.getElementById("saveProductButton");
+      const title = document.getElementById("productTitle").value.trim();
+      const description = document.getElementById("productDescription").value.trim();
+      const category = document.getElementById("productCategory").value.trim();
+      const priceType = productPriceType.value;
+      const priceValue = priceType === "fixed" ? Number(productPrice.value) : null;
+      const files = Array.from(document.getElementById("productImages").files || []);
+
+      if (!currentPartnerId) {
+        setProductMessage("Partnerzuordnung fehlt. Bitte lade die Seite neu.", "error");
+        return;
+      }
+      if (!title || !description || !category) {
+        setProductMessage("Bitte Produktname, Beschreibung und Kategorie ausfüllen.", "error");
+        return;
+      }
+      if (priceType === "fixed" && (!Number.isFinite(priceValue) || priceValue <= 0)) {
+        setProductMessage("Bitte einen gültigen Preis größer als 0 eingeben.", "error");
+        return;
+      }
+      if (files.length > 5) {
+        setProductMessage("Bitte höchstens 5 Bilder gleichzeitig auswählen.", "error");
+        return;
+      }
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (files.some(file => !allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024)) {
+        setProductMessage("Jedes Bild muss JPG, PNG oder WebP sein und darf höchstens 5 MB groß sein.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      setProductMessage("Produkt wird gespeichert ...");
+      const payload = {
+        title,
+        description,
+        category,
+        price_type: priceType,
+        price: priceValue,
+        currency: "EUR",
+        availability_status: document.getElementById("productAvailability").value
+      };
+
+      let productId = editingProductId;
+      let saveError = null;
+      if (productId) {
+        const result = await supabaseClient
+          .from("partner_products")
+          .update(payload)
+          .eq("id", productId)
+          .eq("partner_id", currentPartnerId)
+          .select("id")
+          .single();
+        saveError = result.error;
+      } else {
+        const result = await supabaseClient
+          .from("partner_products")
+          .insert({ ...payload, partner_id: currentPartnerId })
+          .select("id")
+          .single();
+        saveError = result.error;
+        if (!saveError) productId = result.data.id;
+      }
+
+      if (saveError) {
+        setProductMessage("Produkt konnte nicht gespeichert werden: " + saveError.message, "error");
+        button.disabled = false;
+        return;
+      }
+
+      if (files.length) {
+        const { count, error: countError } = await supabaseClient
+          .from("partner_product_images")
+          .select("id", { count: "exact", head: true })
+          .eq("product_id", productId);
+        if (countError) {
+          setProductMessage("Vorhandene Bilder konnten nicht geprüft werden: " + countError.message, "error");
+          button.disabled = false;
+          return;
+        }
+        if ((count || 0) + files.length > 5) {
+          setProductMessage("Pro Produkt sind höchstens 5 Bilder erlaubt. Vorhanden: " + (count || 0) + ".", "error");
+          button.disabled = false;
+          return;
+        }
+      }
+
+      for (const file of files) {
+        const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const path = currentPartnerId + "/" + productId + "/" + crypto.randomUUID() + "." + extension;
+        const { error: uploadError } = await supabaseClient.storage
+          .from("partner-product-images")
+          .upload(path, file, { contentType: file.type, upsert: false });
+        if (uploadError) {
+          setProductMessage("Produkt gespeichert, aber ein Bild konnte nicht hochgeladen werden: " + uploadError.message, "error");
+          button.disabled = false;
+          await ladeProdukte();
+          return;
+        }
+        const { error: imageRowError } = await supabaseClient
+          .from("partner_product_images")
+          .insert({
+            product_id: productId,
+            storage_path: path,
+            alt_text: title,
+            sort_order: 0
+          });
+        if (imageRowError) {
+          await supabaseClient.storage.from("partner-product-images").remove([path]);
+          setProductMessage("Bild wurde hochgeladen, aber nicht zugeordnet: " + imageRowError.message, "error");
+          button.disabled = false;
+          await ladeProdukte();
+          return;
+        }
+      }
+
+      resetProductForm();
+      setProductMessage("Produkt gespeichert. Status und Veröffentlichung wurden automatisch geprüft.", "success");
+      button.disabled = false;
+      await ladeProdukte();
+    }
+
     function neueWalletReferenz() {
       if (window.crypto && typeof window.crypto.randomUUID === "function") {
         return "sim_" + window.crypto.randomUUID();
@@ -1202,6 +1544,14 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
     });
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
 
+    productPriceType.addEventListener("change", updateProductPriceField);
+    document.getElementById("cancelProductEditButton").addEventListener("click", () => {
+      resetProductForm();
+      setProductMessage("Bearbeitung abgebrochen.");
+    });
+    productForm.addEventListener("submit", speichereProdukt);
+    updateProductPriceField();
+
     document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
       event.preventDefault();
       const button = document.getElementById("saveOwnOfferButton");
@@ -1259,7 +1609,8 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       await Promise.all([
         ladeWallet(),
         ladeGeschaeftsbereiche(),
-        ladeEigeneAngebote()
+        ladeEigeneAngebote(),
+        ladeProdukte()
       ]);
 
       // Bestehende Vermittlungsanfragen bleiben unverändert.
