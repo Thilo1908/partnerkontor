@@ -267,7 +267,7 @@ button:disabled { opacity: .6; cursor: wait; }
       font-weight:400;
       margin-left:auto;
     }
-    .request-item[open] > summary::after,
+    .request-item[open] > summary::after { content:"×"; }
     .trade-group[open] > summary::after,
     .offer-entry[open] > summary::after { content:"−"; }
     .request-item,
@@ -811,9 +811,6 @@ button:disabled { opacity: .6; cursor: wait; }
       const detailBody = document.createElement("div");
       detailBody.className = "entry-detail-body";
 
-      const title = document.createElement("h3");
-      title.textContent = request.subject || "Anfrage";
-
       const meta = document.createElement("div");
       meta.className = "request-meta";
       const date = request.created_at
@@ -825,7 +822,7 @@ button:disabled { opacity: .6; cursor: wait; }
       description.className = "request-description";
       description.textContent = request.description || "";
 
-      detailBody.append(title, meta, description);
+      detailBody.append(meta, description);
 
       if (request.status === "partner_found") {
         const partner = partnerByUser[request.partner_user_id];
