@@ -38,24 +38,53 @@
     h1, h2 { margin-top: 0; color: #102943; }
     h1 { font-size: 27px; }
     h2 { font-size: 21px; }
-    button {
-      background: linear-gradient(135deg, #f4fbfe 0%, #dceff7 100%);
-      color: #17364d;
-      border: 1px solid #c5a15d;
+    /* Einheitliche helle PARTNERKONTOR-Buttons – mit Vorrang vor älteren Stilregeln */
+    button,
+    button:link,
+    button:visited,
+    button:not(:disabled) {
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3fa 100%) !important;
+      background-color: #ffffff !important;
+      color: #80652f !important;
+      border: 1px solid #c9b47e !important;
       padding: 12px 20px;
-      border-radius: 8px;
+      border-radius: 7px;
       cursor: pointer;
       font-size: 15px;
       font-weight: 600;
-      box-shadow: 0 2px 7px rgba(28, 64, 87, .10);
-      transition: background .18s ease, box-shadow .18s ease, transform .18s ease;
+      box-shadow: 0 2px 6px #10294312 !important;
+      transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
-    button:hover {
-      background: linear-gradient(135deg, #e8f6fc 0%, #cce7f2 100%);
-      box-shadow: 0 3px 10px rgba(28, 64, 87, .16);
+    button:hover:not(:disabled) {
+      background: #dcecf7 !important;
+      background-color: #dcecf7 !important;
+      color: #705522 !important;
+      border-color: #b89550 !important;
+      box-shadow: 0 0 0 2px #d9eaf5, 0 3px 10px #10294318 !important;
     }
-    button:active { transform: translateY(1px); }
-    button:disabled { opacity: .6; cursor: not-allowed; }
+    button:focus-visible { outline: 2px solid #b89550; outline-offset: 2px; }
+    button:disabled {
+      background: #edf2f6 !important;
+      background-color: #edf2f6 !important;
+      color: #8a806b !important;
+      border-color: #d7cfbd !important;
+      opacity: .75;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+
+    /* Aufklappbare Partner-Kacheln; die erste Kachel Partnerbereich bleibt statisch */
+    .card-toggle {
+      display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
+      margin:0 0 16px; padding:0; border:0 !important; border-radius:0;
+      background:transparent !important; box-shadow:none !important;
+      color:#102943 !important; text-align:left; cursor:pointer;
+      font-size:21px; font-weight:700;
+    }
+    .card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
+    .card-toggle-icon { color:#b89550; font-size:20px; line-height:1; }
+    .card-content[hidden] { display:none !important; }
+
     #logoutButton { margin-top: 8px; }
     #status, #offersStatus { margin-top: 16px; }
     .offer-list { display: grid; gap: 16px; }
@@ -70,10 +99,8 @@
     .offer p { margin: 8px 0; line-height: 1.5; overflow-wrap: anywhere; }
     .offer-meta { color: #536579; font-size: 14px; }
     .offer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .accept-button { background: #87662f; }
-    .accept-button:hover { background: #6e5125; }
-    .reject-button { background: #596575; }
-    .reject-button:hover { background: #414c5b; }
+    .accept-button, .reject-button { background: linear-gradient(180deg, #ffffff 0%, #f2f7fb 100%); color: #80652f; border: 1px solid #c9b47e; }
+    .accept-button:hover, .reject-button:hover { background: #eaf4fb; }
     .offer-state {
       display: inline-block;
       margin-top: 10px;
@@ -95,8 +122,17 @@
     .muted { color:#536579; font-size:14px; }
     .area-list { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
     .area-chip { display:flex; align-items:center; gap:8px; border:1px solid #dce2e9; border-radius:20px; padding:7px 11px; background:#f7f9fb; }
-    .area-chip button { padding:4px 8px; font-size:12px; background:#596575; color:#fff; border:0; box-shadow:none; }
+    .area-chip button { padding:4px 8px; font-size:12px; }
     .quota { font-weight:600; color:#102943; }
+    .wallet-balance { font-size:30px; font-weight:700; color:#102943; margin:8px 0 18px; }
+    .wallet-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0; }
+    .wallet-table { width:100%; border-collapse:collapse; margin-top:14px; }
+    .wallet-table th, .wallet-table td { padding:10px 8px; border-bottom:1px solid #e3e8ee; text-align:left; font-size:14px; }
+    .wallet-table th { color:#536579; font-weight:600; }
+    .wallet-positive { color:#246b43; font-weight:600; }
+    .wallet-negative { color:#a12b2b; font-weight:600; }
+    .wallet-note { background:#eef5fa; border-left:4px solid #c49b55; padding:12px 14px; border-radius:6px; }
+    .wallet-scroll { overflow-x:auto; }
 \n    @media (max-width: 600px) {
       main { margin: 22px auto; padding: 0 14px 28px; }
       .card { padding: 20px 17px; }
@@ -122,6 +158,63 @@
       <h2>Mein Tarif</h2>
       <p id="subscriptionInfo" class="muted">Tarifdaten werden geladen ...</p>
       <p id="subscriptionQuota" class="quota"></p>
+      <div class="field" style="margin-top:14px">
+        <label for="partnerPlanSelect">Verfügbarer Partnertarif</label>
+        <select id="partnerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+      </div>
+      <div id="partnerPlanDetails" class="wallet-note" aria-live="polite">Tarifdetails werden geladen ...</div>
+      <div class="wallet-actions">
+        <button id="purchasePartnerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+        <button id="reloadPartnerPlansButton" type="button">Tarife aktualisieren</button>
+      </div>
+      <p id="partnerPlanMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="card" id="walletSection" hidden>
+      <h2>Meine Wallet</h2>
+      <p class="muted">Dein verfügbares Guthaben für Tarifkäufe und weitere freigeschaltete Plattformleistungen.</p>
+      <div id="walletBalance" class="wallet-balance" aria-live="polite">Guthaben wird geladen ...</div>
+      <div class="wallet-actions">
+        <button id="walletRefreshButton" type="button">Guthaben aktualisieren</button>
+        <button id="walletTopupButton" type="button">Wallet aufladen (Simulation)</button>
+      </div>
+      <p id="walletStatus" class="muted" aria-live="polite"></p>
+      <div class="wallet-note">
+        <strong>Interne Zahlungssimulation – kein echtes Geld.</strong><br>
+        Die folgenden Testzahlungen buchen nur nach serverseitiger Prüfung über Supabase. Es werden keine echten Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.
+      </div>
+      <h3>Buchungshistorie</h3>
+      <div id="walletTransactions" class="wallet-scroll"><p class="empty-state">Buchungen werden geladen ...</p></div>
+    </section>
+
+    <section class="card" id="walletCheckoutSection" hidden aria-labelledby="walletCheckoutTitle">
+      <h2 id="walletCheckoutTitle">Wallet aufladen – Testzahlung</h2>
+      <p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Umgebung bewegt kein echtes Geld.</p>
+      <div class="grid-two">
+        <div class="field">
+          <label for="walletTopupAmount">Aufladebetrag</label>
+          <select id="walletTopupAmount">
+            <option value="1000">10,00 €</option>
+            <option value="2500">25,00 €</option>
+            <option value="5000">50,00 €</option>
+            <option value="10000">100,00 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
+          <select id="walletPaymentScenario">
+            <option value="success">Zahlung erfolgreich</option>
+            <option value="declined">Zahlung abgelehnt</option>
+            <option value="cancel">Zahlung abgebrochen</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
+      <div class="wallet-actions">
+        <button id="walletPayButton" type="button">Testzahlung durchführen</button>
+        <button id="walletCancelButton" type="button" class="reject-button">Zurück</button>
+      </div>
+      <p id="walletCheckoutStatus" aria-live="polite"></p>
     </section>
 
     <section class="card" id="businessAreasSection" hidden>
@@ -164,7 +257,60 @@
       <p id="offersStatus" aria-live="polite">Angebote werden geladen ...</p>
       <div id="offerList" class="offer-list"></div>
     </section>
+
+    <section class="card" id="acceptedChatsSection" hidden>
+      <h2>Nachrichten zu angenommenen Anfragen</h2>
+      <p>Hier kommunizierst du direkt mit dem jeweiligen Kunden. Kontaktdaten bleiben zunächst verborgen.</p>
+      <p id="acceptedChatsStatus" aria-live="polite">Angenommene Anfragen werden geladen ...</p>
+      <div id="acceptedChatsList" class="offer-list"></div>
+    </section>
   </main>
+
+
+  <script>
+    // Alle Partner-Kacheln außer "Partnerbereich" lassen sich ein- und ausklappen.
+    document.addEventListener("DOMContentLoaded", () => {
+      const cards = Array.from(document.querySelectorAll("main > section.card"));
+      cards.slice(1).forEach((card, index) => {
+        const heading = card.querySelector("h2");
+        if (!heading) return;
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "card-toggle";
+        toggle.setAttribute("aria-expanded", "true");
+        toggle.setAttribute("aria-controls", `partner-card-content-${index}`);
+
+        const title = document.createElement("span");
+        title.textContent = heading.textContent.trim();
+        const icon = document.createElement("span");
+        icon.className = "card-toggle-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = "−";
+        toggle.append(title, icon);
+
+        const content = document.createElement("div");
+        content.className = "card-content";
+        content.id = `partner-card-content-${index}`;
+
+        let node = heading.nextSibling;
+        while (node) {
+          const next = node.nextSibling;
+          content.appendChild(node);
+          node = next;
+        }
+        heading.replaceWith(toggle);
+        card.appendChild(content);
+
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          content.hidden = expanded;
+          icon.textContent = expanded ? "+" : "−";
+        });
+      });
+    });
+  </script>
 
   <script>
     const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
@@ -182,6 +328,16 @@
     const subscriptionSection = document.getElementById("subscriptionSection");
     const subscriptionInfo = document.getElementById("subscriptionInfo");
     const subscriptionQuota = document.getElementById("subscriptionQuota");
+    const walletSection = document.getElementById("walletSection");
+    const walletBalance = document.getElementById("walletBalance");
+    const walletStatus = document.getElementById("walletStatus");
+    const walletTransactions = document.getElementById("walletTransactions");
+    const walletCheckoutSection = document.getElementById("walletCheckoutSection");
+    const walletCheckoutStatus = document.getElementById("walletCheckoutStatus");
+    const walletTopupAmount = document.getElementById("walletTopupAmount");
+    const walletPaymentScenario = document.getElementById("walletPaymentScenario");
+    const walletCheckoutReference = document.getElementById("walletCheckoutReference");
+    let walletSimulationReference = null;
     const businessAreasSection = document.getElementById("businessAreasSection");
     const businessAreasStatus = document.getElementById("businessAreasStatus");
     const businessAreasList = document.getElementById("businessAreasList");
@@ -193,6 +349,7 @@
     let currentUserId = null;
     let currentPartnerId = null;
     let currentPlan = null;
+    let partnerPlans = [];
     let availableBusinessAreas = [];
     let assignedBusinessAreas = [];
 
@@ -219,6 +376,8 @@
         setOffersMessage("Angebote konnten nicht geladen werden: " + error.message, "error");
         return;
       }
+
+      await ladeAngenommeneAnfragenNachrichten();
 
       if (!data || data.length === 0) {
         setOffersMessage("Zurzeit liegen keine Vermittlungsangebote vor.");
@@ -287,6 +446,72 @@
       });
     }
 
+    async function ladeAngenommeneAnfragenNachrichten() {
+      const section = document.getElementById("acceptedChatsSection");
+      const status = document.getElementById("acceptedChatsStatus");
+      const list = document.getElementById("acceptedChatsList");
+      section.hidden = false;
+      status.textContent = "Angenommene Anfragen werden geladen ...";
+      list.replaceChildren();
+      const { data: inquiries, error } = await supabaseClient.rpc("get_my_accepted_inquiries");
+      if (error) { status.textContent = "Angenommene Anfragen konnten nicht geladen werden: " + error.message; return; }
+      if (!inquiries || !inquiries.length) { status.textContent = "Du hast noch keine Anfrage angenommen."; return; }
+      status.textContent = inquiries.length + (inquiries.length === 1 ? " angenommene Anfrage" : " angenommene Anfragen");
+      for (const inquiry of inquiries) {
+        const card = document.createElement("article");
+        card.className = "offer";
+        const title = document.createElement("h3");
+        title.textContent = inquiry.subject || "Kundenanfrage";
+        const messages = document.createElement("div");
+        messages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
+        messages.textContent = "Nachrichten werden geladen ...";
+        const form = document.createElement("form");
+        form.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+        const input = document.createElement("textarea");
+        input.required = true; input.maxLength = 5000; input.rows = 2;
+        input.placeholder = "Nachricht an den Kunden ...";
+        input.style.cssText = "flex:1;min-width:180px;padding:10px;border:1px solid #c9dce9;border-radius:8px";
+        const send = document.createElement("button");
+        send.type = "submit"; send.textContent = "Senden";
+        const feedback = document.createElement("p");
+        feedback.setAttribute("aria-live", "polite");
+        form.append(input, send);
+        const refresh = document.createElement("button");
+        refresh.type = "button"; refresh.textContent = "Nachrichten aktualisieren";
+        const load = async () => {
+          messages.textContent = "Nachrichten werden geladen ...";
+          const { data, error: readError } = await supabaseClient.from("inquiry_messages")
+            .select("id, sender_user_id, message, created_at")
+            .eq("inquiry_id", inquiry.inquiry_id).order("created_at", { ascending: true });
+          if (readError) { messages.textContent = "Laden fehlgeschlagen: " + readError.message; return; }
+          messages.replaceChildren();
+          if (!data || !data.length) { messages.textContent = "Noch keine Nachrichten vorhanden."; return; }
+          data.forEach(entry => {
+            const bubble = document.createElement("div");
+            bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUserId ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
+            const sender = document.createElement("strong");
+            sender.textContent = entry.sender_user_id === currentUserId ? "Du" : "Kunde";
+            const body = document.createElement("div"); body.style.whiteSpace = "pre-wrap"; body.textContent = entry.message;
+            const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
+            bubble.append(sender, body, stamp); messages.appendChild(bubble);
+          });
+        };
+        form.addEventListener("submit", async event => {
+          event.preventDefault(); const text = input.value.trim(); if (!text || !currentUserId) return;
+          send.disabled = true; feedback.textContent = "Nachricht wird gesendet ...";
+          const { error: sendError } = await supabaseClient.from("inquiry_messages").insert({
+            inquiry_id: inquiry.inquiry_id, sender_user_id: currentUserId, message: text
+          });
+          send.disabled = false;
+          if (sendError) { feedback.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }
+          input.value = ""; feedback.textContent = "Nachricht gesendet."; await load();
+        });
+        refresh.addEventListener("click", load);
+        card.append(title, messages, form, feedback, refresh); list.appendChild(card);
+        await load();
+      }
+    }
+
     async function bearbeiteAngebot(matchId, action, acceptButton, rejectButton) {
       const confirmation = action === "accept"
         ? "Möchtest du diese Anfrage verbindlich annehmen? Andere Partnerangebote für diese Anfrage werden dadurch beendet."
@@ -348,6 +573,176 @@
       subscriptionQuota.textContent =
         "Geschäftsbereiche: " + (currentPlan.max_business_areas == null ? "unbegrenzt" : currentPlan.max_business_areas) +
         " · Angebote: " + (currentPlan.max_offers == null ? "unbegrenzt" : currentPlan.max_offers);
+    }
+
+    async function ladePartnertarife() {
+      const select = document.getElementById("partnerPlanSelect");
+      const details = document.getElementById("partnerPlanDetails");
+      const message = document.getElementById("partnerPlanMessage");
+      const purchaseButton = document.getElementById("purchasePartnerPlanButton");
+      message.textContent = "";
+      select.innerHTML = '<option value="">Tarife werden geladen ...</option>';
+      purchaseButton.disabled = true;
+
+      const { data, error } = await supabaseClient
+        .from("subscription_plans")
+        .select("id, code, name, account_type, plan_tier, duration_months, price_cents, is_trial, active")
+        .eq("account_type", "partner")
+        .eq("active", true)
+        .order("price_cents", { ascending: true });
+
+      if (error) {
+        select.innerHTML = '<option value="">Tarife konnten nicht geladen werden</option>';
+        details.textContent = "Fehler beim Laden der Partnertarife: " + error.message;
+        message.className = "error";
+        return;
+      }
+
+      partnerPlans = data || [];
+      select.innerHTML = "";
+      if (!partnerPlans.length) {
+        select.innerHTML = '<option value="">Keine aktiven Partnertarife vorhanden</option>';
+        details.textContent = "In der Tarifverwaltung ist derzeit kein aktiver Partnertarif hinterlegt.";
+        return;
+      }
+
+      partnerPlans.forEach(plan => {
+        const option = document.createElement("option");
+        option.value = plan.id;
+        option.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " + formatEuroFromCents(plan.price_cents);
+        select.appendChild(option);
+      });
+      purchaseButton.disabled = false;
+      zeigePartnertarifDetails();
+    }
+
+    function zeigePartnertarifDetails() {
+      const plan = partnerPlans.find(item => item.id === document.getElementById("partnerPlanSelect").value);
+      const details = document.getElementById("partnerPlanDetails");
+      if (!plan) {
+        details.textContent = "Bitte wähle einen Partnertarif.";
+        return;
+      }
+      details.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " +
+        formatEuroFromCents(plan.price_cents) + (plan.is_trial ? " · Testtarif" : "");
+    }
+
+    async function kaufePartnertarif() {
+      const button = document.getElementById("purchasePartnerPlanButton");
+      const message = document.getElementById("partnerPlanMessage");
+      const planId = document.getElementById("partnerPlanSelect").value;
+      const plan = partnerPlans.find(item => item.id === planId);
+      if (!currentUserId || !plan) {
+        message.className = "error";
+        message.textContent = "Bitte wähle einen verfügbaren Partnertarif.";
+        return;
+      }
+      const price = formatEuroFromCents(plan.price_cents);
+      if (!window.confirm("Möchtest du den Tarif „" + plan.name + "“ für " + price + " aus deinem Wallet kaufen?")) return;
+
+      button.disabled = true;
+      message.className = "";
+      message.textContent = "Tarifkauf wird über Supabase verarbeitet ...";
+      const reference = "sub_partner_" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+      try {
+        const { data, error } = await supabaseClient.rpc("purchase_subscription_with_wallet", {
+          p_plan_id: plan.id,
+          p_reference: reference
+        });
+        if (error) throw error;
+        if (!data || data.success !== true) {
+          throw new Error(data?.message || data?.error || "Der Tarifkauf wurde vom Server nicht bestätigt.");
+        }
+        message.className = "success";
+        message.textContent = "Tarif erfolgreich gebucht. " + (data.message || "");
+        await Promise.all([ladeWallet(), ladeTarif(currentUserId), ladePartnertarife()]);
+      } catch (error) {
+        message.className = "error";
+        message.textContent = "Tarifkauf fehlgeschlagen: " + (error.message || "Unbekannter Fehler");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function formatEuroFromCents(value) {
+      const cents = Number(value);
+      if (!Number.isFinite(cents)) return "–";
+      return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(cents / 100);
+    }
+
+    function setWalletMessage(message, type = "") {
+      walletStatus.textContent = message;
+      walletStatus.className = type;
+    }
+
+    async function ladeWallet() {
+      walletSection.hidden = false;
+      walletBalance.textContent = "Guthaben wird geladen ...";
+      walletTransactions.replaceChildren();
+
+      const [walletResult, transactionsResult] = await Promise.all([
+        supabaseClient.from("user_wallets").select("balance_cents").eq("user_id", currentUserId).maybeSingle(),
+        supabaseClient.from("wallet_transactions")
+          .select("amount_cents, transaction_type, status, source, description, created_at")
+          .eq("user_id", currentUserId)
+          .order("created_at", { ascending: false })
+          .limit(30)
+      ]);
+
+      if (walletResult.error) {
+        walletBalance.textContent = "Guthaben derzeit nicht verfügbar";
+        setWalletMessage("Wallet konnte nicht geladen werden: " + walletResult.error.message, "error");
+      } else {
+        walletBalance.textContent = formatEuroFromCents(walletResult.data?.balance_cents ?? 0);
+        setWalletMessage("Kontostand zuletzt aktualisiert: " + new Intl.DateTimeFormat("de-DE", {
+          dateStyle: "short", timeStyle: "short"
+        }).format(new Date()));
+      }
+
+      if (transactionsResult.error) {
+        walletTransactions.textContent = "Buchungshistorie konnte nicht geladen werden: " + transactionsResult.error.message;
+        walletTransactions.className = "error";
+        return;
+      }
+
+      const rows = transactionsResult.data || [];
+      if (!rows.length) {
+        walletTransactions.textContent = "Noch keine Wallet-Buchungen vorhanden.";
+        walletTransactions.className = "empty-state";
+        return;
+      }
+
+      const table = document.createElement("table");
+      table.className = "wallet-table";
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Datum", "Buchung", "Status", "Betrag"].forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        const dateCell = document.createElement("td");
+        dateCell.textContent = row.created_at ? new Intl.DateTimeFormat("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }).format(new Date(row.created_at)) : "–";
+        const detailCell = document.createElement("td");
+        detailCell.textContent = row.description || row.source || row.transaction_type || "Wallet-Buchung";
+        const statusCell = document.createElement("td");
+        statusCell.textContent = row.status || "–";
+        const amountCell = document.createElement("td");
+        amountCell.textContent = formatEuroFromCents(row.amount_cents);
+        amountCell.className = Number(row.amount_cents) >= 0 ? "wallet-positive" : "wallet-negative";
+        tr.append(dateCell, detailCell, statusCell, amountCell);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      walletTransactions.appendChild(table);
     }
 
     async function ladeGeschaeftsbereiche() {
@@ -417,12 +812,10 @@
         business_area_id: businessAreaId
       });
       if (error) {
-        console.error("Geschäftsbereich konnte nicht zugeordnet werden:", error);
         setMessage(businessAreasStatus, "Hinzufügen nicht möglich: " + error.message, "error");
-        button.disabled = false;
-        return; // Fehlermeldung stehen lassen; nicht direkt neu laden.
+      } else {
+        setMessage(businessAreasStatus, "Geschäftsbereich hinzugefügt.", "success");
       }
-      setMessage(businessAreasStatus, "Geschäftsbereich hinzugefügt.", "success");
       await ladeGeschaeftsbereiche();
     }
 
@@ -474,6 +867,99 @@
       saveButton.disabled = !currentPlan || (limit != null && counted >= limit);
     }
 
+    function neueWalletReferenz() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return "sim_" + window.crypto.randomUUID();
+      }
+      return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+    }
+
+    function setCheckoutMessage(message, type = "") {
+      walletCheckoutStatus.textContent = message;
+      walletCheckoutStatus.className = type;
+    }
+
+    document.getElementById("walletTopupButton").addEventListener("click", () => {
+      walletSimulationReference = neueWalletReferenz();
+      walletCheckoutReference.textContent = walletSimulationReference;
+      setCheckoutMessage("");
+      walletCheckoutSection.hidden = false;
+      walletCheckoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("walletCancelButton").addEventListener("click", () => {
+      walletCheckoutSection.hidden = true;
+      setCheckoutMessage("Zahlungssimulation geschlossen.");
+    });
+
+    document.getElementById("walletPayButton").addEventListener("click", async () => {
+      const button = document.getElementById("walletPayButton");
+      const scenario = walletPaymentScenario.value;
+      const amountCents = Number(walletTopupAmount.value);
+
+      if (!currentUserId || !walletSimulationReference) {
+        setCheckoutMessage("Die Sitzung ist nicht vollständig. Bitte lade die Partnerseite neu.", "error");
+        return;
+      }
+      if (![1000, 2500, 5000, 10000].includes(amountCents)) {
+        setCheckoutMessage("Ungültiger Testbetrag.", "error");
+        return;
+      }
+      if (scenario === "cancel") {
+        setCheckoutMessage("Zahlung wurde abgebrochen. Es wurde kein Guthaben gutgeschrieben.");
+        walletSimulationReference = null;
+        return;
+      }
+      if (scenario === "declined") {
+        setCheckoutMessage("Testzahlung abgelehnt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        walletSimulationReference = null;
+        return;
+      }
+
+      if (!window.confirm("Testzahlung über " + formatEuroFromCents(amountCents) + " simulieren? Es wird kein echtes Geld bewegt.")) return;
+
+      button.disabled = true;
+      setCheckoutMessage("Testzahlung wird serverseitig verarbeitet ...");
+      const { data, error } = await supabaseClient.rpc("simulate_partner_wallet_topup", {
+        p_amount_cents: amountCents,
+        p_reference: walletSimulationReference
+      });
+      button.disabled = false;
+
+      if (error) {
+        setCheckoutMessage("Testzahlung nicht gutgeschrieben: " + error.message, "error");
+        return;
+      }
+      if (!data || data.success !== true) {
+        setCheckoutMessage("Die Testzahlung wurde nicht bestätigt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        return;
+      }
+
+      setCheckoutMessage("Testzahlung erfolgreich. " + formatEuroFromCents(amountCents) +
+        " wurden gutgeschrieben. Neuer Kontostand: " + formatEuroFromCents(data.balance_cents) + ".", "success");
+      walletSimulationReference = null;
+      await ladeWallet();
+    });
+
+    document.getElementById("walletRefreshButton").addEventListener("click", ladeWallet);
+    document.getElementById("partnerPlanSelect").addEventListener("change", zeigePartnertarifDetails);
+    document.getElementById("purchasePartnerPlanButton").addEventListener("click", kaufePartnertarif);
+    document.getElementById("reloadPartnerPlansButton").addEventListener("click", async () => {
+      const button = document.getElementById("reloadPartnerPlansButton");
+      if (!currentUserId) return;
+
+      button.disabled = true;
+      try {
+        await ladeTarif(currentUserId);
+        await Promise.all([
+          ladePartnertarife(),
+          ladeGeschaeftsbereiche(),
+          ladeEigeneAngebote()
+        ]);
+      } finally {
+        button.disabled = false;
+      }
+    });
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
 
     document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
@@ -529,8 +1015,9 @@
         " (" + partner.partner_number + ").";
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
-      await ladeTarif(currentUserId);
+      await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
       await Promise.all([
+        ladeWallet(),
         ladeGeschaeftsbereiche(),
         ladeEigeneAngebote()
       ]);

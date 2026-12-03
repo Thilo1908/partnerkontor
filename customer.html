@@ -636,7 +636,7 @@ button:disabled { opacity: .6; cursor: wait; }
       }
     }
 
-    data.forEach((request) => {
+    for (const request of data) {
       const item = document.createElement("article");
       item.className = "request-item";
 
@@ -665,10 +665,91 @@ button:disabled { opacity: .6; cursor: wait; }
             (partner.partner_number ? " · " + partner.partner_number : "")
           : "Ein Partner hat deine Anfrage angenommen.";
         item.appendChild(partnerInfo);
+
+        const chat = document.createElement("section");
+        chat.className = "inquiry-chat";
+        chat.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
+        const chatTitle = document.createElement("h4");
+        chatTitle.textContent = "Nachrichten mit dem Partner";
+        const chatMessages = document.createElement("div");
+        chatMessages.className = "inquiry-chat-messages";
+        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
+        chatMessages.textContent = "Nachrichten werden geladen ...";
+        const chatForm = document.createElement("form");
+        chatForm.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+        const chatInput = document.createElement("textarea");
+        chatInput.required = true;
+        chatInput.maxLength = 5000;
+        chatInput.rows = 2;
+        chatInput.placeholder = "Nachricht schreiben ...";
+        chatInput.style.cssText = "flex:1;min-width:180px;padding:10px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17212b";
+        const chatSend = document.createElement("button");
+        chatSend.type = "submit";
+        chatSend.textContent = "Senden";
+        chatForm.append(chatInput, chatSend);
+        const chatStatus = document.createElement("p");
+        chatStatus.setAttribute("aria-live", "polite");
+        chat.append(chatTitle, chatMessages, chatForm, chatStatus);
+        item.appendChild(chat);
+
+        const loadChatMessages = async () => {
+          chatMessages.textContent = "Nachrichten werden geladen ...";
+          const { data: messages, error: messagesError } = await supabaseClient
+            .from("inquiry_messages")
+            .select("id, sender_user_id, message, created_at")
+            .eq("inquiry_id", request.id)
+            .order("created_at", { ascending: true });
+          if (messagesError) {
+            chatMessages.textContent = "Nachrichten konnten nicht geladen werden: " + messagesError.message;
+            return;
+          }
+          chatMessages.replaceChildren();
+          if (!messages || !messages.length) {
+            chatMessages.textContent = "Noch keine Nachrichten vorhanden.";
+            return;
+          }
+          messages.forEach(entry => {
+            const bubble = document.createElement("div");
+            bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUser.id ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
+            const sender = document.createElement("strong");
+            sender.textContent = entry.sender_user_id === currentUser.id ? "Du" : (partner?.company_name || "Partner");
+            const body = document.createElement("div");
+            body.style.whiteSpace = "pre-wrap";
+            body.textContent = entry.message;
+            const stamp = document.createElement("small");
+            stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
+            bubble.append(sender, body, stamp);
+            chatMessages.appendChild(bubble);
+          });
+        };
+        chatForm.addEventListener("submit", async event => {
+          event.preventDefault();
+          const text = chatInput.value.trim();
+          if (!text || !currentUser) return;
+          chatSend.disabled = true;
+          chatStatus.textContent = "Nachricht wird gesendet ...";
+          const { error: sendError } = await supabaseClient.from("inquiry_messages").insert({
+            inquiry_id: request.id, sender_user_id: currentUser.id, message: text
+          });
+          chatSend.disabled = false;
+          if (sendError) {
+            chatStatus.textContent = "Senden fehlgeschlagen: " + sendError.message;
+            return;
+          }
+          chatInput.value = "";
+          chatStatus.textContent = "Nachricht gesendet.";
+          await loadChatMessages();
+        });
+        const refreshChat = document.createElement("button");
+        refreshChat.type = "button";
+        refreshChat.textContent = "Nachrichten aktualisieren";
+        refreshChat.addEventListener("click", loadChatMessages);
+        chat.appendChild(refreshChat);
+        await loadChatMessages();
       }
 
       requestList.appendChild(item);
-    });
+    }
   }
 
   // Anfrage zu einem konkreten freigegebenen Angebot speichern.
