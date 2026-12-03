@@ -140,6 +140,57 @@
       .offer { padding: 16px; }
       .offer-actions button { flex: 1 1 130px; }
     }
+
+    /* PARTNERKONTOR – Kopfbereich und Kacheln im Kundendesign */
+    html, body { min-height:100%; margin:0; width:100%; }
+    body { min-height:100vh; background:#eaf4fb !important; color:#20364a; }
+    .partner-shell {
+      width:min(920px, calc(100% - 32px));
+      min-height:calc(100vh - 24px);
+      margin:12px auto;
+      padding:28px 18px 48px;
+      border:1.5px solid #c9a65b;
+      border-radius:18px;
+      background:rgba(247,251,254,.42);
+      box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
+    }
+    header.partner-heading {
+      background:transparent !important;
+      color:#17344d !important;
+      border:0 !important;
+      padding:4px 0 20px !important;
+      margin:0 0 18px;
+      text-align:center;
+      font-size:inherit;
+    }
+    .partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); letter-spacing:.4px; color:#17344d; }
+    .partner-heading .brand-partner { color:#17344d !important; }
+    .partner-heading .brand-kontor { color:#b28a3e !important; }
+    .brand-swoosh { width:125px; height:3px; margin:9px auto 0; border-radius:50%; background:linear-gradient(90deg,transparent,#c9a65b 20%,#e6ca82 50%,#c9a65b 80%,transparent); }
+    main { max-width:100%; margin:0 auto !important; padding:0 !important; }
+    .card {
+      background:#f7fbfe !important;
+      border:1.5px solid #c9a65b !important;
+      border-radius:12px !important;
+      box-shadow:none !important;
+      padding:22px !important;
+      margin:0 0 18px !important;
+    }
+    .card-toggle {
+      min-height:48px;
+      padding:10px 14px !important;
+      border:1px solid #d8c99f !important;
+      border-radius:9px !important;
+      background:linear-gradient(180deg,#f9fcfe 0%,#eaf4fb 100%) !important;
+      color:#8a6825 !important;
+    }
+    .card-toggle:hover { background:#eaf4fb !important; border-color:#c9a65b !important; }
+    .card-toggle-icon { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:1px solid #c9a65b; border-radius:50%; background:#fff; color:#8a6825 !important; }
+    .offer { border-radius:10px !important; }
+    @media(max-width:600px) {
+      .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; border-radius:15px; }
+      .card { padding:16px !important; }
+    }
   </style>
 
 <style id="pk-goldrahmen-einheitlich">
@@ -258,7 +309,11 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 </style>
 </head>
 <body>
-  <header><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></header>
+  <div class="partner-shell">
+    <header class="partner-heading">
+      <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
+      <div class="brand-swoosh" aria-hidden="true"></div>
+    </header>
 
   <main>
     <section class="card">
