@@ -348,6 +348,24 @@
     const ownOfferArea = document.getElementById("ownOfferArea");
     let currentUserId = null;
     let currentPartnerId = null;
+
+    function showMessageNotice(text) {
+    let notice = document.getElementById("messageNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "messageNotice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      notice.style.cssText = "position:fixed;right:18px;top:18px;z-index:9999;max-width:min(360px,calc(100vw - 36px));padding:12px 16px;background:#eaf4fb;color:#17344d;border:1px solid #c9b47e;border-radius:9px;box-shadow:0 4px 18px #17344d22;font-weight:600;display:none";
+      document.body.appendChild(notice);
+    }
+    notice.textContent = text;
+    notice.style.display = "block";
+    window.clearTimeout(window.__pkMessageNoticeTimer);
+    window.__pkMessageNoticeTimer = window.setTimeout(() => {
+      notice.style.display = "none";
+    }, 6500);
+    }
     let currentPlan = null;
     let partnerPlans = [];
     let availableBusinessAreas = [];
@@ -462,6 +480,9 @@
         card.className = "offer";
         const title = document.createElement("h3");
         title.textContent = inquiry.subject || "Kundenanfrage";
+        const conversationStatus = document.createElement("span");
+        conversationStatus.textContent = "Gespräch aktiv";
+        conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
         const messages = document.createElement("div");
         messages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
         messages.textContent = "Nachrichten werden geladen ...";
@@ -495,6 +516,14 @@
             const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
             bubble.append(sender, body, stamp); messages.appendChild(bubble);
           });
+          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: inquiry.inquiry_id });
+          conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
+            ? "Neue Nachricht"
+            : "Gespräch aktiv";
+          if (conversationStatus.dataset.newMessage === "true") {
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+          }
         };
         form.addEventListener("submit", async event => {
           event.preventDefault(); const text = input.value.trim(); if (!text || !currentUserId) return;
@@ -506,9 +535,32 @@
           if (sendError) { feedback.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }
           input.value = ""; feedback.textContent = "Nachricht gesendet."; await load();
         });
-        refresh.addEventListener("click", load);
-        card.append(title, messages, form, feedback, refresh); list.appendChild(card);
+        refresh.addEventListener("click", async () => {
+          conversationStatus.dataset.newMessage = "false";
+          conversationStatus.textContent = "Gespräch aktiv";
+          conversationStatus.style.background = "#eaf4fb";
+          conversationStatus.style.color = "#38566e";
+          await load();
+        });
+        card.append(title, conversationStatus, messages, form, feedback, refresh); list.appendChild(card);
         await load();
+        window.setInterval(async () => {
+          const { data: unreadRows, error: unreadError } = await supabaseClient.rpc("get_my_unread_message_counts");
+          if (unreadError) {
+            console.error("Neue Kundennachrichten konnten nicht geprüft werden:", unreadError);
+            return;
+          }
+          const unread = (unreadRows || []).find(row => row.inquiry_id === inquiry.inquiry_id);
+          const count = Number(unread?.unread_count || 0);
+          if (count > 0) {
+            conversationStatus.dataset.newMessage = "true";
+            conversationStatus.textContent = count === 1 ? "1 neue Nachricht" : count + " neue Nachrichten";
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+            showMessageNotice("Neue Nachricht vom Kunden: " + (inquiry.subject || "Anfrage"));
+            await load();
+          }
+        }, 20000);
       }
     }
 

@@ -320,6 +320,24 @@ button:disabled { opacity: .6; cursor: wait; }
   let currentCustomer = null;
   let currentUser = null;
 
+  function showMessageNotice(text) {
+    let notice = document.getElementById("messageNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "messageNotice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      notice.style.cssText = "position:fixed;right:18px;top:18px;z-index:9999;max-width:min(360px,calc(100vw - 36px));padding:12px 16px;background:#eaf4fb;color:#17344d;border:1px solid #c9b47e;border-radius:9px;box-shadow:0 4px 18px #17344d22;font-weight:600;display:none";
+      document.body.appendChild(notice);
+    }
+    notice.textContent = text;
+    notice.style.display = "block";
+    window.clearTimeout(window.__pkMessageNoticeTimer);
+    window.__pkMessageNoticeTimer = window.setTimeout(() => {
+      notice.style.display = "none";
+    }, 6500);
+  }
+
   async function loadCustomer() {
     const welcome = document.getElementById("welcome");
     const customerNumberElement =
@@ -671,6 +689,9 @@ button:disabled { opacity: .6; cursor: wait; }
         chat.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
         const chatTitle = document.createElement("h4");
         chatTitle.textContent = "Nachrichten mit dem Partner";
+        const conversationStatus = document.createElement("span");
+        conversationStatus.textContent = "Gespräch aktiv";
+        conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
         const chatMessages = document.createElement("div");
         chatMessages.className = "inquiry-chat-messages";
         chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
@@ -689,7 +710,7 @@ button:disabled { opacity: .6; cursor: wait; }
         chatForm.append(chatInput, chatSend);
         const chatStatus = document.createElement("p");
         chatStatus.setAttribute("aria-live", "polite");
-        chat.append(chatTitle, chatMessages, chatForm, chatStatus);
+        chat.append(chatTitle, conversationStatus, chatMessages, chatForm, chatStatus);
         item.appendChild(chat);
 
         const loadChatMessages = async () => {
@@ -718,6 +739,14 @@ button:disabled { opacity: .6; cursor: wait; }
             bubble.append(sender, body, stamp);
             chatMessages.appendChild(bubble);
           });
+          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
+          conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
+            ? "Neue Nachricht"
+            : "Gespräch aktiv";
+          if (conversationStatus.dataset.newMessage === "true") {
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+          }
         };
         chatForm.addEventListener("submit", async event => {
           event.preventDefault();
@@ -740,9 +769,32 @@ button:disabled { opacity: .6; cursor: wait; }
         const refreshChat = document.createElement("button");
         refreshChat.type = "button";
         refreshChat.textContent = "Nachrichten aktualisieren";
-        refreshChat.addEventListener("click", loadChatMessages);
+        refreshChat.addEventListener("click", async () => {
+          conversationStatus.dataset.newMessage = "false";
+          conversationStatus.textContent = "Gespräch aktiv";
+          conversationStatus.style.background = "#eaf4fb";
+          conversationStatus.style.color = "#38566e";
+          await loadChatMessages();
+        });
         chat.appendChild(refreshChat);
         await loadChatMessages();
+        window.setInterval(async () => {
+          const { data: unreadRows, error: unreadError } = await supabaseClient.rpc("get_my_unread_message_counts");
+          if (unreadError) {
+            console.error("Neue Nachrichten konnten nicht geprüft werden:", unreadError);
+            return;
+          }
+          const unread = (unreadRows || []).find(row => row.inquiry_id === request.id);
+          const count = Number(unread?.unread_count || 0);
+          if (count > 0) {
+            conversationStatus.dataset.newMessage = "true";
+            conversationStatus.textContent = count === 1 ? "1 neue Nachricht" : count + " neue Nachrichten";
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+            showMessageNotice("Neue Nachricht von deinem Partner: " + (request.subject || "Anfrage"));
+            await loadChatMessages();
+          }
+        }, 20000);
       }
 
       requestList.appendChild(item);
