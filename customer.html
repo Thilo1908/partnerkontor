@@ -235,6 +235,7 @@ button:disabled { opacity: .6; cursor: wait; }
     .inquiry-chat-messages { height:300px; max-height:45vh; overflow-y:auto; overscroll-behavior:contain; padding:9px; border:1px solid #d5e5ef; border-radius:8px; background:#fff; }
     .inquiry-chat-form { position:sticky; bottom:0; z-index:1; padding-top:8px; background:#f5faff; }
     .inquiry-chat-form textarea { min-height:44px; max-height:120px; resize:vertical; }
+    @media (max-width: 600px) { .inquiry-chat-messages { flex-basis:220px; height:220px; max-height:34vh; } }
 
 
     .trade-group { border-color:#c9b47e; background:#f7fbff; }
@@ -807,7 +808,7 @@ button:disabled { opacity: .6; cursor: wait; }
         conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
         const chatMessages = document.createElement("div");
         chatMessages.className = "inquiry-chat-messages";
-        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0;height:300px;max-height:45vh;overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #d5e5ef;border-radius:8px;background:#fff";
+        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0;flex:0 0 240px;height:240px;min-height:0;max-height:32vh;overflow-y:scroll;overscroll-behavior:contain;scrollbar-gutter:stable;padding:9px;border:1px solid #d5e5ef;border-radius:8px;background:#fff";
         chatMessages.textContent = "Nachrichten werden geladen ...";
         const chatForm = document.createElement("form");
         chatForm.className = "inquiry-chat-form";
