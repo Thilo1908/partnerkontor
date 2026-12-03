@@ -141,6 +141,20 @@
       .offer-actions button { flex: 1 1 130px; }
     }
   </style>
+
+<style id="pk-goldrahmen-einheitlich">
+/* Einheitlicher PARTNERKONTOR-Rahmen und klar erkennbare Klappfunktionen */
+html { min-height:100%; border:1px solid #c5a15b; }
+body { min-height:100vh; background:#eaf4fc !important; }
+main { border:1px solid #c5a15b !important; border-radius:16px !important; padding:22px !important; background:rgba(255,255,255,.32) !important; box-shadow:0 0 0 3px rgba(197,161,91,.08) !important; }
+main > .card { border:1px solid #c5a15b !important; border-radius:13px !important; box-shadow:0 3px 14px rgba(20,45,70,.07) !important; }
+.card-toggle { width:100% !important; min-height:44px !important; padding:10px 14px !important; border:1px solid #c5a15b !important; border-radius:9px !important; background:linear-gradient(180deg,#f8fcff,#e6f2fb) !important; color:#80652f !important; text-align:left !important; font-weight:700 !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; }
+.card-toggle::after { content:'Bereich öffnen / schließen'; font-size:11px; font-weight:400; color:#65778a; margin-left:auto; }
+.card-toggle[aria-expanded="true"]::after { content:'Bereich schließen'; }
+.card-toggle-icon { display:inline-flex !important; align-items:center; justify-content:center; min-width:25px; height:25px; border:1px solid #c5a15b; border-radius:50%; background:#fff; color:#9b7838 !important; font-size:18px !important; }
+@media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} .card-toggle::after{font-size:10px;} }
+</style>
+
 </head>
 <body>
   <header><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></header>
