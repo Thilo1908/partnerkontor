@@ -1567,6 +1567,11 @@ function renderPartner() {
         <button class="secondary" data-edit-id="${escapeHTML(p.id)}">
           Bearbeiten
         </button>
+        ${p.status === "approved" && !p.auth_user_id ? `
+          <button class="secondary" data-invite-id="${escapeHTML(p.id)}">
+            Einladung senden
+          </button>
+        ` : ""}
         <button class="danger" data-delete-id="${escapeHTML(p.id)}">
           Löschen
         </button>
@@ -1811,10 +1816,50 @@ document.getElementById("partnerForm")
 document.getElementById("searchPartner")
   .addEventListener("input", renderPartner);
 
+async function sendePartnerEinladung(partnerId) {
+  const partner = partners.find(p => p.id === partnerId);
+  const message = document.getElementById("partnerMessage");
+
+  if (!partner) {
+    message.textContent = "Partner wurde in der aktuellen Liste nicht gefunden.";
+    return;
+  }
+  if (partner.status !== "approved") {
+    message.textContent = "Eine Einladung ist nur für freigegebene Partner möglich.";
+    return;
+  }
+  if (partner.auth_user_id) {
+    message.textContent = "Für diesen Partner besteht bereits eine Auth-Verknüpfung.";
+    return;
+  }
+  if (!confirm("Soll die Zugangseinladung für " + partner.partner_number + " an " + partner.email + " gesendet werden?")) {
+    return;
+  }
+
+  message.textContent = "Einladung wird vorbereitet ...";
+  const { data, error } = await supabaseClient.functions.invoke("invite-partner", {
+    body: { partner_id: partner.id }
+  });
+
+  if (error) {
+    console.error("Partner-Einladung fehlgeschlagen:", error);
+    message.textContent = "Einladung fehlgeschlagen: " + error.message;
+    return;
+  }
+  if (!data || data.success !== true) {
+    message.textContent = "Einladung nicht bestätigt: " + (data?.error || "Keine Erfolgsbestätigung von der Funktion erhalten.");
+    return;
+  }
+
+  message.textContent = data.message || "Einladung wurde versendet.";
+  await ladePartner();
+}
+
 document.getElementById("partnerTable")
   .addEventListener("click", event => {
     const editId = event.target.dataset.editId;
     const deleteId = event.target.dataset.deleteId;
+    const inviteId = event.target.dataset.inviteId;
 
     if (editId) {
       const partner = partners.find(p => p.id === editId);
@@ -1823,6 +1868,10 @@ document.getElementById("partnerTable")
 
     if (deleteId) {
       loeschePartner(deleteId);
+    }
+
+    if (inviteId) {
+      sendePartnerEinladung(inviteId);
     }
   });
 
