@@ -728,8 +728,8 @@ button:disabled { opacity: .6; cursor: wait; }
           if (!text || !currentUser) return;
           chatSend.disabled = true;
           chatStatus.textContent = "Nachricht wird gesendet ...";
-          const { error: sendError } = await supabaseClient.from("inquiry_messages").insert({
-            inquiry_id: request.id, sender_user_id: currentUser.id, message: text
+          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
+            p_inquiry_id: request.id, p_message: text
           });
           chatSend.disabled = false;
           if (sendError) {

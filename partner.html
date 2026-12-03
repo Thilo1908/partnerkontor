@@ -499,8 +499,8 @@
         form.addEventListener("submit", async event => {
           event.preventDefault(); const text = input.value.trim(); if (!text || !currentUserId) return;
           send.disabled = true; feedback.textContent = "Nachricht wird gesendet ...";
-          const { error: sendError } = await supabaseClient.from("inquiry_messages").insert({
-            inquiry_id: inquiry.inquiry_id, sender_user_id: currentUserId, message: text
+          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
+            p_inquiry_id: inquiry.inquiry_id, p_message: text
           });
           send.disabled = false;
           if (sendError) { feedback.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }
