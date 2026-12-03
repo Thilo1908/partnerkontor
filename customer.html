@@ -256,6 +256,18 @@ button:disabled { opacity: .6; cursor: wait; }
     .wallet-transaction-entry .wallet-amount { white-space:nowrap; margin-left:12px; }
 
 
+
+    .customer-tariff-area { margin:18px 0 22px; padding:16px; border:1px solid #d5e4ed; border-radius:12px; background:#f7fbff; }
+    .customer-tariff-area h3 { margin:0 0 7px; color:#17344d; }
+    .customer-plan-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:12px; }
+    .customer-plan-card { display:flex; flex-direction:column; gap:9px; padding:15px; border:1px solid #c9b47e; border-radius:11px; background:#fff; }
+    .customer-plan-card h4 { margin:0; color:#80652f; font-size:17px; }
+    .customer-plan-price { color:#17344d; font-size:23px; font-weight:700; }
+    .customer-plan-meta { color:#526779; font-size:13px; }
+    .customer-plan-card button { margin-top:auto; width:100%; }
+    .customer-plan-card.is-current { border-width:2px; background:#f1f8fc; }
+    @media (max-width:600px) { .customer-plan-grid { grid-template-columns:1fr; } }
+
 </style>
 </head>
 <body>
@@ -271,25 +283,35 @@ button:disabled { opacity: .6; cursor: wait; }
 <button id="logoutButton">Abmelden</button>
 </div>
 
-<section class="card" hidden id="subscriptionCard">
-  <h2>Mein Tarif</h2>
-  <p class="muted">Wähle einen verfügbaren Kundentarif. Der Preis wird aus der Tarifverwaltung geladen und bei der Buchung direkt vom Wallet-Guthaben abgezogen.</p>
-  <div id="currentSubscription" class="form-note">Aktueller Tarif wird geladen ...</div>
-  <div class="form-field" style="margin-top:14px">
-    <label for="customerPlanSelect">Verfügbarer Tarif</label>
-    <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
-  </div>
-  <div id="customerPlanDetails" class="form-note" aria-live="polite">Tarifdetails werden geladen ...</div>
-  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-    <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
-    <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
-  </div>
-  <p id="customerPlanMessage" aria-live="polite"></p>
-</section>
 <section class="card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
+<section class="card" hidden id="subscriptionCard">
+  <h2>Mein Tarif</h2>
+  <p class="muted">Wähle einen verfügbaren Kundentarif. Der Preis wird aus der Tarifverwaltung geladen und bei der Buchung direkt vom Wallet-Guthaben abgezogen.</p>
+  <div id="currentSubscription" class="form-note">Aktueller Tarif wird geladen ...</div>
+  <div class="form-field" style="margin-top:14px" hidden>
+    <label for="customerPlanSelect">Verfügbarer Tarif</label>
+    <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+  </div>
+  <div id="customerPlanDetails" class="form-note" aria-live="polite">Tarifdetails werden geladen ...</div>
+  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px" hidden>
+    <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+    <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
+  </div>
+  <p id="customerPlanMessage" aria-live="polite"></p>
+
+  <div class="customer-tariff-area">
+    <h3>Verfügbare Kundentarife</h3>
+    <p class="muted">Alle aktiven Kundentarife im direkten Vergleich. Der Tarifpreis wird bei der Buchung aus deinem Wallet-Guthaben bezahlt.</p>
+    <div id="customerPlanCards" class="customer-plan-grid">
+      <p class="muted">Tarife werden geladen ...</p>
+    </div>
+  </div>
+</section>
+
+
 <h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
 <div class="request-list" id="walletTransactions">
 <select id="walletTransactionSelector" aria-label="Wallet-Buchung auswählen" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
@@ -763,6 +785,37 @@ button:disabled { opacity: .6; cursor: wait; }
       showCustomerPlanDetails();
     }
 
+    const planCards = document.getElementById("customerPlanCards");
+    if (planCards) {
+      planCards.replaceChildren();
+      if (!customerPlans.length) {
+        planCards.innerHTML = '<p class="muted">Derzeit sind keine aktiven Kundentarife in der Tarifverwaltung hinterlegt.</p>';
+      } else {
+        customerPlans.forEach(plan => {
+          const tier = String(plan.plan_tier || plan.code || plan.name || "").toUpperCase();
+          const card = document.createElement("article");
+          card.className = "customer-plan-card";
+          card.dataset.planId = plan.id;
+          const title = document.createElement("h4");
+          title.textContent = plan.name || tier || "Kundentarif";
+          const price = document.createElement("div");
+          price.className = "customer-plan-price";
+          price.textContent = euroAusCentTarif(plan.price_cents);
+          const meta = document.createElement("div");
+          meta.className = "customer-plan-meta";
+          meta.textContent = `${Number(plan.duration_months || 0)} Monat(e)${plan.is_trial ? " · Testtarif" : ""}`;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "customer-plan-buy";
+          button.dataset.planId = plan.id;
+          button.textContent = "Tarif auswählen";
+          button.addEventListener("click", () => purchaseCustomerPlan(plan.id));
+          card.append(title, price, meta, button);
+          planCards.appendChild(card);
+        });
+      }
+    }
+
     if (subscriptionResult.error) {
       current.textContent = "Aktueller Tarif konnte nicht geladen werden.";
     } else if (subscriptionResult.data) {
@@ -785,10 +838,10 @@ button:disabled { opacity: .6; cursor: wait; }
     details.textContent = `${plan.name} · ${Number(plan.duration_months || 0)} Monat(e) · ${euroAusCentTarif(plan.price_cents)}${plan.is_trial ? " · Testtarif" : ""}`;
   }
 
-  async function purchaseCustomerPlan() {
+  async function purchaseCustomerPlan(selectedPlanId = null) {
     const button = document.getElementById("purchaseCustomerPlanButton");
     const message = document.getElementById("customerPlanMessage");
-    const planId = document.getElementById("customerPlanSelect").value;
+    const planId = selectedPlanId || document.getElementById("customerPlanSelect").value;
     const plan = customerPlans.find(p => p.id === planId);
     if (!currentUser || !plan) {
       message.className = "error-message";
