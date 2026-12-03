@@ -233,6 +233,13 @@ button:disabled { opacity: .6; cursor: wait; }
     .unread-count-circle[hidden] { display:none !important; }
     .entry-summary-title { flex:1; min-width:0; }
 
+
+    .trade-group { border-color:#c9b47e; background:#f7fbff; }
+    .trade-group > summary { font-size:16px; }
+    .trade-count { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; }
+    .offer-entry { margin-top:7px; }
+    .offer-entry > summary { font-size:14px; }
+
 </style>
 </head>
 <body>
@@ -522,69 +529,74 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     list.replaceChildren();
-    const { data: offerUnreadRows } = await supabaseClient.rpc("get_my_unread_message_counts");
-    const unreadCounts = {};
-    (offerUnreadRows || []).forEach(row => {
-      unreadCounts[row.inquiry_id] = Number(row.unread_count || 0);
-    });
-    const { data: customerInquiries } = await supabaseClient
-      .from("inquiries")
-      .select("id, business_area_id")
-      .eq("customer_id", currentCustomer.id);
-    const unreadByArea = {};
-    (customerInquiries || []).forEach(inquiry => {
-      unreadByArea[inquiry.business_area_id] = (unreadByArea[inquiry.business_area_id] || 0) + (unreadCounts[inquiry.id] || 0);
-    });
+    const groups = new Map();
     approvedOffersCache.forEach(offer => {
-      const partner = partnerByUser[offer.user_id];
-      const article = document.createElement("details");
-      article.className = "entry-details request-item";
-      const summary = document.createElement("summary");
-      const summaryTitle = document.createElement("span");
-      summaryTitle.className = "entry-summary-title";
-      summaryTitle.textContent = offer.offer_title || "Partnerangebot";
-      const unreadBadge = document.createElement("span");
-      unreadBadge.className = "unread-count-circle";
-      const areaUnread = unreadByArea[offer.business_area_id] || 0;
-      unreadBadge.textContent = String(areaUnread);
-      unreadBadge.hidden = areaUnread === 0;
-      unreadBadge.setAttribute("aria-label", "Ungelesene Nachrichten zu diesem Gewerk");
-      summary.append(summaryTitle, unreadBadge);
-      article.appendChild(summary);
-      const detailBody = document.createElement("div");
-      detailBody.className = "entry-detail-body";
-      const title = document.createElement("h3");
-      title.textContent = offer.offer_title || "Partnerangebot";
-      const meta = document.createElement("div");
-      meta.className = "request-meta";
-      meta.textContent = [
-        partner?.company_name || partner?.partner_number || "Partner",
-        offer.business_areas?.name || "Geschäftsbereich nicht angegeben"
-      ].join(" · ");
-      const price = document.createElement("p");
-      price.className = "offer-price";
-      const type = offer.pricing_type || "on_request";
-      price.textContent = type === "fixed" && offer.fixed_price != null
-        ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
-        : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
-      const description = document.createElement("div");
-      description.className = "request-description";
-      description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "offer-select-button";
-      button.textContent = "Dieses Angebot anfragen";
-      button.addEventListener("click", () => {
-        select.value = offer.id;
-        updateSelectedOfferInfo();
-        document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
-      });
-      detailBody.append(title, meta, price, description, button);
-      article.appendChild(detailBody);
-      list.appendChild(article);
+      const areaId = offer.business_area_id || "no-area";
+      const areaName = offer.business_areas?.name || "Sonstige Angebote";
+      if (!groups.has(areaId)) groups.set(areaId, { name: areaName, offers: [] });
+      groups.get(areaId).offers.push(offer);
     });
 
-    list.classList.toggle("compact", approvedOffersCache.length > 3);
+    for (const [areaId, group] of groups) {
+      const groupDetails = document.createElement("details");
+      groupDetails.className = "entry-details trade-group";
+      const groupSummary = document.createElement("summary");
+      const groupTitle = document.createElement("span");
+      groupTitle.className = "entry-summary-title";
+      groupTitle.textContent = group.name;
+      const groupCount = document.createElement("span");
+      groupCount.className = "trade-count";
+      groupCount.textContent = String(group.offers.length);
+      groupSummary.append(groupTitle, groupCount);
+      groupDetails.appendChild(groupSummary);
+
+      const groupBody = document.createElement("div");
+      groupBody.className = "entry-detail-body entry-list";
+      group.offers.forEach(offer => {
+        const partner = partnerByUser[offer.user_id];
+        const article = document.createElement("details");
+        article.className = "entry-details offer-entry";
+        const summary = document.createElement("summary");
+        const summaryTitle = document.createElement("span");
+        summaryTitle.className = "entry-summary-title";
+        summaryTitle.textContent = offer.offer_title || "Partnerangebot";
+        summary.appendChild(summaryTitle);
+        article.appendChild(summary);
+
+        const detailBody = document.createElement("div");
+        detailBody.className = "entry-detail-body";
+        const meta = document.createElement("div");
+        meta.className = "request-meta";
+        meta.textContent = [
+          partner?.company_name || partner?.partner_number || "Partner",
+          group.name
+        ].join(" · ");
+        const price = document.createElement("p");
+        price.className = "offer-price";
+        const type = offer.pricing_type || "on_request";
+        price.textContent = type === "fixed" && offer.fixed_price != null
+          ? "Festpreis: " + Number(offer.fixed_price).toLocaleString("de-DE", {style:"currency",currency:"EUR"})
+          : type === "negotiable" ? "Preis verhandelbar" : "Preis auf Anfrage";
+        const description = document.createElement("div");
+        description.className = "request-description";
+        description.textContent = offer.description || "Keine weitere Beschreibung vorhanden.";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "offer-select-button";
+        button.textContent = "Dieses Angebot anfragen";
+        button.addEventListener("click", () => {
+          select.value = offer.id;
+          updateSelectedOfferInfo();
+          document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        detailBody.append(meta, price, description, button);
+        article.appendChild(detailBody);
+        groupBody.appendChild(article);
+      });
+      groupDetails.appendChild(groupBody);
+      list.appendChild(groupDetails);
+    }
+    list.classList.toggle("compact", groups.size > 3);
     message.textContent = approvedOffersCache.length + " freigegebene(s) Angebot/Angebote gefunden.";
   }
 
@@ -682,7 +694,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
     const { data, error } = await supabaseClient
       .from("inquiries")
-      .select("id, subject, description, status, created_at, updated_at, partner_id, partner_user_id, business_area_id")
+      .select("id, subject, description, status, created_at, updated_at, partner_id, partner_user_id, business_area_id, business_areas(name)")
       .eq("customer_id", currentCustomer.id)
       .order("created_at", { ascending: false });
 
@@ -700,6 +712,34 @@ button:disabled { opacity: .6; cursor: wait; }
     }
 
     requestList.replaceChildren();
+    const requestGroups = new Map();
+    data.forEach(request => {
+      const areaId = request.business_area_id || "no-area";
+      const areaName = request.business_areas?.name ||
+        approvedOffersCache.find(offer => offer.business_area_id === request.business_area_id)?.business_areas?.name ||
+        "Sonstige Anfragen";
+      if (!requestGroups.has(areaId)) requestGroups.set(areaId, { name: areaName, requests: [] });
+      requestGroups.get(areaId).requests.push(request);
+    });
+    const requestGroupElements = new Map();
+    for (const [areaId, group] of requestGroups) {
+      const groupDetails = document.createElement("details");
+      groupDetails.className = "entry-details trade-group";
+      const groupSummary = document.createElement("summary");
+      const groupTitle = document.createElement("span");
+      groupTitle.className = "entry-summary-title";
+      groupTitle.textContent = group.name;
+      const groupCount = document.createElement("span");
+      groupCount.className = "trade-count";
+      groupCount.textContent = String(group.requests.length);
+      groupSummary.append(groupTitle, groupCount);
+      groupDetails.appendChild(groupSummary);
+      const groupBody = document.createElement("div");
+      groupBody.className = "entry-detail-body entry-list";
+      groupDetails.appendChild(groupBody);
+      requestList.appendChild(groupDetails);
+      requestGroupElements.set(areaId, groupBody);
+    }
     const { data: initialUnreadRows, error: initialUnreadError } =
       await supabaseClient.rpc("get_my_unread_message_counts");
     const unreadByInquiry = {};
@@ -908,9 +948,10 @@ button:disabled { opacity: .6; cursor: wait; }
         }
       });
       item.appendChild(detailBody);
-      requestList.appendChild(item);
+      const areaId = request.business_area_id || "no-area";
+      (requestGroupElements.get(areaId) || requestList).appendChild(item);
     }
-    requestList.classList.toggle("compact", data.length > 3);
+    requestList.classList.toggle("compact", requestGroups.size > 3);
   }
 
   // Anfrage zu einem konkreten freigegebenen Angebot speichern.
