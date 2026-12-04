@@ -269,6 +269,18 @@ button:disabled { opacity: .6; cursor: wait; }
 .customer-tariff-area{margin:18px 0;padding:15px;border:1px solid #c9dce9;border-radius:10px;background:#f4f9fc}
 .customer-tariff-area h3{margin:0 0 8px;color:#80652f}
 
+
+
+/* Produktkatalog – eigenständiger Bereich, getrennt von Vermittlungsangeboten */
+.product-catalog-tools { display:grid; grid-template-columns:1fr 220px; gap:10px; margin:12px 0 16px; }
+.product-catalog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+.product-catalog-card { min-width:0; padding:13px; border:1px solid #d5e5ef; border-radius:10px; background:#fff; }
+.product-catalog-card h3 { margin:0 0 8px; color:#80652f; }
+.product-catalog-image { width:100%; height:170px; object-fit:contain; background:#f5f9fc; border:1px solid #e0eaf1; border-radius:8px; }
+.product-catalog-description { white-space:pre-wrap; overflow-wrap:anywhere; color:#263f54; }
+.product-catalog-meta { margin:6px 0; color:#52677b; font-size:13px; }
+.product-catalog-price { margin:9px 0; color:#173b57; font-weight:700; }
+@media(max-width:600px){ .product-catalog-tools { grid-template-columns:1fr; } .product-catalog-image { height:150px; } }
 </style>
 </head>
 <body>
@@ -283,6 +295,17 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <button id="logoutButton">Abmelden</button>
 </div>
+<section class="card" hidden id="productCatalogCard">
+  <h2>Produktangebote unserer Partner</h2>
+  <p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
+  <div class="product-catalog-tools">
+    <input id="productSearch" type="search" placeholder="Produkt oder Beschreibung suchen ..." aria-label="Produkte suchen">
+    <select id="productCategoryFilter" aria-label="Nach Kategorie filtern"><option value="">Alle Geschäftsbereiche</option></select>
+  </div>
+  <p id="productCatalogMessage" class="muted" aria-live="polite">Produkte werden geladen ...</p>
+  <div id="productCatalogList" class="product-catalog-grid"></div>
+  <button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
+</section>
 <section class="card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
@@ -542,7 +565,109 @@ button:disabled { opacity: .6; cursor: wait; }
       await loadCustomerPlans();
     await loadRequests();
     await loadApprovedOffers();
+    document.getElementById("productCatalogCard").hidden = false;
+    await loadPublishedProducts();
   }
+
+  // Ausschließlich veröffentlichte Produkte anzeigen; getrennt von user_offers.
+  let publishedProductsCache = [];
+
+  function renderPublishedProducts() {
+    const list = document.getElementById("productCatalogList");
+    const message = document.getElementById("productCatalogMessage");
+    const search = (document.getElementById("productSearch").value || "").trim().toLocaleLowerCase("de-DE");
+    const category = document.getElementById("productCategoryFilter").value;
+    list.replaceChildren();
+
+    const filtered = publishedProductsCache.filter(product => {
+      const haystack = [product.title, product.description, product.category].join(" ").toLocaleLowerCase("de-DE");
+      return (!search || haystack.includes(search)) && (!category || product.category === category);
+    });
+
+    if (!filtered.length) {
+      message.textContent = publishedProductsCache.length
+        ? "Keine Produkte passen zu deiner Suche oder Kategorie."
+        : "Aktuell sind noch keine Produkte veröffentlicht.";
+      return;
+    }
+
+    message.textContent = filtered.length + (filtered.length === 1 ? " veröffentlichtes Produkt" : " veröffentlichte Produkte");
+    filtered.forEach(product => {
+      const card = document.createElement("article");
+      card.className = "product-catalog-card";
+      const images = (product.partner_product_images || []).slice().sort((a,b) => Number(a.sort_order || 0) - Number(b.sort_order || 0));
+      if (images.length) {
+        const { data } = supabaseClient.storage.from("partner-product-images").getPublicUrl(images[0].storage_path);
+        if (data?.publicUrl) {
+          const img = document.createElement("img");
+          img.className = "product-catalog-image";
+          img.src = data.publicUrl;
+          img.alt = images[0].alt_text || product.title || "Produktbild";
+          img.loading = "lazy";
+          card.appendChild(img);
+        }
+      }
+      const title = document.createElement("h3");
+      title.textContent = product.title || "Produkt";
+      const meta = document.createElement("p");
+      meta.className = "product-catalog-meta";
+      meta.textContent = "Geschäftsbereich: " + (product.category || "Nicht angegeben");
+      const price = document.createElement("p");
+      price.className = "product-catalog-price";
+      if (product.price_type === "fixed" && product.price != null) {
+        price.textContent = Number(product.price).toLocaleString("de-DE", {style:"currency",currency:product.currency || "EUR"});
+      } else {
+        price.textContent = product.price_type === "negotiable" ? "Preis: Verhandlungsbasis" : "Preis: auf Anfrage";
+      }
+      const availability = document.createElement("p");
+      availability.className = "product-catalog-meta";
+      const availabilityLabels = {available:"Verfügbar",on_request:"Auf Anfrage",unavailable:"Derzeit nicht verfügbar"};
+      availability.textContent = "Verfügbarkeit: " + (availabilityLabels[product.availability_status] || product.availability_status || "Nicht angegeben");
+      const description = document.createElement("p");
+      description.className = "product-catalog-description";
+      description.textContent = product.description || "Keine Beschreibung vorhanden.";
+      card.append(title, meta, price, availability, description);
+      if (images.length > 1) {
+        const imageNote = document.createElement("p");
+        imageNote.className = "product-catalog-meta";
+        imageNote.textContent = images.length + " Produktbilder hinterlegt";
+        card.appendChild(imageNote);
+      }
+      list.appendChild(card);
+    });
+  }
+
+  async function loadPublishedProducts() {
+    const message = document.getElementById("productCatalogMessage");
+    const list = document.getElementById("productCatalogList");
+    message.textContent = "Veröffentlichte Produkte werden geladen ...";
+    list.replaceChildren();
+    const { data, error } = await supabaseClient
+      .from("partner_products")
+      .select("id, partner_id, title, description, category, price_type, price, currency, availability_status, status, created_at, partner_product_images(id, storage_path, alt_text, sort_order)")
+      .eq("status", "published")
+      .order("created_at", {ascending:false});
+    if (error) {
+      console.error("Produktkatalog konnte nicht geladen werden:", error);
+      message.className = "error-message";
+      message.textContent = "Produkte konnten nicht geladen werden: " + error.message;
+      publishedProductsCache = [];
+      return;
+    }
+    publishedProductsCache = data || [];
+    const categories = [...new Set(publishedProductsCache.map(p => p.category).filter(Boolean))].sort((a,b) => a.localeCompare(b,"de"));
+    const filter = document.getElementById("productCategoryFilter");
+    const selected = filter.value;
+    filter.replaceChildren(new Option("Alle Geschäftsbereiche", ""));
+    categories.forEach(name => filter.add(new Option(name, name)));
+    filter.value = categories.includes(selected) ? selected : "";
+    message.className = "muted";
+    renderPublishedProducts();
+  }
+
+  document.getElementById("productSearch").addEventListener("input", renderPublishedProducts);
+  document.getElementById("productCategoryFilter").addEventListener("change", renderPublishedProducts);
+  document.getElementById("reloadProductCatalogButton").addEventListener("click", loadPublishedProducts);
 
   // Nur administrativ freigegebene Partnerangebote anzeigen.
   let approvedOffersCache = [];
