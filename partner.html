@@ -453,8 +453,11 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
           <textarea id="productDescription" maxlength="5000" required></textarea>
         </div>
         <div class="field">
-          <label for="productCategory">Kategorie / Geschäftsbereich</label>
-          <input id="productCategory" maxlength="120" required>
+          <label for="productBusinessArea">Geschäftsbereich (Pflichtfeld)</label>
+          <select id="productBusinessArea" required>
+            <option value="">Geschäftsbereiche werden geladen ...</option>
+          </select>
+          <small class="muted">Zur Auswahl stehen ausschließlich administrativ freigegebene und aktive Geschäftsbereiche.</small>
         </div>
         <div class="field">
           <label for="productPriceType">Preisangabe</label>
@@ -1251,9 +1254,24 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 
     async function ladeProdukte() {
       productSection.hidden = false;
+      const areaSelect = document.getElementById("productBusinessArea");
+      const { data: activeAreas, error: areasError } = await supabaseClient
+        .from("business_areas")
+        .select("id, name")
+        .eq("active", true)
+        .order("sort_order");
+      if (areasError) {
+        setProductMessage("Freigegebene Geschäftsbereiche konnten nicht geladen werden: " + areasError.message, "error");
+        areaSelect.replaceChildren(new Option("Geschäftsbereiche nicht verfügbar", ""));
+        return;
+      }
+      availableBusinessAreas = activeAreas || [];
+      areaSelect.replaceChildren(new Option("Bitte Geschäftsbereich auswählen", ""));
+      availableBusinessAreas.forEach(area => areaSelect.add(new Option(area.name, area.id)));
+
       const { data, error } = await supabaseClient
         .from("partner_products")
-        .select("id, title, description, category, price_type, price, currency, availability_status, status, moderation_reason, created_at, updated_at, partner_product_images(id, storage_path, alt_text, sort_order)")
+        .select("id, title, description, category, business_area_id, price_type, price, currency, availability_status, status, moderation_reason, created_at, updated_at, partner_product_images(id, storage_path, alt_text, sort_order)")
         .eq("partner_id", currentPartnerId)
         .order("created_at", { ascending: false });
 
@@ -1338,7 +1356,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
           editingProductId = product.id;
           document.getElementById("productTitle").value = product.title || "";
           document.getElementById("productDescription").value = product.description || "";
-          document.getElementById("productCategory").value = product.category || "";
+          document.getElementById("productBusinessArea").value = product.business_area_id || "";
           productPriceType.value = product.price_type || "fixed";
           productPrice.value = product.price ?? "";
           document.getElementById("productAvailability").value = product.availability_status || "available";
@@ -1394,7 +1412,9 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       const button = document.getElementById("saveProductButton");
       const title = document.getElementById("productTitle").value.trim();
       const description = document.getElementById("productDescription").value.trim();
-      const category = document.getElementById("productCategory").value.trim();
+      const businessAreaId = document.getElementById("productBusinessArea").value;
+      const selectedBusinessArea = availableBusinessAreas.find(area => area.id === businessAreaId);
+      const category = selectedBusinessArea?.name || "";
       const priceType = productPriceType.value;
       const priceValue = priceType === "fixed" ? Number(productPrice.value) : null;
       const files = Array.from(document.getElementById("productImages").files || []);
@@ -1403,8 +1423,8 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
         setProductMessage("Partnerzuordnung fehlt. Bitte lade die Seite neu.", "error");
         return;
       }
-      if (!title || !description || !category) {
-        setProductMessage("Bitte Produktname, Beschreibung und Kategorie ausfüllen.", "error");
+      if (!title || !description || !businessAreaId || !selectedBusinessArea) {
+        setProductMessage("Bitte Produktname, Beschreibung und einen aktiven Geschäftsbereich auswählen.", "error");
         return;
       }
       if (priceType === "fixed" && (!Number.isFinite(priceValue) || priceValue <= 0)) {
@@ -1427,6 +1447,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
         title,
         description,
         category,
+        business_area_id: businessAreaId,
         price_type: priceType,
         price: priceValue,
         currency: "EUR",
