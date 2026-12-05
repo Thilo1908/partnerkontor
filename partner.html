@@ -397,6 +397,23 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
         <select id="businessAreaSelect"><option value="">Bitte auswählen</option></select>
       </div>
       <button id="addBusinessAreaButton" type="button">Geschäftsbereich hinzufügen</button>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid #d8e5ee">
+        <h3 style="margin:0 0 8px;color:#17344d">Neuen Geschäftsbereich vorschlagen</h3>
+        <p class="muted">Fehlt ein passender Geschäftsbereich? Reiche hier einen Vorschlag ein. Er wird erst nach Prüfung und Freigabe durch den Admin offiziell übernommen.</p>
+        <form id="businessAreaSuggestionForm">
+          <div class="field">
+            <label for="suggestedBusinessAreaName">Name des Geschäftsbereichs</label>
+            <input id="suggestedBusinessAreaName" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="suggestedBusinessAreaDescription">Beschreibung (optional)</label>
+            <textarea id="suggestedBusinessAreaDescription" maxlength="1000" rows="3"></textarea>
+          </div>
+          <button id="submitBusinessAreaSuggestionButton" type="submit">Vorschlag zur Prüfung einreichen</button>
+        </form>
+        <p id="businessAreaSuggestionStatus" aria-live="polite"></p>
+      </div>
     </section>
 
     <section class="card" id="ownOffersSection" hidden>
@@ -1589,6 +1606,48 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       }
     });
     document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
+
+    document.getElementById("businessAreaSuggestionForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("submitBusinessAreaSuggestionButton");
+      const status = document.getElementById("businessAreaSuggestionStatus");
+      const nameInput = document.getElementById("suggestedBusinessAreaName");
+      const descriptionInput = document.getElementById("suggestedBusinessAreaDescription");
+      const proposedName = nameInput.value.trim();
+      const description = descriptionInput.value.trim();
+
+      if (!currentPartnerId || !currentUserId) {
+        setMessage(status, "Partnerkonto konnte nicht eindeutig zugeordnet werden. Bitte melde dich erneut an.", "error");
+        return;
+      }
+      if (!proposedName) {
+        setMessage(status, "Bitte gib einen Namen für den Geschäftsbereich ein.", "error");
+        return;
+      }
+      if (availableBusinessAreas.some(area => area.name.toLocaleLowerCase("de-DE") === proposedName.toLocaleLowerCase("de-DE"))) {
+        setMessage(status, "Dieser Geschäftsbereich ist bereits vorhanden. Bitte wähle ihn oben aus.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      setMessage(status, "Vorschlag wird eingereicht ...");
+      const { error } = await supabaseClient.from("business_area_suggestions").insert({
+        proposed_name: proposedName,
+        description: description || null,
+        customer_id: null,
+        partner_id: currentPartnerId,
+        status: "pending"
+      });
+
+      if (error) {
+        setMessage(status, "Vorschlag konnte nicht eingereicht werden: " + error.message, "error");
+      } else {
+        form.reset();
+        setMessage(status, "Vorschlag wurde eingereicht und wartet auf die Freigabe durch den Admin.", "success");
+      }
+      button.disabled = false;
+    });
 
     productPriceType.addEventListener("change", updateProductPriceField);
     document.getElementById("cancelProductEditButton").addEventListener("click", () => {
