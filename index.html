@@ -2771,8 +2771,17 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 
 </head>
 <body><header>
+<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav><a aria-current="page" href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a><a href="fragen-hilfe.html">Fragen &amp; Hilfe</a><a href="marktplatz.html">Marktplatz</a><a href="produkte.html">Produkte</a></nav>
+<nav>
+<a aria-current="page" href="index.html">Start</a>
+<a href="ueber-uns.html">Über uns</a>
+<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
+<a href="kontakt.html">Kontakt</a>
+<a href="marktplatz.html">Marktplatz</a>
+<a href="produkte.html">Produkte</a>
+</nav>
+<a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><div class="pk-compact-steps pk-steps-top">
 <div class="pk-compact-step"><p><strong>Vernetzen</strong><br/>Menschen und Unternehmen zusammenbringen.</p></div>
@@ -3824,7 +3833,53 @@ body > footer {
   box-shadow:0 1px 6px rgba(226,177,83,.4) !important;
   pointer-events:none !important;
 }
-</style></body>
+</style>
+<style id="pk-header-help-left-login-right">
+header {
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  justify-content:space-between !important; align-items:center !important;
+  gap:12px !important; padding-left:4% !important; padding-right:4% !important;
+}
+header .pk-header-help, header .pk-header-login {
+  display:inline-flex !important; flex:0 0 auto !important; align-items:center !important;
+  justify-content:center !important; min-height:38px !important; padding:8px 13px !important;
+  border:1px solid #d9c99f !important; border-radius:22px !important;
+  background:linear-gradient(180deg,#ffffff 0%,#f4f9fc 100%) !important;
+  color:#80652f !important; font-size:14px !important; font-weight:600 !important;
+  text-decoration:none !important; box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+  white-space:nowrap !important;
+}
+header .pk-header-help {
+  background:linear-gradient(180deg,#ffffff 0%,#f7fafc 100%) !important;
+  border-color:#c9dce9 !important; color:#52677b !important;
+}
+header .pk-header-help:hover, header .pk-header-login:hover {
+  background:#eaf4fb !important; border-color:#c49b55 !important; color:#80652f !important;
+}
+header .logo { flex:0 0 auto !important; margin-right:8px !important; }
+header nav {
+  flex:1 1 auto !important; width:auto !important; min-width:0 !important;
+  justify-content:center !important; flex-wrap:nowrap !important;
+  gap:clamp(5px,1vw,15px) !important;
+}
+header nav a { white-space:nowrap !important; }
+@media (max-width:1100px) {
+  header { flex-wrap:wrap !important; justify-content:center !important; }
+  header .pk-header-help { order:0; }
+  header .logo { order:1; }
+  header nav { order:3; flex:1 1 100% !important; width:100% !important; flex-wrap:wrap !important; }
+  header .pk-header-login { order:2; }
+}
+@media (max-width:600px) {
+  header { gap:7px !important; padding:8px 10px !important; }
+  header .pk-header-help, header .pk-header-login {
+    min-height:34px !important; padding:6px 10px !important; font-size:13px !important;
+  }
+  header .logo { font-size:20px !important; }
+}
+</style>
+
+</body>
 </html>
 <style id="pk-registration-brand-swoosh-final">
 #pk-registration-modal .pk-brand-inline {
