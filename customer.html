@@ -734,17 +734,17 @@ button:disabled { opacity: .6; cursor: wait; }
     publishedPartnerNames = {};
     const partnerIds = [...new Set(publishedProductsCache.map(product => product.partner_id).filter(Boolean))];
     if (partnerIds.length) {
-      // Nur Firmenbezeichnungen freigegebener Anbieter abfragen; keine Kontaktdaten laden.
+      // Öffentliche RPC liefert ausschließlich Firmenbezeichnungen freigegebener
+      // Partner zu veröffentlichten Produkten; keine Kontaktdaten werden abgefragt.
       const { data: partners, error: partnerError } = await supabaseClient
-        .from("partners")
-        .select("id, company_name")
-        .in("id", partnerIds)
-        .eq("status", "approved");
+        .rpc("get_published_product_partner_names", { p_partner_ids: partnerIds });
       if (partnerError) {
         console.warn("Öffentliche Anbieternamen konnten nicht geladen werden:", partnerError);
       } else {
         (partners || []).forEach(partner => {
-          if (partner.company_name) publishedPartnerNames[partner.id] = partner.company_name;
+          if (partner.company_name && partner.product_partner_id) {
+            publishedPartnerNames[partner.product_partner_id] = partner.company_name;
+          }
         });
       }
     }
