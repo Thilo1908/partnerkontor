@@ -654,7 +654,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       setOffersMessage("Vermittlungsangebote werden geladen ...");
       offerList.replaceChildren();
 
-      const { data, error } = await supabaseClient.rpc("get_my_inquiry_matches");
+      const { data, error } = await supabaseClient.rpc("get_my_inquiry_matches_v2");
       if (error) {
         setOffersMessage("Angebote konnten nicht geladen werden: " + error.message, "error");
         return;
@@ -676,6 +676,13 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
         const title = document.createElement("h3");
         title.textContent = offer.subject || "Kundenanfrage";
         article.appendChild(title);
+
+        if (offer.product_id) {
+          const product = document.createElement("p");
+          product.className = "offer-meta";
+          product.textContent = "Produktanfrage: " + (offer.product_title || "Produkt");
+          article.appendChild(product);
+        }
 
         const area = document.createElement("p");
         area.className = "offer-meta";
