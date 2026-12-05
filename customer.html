@@ -1325,8 +1325,15 @@ function checkoutMeldung(text, type="") {
       requestSelector.appendChild(option);
 
       const detailSummary = document.createElement("summary");
-      detailSummary.textContent = "Anfragedetails und Nachrichten anzeigen";
       detailSummary.setAttribute("aria-label", "Anfrage öffnen oder schließen");
+      const summaryTitle = document.createElement("span");
+      summaryTitle.className = "entry-summary-title";
+      summaryTitle.textContent = "Anfragedetails und Nachrichten anzeigen";
+      const unreadBadge = document.createElement("span");
+      unreadBadge.className = "unread-count-circle";
+      unreadBadge.textContent = String(unreadCount);
+      unreadBadge.hidden = unreadCount === 0;
+      detailSummary.append(summaryTitle, unreadBadge);
       const detailBody = document.createElement("div");
       detailBody.className = "entry-detail-body";
 
