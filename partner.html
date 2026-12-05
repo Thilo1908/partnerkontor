@@ -1132,7 +1132,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       ownOffersSection.hidden = false;
       const { data, error } = await supabaseClient
         .from("user_offers")
-        .select("id, offer_title, description, status, business_area_id, business_areas(name), created_at")
+        .select("id, offer_title, description, status, business_area_id, business_areas(name), created_at, public_display_approved, public_display_approved_at")
         .eq("user_id", currentUserId)
         .order("created_at", { ascending: false });
       if (error) {
@@ -1158,7 +1158,53 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
         const status = document.createElement("p");
         status.className = "offer-meta";
         status.textContent = "Status: " + item.status;
-        article.append(title, area, description, status);
+
+        const publicRow = document.createElement("div");
+        publicRow.className = "field";
+        const publicLabel = document.createElement("label");
+        const publicToggle = document.createElement("input");
+        publicToggle.type = "checkbox";
+        publicToggle.checked = item.public_display_approved === true;
+        publicToggle.disabled = item.status !== "approved";
+        publicLabel.append(publicToggle, document.createTextNode(" Öffentlich im Geschäftsbereich anzeigen"));
+        const publicHint = document.createElement("small");
+        publicHint.className = "muted";
+        publicHint.textContent = item.status === "approved"
+          ? "Du entscheidest selbst, ob dieses freigegebene Angebot öffentlich sichtbar ist."
+          : "Die öffentliche Anzeige ist erst nach administrativer Freigabe des Angebots möglich.";
+        publicRow.append(publicLabel, publicHint);
+
+        publicToggle.addEventListener("change", async () => {
+          const requestedValue = publicToggle.checked;
+          publicToggle.disabled = true;
+          const { data, error } = await supabaseClient.rpc("set_offer_public_display", {
+            p_offer_id: item.id,
+            p_approved: requestedValue
+          });
+
+          if (error || data !== true) {
+            publicToggle.checked = !requestedValue;
+            setMessage(
+              ownOffersStatus,
+              "Einstellung zur öffentlichen Anzeige konnte nicht gespeichert werden: " +
+                (error?.message || "Die Datenbank hat die Änderung nicht bestätigt."),
+              "error"
+            );
+          } else {
+            item.public_display_approved = requestedValue;
+            item.public_display_approved_at = requestedValue ? new Date().toISOString() : null;
+            setMessage(
+              ownOffersStatus,
+              requestedValue
+                ? "Das Angebot wird öffentlich angezeigt."
+                : "Die öffentliche Anzeige wurde ausgeschaltet.",
+              "success"
+            );
+          }
+          publicToggle.disabled = item.status !== "approved";
+        });
+
+        article.append(title, area, description, status, publicRow);
         ownOfferList.appendChild(article);
       });
       const saveButton = document.getElementById("saveOwnOfferButton");
