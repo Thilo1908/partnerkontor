@@ -434,7 +434,7 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a></nav>
+<nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a><a href="fragen-hilfe.html">Fragen &amp; Hilfe</a><a href="marktplatz.html">Marktplatz</a><a href="produkte.html">Produkte</a></nav>
 </header><main id="pk-main-kachel">
 <!--
     FESTE PARTNERKONTOR-GRUNDKACHEL:
@@ -595,5 +595,58 @@ body > footer {
   }
 })();
 </script>
+<style id="pk-final-page-scroll-fix">
+/* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body > main {
+  position: relative !important;
+  flex: 1 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+body > main #pk-page-content,
+#pk-page-content {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  scrollbar-gutter: auto !important;
+}
+body > footer {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 48px !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 760px) {
+  body { padding-top: 112px !important; padding-bottom: 0 !important; }
+  body > main #pk-page-content, #pk-page-content { padding: 12px 8px !important; }
+  body > footer { min-height: 68px !important; }
+}
+@media (max-width: 390px) {
+  body { padding-top: 126px !important; }
+}
+</style>
 </body>
 </html>
