@@ -430,6 +430,54 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 @media(max-width:900px){#pk-page-content #bereiche .business-side-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:600px){#pk-page-content #bereiche .business-side-list{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
+<style id="pk-public-partner-offers">
+#pk-page-content #bereiche .business-side-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+#pk-page-content #bereiche .public-offers {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(189,152,79,.45);
+}
+#pk-page-content #bereiche .public-offers h4 {
+  margin: 0;
+  color: #98712d;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#pk-page-content #bereiche .public-offer-card {
+  padding: 10px 11px;
+  border: 1px solid rgba(189,152,79,.38);
+  border-radius: 10px;
+  background: #f7fcff;
+}
+#pk-page-content #bereiche .public-offer-card h5 {
+  margin: 0 0 5px;
+  color: #173b5b;
+  font-size: 14px;
+}
+#pk-page-content #bereiche .public-offer-card p {
+  margin: 0 0 6px;
+  color: #35475a;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+#pk-page-content #bereiche .public-offer-provider {
+  display: block;
+  color: #98712d;
+  font-size: 11px;
+  font-weight: 700;
+}
+@media(max-width:600px) {
+  #pk-page-content #bereiche .business-side-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><header>
@@ -561,6 +609,22 @@ body > footer {
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   }
+  function renderAngebote(angebote, bereichsname) {
+    const passend = (angebote || []).filter(angebot =>
+      String(angebot.business_area_name || "") === bereichsname
+    );
+    if (!passend.length) return "";
+    return `<div class="public-offers"><h4>Freigegebene Partnerangebote</h4>${
+      passend.map(angebot => `
+        <article class="public-offer-card">
+          <h5>${escapeHTML(angebot.offer_title)}</h5>
+          ${angebot.description ? `<p>${escapeHTML(angebot.description)}</p>` : ""}
+          ${angebot.company_name ? `<span class="public-offer-provider">${escapeHTML(angebot.company_name)}</span>` : ""}
+        </article>
+      `).join("")
+    }</div>`;
+  }
+
   async function ladeGeschaeftsbereiche() {
     const list = document.getElementById("businessAreasList");
     const status = document.getElementById("businessAreasStatus");
@@ -569,24 +633,45 @@ body > footer {
       status.textContent = "Die Verbindung zur Datenbank konnte nicht gestartet werden.";
       return;
     }
+
     const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data, error } = await client.from("business_areas").select("id,name").eq("active", true).order("name");
-    if (error) {
-      status.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + error.message;
+    const { data: areas, error: areasError } = await client
+      .from("business_areas")
+      .select("id,name")
+      .eq("active", true)
+      .order("name");
+
+    if (areasError) {
+      status.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + areasError.message;
       return;
     }
-    const areas = data || [];
-    if (!areas.length) {
+
+    if (!areas || !areas.length) {
       status.textContent = "Aktuell sind keine Geschäftsbereiche freigegeben.";
       list.innerHTML = "";
       return;
     }
-    status.textContent = "";
+
+    const { data: angebote, error: angeboteError } = await client
+      .rpc("get_public_business_area_offers");
+
+    if (angeboteError) {
+      console.error("Öffentliche Partnerangebote konnten nicht geladen werden:", angeboteError);
+    }
+
     list.innerHTML = areas.map(area => {
       const name = String(area.name || "");
       const description = beschreibungen[name] || "Weitere Informationen und passende Ansprechpartner zu diesem Geschäftsbereich finden Sie über PARTNERKONTOR.";
-      return `<article class="card"><h3>${escapeHTML(name)}</h3><p>${escapeHTML(description)}</p></article>`;
+      return `<article class="card">
+        <h3>${escapeHTML(name)}</h3>
+        <p>${escapeHTML(description)}</p>
+        ${renderAngebote(angeboteError ? [] : angebote, name)}
+      </article>`;
     }).join("");
+
+    status.textContent = angeboteError
+      ? "Die Geschäftsbereiche sind geladen. Öffentliche Partnerangebote sind momentan nicht verfügbar."
+      : "";
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", ladeGeschaeftsbereiche);
