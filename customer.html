@@ -638,6 +638,92 @@ button:disabled { opacity: .6; cursor: wait; }
       ? "Anbieter: " + providerName
       : "Anbieter: geprüfter PARTNERKONTOR-Partner";
     content.append(area, price, availability, descriptionHeading, description, provider);
+
+    const inquiryBox = document.createElement("div");
+    inquiryBox.className = "product-inquiry-box";
+    inquiryBox.style.cssText = "margin-top:16px;padding:14px;border:1px solid #c9a65b;border-radius:9px;background:#f4f9fc";
+    const inquiryHeading = document.createElement("h4");
+    inquiryHeading.textContent = "Dieses Produkt anfragen";
+    const inquiryHint = document.createElement("p");
+    inquiryHint.className = "muted";
+    inquiryHint.textContent = "Deine Anfrage wird direkt dem Anbieter dieses Produkts zugeordnet. Die Kommunikation erfolgt zunächst anonym über PARTNERKONTOR.";
+    const inquiryForm = document.createElement("form");
+    inquiryForm.className = "product-inquiry-form";
+    const subjectLabel = document.createElement("label");
+    subjectLabel.textContent = "Betreff *";
+    const subjectInput = document.createElement("input");
+    subjectInput.required = true;
+    subjectInput.maxLength = 160;
+    subjectInput.value = "Produktanfrage: " + (product.title || "Produkt");
+    const descriptionLabel = document.createElement("label");
+    descriptionLabel.textContent = "Deine Nachricht *";
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.required = true;
+    descriptionInput.maxLength = 5000;
+    descriptionInput.placeholder = "Was möchtest du zu diesem Produkt wissen?";
+    const consentLabel = document.createElement("label");
+    consentLabel.className = "checkbox-line";
+    const consentInput = document.createElement("input");
+    consentInput.type = "checkbox";
+    consentInput.required = true;
+    const consentText = document.createElement("span");
+    consentText.textContent = "Ich bin einverstanden, dass meine Anfrage über PARTNERKONTOR an den Anbieter dieses Produkts weitergeleitet wird. *";
+    consentLabel.append(consentInput, consentText);
+    const feedback = document.createElement("p");
+    feedback.setAttribute("aria-live", "polite");
+    const sendButton = document.createElement("button");
+    sendButton.type = "submit";
+    sendButton.textContent = "Produktanfrage senden";
+    inquiryForm.append(subjectLabel, subjectInput, descriptionLabel, descriptionInput, consentLabel, feedback, sendButton);
+    inquiryForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!currentCustomer || !currentUser) {
+        feedback.className = "error-message";
+        feedback.textContent = "Dein Kundenkonto ist noch nicht vollständig geladen.";
+        return;
+      }
+      if (!product.partner_id || !product.business_area_id) {
+        feedback.className = "error-message";
+        feedback.textContent = "Die Produktzuordnung ist unvollständig. Bitte informiere die Administration.";
+        return;
+      }
+      if (!consentInput.checked || !subjectInput.value.trim() || !descriptionInput.value.trim()) {
+        feedback.className = "error-message";
+        feedback.textContent = "Bitte fülle die Pflichtfelder aus und bestätige die Weiterleitung.";
+        return;
+      }
+      sendButton.disabled = true;
+      feedback.className = "";
+      feedback.textContent = "Produktanfrage wird gesendet ...";
+      const inquiry = {
+        customer_id: currentCustomer.id,
+        customer_name: [currentCustomer.first_name, currentCustomer.last_name].filter(Boolean).join(" "),
+        email: currentCustomer.email || currentUser.email || "",
+        phone: currentCustomer.phone || null,
+        postal_code: currentCustomer.postal_code || null,
+        subject: subjectInput.value.trim(),
+        description: descriptionInput.value.trim(),
+        product_id: product.id,
+        partner_id: product.partner_id,
+        business_area_id: product.business_area_id,
+        contact_release_consent: true
+      };
+      const { error } = await supabaseClient.from("inquiries").insert(inquiry);
+      sendButton.disabled = false;
+      if (error) {
+        console.error("Produktanfrage konnte nicht gespeichert werden:", error);
+        feedback.className = "error-message";
+        feedback.textContent = "Die Produktanfrage konnte nicht gespeichert werden: " + error.message;
+        return;
+      }
+      feedback.className = "success-message";
+      feedback.textContent = "Deine Produktanfrage wurde an den Anbieter übermittelt. Die weitere Kommunikation erfolgt zunächst anonym über PARTNERKONTOR.";
+      inquiryForm.reset();
+      subjectInput.value = "Produktanfrage: " + (product.title || "Produkt");
+      await loadRequests();
+    });
+    inquiryBox.append(inquiryHeading, inquiryHint, inquiryForm);
+    content.appendChild(inquiryBox);
     panel.hidden = false;
     panel.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
@@ -720,7 +806,7 @@ button:disabled { opacity: .6; cursor: wait; }
     list.replaceChildren();
     const { data, error } = await supabaseClient
       .from("partner_products")
-      .select("id, partner_id, title, description, category, price_type, price, currency, availability_status, status, created_at, partner_product_images(id, storage_path, alt_text, sort_order)")
+      .select("id, partner_id, business_area_id, title, description, category, price_type, price, currency, availability_status, status, created_at, partner_product_images(id, storage_path, alt_text, sort_order)")
       .eq("status", "published")
       .order("created_at", {ascending:false});
     if (error) {
