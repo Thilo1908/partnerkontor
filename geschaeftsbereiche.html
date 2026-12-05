@@ -478,6 +478,73 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
   }
 }
 </style>
+<style id="pk-public-catalog-controls">
+#pk-page-content .public-catalog-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) repeat(3, minmax(145px, 1fr));
+  gap: 9px;
+  width: 100%;
+  margin: 4px 0 12px;
+}
+#pk-page-content .public-catalog-controls input,
+#pk-page-content .public-catalog-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 9px 11px;
+  border: 1px solid rgba(189,152,79,.62);
+  border-radius: 10px;
+  background: #fff;
+  color: #172b3b;
+  font: inherit;
+  font-size: 13px;
+  box-shadow: 0 2px 7px rgba(28,65,91,.08);
+}
+#pk-page-content .public-catalog-controls input:focus,
+#pk-page-content .public-catalog-controls select:focus {
+  outline: 2px solid rgba(155,210,237,.8);
+  outline-offset: 1px;
+}
+#pk-page-content .public-offer-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 14px 0 4px;
+  color: #35475a;
+  font-size: 13px;
+}
+#pk-page-content .public-offer-pagination button {
+  min-height: 36px;
+  padding: 7px 14px;
+  border: 1px solid #bd984f;
+  border-radius: 20px;
+  background: #fff;
+  color: #173b5b;
+  font-weight: 600;
+  cursor: pointer;
+}
+#pk-page-content .public-offer-pagination button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+@media(max-width:760px) {
+  #pk-page-content .public-catalog-controls {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+  #pk-page-content .public-catalog-controls input {
+    grid-column: 1 / -1;
+  }
+}
+@media(max-width:390px) {
+  #pk-page-content .public-catalog-controls {
+    grid-template-columns: minmax(0,1fr);
+  }
+  #pk-page-content .public-catalog-controls input {
+    grid-column: auto;
+  }
+}
+</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><header>
@@ -504,8 +571,24 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
       <div class="business-banner-title">PARTNERKONTOR</div>
       <div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
     </div>
+    <div class="public-catalog-controls" aria-label="Partnerangebote durchsuchen">
+      <input id="publicOfferSearch" type="search" placeholder="Angebote suchen ..." aria-label="Angebote suchen">
+      <select id="publicOfferArea" aria-label="Geschäftsbereich filtern">
+        <option value="">Alle Geschäftsbereiche</option>
+      </select>
+      <select id="publicOfferSort" aria-label="Angebote sortieren">
+        <option value="area_asc">Geschäftsbereich A–Z</option>
+        <option value="title_asc">Angebot A–Z</option>
+        <option value="title_desc">Angebot Z–A</option>
+      </select>
+      <select id="publicOfferPageSize" aria-label="Anzahl Angebote pro Seite">
+        <option value="10">10 Angebote</option>
+        <option value="20" selected>20 Angebote</option>
+      </select>
+    </div>
     <div id="businessAreasStatus" class="business-areas-status" aria-live="polite">Geschäftsbereiche werden geladen ...</div>
     <div id="businessAreasList" class="business-side-list" aria-label="Geschäftsbereiche"></div>
+    <div id="publicOfferPagination" class="public-offer-pagination" aria-label="Seitennavigation"></div>
   </div>
 </div>
 </section></div>
@@ -609,6 +692,12 @@ body > footer {
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   }
+  const PAGE_DEFAULT = 20;
+  let businessAreas = [];
+  let currentPage = 0;
+  let totalOffers = 0;
+  let searchTimer = null;
+
   function renderAngebote(angebote, bereichsname) {
     const passend = (angebote || []).filter(angebot =>
       String(angebot.business_area_name || "") === bereichsname
@@ -623,6 +712,25 @@ body > footer {
         </article>
       `).join("")
     }</div>`;
+  }
+
+  function renderPagination() {
+    const pagination = document.getElementById("publicOfferPagination");
+    if (!pagination) return;
+    const pageSize = Number(document.getElementById("publicOfferPageSize")?.value || PAGE_DEFAULT);
+    const pageCount = Math.max(1, Math.ceil(totalOffers / pageSize));
+    const current = Math.min(currentPage + 1, pageCount);
+    pagination.innerHTML = totalOffers
+      ? `<button type="button" id="publicOfferPrev" ${currentPage === 0 ? "disabled" : ""}>Zurück</button>
+         <span>Seite ${current} von ${pageCount} · ${totalOffers} Angebote</span>
+         <button type="button" id="publicOfferNext" ${currentPage + 1 >= pageCount ? "disabled" : ""}>Weiter</button>`
+      : "";
+    document.getElementById("publicOfferPrev")?.addEventListener("click", () => {
+      if (currentPage > 0) { currentPage--; ladeAngebotsseite(); }
+    });
+    document.getElementById("publicOfferNext")?.addEventListener("click", () => {
+      if ((currentPage + 1) * pageSize < totalOffers) { currentPage++; ladeAngebotsseite(); }
+    });
   }
 
   async function ladeGeschaeftsbereiche() {
@@ -645,34 +753,79 @@ body > footer {
       status.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + areasError.message;
       return;
     }
-
     if (!areas || !areas.length) {
       status.textContent = "Aktuell sind keine Geschäftsbereiche freigegeben.";
       list.innerHTML = "";
       return;
     }
 
-    const { data: angebote, error: angeboteError } = await client
-      .rpc("get_public_business_area_offers");
+    businessAreas = areas;
+    const areaSelect = document.getElementById("publicOfferArea");
+    if (areaSelect) {
+      areaSelect.innerHTML = '<option value="">Alle Geschäftsbereiche</option>' +
+        areas.map(area => `<option value="${escapeHTML(area.name)}">${escapeHTML(area.name)}</option>`).join("");
+    }
+
+    await ladeAngebotsseite(client);
+    document.getElementById("publicOfferSearch")?.addEventListener("input", () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => { currentPage = 0; ladeAngebotsseite(client); }, 250);
+    });
+    document.getElementById("publicOfferArea")?.addEventListener("change", () => {
+      currentPage = 0; ladeAngebotsseite(client);
+    });
+    document.getElementById("publicOfferSort")?.addEventListener("change", () => {
+      currentPage = 0; ladeAngebotsseite(client);
+    });
+    document.getElementById("publicOfferPageSize")?.addEventListener("change", () => {
+      currentPage = 0; ladeAngebotsseite(client);
+    });
+  }
+
+  async function ladeAngebotsseite(client) {
+    const list = document.getElementById("businessAreasList");
+    const status = document.getElementById("businessAreasStatus");
+    if (!client || !list || !status) return;
+
+    const pageSize = Number(document.getElementById("publicOfferPageSize")?.value || PAGE_DEFAULT);
+    const search = document.getElementById("publicOfferSearch")?.value?.trim() || "";
+    const area = document.getElementById("publicOfferArea")?.value || "";
+    const sort = document.getElementById("publicOfferSort")?.value || "area_asc";
+
+    status.textContent = "Partnerangebote werden geladen ...";
+    const { data: angebote, error: angeboteError } = await client.rpc("get_public_business_area_offers_page", {
+      p_limit: pageSize,
+      p_offset: currentPage * pageSize,
+      p_search: search || null,
+      p_business_area: area || null,
+      p_sort: sort
+    });
 
     if (angeboteError) {
       console.error("Öffentliche Partnerangebote konnten nicht geladen werden:", angeboteError);
+      status.textContent = "Partnerangebote konnten nicht geladen werden: " + angeboteError.message;
+      return;
     }
 
-    list.innerHTML = areas.map(area => {
-      const name = String(area.name || "");
+    const rows = angebote || [];
+    totalOffers = rows.length ? Number(rows[0].total_count || 0) : 0;
+
+    list.innerHTML = businessAreas.map(areaItem => {
+      const name = String(areaItem.name || "");
       const description = beschreibungen[name] || "Weitere Informationen und passende Ansprechpartner zu diesem Geschäftsbereich finden Sie über PARTNERKONTOR.";
       return `<article class="card">
         <h3>${escapeHTML(name)}</h3>
         <p>${escapeHTML(description)}</p>
-        ${renderAngebote(angeboteError ? [] : angebote, name)}
+        ${renderAngebote(rows, name)}
       </article>`;
     }).join("");
 
-    status.textContent = angeboteError
-      ? "Die Geschäftsbereiche sind geladen. Öffentliche Partnerangebote sind momentan nicht verfügbar."
+    status.textContent = totalOffers === 0
+      ? (search || area ? "Keine passenden Partnerangebote gefunden." : "Derzeit sind keine öffentlichen Partnerangebote vorhanden.")
       : "";
+    renderPagination();
   }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", ladeGeschaeftsbereiche);
   } else {
