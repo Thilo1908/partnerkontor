@@ -380,6 +380,15 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <section id="customerSettingsPanel" class="customer-settings-panel" hidden>
   <h3>Kontoeinstellungen</h3>
+  <div class="customer-setting-row" style="display:block;margin-bottom:16px">
+    <strong>Mein Anzeigename</strong>
+    <p class="muted">Dieser Name wird anderen Nutzern angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <input id="customerDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Dein angezeigter Name" style="flex:1 1 220px;min-width:0;padding:10px;border:1px solid #c9d9e5;border-radius:9px">
+      <button id="saveCustomerDisplayName" type="button">Anzeigename speichern</button>
+    </div>
+    <p id="customerDisplayNameMessage" class="muted" aria-live="polite"></p>
+  </div>
   <div class="customer-setting-row">
     <div>
       <strong>Lesebestätigungen senden</strong>
@@ -600,14 +609,21 @@ button:disabled { opacity: .6; cursor: wait; }
     if (!toggle || !label || !message) return;
 
     message.textContent = "Einstellungen werden geladen ...";
+    const displayNameInput = document.getElementById("customerDisplayName");
+    const displayNameMessage = document.getElementById("customerDisplayNameMessage");
+    if (displayNameInput) {
+      const { data: savedName, error: nameError } = await supabaseClient.rpc("get_my_customer_display_name");
+      if (!nameError) displayNameInput.value = savedName || [currentCustomer?.first_name, currentCustomer?.last_name].filter(Boolean).join(" ");
+      else if (displayNameMessage) displayNameMessage.textContent = "Anzeigename konnte nicht geladen werden: " + nameError.message;
+    }
+
     const { data, error } = await supabaseClient.rpc("get_my_customer_settings");
     if (error || !data || !data.length) {
       console.error("Kundeneinstellungen konnten nicht geladen werden:", error);
-      message.textContent = "Einstellungen konnten nicht geladen werden.";
+      message.textContent = "Lesebestätigungen konnten nicht geladen werden.";
       toggle.disabled = true;
       return;
     }
-
     toggle.checked = data[0].send_read_receipts !== false;
     label.textContent = toggle.checked ? "Ein" : "Aus";
     toggle.disabled = false;
@@ -651,6 +667,28 @@ button:disabled { opacity: .6; cursor: wait; }
   });
 
   document.getElementById("customerReadReceiptsToggle").addEventListener("change", saveCustomerReadReceiptSetting);
+
+  document.getElementById("saveCustomerDisplayName").addEventListener("click", async () => {
+    const input = document.getElementById("customerDisplayName");
+    const message = document.getElementById("customerDisplayNameMessage");
+    const button = document.getElementById("saveCustomerDisplayName");
+    const value = input.value.trim();
+    if (value.length < 2 || value.length > 80) {
+      message.textContent = "Bitte gib einen Namen mit 2 bis 80 Zeichen ein.";
+      return;
+    }
+    button.disabled = true;
+    message.textContent = "Anzeigename wird gespeichert ...";
+    const { data, error } = await supabaseClient.rpc("update_my_customer_display_name", { p_display_name: value });
+    button.disabled = false;
+    if (error) {
+      message.textContent = "Speichern fehlgeschlagen: " + error.message;
+      return;
+    }
+    currentCustomer.display_name = data || value;
+    message.textContent = "Anzeigename wurde gespeichert.";
+    document.getElementById("welcome").textContent = "Willkommen " + (data || value) + ".";
+  });
 
   let latestUnreadInquiryIds = [];
 
@@ -765,7 +803,7 @@ button:disabled { opacity: .6; cursor: wait; }
 
     const { data: customer, error } = await supabaseClient
       .from("customers")
-      .select("id, first_name, last_name, customer_number, status, email, phone, postal_code")
+      .select("id, first_name, last_name, display_name, customer_number, status, email, phone, postal_code")
       .eq("auth_user_id", user.id)
       .maybeSingle();
 
@@ -797,8 +835,7 @@ button:disabled { opacity: .6; cursor: wait; }
     await loadCustomerSettings();
 
     welcome.textContent =
-      "Willkommen " + customer.first_name + " " +
-      customer.last_name + ".";
+      "Willkommen " + (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" ")) + ".";
 
     customerNumberElement.textContent =
       "Deine Kundennummer: " + customer.customer_number;

@@ -311,13 +311,14 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 
     <section class="card partner-settings-panel" id="partnerSettingsPanel" hidden>
       <h2>Kontoeinstellungen</h2>
-      <p>Hier werden künftig die persönlichen Partner-Einstellungen zusammengefasst.</p>
-      <ul>
-        <li>Partner- und Kontaktdaten bearbeiten</li>
-        <li>Benachrichtigungen verwalten</li>
-        <li>Tarif- und Vertragsübersicht</li>
-      </ul>
-      <p class="muted">Weitere Einstellmöglichkeiten werden schrittweise ergänzt.</p>
+      <div class="field" style="max-width:560px">
+        <label for="partnerDisplayName">Mein Anzeigename</label>
+        <p class="muted">Dieser Name wird Kunden bei Angeboten und in der Kommunikation angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
+        <input id="partnerDisplayName" type="text" maxlength="80" autocomplete="organization" placeholder="Firmenname oder angezeigter Name">
+        <button id="savePartnerDisplayName" type="button" style="margin-top:10px">Anzeigename speichern</button>
+        <p id="partnerDisplayNameMessage" class="muted" aria-live="polite"></p>
+      </div>
+      <p class="muted">Weitere Kontoeinstellungen werden schrittweise ergänzt.</p>
     </section>
 
     <nav id="partnerSectionNav" class="partner-section-nav" aria-label="Partnerbereich" hidden>
@@ -592,6 +593,27 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
     let editingProductId = null;
     let currentUserId = null;
     let currentPartnerId = null;
+
+    document.getElementById("savePartnerDisplayName").addEventListener("click", async () => {
+      const input = document.getElementById("partnerDisplayName");
+      const message = document.getElementById("partnerDisplayNameMessage");
+      const button = document.getElementById("savePartnerDisplayName");
+      const value = input.value.trim();
+      if (value.length < 2 || value.length > 80) {
+        message.textContent = "Bitte gib einen Namen mit 2 bis 80 Zeichen ein.";
+        return;
+      }
+      button.disabled = true;
+      message.textContent = "Anzeigename wird gespeichert ...";
+      const { data, error } = await supabaseClient.rpc("update_my_partner_display_name", { p_display_name: value });
+      button.disabled = false;
+      if (error) {
+        message.textContent = "Speichern fehlgeschlagen: " + error.message;
+        return;
+      }
+      message.textContent = "Anzeigename wurde gespeichert.";
+      info.textContent = "Willkommen " + (data || value) + " (" + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto") + ").";
+    });
 
     function updateUnreadCircle(rows) {
       let badge = document.getElementById("pkUnreadCircle");
@@ -1797,7 +1819,7 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
       const user = sessionData.session.user;
       const { data: partner, error } = await supabaseClient
         .from("partners")
-        .select("id, partner_number, first_name, last_name, status")
+        .select("id, partner_number, company_name, first_name, last_name, display_name, status")
         .eq("auth_user_id", user.id)
         .maybeSingle();
 
@@ -1813,6 +1835,7 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+      document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
       const settingsButton = document.getElementById("partnerSettingsButton");
@@ -1820,8 +1843,9 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
       if (settingsButton) settingsButton.hidden = false;
       if (newMessagesButton) newMessagesButton.hidden = false;
 
-      info.textContent = "Willkommen " + partner.first_name + " " + partner.last_name +
-        " (" + partner.partner_number + ").";
+      const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
+      document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
+      info.textContent = "Willkommen " + initialPartnerName + " (" + partner.partner_number + ").";
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
