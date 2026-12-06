@@ -1632,20 +1632,6 @@ function checkoutMeldung(text, type="") {
       return;
     }
 
-    // Partnerbezogene Vermittlungszuordnungen für getrennte Chats laden.
-    const { data: customerMatches, error: customerMatchesError } = await supabaseClient
-      .rpc("get_my_customer_inquiry_matches");
-    if (customerMatchesError) {
-      console.error("Partnerzuordnungen konnten nicht geladen werden:", customerMatchesError);
-      requestList.innerHTML = '<p class="error-message">Die Partnergespräche konnten nicht geladen werden. Bitte lade die Seite erneut.</p>';
-      return;
-    }
-    const matchesByInquiry = new Map();
-    (customerMatches || []).forEach(match => {
-      if (!matchesByInquiry.has(match.inquiry_id)) matchesByInquiry.set(match.inquiry_id, []);
-      matchesByInquiry.get(match.inquiry_id).push(match);
-    });
-
     // Anfragen als eine durchgehende Liste anzeigen, ohne Gruppenkacheln.
     // Die Detailansicht wird weiter unten so gesteuert, dass immer nur
     // eine Anfrage gleichzeitig geöffnet sein kann.
@@ -1787,12 +1773,7 @@ function checkoutMeldung(text, type="") {
       }
       detailBody.appendChild(offerPanel);
 
-      const inquiryMatches = matchesByInquiry.get(request.id) || [];
-      const chatMatch = (request.partner_id
-        ? inquiryMatches.find(match => match.partner_id === request.partner_id)
-        : null) || (inquiryMatches.length === 1 ? inquiryMatches[0] : null);
-
-      if (chatMatch) {
+      if (request.status === "partner_found") {
         const partner = partnerByUser[request.partner_user_id];
         const partnerInfo = document.createElement("div");
         partnerInfo.className = "request-partner";
@@ -1835,7 +1816,7 @@ function checkoutMeldung(text, type="") {
         const loadChatMessages = async () => {
           chatMessages.textContent = "Nachrichten werden geladen ...";
           const { data: messages, error: messagesError } = await supabaseClient
-            .rpc("get_inquiry_messages_by_match", { p_match_id: chatMatch.match_id });
+            .rpc("get_inquiry_messages", { p_inquiry_id: request.id });
           if (messagesError) {
             chatMessages.textContent = "Nachrichten konnten nicht geladen werden: " + messagesError.message;
             return;
@@ -1849,7 +1830,7 @@ function checkoutMeldung(text, type="") {
             const bubble = document.createElement("div");
             bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUser.id ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
             const sender = document.createElement("strong");
-            sender.textContent = entry.sender_user_id === currentUser.id ? "Du" : (partner?.company_name || "Partner");
+            sender.textContent = entry.sender_user_id === currentUser.id ? (currentCustomer?.display_name || "Du") : (partner?.company_name || "Partner");
             const body = document.createElement("div");
             body.style.whiteSpace = "pre-wrap";
             body.textContent = entry.message;
@@ -1860,7 +1841,7 @@ function checkoutMeldung(text, type="") {
           });
           chatMessages.scrollTop = chatMessages.scrollHeight;
           if (item.open) {
-            await supabaseClient.rpc("mark_inquiry_messages_read_by_match", { p_match_id: chatMatch.match_id });
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
           }
           conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
             ? "Neue Nachricht"
@@ -1876,8 +1857,8 @@ function checkoutMeldung(text, type="") {
           if (!text || !currentUser) return;
           chatSend.disabled = true;
           chatStatus.textContent = "Nachricht wird gesendet ...";
-          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message_by_match", {
-            p_match_id: chatMatch.match_id, p_message: text
+          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
+            p_inquiry_id: request.id, p_message: text
           });
           chatSend.disabled = false;
           if (sendError) {
@@ -1907,7 +1888,7 @@ function checkoutMeldung(text, type="") {
           unreadBadge.textContent = String(count);
           unreadBadge.hidden = count === 0;
           if (item.open && count > 0) {
-            await supabaseClient.rpc("mark_inquiry_messages_read_by_match", { p_match_id: chatMatch.match_id });
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
             unreadBadge.hidden = true;
             unreadBadge.textContent = "0";
           }
@@ -1923,21 +1904,14 @@ function checkoutMeldung(text, type="") {
         }, 20000);
       }
 
-      if (inquiryMatches.length > 1 && !chatMatch) {
-        const notice = document.createElement("p");
-        notice.className = "error-message";
-        notice.textContent = "Für diese Anfrage gibt es mehrere Partnergespräche. Die getrennte Partnerauswahl wird im nächsten Schritt ergänzt.";
-        detailBody.appendChild(notice);
-      }
-
       item.addEventListener("toggle", async () => {
         if (item.open) {
           requestList.querySelectorAll("details.request-item").forEach(other => {
             if (other !== item) other.open = false;
           });
-          if (chatMatch) {
+          if (request.status === "partner_found") {
             await loadChatMessages();
-            await supabaseClient.rpc("mark_inquiry_messages_read_by_match", { p_match_id: chatMatch.match_id });
+            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
             unreadBadge.hidden = true;
             unreadBadge.textContent = "0";
           }
