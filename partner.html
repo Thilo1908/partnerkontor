@@ -1910,5 +1910,58 @@ header.partner-heading {
 }
 </style>
 
+
+<style id="pk-partner-outer-frame-and-nav-final">
+/* Äußerer Rahmen breit wie die Startseite; der innere Doppelrahmen entfällt. */
+.partner-shell {
+  width: min(1600px, calc(100% - 160px)) !important;
+  max-width: none !important;
+  margin: 12px auto !important;
+  padding: 28px 22px 48px !important;
+  border: 1.5px solid #c9a65b !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+}
+main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+/* Die Buttonleiste erhält wieder einen eigenen, dezenten Goldrahmen. */
+.partner-section-nav {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px 10px !important;
+  margin: 10px 0 18px !important;
+  padding: 10px !important;
+  border: 1px solid #c9a65b !important;
+  border-radius: 14px !important;
+  background: rgba(247, 251, 254, .82) !important;
+  box-shadow: 0 2px 9px rgba(23, 52, 77, .05) !important;
+}
+.partner-section-button {
+  min-height: 36px !important;
+  border-radius: 9px !important;
+}
+@media (max-width: 700px) {
+  .partner-shell {
+    width: calc(100% - 16px) !important;
+    margin: 8px auto !important;
+    padding: 22px 12px 32px !important;
+  }
+  .partner-section-nav {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+}
+</style>
+
 </body>
 </html>
