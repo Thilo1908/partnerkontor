@@ -618,7 +618,7 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
         return;
       }
       message.textContent = "Anzeigename wurde gespeichert.";
-      info.textContent = "Willkommen " + (data || value) + " " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto") + ".";
+      info.textContent = "Willkommen " + (data || value) + ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
     });
 
     function updateUnreadCircle(rows) {
@@ -1853,7 +1853,7 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 
       const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
-      info.textContent = "Willkommen " + initialPartnerName + " " + partner.partner_number + ".";
+      info.textContent = "Willkommen " + initialPartnerName + ". Deine Partnernummer: " + partner.partner_number;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
