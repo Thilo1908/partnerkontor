@@ -372,6 +372,34 @@ button:not(.card-toggle){
 }
 </style>
 
+
+<style id="pk-partner-account-actions-correction">
+/* Einstellungen und Neue Nachrichten bleiben gemeinsam links; Abmelden sitzt oben rechts. */
+.partner-account-actions {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+  padding-right: 112px !important;
+  min-height: 44px !important;
+}
+#partnerSettingsButton { order: 1 !important; margin: 0 !important; }
+#partnerNewMessagesButton { order: 2 !important; margin: 0 !important; }
+#logoutButton {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+}
+@media (max-width: 600px) {
+  .partner-account-actions { padding-right: 0 !important; padding-top: 42px !important; }
+  #logoutButton { top: 0 !important; right: 0 !important; }
+  #partnerNewMessagesButton { margin-left: 0 !important; }
+}
+</style>
+
 </head>
 <body>
   <div class="partner-shell">
