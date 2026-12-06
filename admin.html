@@ -1514,8 +1514,20 @@ async function pruefeZugang() {
     return;
   }
 
+  const adminUser = sessionData.session.user;
+  const adminMetadata = adminUser.user_metadata || {};
+  const adminName = String(
+    adminMetadata.full_name ||
+    adminMetadata.name ||
+    [adminMetadata.first_name, adminMetadata.last_name].filter(Boolean).join(" ") ||
+    adminUser.email ||
+    "Unbekannter Administrator"
+  ).trim();
+  const adminEmail = adminUser.email && adminUser.email !== adminName
+    ? " (" + adminUser.email + ")"
+    : "";
   status.textContent =
-    "Administratorzugang erfolgreich geprüft.";
+    "Administratorzugang erfolgreich geprüft: " + adminName + adminEmail;
 
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("logout").style.display = "block";
