@@ -24,8 +24,8 @@
     .brand-partner { color: #fff; }
     .brand-kontor { color: #d5ad67; }
     main {
-      max-width: 1000px;
-      margin: 42px auto;
+      max-width: 1200px;
+      margin: 32px auto;
       padding: 0 22px 40px;
     }
     .card {
@@ -309,6 +309,12 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 </style>
 
 <style id="partner-section-nav-style">
+.partner-account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
+.partner-account-actions button{min-height:38px;padding:8px 15px}
+.partner-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px;border:1px solid #c9b47e;border-radius:50%;background:#fff;color:#80652f;font-size:12px;font-weight:700}
+.partner-message-count[hidden]{display:none!important}
+.partner-settings-panel{margin-top:12px;background:linear-gradient(145deg,#f8fbfe 0%,#edf5fb 100%);border:1px solid #c9b47e}
+.partner-settings-panel li{padding:7px 0;border-bottom:1px solid #e6edf2}
 .partner-section-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:8px;border:1.5px solid #c9a65b;border-radius:14px;background:linear-gradient(145deg,#f8fbfe 0%,#eaf4fb 100%);box-shadow:0 3px 12px rgba(23,52,77,.06)}
 .partner-section-button{min-height:36px;padding:6px 11px;border:1px solid #c9a65b;border-radius:9px;background:#fff;color:#17344d;font:inherit;font-size:.94em;font-weight:650;text-align:left;cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
 .partner-section-button:hover,.partner-section-button[aria-expanded="true"]{background:#e4f1fa;box-shadow:0 0 0 2px rgba(201,166,91,.18)}
@@ -328,8 +334,23 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
     <section class="card">
       <h1>Partnerbereich</h1>
       <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
-      <button id="logoutButton" type="button">Abmelden</button>
+      <div class="partner-account-actions">
+        <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
+        <button id="partnerNewMessagesButton" type="button">Neue Nachrichten <span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+        <button id="logoutButton" type="button">Abmelden</button>
+      </div>
       <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card partner-settings-panel" id="partnerSettingsPanel" hidden>
+      <h2>Kontoeinstellungen</h2>
+      <p>Hier werden künftig die persönlichen Partner-Einstellungen zusammengefasst.</p>
+      <ul>
+        <li>Partner- und Kontaktdaten bearbeiten</li>
+        <li>Benachrichtigungen verwalten</li>
+        <li>Tarif- und Vertragsübersicht</li>
+      </ul>
+      <p class="muted">Weitere Einstellmöglichkeiten werden schrittweise ergänzt.</p>
     </section>
 
     <nav id="partnerSectionNav" class="partner-section-nav" aria-label="Partnerbereich" hidden>
@@ -529,12 +550,27 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
     // Partnerbereiche einzeln über die kompakte Buttonleiste öffnen.
     document.addEventListener("DOMContentLoaded", () => {
       const nav = document.getElementById("partnerSectionNav");
+      const settingsPanel = document.getElementById("partnerSettingsPanel");
+      const settingsButton = document.getElementById("partnerSettingsButton");
+      const newMessagesButton = document.getElementById("partnerNewMessagesButton");
       const buttons = Array.from(nav.querySelectorAll("[data-section]"));
       const sections = buttons.map(button => document.getElementById(button.dataset.section)).filter(Boolean);
       function openPartnerSection(sectionId) {
+        if (settingsPanel) settingsPanel.hidden = true;
+        if (settingsButton) settingsButton.setAttribute("aria-expanded", "false");
         sections.forEach(section => { section.hidden = section.id !== sectionId; });
         buttons.forEach(button => button.setAttribute("aria-expanded", String(button.dataset.section === sectionId)));
       }
+      settingsButton?.addEventListener("click", () => {
+        const opening = settingsPanel.hidden;
+        settingsPanel.hidden = !opening;
+        settingsButton.setAttribute("aria-expanded", String(opening));
+        sections.forEach(section => { section.hidden = true; });
+        buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
+      });
+      newMessagesButton?.addEventListener("click", () => {
+        if (window.pkOpenPartnerSection) window.pkOpenPartnerSection("acceptedChatsSection");
+      });
       buttons.forEach(button => button.addEventListener("click", () => {
         if (button.getAttribute("aria-expanded") === "true") {
           sections.forEach(section => { section.hidden = true; });
@@ -604,6 +640,11 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       const total = (rows || []).reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
       badge.textContent = total > 99 ? "99+" : String(total);
       badge.style.display = total > 0 ? "flex" : "none";
+      const accountCount = document.getElementById("partnerNewMessagesCount");
+      if (accountCount) {
+        accountCount.textContent = total > 99 ? "99+" : String(total);
+        accountCount.hidden = total <= 0;
+      }
     }
 
     // Gemeinsamer Zähler: Chatnachrichten plus Kundenentscheidungen zu Angeboten.
@@ -1807,6 +1848,10 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       currentPartnerId = partner.id;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
+      const settingsButton = document.getElementById("partnerSettingsButton");
+      const newMessagesButton = document.getElementById("partnerNewMessagesButton");
+      if (settingsButton) settingsButton.hidden = false;
+      if (newMessagesButton) newMessagesButton.hidden = false;
 
       info.textContent = "Willkommen " + partner.first_name + " " + partner.last_name +
         " (" + partner.partner_number + ").";
