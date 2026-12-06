@@ -2013,5 +2013,45 @@ main {
 }
 </style>
 
+
+<style id="pk-partner-action-and-project-buttons-final">
+/* Abmelden rechts oben im Kontobereich; Einstellungen und Nachrichten bleiben links. */
+.partner-account-actions {
+  display:flex !important;
+  align-items:flex-start !important;
+  flex-wrap:wrap !important;
+  gap:9px !important;
+  width:100% !important;
+}
+#partnerSettingsButton { order:1 !important; margin:0 !important; }
+#partnerNewMessagesButton { order:2 !important; margin:0 !important; }
+#logoutButton { order:3 !important; margin:0 0 0 auto !important; }
+/* Projekt-/Bereichsbuttons horizontal hintereinander, bei Bedarf automatisch zweite Zeile. */
+.partner-section-nav {
+  display:flex !important;
+  flex-flow:row wrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+}
+.partner-section-button {
+  flex:0 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:36px !important;
+  padding:7px 13px !important;
+  white-space:nowrap !important;
+  text-align:center !important;
+}
+@media(max-width:700px) {
+  .partner-section-nav { gap:7px !important; }
+  .partner-section-button {
+    flex:1 1 calc(50% - 7px) !important;
+    white-space:normal !important;
+  }
+  #logoutButton { margin-left:auto !important; }
+}
+</style>
+
 </body>
 </html>
