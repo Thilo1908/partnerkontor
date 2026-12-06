@@ -311,16 +311,16 @@ button:disabled { opacity: .6; cursor: wait; }
 
 <style>
 .customer-section-nav {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
-  margin:14px 0 16px; padding:13px;
-  border:1.5px solid #c9a65b; border-radius:16px;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
+  margin:10px 0 0; padding:8px;
+  border:1.5px solid #c9a65b; border-radius:14px;
   background:linear-gradient(145deg,#f8fbfe 0%,#eaf4fb 100%);
-  box-shadow:0 3px 12px rgba(23,52,77,.07);
+  box-shadow:0 3px 12px rgba(23,52,77,.06);
 }
 .customer-section-button {
-  min-height:48px; padding:11px 14px; border:1px solid #c9a65b;
-  border-radius:11px; background:#fff; color:#17344d;
-  font:inherit; font-weight:650; text-align:left; cursor:pointer;
+  min-height:36px; padding:6px 11px; border:1px solid #c9a65b;
+  border-radius:9px; background:#fff; color:#17344d;
+  font:inherit; font-size:.94em; font-weight:650; text-align:left; cursor:pointer;
   transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 .customer-section-button:hover,
@@ -334,8 +334,8 @@ button:disabled { opacity: .6; cursor: wait; }
 #customerCard > .customer-section-nav { margin:14px 0 0; }
 .customer-section-card[hidden] { display:none !important; }
 @media(max-width:600px) {
-  .customer-section-nav { grid-template-columns:1fr; gap:8px; padding:10px; border-radius:13px; }
-  .customer-section-button { min-height:44px; }
+  .customer-section-nav { grid-template-columns:1fr; gap:6px; padding:8px; border-radius:13px; }
+  .customer-section-button { min-height:36px; padding:7px 10px; }
 }
 </style>
 
