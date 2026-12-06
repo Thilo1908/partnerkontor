@@ -425,6 +425,7 @@ button:disabled { opacity: .6; cursor: wait; }
   <button type="button" class="customer-section-button" data-section="productCatalogCard">Produktangebote unserer Partner</button>
   <button type="button" class="customer-section-button" data-section="walletCard">Mein Guthaben</button>
   <button type="button" class="customer-section-button" data-section="approvedOffersCard">Freigegebene Partnerangebote</button>
+  <button type="button" class="customer-section-button" data-section="generalRequestCard">Allgemeine Vermittlungsanfrage</button>
   <button type="button" class="customer-section-button" data-section="newRequestCard">Anfrage zu einem Partnerangebot</button>
   <button type="button" class="customer-section-button" data-section="businessSuggestionCard">Neuen Geschäftsbereich vorschlagen</button>
   <button type="button" class="customer-section-button" data-section="requestsCard">Meine Anfragen</button>
@@ -526,6 +527,34 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <p aria-live="polite" id="approvedOffersMessage"></p>
 <button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
+</section>
+<section class="card customer-section-card" hidden id="generalRequestCard">
+<h2>Allgemeine Vermittlungsanfrage</h2>
+<p class="muted">Beschreibe dein Anliegen und wähle den passenden Geschäftsbereich. PARTNERKONTOR leitet die Anfrage an freigegebene Partner weiter, die diesem Geschäftsbereich zugeordnet sind.</p>
+<form id="generalRequestForm">
+  <div class="form-grid">
+    <div class="form-field full">
+      <label for="generalRequestBusinessArea">Geschäftsbereich *</label>
+      <select id="generalRequestBusinessArea" required><option value="">Geschäftsbereiche werden geladen ...</option></select>
+    </div>
+    <div class="form-field full">
+      <label for="generalRequestSubject">Betreff *</label>
+      <input id="generalRequestSubject" maxlength="160" placeholder="Worum geht es?" required>
+    </div>
+    <div class="form-field full">
+      <label for="generalRequestDescription">Beschreibung deines Anliegens *</label>
+      <textarea id="generalRequestDescription" maxlength="5000" placeholder="Beschreibe möglichst genau, welche Leistung du suchst." required></textarea>
+    </div>
+    <div class="form-field full">
+      <div class="form-note"><strong>So geht es weiter:</strong><p>Deine Anfrage ist noch kein verbindlicher Auftrag. Sie wird passenden, freigegebenen Partnern im ausgewählten Geschäftsbereich angezeigt. Angebote und weitere Kommunikation erfolgen zunächst über PARTNERKONTOR.</p></div>
+    </div>
+    <div class="form-field full">
+      <label class="checkbox-line"><input id="generalRequestConsent" type="checkbox" required><span>Ich bin einverstanden, dass meine Anfrage zur Vermittlung an passende Partner im ausgewählten Geschäftsbereich weitergeleitet wird. Mir ist bekannt, dass daraus noch kein verbindlicher Auftrag entsteht. *</span></label>
+    </div>
+  </div>
+  <p id="generalRequestMessage" aria-live="polite"></p>
+  <button class="gold-button" id="submitGeneralRequestButton" type="submit">Vermittlungsanfrage absenden</button>
+</form>
 </section>
 <section class="card customer-section-card" hidden id="newRequestCard">
 <h2>Anfrage zu einem Partnerangebot</h2>
@@ -716,7 +745,7 @@ button:disabled { opacity: .6; cursor: wait; }
       : "Nachrichten und Meldungen anzeigen");
   }
 
-  const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "newRequestCard", "businessSuggestionCard", "requestsCard"];
+  const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "generalRequestCard", "newRequestCard", "businessSuggestionCard", "requestsCard"];
   function closeCustomerSections() {
     customerSectionIds.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
     document.querySelectorAll(".customer-section-button").forEach(button => button.setAttribute("aria-expanded", "false"));
@@ -856,6 +885,7 @@ button:disabled { opacity: .6; cursor: wait; }
     await loadWallet();
     await loadCustomerPlans();
     await loadRequests();
+    await loadGeneralRequestBusinessAreas();
     await loadApprovedOffers();
     await loadPublishedProducts();
     closeCustomerSections();
@@ -1127,6 +1157,78 @@ button:disabled { opacity: .6; cursor: wait; }
   document.getElementById("reloadProductCatalogButton").addEventListener("click", loadPublishedProducts);
   document.getElementById("closeProductDetailButton").addEventListener("click", () => {
     document.getElementById("productDetailPanel").hidden = true;
+  });
+
+  // Geschäftsbereiche für die allgemeine Vermittlungsanfrage laden.
+  async function loadGeneralRequestBusinessAreas() {
+    const select = document.getElementById("generalRequestBusinessArea");
+    select.replaceChildren(new Option("Geschäftsbereiche werden geladen ...", ""));
+    select.disabled = true;
+    const { data, error } = await supabaseClient
+      .from("business_areas")
+      .select("id, name")
+      .order("name", { ascending: true });
+    select.replaceChildren(new Option("Bitte Geschäftsbereich auswählen", ""));
+    if (error) {
+      console.error("Geschäftsbereiche konnten nicht geladen werden:", error);
+      select.add(new Option("Geschäftsbereiche konnten nicht geladen werden", ""));
+      document.getElementById("generalRequestMessage").textContent = "Geschäftsbereiche konnten nicht geladen werden: " + error.message;
+      return;
+    }
+    (data || []).forEach(area => select.add(new Option(area.name, area.id)));
+    select.disabled = false;
+    if (!data || !data.length) {
+      select.add(new Option("Derzeit keine Geschäftsbereiche verfügbar", ""));
+      select.disabled = true;
+    }
+  }
+
+  // Allgemeine Vermittlungsanfrage: Die Partnerzuordnung übernimmt der Datenbank-Trigger.
+  document.getElementById("generalRequestForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    const button = document.getElementById("submitGeneralRequestButton");
+    const message = document.getElementById("generalRequestMessage");
+    const businessAreaId = document.getElementById("generalRequestBusinessArea").value;
+    const subject = document.getElementById("generalRequestSubject").value.trim();
+    const description = document.getElementById("generalRequestDescription").value.trim();
+    if (!currentCustomer || !currentUser) {
+      message.className = "error-message";
+      message.textContent = "Dein Kundenkonto ist noch nicht vollständig geladen.";
+      return;
+    }
+    if (!businessAreaId || !subject || !description || !document.getElementById("generalRequestConsent").checked) {
+      message.className = "error-message";
+      message.textContent = "Bitte wähle einen Geschäftsbereich, fülle die Pflichtfelder aus und bestätige die Weiterleitung.";
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "Anfrage wird übermittelt ...";
+    message.className = "";
+    message.textContent = "";
+    const inquiry = {
+      customer_id: currentCustomer.id,
+      customer_name: [currentCustomer.first_name, currentCustomer.last_name].filter(Boolean).join(" "),
+      email: currentCustomer.email || currentUser.email || "",
+      phone: currentCustomer.phone || null,
+      postal_code: currentCustomer.postal_code || null,
+      subject,
+      description,
+      business_area_id: businessAreaId,
+      contact_release_consent: true
+    };
+    const { error } = await supabaseClient.from("inquiries").insert(inquiry);
+    button.disabled = false;
+    button.textContent = "Vermittlungsanfrage absenden";
+    if (error) {
+      console.error("Allgemeine Vermittlungsanfrage konnte nicht gespeichert werden:", error);
+      message.className = "error-message";
+      message.textContent = "Die Anfrage konnte nicht gespeichert werden: " + error.message;
+      return;
+    }
+    message.className = "success-message";
+    message.textContent = "Deine Vermittlungsanfrage wurde gespeichert und an passende Partner weitergeleitet. Sie ist noch kein verbindlicher Auftrag.";
+    document.getElementById("generalRequestForm").reset();
+    await loadRequests();
   });
 
   // Nur administrativ freigegebene Partnerangebote anzeigen.
