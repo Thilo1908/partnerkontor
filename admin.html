@@ -259,7 +259,7 @@ footer {
   overflow: auto;
   margin: 0;
   padding: 0;
-  background: #f2f4f7;
+  background: #eaf5fc;
   border: 1px solid #c49b55;
   border-radius: 10px;
   box-shadow: 0 12px 40px rgba(0,0,0,.28);
@@ -273,16 +273,16 @@ footer {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 15px;
-  color: white;
-  background: #102943;
-  border-bottom: 3px solid #c49b55;
+  color: #173b57;
+  background: #dceefa;
+  border-bottom: 2px solid #c9a65b;
   cursor: move;
   touch-action: none;
   user-select: none;
 }
 #notebookSection .notebook-titlebar h2 {
   margin: 0;
-  color: white;
+  color: #173b57;
   font-size: 18px;
 }
 #notebookSection .notebook-window-actions {
@@ -294,8 +294,8 @@ footer {
   padding: 7px 10px;
   border: 1px solid #c49b55;
   border-radius: 5px;
-  color: white;
-  background: #203e59;
+  color: #173b57;
+  background: #c9e3f4;
   font-weight: bold;
 }
 #notebookSection .notebook-content {
@@ -311,14 +311,14 @@ footer {
 }
 #notebookLauncher {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1999;
-  padding: 13px 18px;
+  right: 18px;
+  top: 18px;
+  z-index: 2100;
+  padding: 10px 16px;
   border: 2px solid #c49b55;
-  border-radius: 28px;
-  color: white;
-  background: #102943;
+  border-radius: 22px;
+  color: #173b57;
+  background: #dceefa;
   box-shadow: 0 5px 18px rgba(0,0,0,.22);
   font-weight: bold;
 }
@@ -330,7 +330,7 @@ footer {
     max-height: calc(100vh - 85px);
   }
   #notebookSection .notebook-content { padding: 9px; }
-  #notebookLauncher { right: 12px; bottom: 12px; }
+  #notebookLauncher { right: 12px; top: 12px; }
 }
 
 /* PARTNERKONTOR – einheitliches Admin-Layout */
@@ -375,6 +375,14 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
 }
 .admin-navigation button.active, .admin-navigation button[aria-current="page"] { background:#c9e3f4; border-color:#ad8740; color:#705522; }
 .admin-navigation button:disabled { opacity:.6; cursor:not-allowed; }
+.admin-navigation button .admin-count-badge {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:19px; height:19px; margin-left:7px; padding:0 4px;
+  border-radius:50%; background:#c9a65b; color:#17344d;
+  font-size:11px; line-height:1; font-weight:700; vertical-align:middle;
+  box-sizing:border-box;
+}
+.admin-navigation button .admin-count-badge.is-zero { background:#e7eef3; color:#52677b; }
 .card, .panel, #status { background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px; box-shadow:none; }
 .card, .panel { border-top:1.5px solid #c9a65b; }
 .card h2, .panel h2 { color:#8a6825; }
@@ -422,21 +430,19 @@ footer { color:#52677b; }
 
 <div id="dashboard" class="hidden">
   <nav class="admin-navigation" id="adminNavigation">
-  <button type="button" data-page="partners">Partnerverwaltung</button>
-  <button type="button" data-page="applications">Partnerbewerbungen</button>
-  <button type="button" data-page="customers">Kundenverwaltung</button>
-  <button type="button" data-page="inquiries">Anfragenverwaltung</button>
-  <button type="button" data-page="offers">Angebotsverwaltung</button>
-  <button type="button" data-page="areaSuggestions">Branchenvorschläge</button>
-  <button type="button" data-page="businessAreas">Branchenverwaltung</button>
-  <button type="button" data-page="subscriptions">Tarife & Wallets</button>
+  <button type="button" data-page="partners" data-badge-key="partners">Partnerverwaltung</button>
+  <button type="button" data-page="applications" data-badge-key="applications">Partnerbewerbungen</button>
+  <button type="button" data-page="customers" data-badge-key="customers">Kundenverwaltung</button>
+  <button type="button" data-page="inquiries" data-badge-key="inquiries">Anfragenverwaltung</button>
+  <button type="button" data-page="offers" data-badge-key="offers">Angebotsverwaltung</button>
+  <button type="button" data-page="areaSuggestions" data-badge-key="areaSuggestions">Branchenvorschläge</button>
+  <button type="button" data-page="businessAreas" data-badge-key="businessAreas">Branchenverwaltung</button>
+  <button type="button" data-page="subscriptions" data-badge-key="subscriptions">Tarife & Wallets</button>
     
-<button type="button" id="openNotebook">Notizbuch</button>
-
-  <button type="button" data-page="placements" disabled>Vermittlungen</button>
-  <button type="button" data-page="commissions">Provisionen</button>
-  <button type="button" data-page="overview" disabled>Plattformübersicht</button>
-  <button type="button" data-page="settings" disabled>Einstellungen</button>
+<button type="button" data-page="placements" data-badge-key="placements" disabled>Vermittlungen</button>
+  <button type="button" data-page="commissions" data-badge-key="commissions">Provisionen</button>
+  <button type="button" data-page="overview" data-badge-key="overview" disabled>Plattformübersicht</button>
+  <button type="button" data-page="settings" data-badge-key="settings" disabled>Einstellungen</button>
   <button type="button" id="navBack">Zurück</button>
 </nav>
 
@@ -948,7 +954,7 @@ Abbrechen
   </div>
 </section>
 
-<button type="button" id="notebookLauncher" class="hidden">Notizbuch öffnen</button>
+<button type="button" id="notebookLauncher" class="hidden" aria-label="Notizbuch öffnen">Notizbuch</button>
 
 </div>
 
@@ -1096,6 +1102,7 @@ const notebookSection = document.getElementById("notebookSection");
     await ladeCommissionAdmin();
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
+  await aktualisiereAdminZaehler();
 }
 
 const adminNavigation = document.getElementById("adminNavigation");
@@ -1454,6 +1461,38 @@ document.getElementById("simulateCommissionPayment").addEventListener("click", a
   await ladeCommissionAdmin();
 });
 
+async function aktualisiereAdminZaehler() {
+  const zaehler = {
+    partners: supabaseClient.from("partners").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    applications: supabaseClient.from("partner_applications").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    inquiries: supabaseClient.from("inquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
+    offers: supabaseClient.from("user_offers").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    areaSuggestions: supabaseClient.from("business_area_suggestions").select("id", { count: "exact", head: true }).eq("status", "pending")
+  };
+  const keys = Object.keys(zaehler);
+  const results = await Promise.all(keys.map(key => zaehler[key]));
+  const counts = {};
+  keys.forEach((key, index) => {
+    const result = results[index];
+    counts[key] = result.error ? 0 : (result.count || 0);
+    if (result.error) console.warn("Admin-Zähler " + key + " konnte nicht geladen werden:", result.error.message);
+  });
+  document.querySelectorAll("#adminNavigation button[data-badge-key]").forEach(button => {
+    const key = button.dataset.badgeKey;
+    let badge = button.querySelector(".admin-count-badge");
+    if (!badge) {
+      badge = document.createElement("span");
+      badge.className = "admin-count-badge is-zero";
+      badge.setAttribute("aria-label", "Offene Vorgänge: 0");
+      button.appendChild(badge);
+    }
+    const count = counts[key] || 0;
+    badge.textContent = String(count);
+    badge.classList.toggle("is-zero", count === 0);
+    badge.setAttribute("aria-label", "Offene Vorgänge: " + count);
+  });
+}
+
 async function pruefeZugang() {
   const status = document.getElementById("status");
 
@@ -1481,6 +1520,7 @@ async function pruefeZugang() {
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
+  await aktualisiereAdminZaehler();
 }
 
 async function ladeSuchradius() {
@@ -2870,7 +2910,6 @@ function schliesseNotizbuch() {
   notebookLauncher.classList.remove("hidden");
 }
 
-document.getElementById("openNotebook").addEventListener("click", oeffneNotizbuch);
 notebookLauncher.addEventListener("click", oeffneNotizbuch);
 document.getElementById("closeNotebook").addEventListener("click", schliesseNotizbuch);
 document.getElementById("minimizeNotebook").addEventListener("click", () => {
