@@ -329,6 +329,9 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 .customer-section-button[aria-expanded="true"] { border-color:#ad8740; color:#80652f; }
 .customer-section-card { margin-top:0; border:1.5px solid #c9a65b; border-radius:15px; }
+.customer-wallet-inline { margin-top:12px; padding:16px; border:1.5px solid #c9a65b; border-radius:13px; background:linear-gradient(145deg,#f8fbfe 0%,#edf6fc 100%); }
+.customer-wallet-inline[hidden] { display:none !important; }
+#customerCard > .customer-section-nav { margin:14px 0 0; }
 .customer-section-card[hidden] { display:none !important; }
 @media(max-width:600px) {
   .customer-section-nav { grid-template-columns:1fr; gap:8px; padding:10px; border-radius:13px; }
@@ -382,7 +385,6 @@ button:disabled { opacity: .6; cursor: wait; }
   </div>
   <p id="customerSettingsMessage" class="muted" aria-live="polite">Einstellungen werden geladen ...</p>
 </section>
-</div>
 <nav class="customer-section-nav" id="customerSectionNav" aria-label="Kundenbereich">
   <button type="button" class="customer-section-button" data-section="productCatalogCard">Produktangebote unserer Partner</button>
   <button type="button" class="customer-section-button" data-section="walletCard">Mein Guthaben</button>
@@ -391,26 +393,7 @@ button:disabled { opacity: .6; cursor: wait; }
   <button type="button" class="customer-section-button" data-section="businessSuggestionCard">Neuen Geschäftsbereich vorschlagen</button>
   <button type="button" class="customer-section-button" data-section="requestsCard">Meine Anfragen</button>
 </nav>
-<section class="card customer-section-card" hidden id="productCatalogCard">
-  <h2>Produktangebote unserer Partner</h2>
-  <p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
-  <div class="product-catalog-tools">
-    <input id="productSearch" type="search" placeholder="Produkt oder Beschreibung suchen ..." aria-label="Produkte suchen">
-    <select id="productCategoryFilter" aria-label="Nach Kategorie filtern"><option value="">Alle Geschäftsbereiche</option></select>
-  </div>
-  <p id="productCatalogMessage" class="muted" aria-live="polite">Produkte werden geladen ...</p>
-  <div id="productCatalogList" class="product-catalog-grid"></div>
-  <section id="productDetailPanel" class="product-detail-panel" hidden aria-live="polite">
-    <div class="product-detail-heading">
-      <h3 id="productDetailTitle">Produktdetails</h3>
-      <button id="closeProductDetailButton" type="button">Schließen</button>
-    </div>
-    <div id="productDetailGallery" class="product-detail-gallery"></div>
-    <div id="productDetailContent"></div>
-  </section>
-  <button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
-</section>
-<section class="card customer-section-card" hidden id="walletCard">
+<section class="customer-wallet-inline" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
@@ -474,6 +457,28 @@ button:disabled { opacity: .6; cursor: wait; }
   <p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
 </div>
 </section>
+</div>
+
+<section class="card customer-section-card" hidden id="productCatalogCard">
+  <h2>Produktangebote unserer Partner</h2>
+  <p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
+  <div class="product-catalog-tools">
+    <input id="productSearch" type="search" placeholder="Produkt oder Beschreibung suchen ..." aria-label="Produkte suchen">
+    <select id="productCategoryFilter" aria-label="Nach Kategorie filtern"><option value="">Alle Geschäftsbereiche</option></select>
+  </div>
+  <p id="productCatalogMessage" class="muted" aria-live="polite">Produkte werden geladen ...</p>
+  <div id="productCatalogList" class="product-catalog-grid"></div>
+  <section id="productDetailPanel" class="product-detail-panel" hidden aria-live="polite">
+    <div class="product-detail-heading">
+      <h3 id="productDetailTitle">Produktdetails</h3>
+      <button id="closeProductDetailButton" type="button">Schließen</button>
+    </div>
+    <div id="productDetailGallery" class="product-detail-gallery"></div>
+    <div id="productDetailContent"></div>
+  </section>
+  <button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
+</section>
+
 <section class="card customer-section-card" hidden id="approvedOffersCard">
 <h2>Freigegebene Partnerangebote</h2>
 <p class="muted">Hier findest du Angebote, die von PARTNERKONTOR geprüft und freigegeben wurden.</p>
