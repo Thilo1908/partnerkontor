@@ -476,108 +476,6 @@ footer { color:#52677b; }
   <button type="button" id="navBack">Zurück</button>
 </nav>
 
-<div class="grid hidden" id="dashboardGrid">
-
-<div class="card">
-<h2>Partnerverwaltung</h2>
-<p>Partner erfassen, verwalten und bearbeiten.</p>
-<button class="primary" id="openPartners">
-Partnerverwaltung öffnen
-</button>
-</div>
-
-  <div class="card">
-  <h2>Partnerbewerbungen</h2>
-  <p>Neue Bewerbungen prüfen und Partner aufnehmen oder ablehnen.</p>
-  <button class="primary" id="openApplications">
-    Bewerbungen anzeigen
-  </button>
-</div>
-<div class="card">
-<h2>Kundenverwaltung</h2>
-<p>Kunden und ihre Anfragen zentral verwalten.</p>
-<button class="primary" id="openCustomers">Kundenverwaltung öffnen</button>
-</div>
-
-<div class="card">
-<h2>Anfragenverwaltung</h2>
-<p>Eingehende Kundenanfragen kontrollieren und zuordnen.</p>
-<button class="primary" id="openInquiries">
-  Anfragen anzeigen
-</button>
-</div>
-
-<div class="card">
-<h2>Angebotsverwaltung</h2>
-<p>Von Partnern eingereichte Angebote prüfen und freigeben oder ablehnen.</p>
-<button class="primary" id="openOffers">Angebote prüfen</button>
-</div>
-
-<div class="card">
-<h2>Branchenvorschläge</h2>
-<p>Neue Branchenvorschläge von Kunden prüfen und freigeben.</p>
-<button class="primary" id="openAreaSuggestions">
-  Vorschläge prüfen
-</button>
-</div>
-
-<div class="card">
-<h2>Branchenverwaltung</h2>
-<p>Geschäftsbereiche aktivieren, deaktivieren und sicher entfernen.</p>
-<button class="primary" id="openBusinessAreas">Branchen verwalten</button>
-</div>
-
-<div class="card">
-<h2>Vermittlungen</h2>
-<p>Vermittlungen zwischen Kunden und Partnern verwalten.</p>
-<button class="secondary" disabled>In Vorbereitung</button>
-</div>
-
-<div class="card">
-<h2>Provisionen</h2>
-<p>PARTNERKONTOR-Provisionskonto, bestätigte Zahlungen und Buchungsjournal verwalten.</p>
-<button class="primary" id="openCommissions">Provisionskonto öffnen</button>
-</div>
-
-<div class="card">
-<h2>Plattformübersicht</h2>
-<p>Zentrale Kennzahlen und Entwicklungen einsehen.</p>
-<button class="secondary" disabled>In Vorbereitung</button>
-</div>
-  <div class="card">
-<h2>Tarife und Wallets</h2>
-<p>Tarife, Laufzeiten und Testguthaben der Kunden- und Partnerkonten einsehen und verwalten.</p>
-<button class="primary" id="openSubscriptions">Tarif- und Walletverwaltung öffnen</button>
-</div>
-
-  <div class="card">
-  <h2>Partner-Suchradius</h2>
-  <p>Legt fest, in welchem Umkreis passende Partner gesucht werden.</p>
-
-  <label for="matchingRadius">
-    Suchradius: <strong><span id="matchingRadiusValue">50</span> km</strong>
-  </label>
-
-  <input
-    type="range"
-    id="matchingRadius"
-    min="5"
-    max="300"
-    step="5"
-    value="50"
-  >
-
-  <button class="primary" id="saveMatchingRadius">
-    Suchradius speichern
-  </button>
-
-  <p id="matchingRadiusMessage" class="subtitle">
-    Aktueller Suchradius wird geladen ...
-  </p>
-</div>
-
-</div>
-
 <section id="partnerSection" class="hidden">
 
 <div class="toolbar">
@@ -1151,7 +1049,6 @@ async function navigateAdmin(page, remember = true) {
 
   currentAdminPage = page;
 
-  const dashboardGrid = document.getElementById("dashboardGrid");
   const partnerSection = document.getElementById("partnerSection");
   const applicationSection = document.getElementById("applicationSection");
   const inquirySection = document.getElementById("inquirySection");
@@ -1163,7 +1060,6 @@ async function navigateAdmin(page, remember = true) {
   const commissionSection = document.getElementById("commissionSection");
 const notebookSection = document.getElementById("notebookSection");
   
-  dashboardGrid.classList.add("hidden");
   partnerSection.classList.add("hidden");
   applicationSection.classList.add("hidden");
   inquirySection.classList.add("hidden");
@@ -1180,8 +1076,7 @@ const notebookSection = document.getElementById("notebookSection");
     });
 
   if (page === "home") {
-    dashboardGrid.classList.add("hidden");
-    adminNavigation.classList.remove("hidden");
+      adminNavigation.classList.remove("hidden");
     adminMenuButton.setAttribute("aria-expanded", "true");
   }
 
@@ -1391,7 +1286,6 @@ document.getElementById("businessAreasManagementTable").addEventListener("click"
   if (toggle) schalteBranche(toggle.dataset.areaToggle, toggle.dataset.active === "true");
   if (remove) entferneBranche(remove.dataset.areaDelete);
 });
-document.getElementById("openBusinessAreas").addEventListener("click", () => navigateAdmin("businessAreas"));
 document.getElementById("reloadBusinessAreas").addEventListener("click", ladeBranchenverwaltung);
 document.getElementById("backDashboardFromBusinessAreas").addEventListener("click", () => navigateAdmin("home"));
 
@@ -1488,7 +1382,6 @@ function renderSubscriptionAdmin() {
   }).join("") || `<tr><td colspan="7">Keine passenden Konten gefunden.</td></tr>`;
 }
 
-document.getElementById("openSubscriptions").addEventListener("click", () => navigateAdmin("subscriptions"));
 document.getElementById("backDashboardFromSubscriptions").addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("reloadSubscriptions").addEventListener("click", ladeSubscriptionAdmin);
 document.getElementById("subscriptionSearch").addEventListener("input", renderSubscriptionAdmin);
@@ -1568,7 +1461,6 @@ async function ladeCommissionAdmin() {
   }
 }
 
-document.getElementById("openCommissions").addEventListener("click", () => navigateAdmin("commissions"));
 document.getElementById("backDashboardFromCommissions").addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("reloadCommissions").addEventListener("click", ladeCommissionAdmin);
 document.getElementById("reloadCommissionReferrals").addEventListener("click", ladeCommissionAdmin);
@@ -1633,7 +1525,6 @@ async function pruefeZugang() {
     "Administratorzugang erfolgreich geprüft.";
 
   document.getElementById("dashboard").classList.remove("hidden");
-  ladeSuchradius();
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
 }
@@ -1658,29 +1549,6 @@ async function ladeSuchradius() {
   anzeige.textContent = data.matching_radius_km;
   meldung.textContent = "Aktueller Suchradius: " + data.matching_radius_km + " km";
 }
-  document.getElementById("matchingRadius").addEventListener("input", function () {
-  document.getElementById("matchingRadiusValue").textContent = this.value;
-});
-
-document.getElementById("saveMatchingRadius").addEventListener("click", async function () {
-  const input = document.getElementById("matchingRadius");
-  const meldung = document.getElementById("matchingRadiusMessage");
-
-  const { error } = await supabaseClient
-    .from("platform_settings")
-    .update({
-      matching_radius_km: Number(input.value),
-      updated_at: new Date().toISOString()
-    })
-    .eq("id", true);
-
-  if (error) {
-    meldung.textContent = "Fehler beim Speichern: " + error.message;
-    return;
-  }
-
-  meldung.textContent = "Suchradius gespeichert: " + input.value + " km";
-});
   async function ladeGeschaeftsbereiche() {
   const container = document.getElementById("businessAreas");
 
@@ -2016,11 +1884,6 @@ async function loeschePartner(id) {
   await ladePartner();
 }
 
-document.getElementById("openPartners")
-  .addEventListener("click", () => {
-    navigateAdmin("partners");
-  });
-
 document.getElementById("backDashboard")
   .addEventListener("click", () => {
     document.getElementById("navBack").click();
@@ -2206,7 +2069,6 @@ async function loescheKunde(id) {
   await ladeKunden();
 }
 
-document.getElementById("openCustomers").addEventListener("click", () => navigateAdmin("customers"));
 document.getElementById("reloadCustomers").addEventListener("click", ladeKunden);
 document.getElementById("backDashboardFromCustomers").addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("searchCustomers").addEventListener("input", renderKunden);
@@ -2343,8 +2205,6 @@ async function setzePartnerangebotStatus(offerId, status) {
   }
 }
 
-document.getElementById("openOffers")
-  .addEventListener("click", () => navigateAdmin("offers"));
 document.getElementById("backDashboardFromOffers")
   .addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("reloadOffers")
@@ -2468,10 +2328,6 @@ if (bereicheError) {
     anfragen.length + " Kundenanfrage(n) gefunden.";
 }
 
-document.getElementById("openInquiries")
-  .addEventListener("click", () => {
-    navigateAdmin("inquiries");
-  });
 document.getElementById("reloadInquiries")
   .addEventListener("click", ladeAnfragen);
   document.getElementById("inquiryTable")
@@ -2631,7 +2487,6 @@ document.getElementById("areaSuggestionsTable").addEventListener("click", event 
   if (approve) genehmigeBranchenvorschlag(approve.dataset.areaApprove);
   if (reject) lehneBranchenvorschlagAb(reject.dataset.areaReject);
 });
-document.getElementById("openAreaSuggestions").addEventListener("click", () => navigateAdmin("areaSuggestions"));
 document.getElementById("reloadAreaSuggestions").addEventListener("click", ladeBranchenvorschlaege);
 document.getElementById("backDashboardFromAreaSuggestions").addEventListener("click", () => navigateAdmin("home"));
 
@@ -3000,10 +2855,7 @@ if (einladungsLink) {
 
 
   // Bewerbungsbereich öffnen
-document.getElementById("openApplications")
-  .addEventListener("click", () => {
-    navigateAdmin("applications");
-  });// Liste aktualisieren
+// Liste aktualisieren
 document.getElementById("reloadApplications")
   .addEventListener("click", ladeBewerbungen);
 
