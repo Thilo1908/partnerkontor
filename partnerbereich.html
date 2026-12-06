@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNERKONTOR – Partnerbereich</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f3f7;
+      color: #26364a;
+    }
+    header {
+      background: #102943;
+      color: white;
+      padding: 22px 7%;
+      border-bottom: 3px solid #c49b55;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .brand-partner { color: #fff; }
+    .brand-kontor { color: #d5ad67; }
+    main {
+      max-width: 1200px;
+      margin: 32px auto;
+      padding: 0 22px 40px;
+    }
+    .card {
+      background: white;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 3px 15px #00000010;
+      margin-bottom: 22px;
+    }
+    h1, h2 { margin-top: 0; color: #102943; }
+    h1 { font-size: 27px; }
+    h2 { font-size: 21px; }
+    /* Einheitliche helle PARTNERKONTOR-Buttons – mit Vorrang vor älteren Stilregeln */
+    button,
+    button:link,
+    button:visited,
+    button:not(:disabled) {
+      background: linear-gradient(180deg, #ffffff 0%, #eaf3fa 100%) !important;
+      background-color: #ffffff !important;
+      color: #80652f !important;
+      border: 1px solid #c9b47e !important;
+      padding: 12px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px #10294312 !important;
+      transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    button:hover:not(:disabled) {
+      background: #dcecf7 !important;
+      background-color: #dcecf7 !important;
+      color: #705522 !important;
+      border-color: #b89550 !important;
+      box-shadow: 0 0 0 2px #d9eaf5, 0 3px 10px #10294318 !important;
+    }
+    button:focus-visible { outline: 2px solid #b89550; outline-offset: 2px; }
+    button:disabled {
+      background: #edf2f6 !important;
+      background-color: #edf2f6 !important;
+      color: #8a806b !important;
+      border-color: #d7cfbd !important;
+      opacity: .75;
+      cursor: not-allowed;
+      box-shadow: none !important;
+    }
+
+    /* Aufklappbare Partner-Kacheln; die erste Kachel Partnerbereich bleibt statisch */
+    .card-toggle {
+      display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
+      margin:0 0 16px; padding:0; border:0 !important; border-radius:0;
+      background:transparent !important; box-shadow:none !important;
+      color:#102943 !important; text-align:left; cursor:pointer;
+      font-size:21px; font-weight:700;
+    }
+    .card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
+    .card-toggle-icon { color:#b89550; font-size:20px; line-height:1; }
+    .card-content[hidden] { display:none !important; }
+
+    #logoutButton { margin-top: 8px; }
+    #status, #offersStatus { margin-top: 16px; }
+    .offer-list { display: grid; gap: 16px; }
+    .offer {
+      border: 1px solid #dce2e9;
+      border-left: 4px solid #c49b55;
+      border-radius: 8px;
+      padding: 20px;
+      background: #fff;
+    }
+    .offer h3 { margin: 0 0 12px; color: #102943; font-size: 19px; }
+    .offer p { margin: 8px 0; line-height: 1.5; overflow-wrap: anywhere; }
+    .offer-meta { color: #536579; font-size: 14px; }
+    .offer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .accept-button, .reject-button { background: linear-gradient(180deg, #ffffff 0%, #f2f7fb 100%); color: #80652f; border: 1px solid #c9b47e; }
+    .accept-button:hover, .reject-button:hover { background: #eaf4fb; }
+    .offer-state {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 9px;
+      border-radius: 4px;
+      background: #f3ead9;
+      color: #6f5122;
+      font-size: 13px;
+    }
+    .empty-state { color: #536579; padding: 12px 0; }
+    .error { color: #a12b2b; }
+    .success { color: #246b43; }
+
+    .grid-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .field { display:grid; gap:7px; margin:12px 0; }
+    .field label { font-weight:600; color:#26364a; }
+    input, select, textarea { width:100%; padding:11px 12px; border:1px solid #cbd5df; border-radius:6px; font:inherit; background:#fff; color:#26364a; }
+    textarea { min-height:100px; resize:vertical; }
+    .muted { color:#536579; font-size:14px; }
+    .area-list { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
+    .area-chip { display:flex; align-items:center; gap:8px; border:1px solid #dce2e9; border-radius:20px; padding:7px 11px; background:#f7f9fb; }
+    .area-chip button { padding:4px 8px; font-size:12px; }
+    .quota { font-weight:600; color:#102943; }
+    .wallet-balance { font-size:30px; font-weight:700; color:#102943; margin:8px 0 18px; }
+    .wallet-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0; }
+    .wallet-table { width:100%; border-collapse:collapse; margin-top:14px; }
+    .wallet-table th, .wallet-table td { padding:10px 8px; border-bottom:1px solid #e3e8ee; text-align:left; font-size:14px; }
+    .wallet-table th { color:#536579; font-weight:600; }
+    .wallet-positive { color:#246b43; font-weight:600; }
+    .wallet-negative { color:#a12b2b; font-weight:600; }
+    .wallet-note { background:#eef5fa; border-left:4px solid #c49b55; padding:12px 14px; border-radius:6px; }
+    .wallet-scroll { overflow-x:auto; }
+\n    @media (max-width: 600px) {
+      main { margin: 22px auto; padding: 0 14px 28px; }
+      .card { padding: 20px 17px; }
+      header { padding: 18px 20px; font-size: 21px; }
+      .offer { padding: 16px; }
+      .offer-actions button { flex: 1 1 130px; }
+    }
+
+    /* PARTNERKONTOR – Kopfbereich und Kacheln im Kundendesign */
+    html, body { min-height:100%; margin:0; width:100%; }
+    body { min-height:100vh; background:#eaf4fb !important; color:#20364a; }
+    .partner-shell {
+      width:min(920px, calc(100% - 32px));
+      min-height:calc(100vh - 24px);
+      margin:12px auto;
+      padding:28px 18px 48px;
+      border:1.5px solid #c9a65b;
+      border-radius:18px;
+      background:rgba(247,251,254,.42);
+      box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
+    }
+    header.partner-heading {
+      background:transparent !important;
+      color:#17344d !important;
+      border:0 !important;
+      padding:4px 0 20px !important;
+      margin:0 0 18px;
+      text-align:center;
+      font-size:inherit;
+    }
+    .partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); letter-spacing:.4px; color:#17344d; }
+    .partner-heading .brand-partner { color:#17344d !important; }
+    .partner-heading .brand-kontor { color:#b28a3e !important; }
+    .brand-swoosh { width:125px; height:3px; margin:9px auto 0; border-radius:50%; background:linear-gradient(90deg,transparent,#c9a65b 20%,#e6ca82 50%,#c9a65b 80%,transparent); }
+    main { max-width:100%; margin:0 auto !important; padding:0 !important; }
+    .card {
+      background:#f7fbfe !important;
+      border:1.5px solid #c9a65b !important;
+      border-radius:12px !important;
+      box-shadow:none !important;
+      padding:22px !important;
+      margin:0 0 18px !important;
+    }
+    .card-toggle {
+      min-height:48px;
+      padding:10px 14px !important;
+      border:1px solid #d8c99f !important;
+      border-radius:9px !important;
+      background:linear-gradient(180deg,#f9fcfe 0%,#eaf4fb 100%) !important;
+      color:#8a6825 !important;
+    }
+    .card-toggle:hover { background:#eaf4fb !important; border-color:#c9a65b !important; }
+    .card-toggle-icon { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:1px solid #c9a65b; border-radius:50%; background:#fff; color:#8a6825 !important; }
+    .offer { border-radius:10px !important; }
+    @media(max-width:600px) {
+      .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; border-radius:15px; }
+      .card { padding:16px !important; }
+    }
+  </style>
+
+<style id="pk-goldrahmen-einheitlich">
+/* Einheitlicher PARTNERKONTOR-Rahmen und klar erkennbare Klappfunktionen */
+html { min-height:100%; border:1px solid #c5a15b; }
+body { min-height:100vh; background:#eaf4fc !important; }
+main { border:1px solid #c5a15b !important; border-radius:16px !important; padding:22px !important; background:rgba(255,255,255,.32) !important; box-shadow:0 0 0 3px rgba(197,161,91,.08) !important; }
+main > .card { border:1px solid #c5a15b !important; border-radius:13px !important; box-shadow:0 3px 14px rgba(20,45,70,.07) !important; }
+.card-toggle { width:100% !important; min-height:44px !important; padding:10px 14px !important; border:1px solid #c5a15b !important; border-radius:9px !important; background:linear-gradient(180deg,#f8fcff,#e6f2fb) !important; color:#80652f !important; text-align:left !important; font-weight:700 !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; }
+.card-toggle::after { content:'Bereich öffnen / schließen'; font-size:11px; font-weight:400; color:#65778a; margin-left:auto; }
+.card-toggle[aria-expanded="true"]::after { content:'Bereich schließen'; }
+.card-toggle-icon { display:inline-flex !important; align-items:center; justify-content:center; min-width:25px; height:25px; border:1px solid #c5a15b; border-radius:50%; background:#fff; color:#9b7838 !important; font-size:18px !important; }
+@media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} .card-toggle::after{font-size:10px;} }
+</style>
+
+<style id="pk-kundenstil-partnerbereich">
+
+/* Einheitliche Kundenseiten-Gestaltung für den Partnerbereich */
+html { min-height:100%; }
+body {
+  min-height:100vh !important;
+  font-family:Arial, sans-serif !important;
+  color:#20364a !important;
+  background:#eaf4fb !important;
+}
+main {
+  width:min(1200px, calc(100% - 72px)) !important;
+  min-height:calc(100vh - 24px) !important;
+  max-width:none !important;
+  margin:12px auto !important;
+  padding:32px 18px 48px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+main > .card {
+  margin:0 0 18px !important;
+  padding:22px !important;
+  color:#20364a !important;
+  background:#f7fbfe !important;
+  border:1.5px solid #c9a65b !important;
+  border-radius:12px !important;
+  box-shadow:none !important;
+}
+main > .card h2 {
+  margin:0 0 14px !important;
+  color:#8a6825 !important;
+  font-size:21px !important;
+}
+main > .card p { line-height:1.55; }
+/* Dieselbe klare Plus/Minus-Bedienung wie auf der Kundenseite */
+.card-toggle {
+  display:flex !important;
+  width:100% !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  margin:0 0 16px !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#102943 !important;
+  text-align:left !important;
+  cursor:pointer !important;
+  font:700 21px Arial,sans-serif !important;
+}
+.card-toggle:hover {
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#80652f !important;
+}
+.card-toggle::after { content:none !important; display:none !important; }
+.card-toggle-icon {
+  display:inline !important;
+  flex:0 0 auto !important;
+  min-width:0 !important;
+  width:auto !important;
+  height:auto !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  color:#b89550 !important;
+  font-size:20px !important;
+  line-height:1 !important;
+}
+.card-content[hidden] { display:none !important; }
+button:not(.card-toggle) {
+  padding:11px 18px !important;
+  color:#173b57 !important;
+  background:#dceefa !important;
+  border:1px solid #b7d4e8 !important;
+  border-radius:7px !important;
+  font:600 15px Arial,sans-serif !important;
+  box-shadow:none !important;
+}
+button:not(.card-toggle):hover:not(:disabled) {
+  background:#c9e3f4 !important;
+  border-color:#9fc8e2 !important;
+}
+button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px !important; }
+@media(max-width:600px) {
+  main {
+    width:calc(100% - 16px) !important;
+    margin:8px auto !important;
+    padding:22px 10px 32px !important;
+    border-radius:14px !important;
+  }
+  main > .card { padding:17px !important; }
+  .card-toggle { font-size:19px !important; }
+}
+
+</style>
+
+<style id="partner-section-nav-style">
+.partner-account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
+.partner-account-actions button{min-height:38px;padding:8px 15px}
+.partner-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px;border:1px solid #c9b47e;border-radius:50%;background:#fff;color:#80652f;font-size:12px;font-weight:700}
+.partner-message-count[hidden]{display:none!important}
+.partner-settings-panel{margin-top:12px;background:linear-gradient(145deg,#f8fbfe 0%,#edf5fb 100%);border:1px solid #c9b47e}
+.partner-settings-panel li{padding:7px 0;border-bottom:1px solid #e6edf2}
+.partner-section-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:20px;margin:10px 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.partner-section-button{min-height:36px;padding:6px 11px;border:1px solid #c9a65b;border-radius:9px;background:#fff;color:#17344d;font:inherit;font-size:.94em;font-weight:650;text-align:left;cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+.partner-section-button:hover,.partner-section-button[aria-expanded="true"]{background:#e4f1fa;box-shadow:0 0 0 2px rgba(201,166,91,.18)}
+.partner-section-button[aria-expanded="true"]{border-color:#ad8740;color:#80652f}
+.partner-section-nav[hidden],.partner-main-section[hidden]{display:none!important}
+@media(max-width:600px){.partner-section-nav{grid-template-columns:1fr;column-gap:0;row-gap:12px;margin-bottom:16px}.partner-section-button{min-height:36px;padding:7px 10px}}
+</style>
+
+<style id="partner-buttonleiste-feinschliff">
+/* Partner-Aktionsbuttons: Nachrichten rechts am Rahmen, übrige links */
+.partner-account-actions{
+  display:flex !important;
+  align-items:center !important;
+  flex-wrap:wrap !important;
+  gap:9px !important;
+  width:100% !important;
+}
+#partnerSettingsButton{order:1}
+#logoutButton{order:2; margin:0 0 0 0 !important}
+#partnerNewMessagesButton{order:3; margin-left:auto !important}
+/* Dezenter Goldrahmen für sämtliche Bedienbuttons */
+button:not(.card-toggle){
+  border:1px solid #c9b47e !important;
+  border-radius:9px !important;
+}
+/* Kompakte, horizontale Buttonleiste mit eigenem Goldrahmen */
+.partner-section-nav{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:7px !important;
+  width:100% !important;
+  margin:10px 0 18px !important;
+  padding:9px !important;
+  border:1px solid #c9a65b !important;
+  border-radius:12px !important;
+  background:rgba(247,251,254,.78) !important;
+  box-shadow:0 2px 8px rgba(23,52,77,.04) !important;
+}
+.partner-section-button{
+  flex:0 1 auto !important;
+  width:auto !important;
+  min-height:32px !important;
+  padding:6px 11px !important;
+  white-space:nowrap !important;
+  font-size:14px !important;
+  border:1px solid #c9b47e !important;
+  border-radius:8px !important;
+}
+@media(max-width:600px){
+  .partner-section-nav{gap:6px !important;padding:8px !important}
+  .partner-section-button{white-space:normal !important;flex:1 1 calc(50% - 6px) !important;padding:7px 8px !important}
+  #partnerNewMessagesButton{margin-left:auto !important}
+}
+</style>
+
+
+<style id="pk-partner-account-actions-correction">
+/* Einstellungen und Neue Nachrichten bleiben gemeinsam links; Abmelden sitzt oben rechts. */
+.partner-account-actions {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 9px !important;
+  padding-right: 112px !important;
+  min-height: 44px !important;
+}
+#partnerSettingsButton { order: 1 !important; margin: 0 !important; }
+#partnerNewMessagesButton { order: 2 !important; margin: 0 !important; }
+#logoutButton {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  margin: 0 !important;
+}
+@media (max-width: 600px) {
+  .partner-account-actions { padding-right: 0 !important; padding-top: 42px !important; }
+  #logoutButton { top: 0 !important; right: 0 !important; }
+  #partnerNewMessagesButton { margin-left: 0 !important; }
+}
+</style>
+
+</head>
+<body>
+  <div class="partner-shell">
+    <header class="partner-heading">
+      <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
+      <div class="brand-swoosh" aria-hidden="true"></div>
+    </header>
+
+  <main>
+    <section class="card">
+      <div class="partner-title-row">
+        <h1>Partnerbereich</h1>
+        <button id="logoutButton" type="button">Abmelden</button>
+      </div>
+      <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
+      <div class="partner-account-actions">
+        <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
+        <button id="partnerNewMessagesButton" type="button">Neue Nachrichten <span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+      </div>
+      <p id="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card partner-settings-panel" id="partnerSettingsPanel" hidden>
+      <h2>Kontoeinstellungen</h2>
+      <p>Hier werden künftig die persönlichen Partner-Einstellungen zusammengefasst.</p>
+      <ul>
+        <li>Partner- und Kontaktdaten bearbeiten</li>
+        <li>Benachrichtigungen verwalten</li>
+        <li>Tarif- und Vertragsübersicht</li>
+      </ul>
+      <p class="muted">Weitere Einstellmöglichkeiten werden schrittweise ergänzt.</p>
+    </section>
+
+    <nav id="partnerSectionNav" class="partner-section-nav" aria-label="Partnerbereich" hidden>
+      <button type="button" class="partner-section-button" data-section="subscriptionSection" aria-expanded="false">Tarifübersicht</button>
+      <button type="button" class="partner-section-button" data-section="walletSection" aria-expanded="false">Mein Guthaben</button>
+      <button type="button" class="partner-section-button" data-section="businessAreasSection" aria-expanded="false">Meine Geschäftsbereiche</button>
+      <button type="button" class="partner-section-button" data-section="ownOffersSection" aria-expanded="false">Meine Angebote</button>
+      <button type="button" class="partner-section-button" data-section="productSection" aria-expanded="false">Meine Produkte</button>
+      <button type="button" class="partner-section-button" data-section="offersSection" aria-expanded="false">Meine Vermittlungsangebote</button>
+      <button type="button" class="partner-section-button" data-section="acceptedChatsSection" aria-expanded="false">Nachrichten</button>
+    </nav>
+
+    <section class="card partner-main-section" id="subscriptionSection" hidden>
+      <h2>Mein Tarif</h2>
+      <p id="subscriptionInfo" class="muted">Tarifdaten werden geladen ...</p>
+      <p id="subscriptionQuota" class="quota"></p>
+      <div class="field" style="margin-top:14px">
+        <label for="partnerPlanSelect">Verfügbarer Partnertarif</label>
+        <select id="partnerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
+      </div>
+      <div id="partnerPlanDetails" class="wallet-note" aria-live="polite">Tarifdetails werden geladen ...</div>
+      <div class="wallet-actions">
+        <button id="purchasePartnerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+        <button id="reloadPartnerPlansButton" type="button">Tarife aktualisieren</button>
+      </div>
+      <p id="partnerPlanMessage" aria-live="polite"></p>
+    </section>
+
+    <section class="card partner-main-section" id="walletSection" hidden>
+      <h2>Meine Wallet</h2>
+      <p class="muted">Dein verfügbares Guthaben für Tarifkäufe und weitere freigeschaltete Plattformleistungen.</p>
+      <div id="walletBalance" class="wallet-balance" aria-live="polite">Guthaben wird geladen ...</div>
+      <div class="wallet-actions">
+        <button id="walletRefreshButton" type="button">Guthaben aktualisieren</button>
+        <button id="walletTopupButton" type="button">Wallet aufladen (Simulation)</button>
+      </div>
+      <p id="walletStatus" class="muted" aria-live="polite"></p>
+      <div class="wallet-note">
+        <strong>Interne Zahlungssimulation – kein echtes Geld.</strong><br>
+        Die folgenden Testzahlungen buchen nur nach serverseitiger Prüfung über Supabase. Es werden keine echten Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.
+      </div>
+      <h3>Buchungshistorie</h3>
+      <div id="walletTransactions" class="wallet-scroll"><p class="empty-state">Buchungen werden geladen ...</p></div>
+    </section>
+
+    <section class="card" id="walletCheckoutSection" hidden aria-labelledby="walletCheckoutTitle">
+      <h2 id="walletCheckoutTitle">Wallet aufladen – Testzahlung</h2>
+      <p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Umgebung bewegt kein echtes Geld.</p>
+      <div class="grid-two">
+        <div class="field">
+          <label for="walletTopupAmount">Aufladebetrag</label>
+          <select id="walletTopupAmount">
+            <option value="1000">10,00 €</option>
+            <option value="2500">25,00 €</option>
+            <option value="5000">50,00 €</option>
+            <option value="10000">100,00 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
+          <select id="walletPaymentScenario">
+            <option value="success">Zahlung erfolgreich</option>
+            <option value="declined">Zahlung abgelehnt</option>
+            <option value="cancel">Zahlung abgebrochen</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
+      <div class="wallet-actions">
+        <button id="walletPayButton" type="button">Testzahlung durchführen</button>
+        <button id="walletCancelButton" type="button" class="reject-button">Zurück</button>
+      </div>
+      <p id="walletCheckoutStatus" aria-live="polite"></p>
+    </section>
+
+    <section class="card partner-main-section" id="businessAreasSection" hidden>
+      <h2>Meine Geschäftsbereiche</h2>
+      <p class="muted">Hier verwaltest du die Branchen, in denen du tätig bist. Die zulässige Anzahl richtet sich nach deinem Tarif.</p>
+      <p id="businessAreasStatus" aria-live="polite"></p>
+      <div id="businessAreasList" class="area-list"></div>
+      <div class="field">
+        <label for="businessAreaSelect">Geschäftsbereich hinzufügen</label>
+        <select id="businessAreaSelect"><option value="">Bitte auswählen</option></select>
+      </div>
+      <button id="addBusinessAreaButton" type="button">Geschäftsbereich hinzufügen</button>
+
+      <div style="margin-top:24px;padding-top:18px;border-top:1px solid #d8e5ee">
+        <h3 style="margin:0 0 8px;color:#17344d">Neuen Geschäftsbereich vorschlagen</h3>
+        <p class="muted">Fehlt ein passender Geschäftsbereich? Reiche hier einen Vorschlag ein. Er wird erst nach Prüfung und Freigabe durch den Admin offiziell übernommen.</p>
+        <form id="businessAreaSuggestionForm">
+          <div class="field">
+            <label for="suggestedBusinessAreaName">Name des Geschäftsbereichs</label>
+            <input id="suggestedBusinessAreaName" maxlength="120" required>
+          </div>
+          <div class="field">
+            <label for="suggestedBusinessAreaDescription">Beschreibung (optional)</label>
+            <textarea id="suggestedBusinessAreaDescription" maxlength="1000" rows="3"></textarea>
+          </div>
+          <button id="submitBusinessAreaSuggestionButton" type="submit">Vorschlag zur Prüfung einreichen</button>
+        </form>
+        <p id="businessAreaSuggestionStatus" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="card partner-main-section" id="ownOffersSection" hidden>
+      <h2>Meine eigenen Angebote</h2>
+      <p class="muted">Diese Angebote sind von deinen Vermittlungsanfragen getrennt. Neue Angebote werden zunächst zur Prüfung eingereicht.</p>
+      <p id="ownOffersStatus" aria-live="polite"></p>
+      <form id="ownOfferForm">
+        <div class="field">
+          <label for="ownOfferArea">Geschäftsbereich</label>
+          <select id="ownOfferArea" required><option value="">Bitte auswählen</option></select>
+        </div>
+        <div class="field">
+          <label for="ownOfferTitle">Angebotstitel</label>
+          <input id="ownOfferTitle" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="ownOfferDescription">Beschreibung</label>
+          <textarea id="ownOfferDescription" maxlength="5000" required></textarea>
+        </div>
+        <button id="saveOwnOfferButton" type="submit">Angebot zur Prüfung einreichen</button>
+      </form>
+      <div id="ownOfferList" class="offer-list"></div>
+    </section>
+
+
+    <section class="card partner-main-section" id="productSection" hidden>
+      <h2>Meine Produkte</h2>
+      <p class="muted">Hier verwaltest du deine eigenen Produkte getrennt von deinen Vermittlungsangeboten. Vollständige Produkte werden automatisch veröffentlicht.</p>
+      <p id="productStatus" aria-live="polite"></p>
+      <form id="productForm">
+        <div class="field">
+          <label for="productTitle">Produktname</label>
+          <input id="productTitle" maxlength="160" required>
+        </div>
+        <div class="field">
+          <label for="productDescription">Produktbeschreibung</label>
+          <textarea id="productDescription" maxlength="5000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="productBusinessArea">Geschäftsbereich (Pflichtfeld)</label>
+          <select id="productBusinessArea" required>
+            <option value="">Geschäftsbereiche werden geladen ...</option>
+          </select>
+          <small class="muted">Zur Auswahl stehen ausschließlich administrativ freigegebene und aktive Geschäftsbereiche.</small>
+        </div>
+        <div class="field">
+          <label for="productPriceType">Preisangabe</label>
+          <select id="productPriceType" required>
+            <option value="fixed">Festpreis</option>
+            <option value="negotiable">Verhandlungsbasis</option>
+            <option value="on_request">Preis auf Anfrage</option>
+          </select>
+        </div>
+        <div class="field" id="productPriceField">
+          <label for="productPrice">Preis in Euro</label>
+          <input id="productPrice" type="number" min="0.01" step="0.01" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label for="productAvailability">Verfügbarkeit</label>
+          <select id="productAvailability">
+            <option value="available">Verfügbar</option>
+            <option value="on_request">Auf Anfrage</option>
+            <option value="unavailable">Derzeit nicht verfügbar</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="productImages">Produktbilder (JPG, PNG oder WebP; maximal 5 MB je Bild)</label>
+          <input id="productImages" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+          <small class="muted">Bis zu 5 Bilder pro Produkt. Bereits hochgeladene Bilder bleiben beim Bearbeiten erhalten.</small>
+        </div>
+        <button id="saveProductButton" type="submit">Produkt speichern</button>
+        <button id="cancelProductEditButton" type="button" hidden>Bearbeitung abbrechen</button>
+      </form>
+      <h3>Meine Produktübersicht</h3>
+      <div id="productList" class="offer-list"></div>
+    </section>
+
+    <section class="card partner-main-section" id="offersSection" hidden>
+      <h2>Meine Vermittlungsangebote</h2>
+      <p>Hier findest du passende Kundenanfragen. Kundentelefonnummer und E-Mail-Adresse werden erst später freigegeben.</p>
+      <p id="offersStatus" aria-live="polite">Angebote werden geladen ...</p>
+      <div id="offerList" class="offer-list"></div>
+    </section>
+
+    <section class="card partner-main-section" id="acceptedChatsSection" hidden>
+      <h2>Nachrichten zu angenommenen Anfragen</h2>
+      <p>Hier kommunizierst du direkt mit dem jeweiligen Kunden. Kontaktdaten bleiben zunächst verborgen.</p>
+      <p id="acceptedChatsStatus" aria-live="polite">Angenommene Anfragen werden geladen ...</p>
+      <div id="acceptedChatsList" class="offer-list"></div>
+    </section>
+  </main>
+
+
+  <script>
+    // Partnerbereiche einzeln über die kompakte Buttonleiste öffnen.
+    document.addEventListener("DOMContentLoaded", () => {
+      const nav = document.getElementById("partnerSectionNav");
+      const settingsPanel = document.getElementById("partnerSettingsPanel");
+      const settingsButton = document.getElementById("partnerSettingsButton");
+      const newMessagesButton = document.getElementById("partnerNewMessagesButton");
+      const buttons = Array.from(nav.querySelectorAll("[data-section]"));
+      const sections = buttons.map(button => document.getElementById(button.dataset.section)).filter(Boolean);
+      function openPartnerSection(sectionId) {
+        if (settingsPanel) settingsPanel.hidden = true;
+        if (settingsButton) settingsButton.setAttribute("aria-expanded", "false");
+        sections.forEach(section => { section.hidden = section.id !== sectionId; });
+        buttons.forEach(button => button.setAttribute("aria-expanded", String(button.dataset.section === sectionId)));
+      }
+      settingsButton?.addEventListener("click", () => {
+        const opening = settingsPanel.hidden;
+        settingsPanel.hidden = !opening;
+        settingsButton.setAttribute("aria-expanded", String(opening));
+        sections.forEach(section => { section.hidden = true; });
+        buttons.forEach(button => button.setAttribute("aria-expanded", "false"));
+      });
+      newMessagesButton?.addEventListener("click", () => {
+        if (window.pkOpenPartnerSection) window.pkOpenPartnerSection("acceptedChatsSection");
+      });
+      buttons.forEach(button => button.addEventListener("click", () => {
+        if (button.getAttribute("aria-expanded") === "true") {
+          sections.forEach(section => { section.hidden = true; });
+          buttons.forEach(item => item.setAttribute("aria-expanded", "false"));
+        } else openPartnerSection(button.dataset.section);
+      }));
+      window.pkOpenPartnerSection = openPartnerSection;
+    });
+  </script>
+
+  <script>
+    const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_ANON_KEY
+    );
+
+    const info = document.getElementById("partnerInfo");
+    const offersSection = document.getElementById("offersSection");
+    const offersStatus = document.getElementById("offersStatus");
+    const offerList = document.getElementById("offerList");
+    const subscriptionSection = document.getElementById("subscriptionSection");
+    const subscriptionInfo = document.getElementById("subscriptionInfo");
+    const subscriptionQuota = document.getElementById("subscriptionQuota");
+    const walletSection = document.getElementById("walletSection");
+    const walletBalance = document.getElementById("walletBalance");
+    const walletStatus = document.getElementById("walletStatus");
+    const walletTransactions = document.getElementById("walletTransactions");
+    const walletCheckoutSection = document.getElementById("walletCheckoutSection");
+    const walletCheckoutStatus = document.getElementById("walletCheckoutStatus");
+    const walletTopupAmount = document.getElementById("walletTopupAmount");
+    const walletPaymentScenario = document.getElementById("walletPaymentScenario");
+    const walletCheckoutReference = document.getElementById("walletCheckoutReference");
+    let walletSimulationReference = null;
+    const businessAreasSection = document.getElementById("businessAreasSection");
+    const businessAreasStatus = document.getElementById("businessAreasStatus");
+    const businessAreasList = document.getElementById("businessAreasList");
+    const businessAreaSelect = document.getElementById("businessAreaSelect");
+    const ownOffersSection = document.getElementById("ownOffersSection");
+    const ownOffersStatus = document.getElementById("ownOffersStatus");
+    const ownOfferList = document.getElementById("ownOfferList");
+    const ownOfferArea = document.getElementById("ownOfferArea");
+    const productSection = document.getElementById("productSection");
+    const productStatus = document.getElementById("productStatus");
+    const productList = document.getElementById("productList");
+    const productForm = document.getElementById("productForm");
+    const productPriceType = document.getElementById("productPriceType");
+    const productPriceField = document.getElementById("productPriceField");
+    const productPrice = document.getElementById("productPrice");
+    let editingProductId = null;
+    let currentUserId = null;
+    let currentPartnerId = null;
+
+    function updateUnreadCircle(rows) {
+      let badge = document.getElementById("pkUnreadCircle");
+      if (!badge) {
+        badge = document.createElement("div");
+        badge.id = "pkUnreadCircle";
+        badge.setAttribute("role", "status");
+        badge.setAttribute("aria-live", "polite");
+        badge.setAttribute("aria-label", "Ungelesene Meldungen");
+        badge.style.cssText = "position:fixed;top:14px;right:16px;z-index:9998;width:34px;height:34px;border:1px solid #c9b47e;border-radius:50%;background:#eaf4fb;color:#80652f;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 1px 4px #17344d12;pointer-events:none";
+        document.body.appendChild(badge);
+      }
+      const total = (rows || []).reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
+      badge.textContent = total > 99 ? "99+" : String(total);
+      badge.style.display = total > 0 ? "flex" : "none";
+      const accountCount = document.getElementById("partnerNewMessagesCount");
+      if (accountCount) {
+        accountCount.textContent = total > 99 ? "99+" : String(total);
+        accountCount.hidden = total <= 0;
+      }
+    }
+
+    // Gemeinsamer Zähler: Chatnachrichten plus Kundenentscheidungen zu Angeboten.
+    async function refreshUnreadCircle() {
+      const [{ data: messageRows, error: messageError }, { data: offerRows, error: offerError }] = await Promise.all([
+        supabaseClient.rpc("get_my_unread_message_counts"),
+        supabaseClient.from("inquiry_offers").select("inquiry_id, status, partner_read_at, customer_confirmed_at")
+      ]);
+      if (messageError) console.error("Ungelesene Chatnachrichten konnten nicht geladen werden:", messageError);
+      if (offerError) console.error("Ungelesene Kundenentscheidungen konnten nicht geladen werden:", offerError);
+      const counts = new Map();
+      (messageRows || []).forEach(row => counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + Number(row.unread_count || 0)));
+      (offerRows || []).forEach(row => {
+        if (row.status === "pending_customer" && !!row.customer_confirmed_at && !row.partner_read_at) {
+          counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + 1);
+        }
+      });
+      const combined = [...counts.entries()].map(([inquiry_id, unread_count]) => ({ inquiry_id, unread_count }));
+      updateUnreadCircle(combined);
+      return combined;
+    }
+
+    function showMessageNotice(text) {
+    let notice = document.getElementById("messageNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "messageNotice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      notice.style.cssText = "position:fixed;right:18px;top:18px;z-index:9999;max-width:min(360px,calc(100vw - 36px));padding:12px 16px;background:#eaf4fb;color:#17344d;border:1px solid #c9b47e;border-radius:9px;box-shadow:0 4px 18px #17344d22;font-weight:600;display:none";
+      document.body.appendChild(notice);
+    }
+    notice.textContent = text;
+    notice.style.display = "block";
+    window.clearTimeout(window.__pkMessageNoticeTimer);
+    window.__pkMessageNoticeTimer = window.setTimeout(() => {
+      notice.style.display = "none";
+    }, 6500);
+    }
+    let currentPlan = null;
+    let partnerPlans = [];
+    let availableBusinessAreas = [];
+    let assignedBusinessAreas = [];
+
+    function setOffersMessage(message, type = "") {
+      offersStatus.textContent = message;
+      offersStatus.className = type;
+    }
+
+    function formatDate(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return "";
+      return new Intl.DateTimeFormat("de-DE", {
+        day: "2-digit", month: "2-digit", year: "numeric"
+      }).format(date);
+    }
+
+    async function ladeVermittlungsangebote() {
+      setOffersMessage("Vermittlungsangebote werden geladen ...");
+      offerList.replaceChildren();
+
+      const { data, error } = await supabaseClient.rpc("get_my_inquiry_matches_v2");
+      if (!window.__pkPartnerUnreadTimer) {
+        window.__pkPartnerUnreadTimer = window.setInterval(() => refreshUnreadCircle(), 20000);
+      }
+      await refreshUnreadCircle();
+      if (error) {
+        setOffersMessage("Angebote konnten nicht geladen werden: " + error.message, "error");
+        return;
+      }
+
+      await ladeAngenommeneAnfragenNachrichten();
+
+      if (!data || data.length === 0) {
+        setOffersMessage("Zurzeit liegen keine Vermittlungsangebote vor.");
+        return;
+      }
+
+      setOffersMessage(data.length + (data.length === 1 ? " Angebot gefunden." : " Angebote gefunden."));
+
+      for (const offer of data) {
+        const article = document.createElement("article");
+        article.className = "offer";
+
+        const title = document.createElement("h3");
+        title.textContent = offer.subject || "Kundenanfrage";
+        article.appendChild(title);
+
+        if (offer.product_id) {
+          const product = document.createElement("p");
+          product.className = "offer-meta";
+          product.textContent = "Produktanfrage: " + (offer.product_title || "Produkt");
+          article.appendChild(product);
+        }
+
+        const area = document.createElement("p");
+        area.className = "offer-meta";
+        area.textContent = "Geschäftsbereich: " + (offer.business_area_name || "Nicht angegeben");
+        article.appendChild(area);
+
+        if (offer.postal_code) {
+          const postal = document.createElement("p");
+          postal.className = "offer-meta";
+          postal.textContent = "Postleitzahl: " + offer.postal_code;
+          article.appendChild(postal);
+        }
+
+        if (offer.description) {
+          const description = document.createElement("p");
+          description.textContent = offer.description;
+          article.appendChild(description);
+        }
+
+        const date = document.createElement("p");
+        date.className = "offer-meta";
+        date.textContent = "Eingegangen: " + (formatDate(offer.inquiry_created_at) || "–");
+        article.appendChild(date);
+
+        const state = document.createElement("span");
+        state.className = "offer-state";
+        state.textContent = offer.match_status === "accepted" ? "Von dir angenommen" : "Noch offen";
+        article.appendChild(state);
+
+        if (offer.match_status === "offered") {
+          const actions = document.createElement("div");
+          actions.className = "offer-actions";
+
+          const acceptButton = document.createElement("button");
+          acceptButton.type = "button";
+          acceptButton.className = "accept-button";
+          acceptButton.textContent = "Annehmen";
+          acceptButton.addEventListener("click", () => bearbeiteAngebot(offer.match_id, "accept", acceptButton, rejectButton));
+
+          const rejectButton = document.createElement("button");
+          rejectButton.type = "button";
+          rejectButton.className = "reject-button";
+          rejectButton.textContent = "Ablehnen";
+          rejectButton.addEventListener("click", () => bearbeiteAngebot(offer.match_id, "reject", acceptButton, rejectButton));
+
+          actions.append(acceptButton, rejectButton);
+          article.appendChild(actions);
+        }
+
+        if (offer.match_status === "accepted") {
+          const offerPanel = document.createElement("section");
+          offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
+          const panelTitle = document.createElement("h4");
+          panelTitle.textContent = "Preisangebot";
+          offerPanel.appendChild(panelTitle);
+          const { data: existingOffers, error: offersError } = await supabaseClient
+            .from("inquiry_offers")
+            .select("id, offer_version, amount, currency, scope, terms, status, customer_confirmed_at, partner_confirmed_at, partner_read_at")
+            .eq("inquiry_id", offer.inquiry_id)
+            .order("offer_version", { ascending: false });
+          if (offersError) {
+            const err = document.createElement("p");
+            err.textContent = "Angebotsstatus konnte nicht geladen werden: " + offersError.message;
+            offerPanel.appendChild(err);
+          } else {
+            const current = (existingOffers || []).find(row => ["pending_customer", "accepted"].includes(row.status));
+            if (current) {
+              const summary = document.createElement("p");
+              summary.textContent = "Angebot v" + current.offer_version + ": " + Number(current.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + current.currency + " – " + current.scope + " (" + (current.status === "accepted" ? "beidseitig bestätigt" : current.customer_confirmed_at ? "Kunde hat bestätigt – deine Bestätigung fehlt" : "Warte auf Kundenentscheidung") + ")";
+              offerPanel.appendChild(summary);
+              if (current.terms) { const terms = document.createElement("p"); terms.textContent = "Bedingungen: " + current.terms; offerPanel.appendChild(terms); }
+              if (current.status === "pending_customer" && current.customer_confirmed_at) {
+                if (!current.partner_read_at) {
+                  const { error: markError } = await supabaseClient.rpc("mark_inquiry_offer_read", { p_offer_id: current.id });
+                  if (markError) console.error("Kundenentscheidung konnte nicht als gelesen markiert werden:", markError);
+                  else await refreshUnreadCircle();
+                }
+                const confirm = document.createElement("button");
+                confirm.type = "button"; confirm.className = "accept-button"; confirm.textContent = "Angebot abschließend bestätigen";
+                confirm.addEventListener("click", async () => {
+                  confirm.disabled = true;
+                  const { error } = await supabaseClient.rpc("confirm_inquiry_offer_by_partner", { p_offer_id: current.id });
+                  if (error) { setOffersMessage("Bestätigung fehlgeschlagen: " + error.message, "error"); confirm.disabled = false; return; }
+                  setOffersMessage("Angebot beidseitig bestätigt. Die Anfrage ist jetzt freigegeben.", "success");
+                  await ladeVermittlungsangebote();
+                });
+                offerPanel.appendChild(confirm);
+              }
+            } else {
+              const form = document.createElement("form");
+              form.style.cssText = "display:grid;gap:8px;margin-top:8px";
+              const amount = document.createElement("input"); amount.type = "number"; amount.min = "0"; amount.step = "0.01"; amount.required = true; amount.placeholder = "Preis in EUR"; amount.setAttribute("aria-label", "Preis in Euro");
+              const scope = document.createElement("textarea"); scope.required = true; scope.maxLength = 5000; scope.rows = 3; scope.placeholder = "Leistungsumfang / angebotene Leistung";
+              const terms = document.createElement("textarea"); terms.maxLength = 5000; terms.rows = 2; terms.placeholder = "Zusätzliche Bedingungen (optional)";
+              const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Preisangebot an Kunden senden";
+              const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
+              form.append(amount, scope, terms, submit, feedback);
+              form.addEventListener("submit", async event => {
+                event.preventDefault(); submit.disabled = true; feedback.textContent = "Angebot wird gespeichert ...";
+                const { error } = await supabaseClient.rpc("create_inquiry_offer", { p_inquiry_id: offer.inquiry_id, p_amount: Number(amount.value), p_scope: scope.value.trim(), p_terms: terms.value.trim() || null });
+                if (error) { feedback.textContent = "Angebot konnte nicht gesendet werden: " + error.message; submit.disabled = false; return; }
+                feedback.textContent = "Angebot wurde an den Kunden übermittelt.";
+                await ladeVermittlungsangebote();
+              });
+              offerPanel.appendChild(form);
+            }
+          }
+          article.appendChild(offerPanel);
+        }
+
+        offerList.appendChild(article);
+      }
+    }
+
+    async function ladeAngenommeneAnfragenNachrichten() {
+      const section = document.getElementById("acceptedChatsSection");
+      const status = document.getElementById("acceptedChatsStatus");
+      const list = document.getElementById("acceptedChatsList");
+      section.hidden = false;
+      status.textContent = "Angenommene Anfragen werden geladen ...";
+      list.replaceChildren();
+      const { data: inquiries, error } = await supabaseClient.rpc("get_my_accepted_inquiries");
+      if (error) { status.textContent = "Angenommene Anfragen konnten nicht geladen werden: " + error.message; return; }
+      if (!inquiries || !inquiries.length) { status.textContent = "Du hast noch keine Anfrage angenommen."; return; }
+      status.textContent = inquiries.length + (inquiries.length === 1 ? " angenommene Anfrage" : " angenommene Anfragen");
+      for (const inquiry of inquiries) {
+        const card = document.createElement("article");
+        card.className = "offer";
+        const title = document.createElement("h3");
+        title.textContent = inquiry.subject || "Kundenanfrage";
+        const conversationStatus = document.createElement("span");
+        conversationStatus.textContent = "Gespräch aktiv";
+        conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
+        const messages = document.createElement("div");
+        messages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0";
+        messages.textContent = "Nachrichten werden geladen ...";
+        const form = document.createElement("form");
+        form.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+        const input = document.createElement("textarea");
+        input.required = true; input.maxLength = 5000; input.rows = 2;
+        input.placeholder = "Nachricht an den Kunden ...";
+        input.style.cssText = "flex:1;min-width:180px;padding:10px;border:1px solid #c9dce9;border-radius:8px";
+        const send = document.createElement("button");
+        send.type = "submit"; send.textContent = "Senden";
+        const feedback = document.createElement("p");
+        feedback.setAttribute("aria-live", "polite");
+        form.append(input, send);
+        const refresh = document.createElement("button");
+        refresh.type = "button"; refresh.textContent = "Nachrichten aktualisieren";
+        const load = async () => {
+          messages.textContent = "Nachrichten werden geladen ...";
+          const { data, error: readError } = await supabaseClient.rpc("get_inquiry_messages", {
+            p_inquiry_id: inquiry.inquiry_id
+          });
+          if (readError) { messages.textContent = "Laden fehlgeschlagen: " + readError.message; return; }
+          messages.replaceChildren();
+          if (!data || !data.length) { messages.textContent = "Noch keine Nachrichten vorhanden."; return; }
+          data.forEach(entry => {
+            const bubble = document.createElement("div");
+            bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUserId ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
+            const sender = document.createElement("strong");
+            sender.textContent = entry.sender_user_id === currentUserId ? "Du" : "Kunde";
+            const body = document.createElement("div"); body.style.whiteSpace = "pre-wrap"; body.textContent = entry.message;
+            const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
+            bubble.append(sender, body, stamp); messages.appendChild(bubble);
+          });
+          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: inquiry.inquiry_id });
+          conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
+            ? "Neue Nachricht"
+            : "Gespräch aktiv";
+          if (conversationStatus.dataset.newMessage === "true") {
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+          }
+        };
+        form.addEventListener("submit", async event => {
+          event.preventDefault(); const text = input.value.trim(); if (!text || !currentUserId) return;
+          send.disabled = true; feedback.textContent = "Nachricht wird gesendet ...";
+          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
+            p_inquiry_id: inquiry.inquiry_id, p_message: text
+          });
+          send.disabled = false;
+          if (sendError) { feedback.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }
+          input.value = ""; feedback.textContent = "Nachricht gesendet."; await load();
+        });
+        refresh.addEventListener("click", async () => {
+          conversationStatus.dataset.newMessage = "false";
+          conversationStatus.textContent = "Gespräch aktiv";
+          conversationStatus.style.background = "#eaf4fb";
+          conversationStatus.style.color = "#38566e";
+          await load();
+        });
+        card.append(title, conversationStatus, messages, form, feedback, refresh); list.appendChild(card);
+        await load();
+        window.setInterval(async () => {
+          const unreadRows = await refreshUnreadCircle();
+          const unread = (unreadRows || []).find(row => row.inquiry_id === inquiry.inquiry_id);
+          const count = Number(unread?.unread_count || 0);
+          if (count > 0) {
+            conversationStatus.dataset.newMessage = "true";
+            conversationStatus.textContent = count === 1 ? "1 neue Nachricht" : count + " neue Nachrichten";
+            conversationStatus.style.background = "#fff2d6";
+            conversationStatus.style.color = "#76551b";
+            showMessageNotice("Neue Nachricht vom Kunden: " + (inquiry.subject || "Anfrage"));
+            await load();
+          }
+        }, 20000);
+      }
+    }
+
+    async function bearbeiteAngebot(matchId, action, acceptButton, rejectButton) {
+      const confirmation = action === "accept"
+        ? "Möchtest du diese Anfrage verbindlich annehmen? Andere Partnerangebote für diese Anfrage werden dadurch beendet."
+        : "Möchtest du dieses Vermittlungsangebot ablehnen?";
+      if (!window.confirm(confirmation)) return;
+
+      acceptButton.disabled = true;
+      rejectButton.disabled = true;
+      setOffersMessage("Deine Auswahl wird gespeichert ...");
+
+      const functionName = action === "accept" ? "accept_inquiry_match" : "reject_inquiry_match";
+      const { error } = await supabaseClient.rpc(functionName, { p_match_id: matchId });
+
+      if (error) {
+        setOffersMessage("Die Auswahl konnte nicht gespeichert werden: " + error.message, "error");
+        acceptButton.disabled = false;
+        rejectButton.disabled = false;
+        return;
+      }
+
+      setOffersMessage(action === "accept"
+        ? "Anfrage angenommen. Die Kundendaten sind weiterhin noch nicht freigegeben."
+        : "Angebot abgelehnt.", "success");
+      await ladeVermittlungsangebote();
+    }
+
+
+    function setMessage(element, message, type = "") {
+      element.textContent = message;
+      element.className = type;
+    }
+
+    async function ladeTarif(userId) {
+      const { data, error } = await supabaseClient
+        .from("user_subscriptions")
+        .select("status, starts_at, expires_at, subscription_plans(code, name, plan_tier, max_business_areas, max_offers)")
+        .eq("user_id", userId)
+        .eq("account_type", "partner")
+        .in("status", ["trial", "active"])
+        .gt("expires_at", new Date().toISOString())
+        .order("expires_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      subscriptionSection.hidden = false;
+      if (error || !data || !data.subscription_plans) {
+        currentPlan = null;
+        subscriptionInfo.textContent = error
+          ? "Tarif konnte nicht geladen werden: " + error.message
+          : "Kein gültiges Partnerabo gefunden. Tarifgebundene Funktionen sind gesperrt.";
+        subscriptionQuota.textContent = "";
+        return;
+      }
+
+      currentPlan = data.subscription_plans;
+      subscriptionInfo.textContent =
+        currentPlan.name + " (" + (data.status === "trial" ? "Testphase" : "Aktiv") +
+        ") – gültig bis " + formatDate(data.expires_at);
+      subscriptionQuota.textContent =
+        "Geschäftsbereiche: " + (currentPlan.max_business_areas == null ? "unbegrenzt" : currentPlan.max_business_areas) +
+        " · Angebote: " + (currentPlan.max_offers == null ? "unbegrenzt" : currentPlan.max_offers);
+    }
+
+    async function ladePartnertarife() {
+      const select = document.getElementById("partnerPlanSelect");
+      const details = document.getElementById("partnerPlanDetails");
+      const message = document.getElementById("partnerPlanMessage");
+      const purchaseButton = document.getElementById("purchasePartnerPlanButton");
+      message.textContent = "";
+      select.innerHTML = '<option value="">Tarife werden geladen ...</option>';
+      purchaseButton.disabled = true;
+
+      const { data, error } = await supabaseClient
+        .from("subscription_plans")
+        .select("id, code, name, account_type, plan_tier, duration_months, price_cents, is_trial, active")
+        .eq("account_type", "partner")
+        .eq("active", true)
+        .order("price_cents", { ascending: true });
+
+      if (error) {
+        select.innerHTML = '<option value="">Tarife konnten nicht geladen werden</option>';
+        details.textContent = "Fehler beim Laden der Partnertarife: " + error.message;
+        message.className = "error";
+        return;
+      }
+
+      partnerPlans = data || [];
+      select.innerHTML = "";
+      if (!partnerPlans.length) {
+        select.innerHTML = '<option value="">Keine aktiven Partnertarife vorhanden</option>';
+        details.textContent = "In der Tarifverwaltung ist derzeit kein aktiver Partnertarif hinterlegt.";
+        return;
+      }
+
+      partnerPlans.forEach(plan => {
+        const option = document.createElement("option");
+        option.value = plan.id;
+        option.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " + formatEuroFromCents(plan.price_cents);
+        select.appendChild(option);
+      });
+      purchaseButton.disabled = false;
+      zeigePartnertarifDetails();
+    }
+
+    function zeigePartnertarifDetails() {
+      const plan = partnerPlans.find(item => item.id === document.getElementById("partnerPlanSelect").value);
+      const details = document.getElementById("partnerPlanDetails");
+      if (!plan) {
+        details.textContent = "Bitte wähle einen Partnertarif.";
+        return;
+      }
+      details.textContent = plan.name + " · " + Number(plan.duration_months || 0) + " Monat(e) · " +
+        formatEuroFromCents(plan.price_cents) + (plan.is_trial ? " · Testtarif" : "");
+    }
+
+    async function kaufePartnertarif() {
+      const button = document.getElementById("purchasePartnerPlanButton");
+      const message = document.getElementById("partnerPlanMessage");
+      const planId = document.getElementById("partnerPlanSelect").value;
+      const plan = partnerPlans.find(item => item.id === planId);
+      if (!currentUserId || !plan) {
+        message.className = "error";
+        message.textContent = "Bitte wähle einen verfügbaren Partnertarif.";
+        return;
+      }
+      const price = formatEuroFromCents(plan.price_cents);
+      if (!window.confirm("Möchtest du den Tarif „" + plan.name + "“ für " + price + " aus deinem Wallet kaufen?")) return;
+
+      button.disabled = true;
+      message.className = "";
+      message.textContent = "Tarifkauf wird über Supabase verarbeitet ...";
+      const reference = "sub_partner_" + (window.crypto?.randomUUID ? window.crypto.randomUUID() : Date.now() + "_" + Math.random().toString(36).slice(2));
+      try {
+        const { data, error } = await supabaseClient.rpc("purchase_subscription_with_wallet", {
+          p_plan_id: plan.id,
+          p_reference: reference
+        });
+        if (error) throw error;
+        if (!data || data.success !== true) {
+          throw new Error(data?.message || data?.error || "Der Tarifkauf wurde vom Server nicht bestätigt.");
+        }
+        message.className = "success";
+        message.textContent = "Tarif erfolgreich gebucht. " + (data.message || "");
+        await Promise.all([ladeWallet(), ladeTarif(currentUserId), ladePartnertarife()]);
+      } catch (error) {
+        message.className = "error";
+        message.textContent = "Tarifkauf fehlgeschlagen: " + (error.message || "Unbekannter Fehler");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    function formatEuroFromCents(value) {
+      const cents = Number(value);
+      if (!Number.isFinite(cents)) return "–";
+      return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(cents / 100);
+    }
+
+    function setWalletMessage(message, type = "") {
+      walletStatus.textContent = message;
+      walletStatus.className = type;
+    }
+
+    async function ladeWallet() {
+      walletSection.hidden = false;
+      walletBalance.textContent = "Guthaben wird geladen ...";
+      walletTransactions.replaceChildren();
+
+      const [walletResult, transactionsResult] = await Promise.all([
+        supabaseClient.from("user_wallets").select("balance_cents").eq("user_id", currentUserId).maybeSingle(),
+        supabaseClient.from("wallet_transactions")
+          .select("amount_cents, transaction_type, status, source, description, created_at")
+          .eq("user_id", currentUserId)
+          .order("created_at", { ascending: false })
+          .limit(30)
+      ]);
+
+      if (walletResult.error) {
+        walletBalance.textContent = "Guthaben derzeit nicht verfügbar";
+        setWalletMessage("Wallet konnte nicht geladen werden: " + walletResult.error.message, "error");
+      } else {
+        walletBalance.textContent = formatEuroFromCents(walletResult.data?.balance_cents ?? 0);
+        setWalletMessage("Kontostand zuletzt aktualisiert: " + new Intl.DateTimeFormat("de-DE", {
+          dateStyle: "short", timeStyle: "short"
+        }).format(new Date()));
+      }
+
+      if (transactionsResult.error) {
+        walletTransactions.textContent = "Buchungshistorie konnte nicht geladen werden: " + transactionsResult.error.message;
+        walletTransactions.className = "error";
+        return;
+      }
+
+      const rows = transactionsResult.data || [];
+      if (!rows.length) {
+        walletTransactions.textContent = "Noch keine Wallet-Buchungen vorhanden.";
+        walletTransactions.className = "empty-state";
+        return;
+      }
+
+      const table = document.createElement("table");
+      table.className = "wallet-table";
+      const thead = document.createElement("thead");
+      const headerRow = document.createElement("tr");
+      ["Datum", "Buchung", "Status", "Betrag"].forEach(label => {
+        const th = document.createElement("th");
+        th.textContent = label;
+        headerRow.appendChild(th);
+      });
+      thead.appendChild(headerRow);
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      rows.forEach(row => {
+        const tr = document.createElement("tr");
+        const dateCell = document.createElement("td");
+        dateCell.textContent = row.created_at ? new Intl.DateTimeFormat("de-DE", {
+          day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+        }).format(new Date(row.created_at)) : "–";
+        const detailCell = document.createElement("td");
+        detailCell.textContent = row.description || row.source || row.transaction_type || "Wallet-Buchung";
+        const statusCell = document.createElement("td");
+        statusCell.textContent = row.status || "–";
+        const amountCell = document.createElement("td");
+        amountCell.textContent = formatEuroFromCents(row.amount_cents);
+        amountCell.className = Number(row.amount_cents) >= 0 ? "wallet-positive" : "wallet-negative";
+        tr.append(dateCell, detailCell, statusCell, amountCell);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      walletTransactions.appendChild(table);
+    }
+
+    async function ladeGeschaeftsbereiche() {
+      businessAreasSection.hidden = false;
+      const [areasResult, assignedResult] = await Promise.all([
+        supabaseClient.from("business_areas").select("id, name").eq("active", true).order("sort_order"),
+        supabaseClient.from("partner_business_areas").select("id, business_area_id, business_areas(name)").eq("partner_id", currentPartnerId)
+      ]);
+
+      if (areasResult.error || assignedResult.error) {
+        setMessage(businessAreasStatus, "Geschäftsbereiche konnten nicht geladen werden: " +
+          (areasResult.error || assignedResult.error).message, "error");
+        return;
+      }
+
+      availableBusinessAreas = areasResult.data || [];
+      assignedBusinessAreas = assignedResult.data || [];
+      renderGeschaeftsbereiche();
+    }
+
+    function renderGeschaeftsbereiche() {
+      businessAreasList.replaceChildren();
+      assignedBusinessAreas.forEach((entry) => {
+        const chip = document.createElement("span");
+        chip.className = "area-chip";
+        const name = document.createElement("span");
+        name.textContent = entry.business_areas?.name || "Geschäftsbereich";
+        chip.appendChild(name);
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Entfernen";
+        remove.disabled = !currentPlan;
+        remove.addEventListener("click", () => entferneGeschaeftsbereich(entry.id));
+        chip.appendChild(remove);
+        businessAreasList.appendChild(chip);
+      });
+
+      const used = assignedBusinessAreas.length;
+      const limit = currentPlan?.max_business_areas;
+      setMessage(businessAreasStatus, !currentPlan
+        ? used + " Geschäftsbereiche zugeordnet · kein aktiver Partnertarif; Änderungen gesperrt."
+        : used + " Geschäftsbereiche zugeordnet" +
+          (limit == null ? " · unbegrenzt" : " · Tariflimit: " + limit));
+
+      businessAreaSelect.replaceChildren(new Option("Bitte auswählen", ""));
+      ownOfferArea.replaceChildren(new Option("Bitte auswählen", ""));
+      availableBusinessAreas
+        .filter(area => !assignedBusinessAreas.some(entry => entry.business_area_id === area.id))
+        .forEach(area => {
+          businessAreaSelect.add(new Option(area.name, area.id));
+        });
+      availableBusinessAreas
+        .filter(area => assignedBusinessAreas.some(entry => entry.business_area_id === area.id))
+        .forEach(area => ownOfferArea.add(new Option(area.name, area.id)));
+
+      document.getElementById("addBusinessAreaButton").disabled =
+        !currentPlan || (limit != null && used >= limit) || businessAreaSelect.options.length <= 1;
+    }
+
+    async function fuegeGeschaeftsbereichHinzu() {
+      const businessAreaId = businessAreaSelect.value;
+      if (!businessAreaId) return;
+      const button = document.getElementById("addBusinessAreaButton");
+      button.disabled = true;
+      const { error } = await supabaseClient.from("partner_business_areas").insert({
+        partner_id: currentPartnerId,
+        business_area_id: businessAreaId
+      });
+      if (error) {
+        setMessage(businessAreasStatus, "Hinzufügen nicht möglich: " + error.message, "error");
+      } else {
+        setMessage(businessAreasStatus, "Geschäftsbereich hinzugefügt.", "success");
+      }
+      await ladeGeschaeftsbereiche();
+    }
+
+    async function entferneGeschaeftsbereich(id) {
+      if (!window.confirm("Möchtest du diesen Geschäftsbereich entfernen?")) return;
+      const { error } = await supabaseClient.from("partner_business_areas").delete().eq("id", id);
+      if (error) {
+        setMessage(businessAreasStatus, "Entfernen nicht möglich: " + error.message, "error");
+      } else {
+        setMessage(businessAreasStatus, "Geschäftsbereich entfernt.", "success");
+      }
+      await ladeGeschaeftsbereiche();
+    }
+
+    async function ladeEigeneAngebote() {
+      ownOffersSection.hidden = false;
+      const { data, error } = await supabaseClient
+        .from("user_offers")
+        .select("id, offer_title, description, status, business_area_id, business_areas(name), created_at, public_display_approved, public_display_approved_at")
+        .eq("user_id", currentUserId)
+        .order("created_at", { ascending: false });
+      if (error) {
+        setMessage(ownOffersStatus, "Eigene Angebote konnten nicht geladen werden: " + error.message, "error");
+        return;
+      }
+      ownOfferList.replaceChildren();
+      const counted = (data || []).filter(item => item.status !== "rejected").length;
+      const limit = currentPlan?.max_offers;
+      setMessage(ownOffersStatus, !currentPlan
+        ? counted + " eigene Angebote vorhanden · kein aktiver Partnertarif; neue Angebote gesperrt."
+        : counted + " von " + (limit == null ? "unbegrenzt" : limit) + " Angeboten belegt.");
+      (data || []).forEach(item => {
+        const article = document.createElement("article");
+        article.className = "offer";
+        const title = document.createElement("h3");
+        title.textContent = item.offer_title;
+        const area = document.createElement("p");
+        area.className = "offer-meta";
+        area.textContent = "Geschäftsbereich: " + (item.business_areas?.name || "–");
+        const description = document.createElement("p");
+        description.textContent = item.description || "";
+        const status = document.createElement("p");
+        status.className = "offer-meta";
+        status.textContent = "Status: " + item.status;
+
+        const publicRow = document.createElement("div");
+        publicRow.className = "field";
+        const publicLabel = document.createElement("label");
+        const publicToggle = document.createElement("input");
+        publicToggle.type = "checkbox";
+        publicToggle.checked = item.public_display_approved === true;
+        publicToggle.disabled = item.status !== "approved";
+        publicLabel.append(publicToggle, document.createTextNode(" Öffentlich im Geschäftsbereich anzeigen"));
+        const publicHint = document.createElement("small");
+        publicHint.className = "muted";
+        publicHint.textContent = item.status === "approved"
+          ? "Du entscheidest selbst, ob dieses freigegebene Angebot öffentlich sichtbar ist."
+          : "Die öffentliche Anzeige ist erst nach administrativer Freigabe des Angebots möglich.";
+        publicRow.append(publicLabel, publicHint);
+
+        publicToggle.addEventListener("change", async () => {
+          const requestedValue = publicToggle.checked;
+          publicToggle.disabled = true;
+          const { data, error } = await supabaseClient.rpc("set_offer_public_display", {
+            p_offer_id: item.id,
+            p_approved: requestedValue
+          });
+
+          if (error || data !== true) {
+            publicToggle.checked = !requestedValue;
+            setMessage(
+              ownOffersStatus,
+              "Einstellung zur öffentlichen Anzeige konnte nicht gespeichert werden: " +
+                (error?.message || "Die Datenbank hat die Änderung nicht bestätigt."),
+              "error"
+            );
+          } else {
+            item.public_display_approved = requestedValue;
+            item.public_display_approved_at = requestedValue ? new Date().toISOString() : null;
+            setMessage(
+              ownOffersStatus,
+              requestedValue
+                ? "Das Angebot wird öffentlich angezeigt."
+                : "Die öffentliche Anzeige wurde ausgeschaltet.",
+              "success"
+            );
+          }
+          publicToggle.disabled = item.status !== "approved";
+        });
+
+        article.append(title, area, description, status, publicRow);
+        ownOfferList.appendChild(article);
+      });
+      const saveButton = document.getElementById("saveOwnOfferButton");
+      saveButton.disabled = !currentPlan || (limit != null && counted >= limit);
+    }
+
+
+    function setProductMessage(message, type = "") {
+      productStatus.textContent = message;
+      productStatus.className = type;
+    }
+
+    function updateProductPriceField() {
+      const needsPrice = productPriceType.value === "fixed";
+      productPriceField.hidden = !needsPrice;
+      productPrice.required = needsPrice;
+      if (!needsPrice) productPrice.value = "";
+    }
+
+    function resetProductForm() {
+      productForm.reset();
+      editingProductId = null;
+      document.getElementById("saveProductButton").textContent = "Produkt speichern";
+      document.getElementById("cancelProductEditButton").hidden = true;
+      updateProductPriceField();
+    }
+
+    async function ladeProdukte() {
+      productSection.hidden = false;
+      const areaSelect = document.getElementById("productBusinessArea");
+      const { data: activeAreas, error: areasError } = await supabaseClient
+        .from("business_areas")
+        .select("id, name")
+        .eq("active", true)
+        .order("sort_order");
+      if (areasError) {
+        setProductMessage("Freigegebene Geschäftsbereiche konnten nicht geladen werden: " + areasError.message, "error");
+        areaSelect.replaceChildren(new Option("Geschäftsbereiche nicht verfügbar", ""));
+        return;
+      }
+      availableBusinessAreas = activeAreas || [];
+      areaSelect.replaceChildren(new Option("Bitte Geschäftsbereich auswählen", ""));
+      availableBusinessAreas.forEach(area => areaSelect.add(new Option(area.name, area.id)));
+
+      const { data, error } = await supabaseClient
+        .from("partner_products")
+        .select("id, title, description, category, business_area_id, price_type, price, currency, availability_status, status, moderation_reason, created_at, updated_at, partner_product_images(id, storage_path, alt_text, sort_order)")
+        .eq("partner_id", currentPartnerId)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setProductMessage("Produkte konnten nicht geladen werden: " + error.message, "error");
+        return;
+      }
+
+      productList.replaceChildren();
+      if (!data || data.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Du hast bisher noch keine Produkte angelegt.";
+        productList.appendChild(empty);
+        return;
+      }
+
+      data.forEach(product => {
+        const article = document.createElement("article");
+        article.className = "offer";
+
+        const title = document.createElement("h3");
+        title.textContent = product.title;
+
+        const category = document.createElement("p");
+        category.className = "offer-meta";
+        category.textContent = "Kategorie: " + (product.category || "–");
+
+        const price = document.createElement("p");
+        price.className = "offer-meta";
+        if (product.price_type === "fixed") {
+          price.textContent = "Preis: " + Number(product.price).toLocaleString("de-DE", { style: "currency", currency: product.currency || "EUR" });
+        } else {
+          price.textContent = product.price_type === "negotiable" ? "Preis: Verhandlungsbasis" : "Preis: auf Anfrage";
+        }
+
+        const availability = document.createElement("p");
+        availability.className = "offer-meta";
+        const availabilityLabels = {
+          available: "Verfügbar",
+          on_request: "Auf Anfrage",
+          unavailable: "Derzeit nicht verfügbar"
+        };
+        availability.textContent = "Verfügbarkeit: " + (availabilityLabels[product.availability_status] || product.availability_status);
+
+        const status = document.createElement("p");
+        status.className = "offer-meta";
+        const statusLabels = {
+          draft: "Entwurf – Pflichtangaben fehlen",
+          published: "Veröffentlicht",
+          needs_review: "Wird geprüft",
+          rejected: "Abgelehnt",
+          inactive: "Inaktiv"
+        };
+        status.textContent = "Status: " + (statusLabels[product.status] || product.status);
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        const imageWrap = document.createElement("div");
+        imageWrap.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;margin:10px 0";
+        (product.partner_product_images || []).sort((a,b) => a.sort_order - b.sort_order).forEach(item => {
+          const { data: urlData } = supabaseClient.storage
+            .from("partner-product-images")
+            .getPublicUrl(item.storage_path);
+          if (urlData?.publicUrl) {
+            const img = document.createElement("img");
+            img.src = urlData.publicUrl;
+            img.alt = item.alt_text || product.title;
+            img.loading = "lazy";
+            img.style.cssText = "width:104px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #c9b47e";
+            imageWrap.appendChild(img);
+          }
+        });
+
+        const actions = document.createElement("div");
+        actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:10px";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.textContent = "Bearbeiten";
+        edit.addEventListener("click", () => {
+          editingProductId = product.id;
+          document.getElementById("productTitle").value = product.title || "";
+          document.getElementById("productDescription").value = product.description || "";
+          document.getElementById("productBusinessArea").value = product.business_area_id || "";
+          productPriceType.value = product.price_type || "fixed";
+          productPrice.value = product.price ?? "";
+          document.getElementById("productAvailability").value = product.availability_status || "available";
+          document.getElementById("saveProductButton").textContent = "Änderungen speichern";
+          document.getElementById("cancelProductEditButton").hidden = false;
+          updateProductPriceField();
+          setProductMessage("Bearbeitung: " + product.title);
+          productForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Löschen";
+        remove.addEventListener("click", async () => {
+          if (!window.confirm("Möchtest du das Produkt „" + product.title + "“ wirklich löschen?")) return;
+          remove.disabled = true;
+          const imageRows = product.partner_product_images || [];
+          const paths = imageRows.map(row => row.storage_path);
+          if (paths.length) {
+            const { error: storageError } = await supabaseClient.storage
+              .from("partner-product-images").remove(paths);
+            if (storageError) {
+              setProductMessage("Produktbilder konnten nicht gelöscht werden: " + storageError.message, "error");
+              remove.disabled = false;
+              return;
+            }
+          }
+          const { error: deleteError } = await supabaseClient
+            .from("partner_products")
+            .delete()
+            .eq("id", product.id)
+            .eq("partner_id", currentPartnerId);
+          if (deleteError) {
+            setProductMessage("Produkt konnte nicht gelöscht werden: " + deleteError.message, "error");
+            remove.disabled = false;
+            return;
+          }
+          if (editingProductId === product.id) resetProductForm();
+          setProductMessage("Produkt wurde gelöscht.", "success");
+          await ladeProdukte();
+        });
+
+        actions.append(edit, remove);
+        article.append(title, category, price, availability, status, description);
+        if (imageWrap.childNodes.length) article.appendChild(imageWrap);
+        article.appendChild(actions);
+        productList.appendChild(article);
+      });
+    }
+
+    async function speichereProdukt(event) {
+      event.preventDefault();
+      const button = document.getElementById("saveProductButton");
+      const title = document.getElementById("productTitle").value.trim();
+      const description = document.getElementById("productDescription").value.trim();
+      const businessAreaId = document.getElementById("productBusinessArea").value;
+      const selectedBusinessArea = availableBusinessAreas.find(area => area.id === businessAreaId);
+      const category = selectedBusinessArea?.name || "";
+      const priceType = productPriceType.value;
+      const priceValue = priceType === "fixed" ? Number(productPrice.value) : null;
+      const files = Array.from(document.getElementById("productImages").files || []);
+
+      if (!currentPartnerId) {
+        setProductMessage("Partnerzuordnung fehlt. Bitte lade die Seite neu.", "error");
+        return;
+      }
+      if (!title || !description || !businessAreaId || !selectedBusinessArea) {
+        setProductMessage("Bitte Produktname, Beschreibung und einen aktiven Geschäftsbereich auswählen.", "error");
+        return;
+      }
+      if (priceType === "fixed" && (!Number.isFinite(priceValue) || priceValue <= 0)) {
+        setProductMessage("Bitte einen gültigen Preis größer als 0 eingeben.", "error");
+        return;
+      }
+      if (files.length > 5) {
+        setProductMessage("Bitte höchstens 5 Bilder gleichzeitig auswählen.", "error");
+        return;
+      }
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (files.some(file => !allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024)) {
+        setProductMessage("Jedes Bild muss JPG, PNG oder WebP sein und darf höchstens 5 MB groß sein.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      setProductMessage("Produkt wird gespeichert ...");
+      const payload = {
+        title,
+        description,
+        category,
+        business_area_id: businessAreaId,
+        price_type: priceType,
+        price: priceValue,
+        currency: "EUR",
+        availability_status: document.getElementById("productAvailability").value
+      };
+
+      let productId = editingProductId;
+      let saveError = null;
+      if (productId) {
+        const result = await supabaseClient
+          .from("partner_products")
+          .update(payload)
+          .eq("id", productId)
+          .eq("partner_id", currentPartnerId)
+          .select("id")
+          .single();
+        saveError = result.error;
+      } else {
+        const result = await supabaseClient
+          .from("partner_products")
+          .insert({ ...payload, partner_id: currentPartnerId })
+          .select("id")
+          .single();
+        saveError = result.error;
+        if (!saveError) productId = result.data.id;
+      }
+
+      if (saveError) {
+        setProductMessage("Produkt konnte nicht gespeichert werden: " + saveError.message, "error");
+        button.disabled = false;
+        return;
+      }
+
+      if (files.length) {
+        const { count, error: countError } = await supabaseClient
+          .from("partner_product_images")
+          .select("id", { count: "exact", head: true })
+          .eq("product_id", productId);
+        if (countError) {
+          setProductMessage("Vorhandene Bilder konnten nicht geprüft werden: " + countError.message, "error");
+          button.disabled = false;
+          return;
+        }
+        if ((count || 0) + files.length > 5) {
+          setProductMessage("Pro Produkt sind höchstens 5 Bilder erlaubt. Vorhanden: " + (count || 0) + ".", "error");
+          button.disabled = false;
+          return;
+        }
+      }
+
+      for (const file of files) {
+        const extension = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+        const path = currentPartnerId + "/" + productId + "/" + crypto.randomUUID() + "." + extension;
+        const { error: uploadError } = await supabaseClient.storage
+          .from("partner-product-images")
+          .upload(path, file, { contentType: file.type, upsert: false });
+        if (uploadError) {
+          setProductMessage("Produkt gespeichert, aber ein Bild konnte nicht hochgeladen werden: " + uploadError.message, "error");
+          button.disabled = false;
+          await ladeProdukte();
+          return;
+        }
+        const { error: imageRowError } = await supabaseClient
+          .from("partner_product_images")
+          .insert({
+            product_id: productId,
+            storage_path: path,
+            alt_text: title,
+            sort_order: 0
+          });
+        if (imageRowError) {
+          await supabaseClient.storage.from("partner-product-images").remove([path]);
+          setProductMessage("Bild wurde hochgeladen, aber nicht zugeordnet: " + imageRowError.message, "error");
+          button.disabled = false;
+          await ladeProdukte();
+          return;
+        }
+      }
+
+      resetProductForm();
+      setProductMessage("Produkt gespeichert. Status und Veröffentlichung wurden automatisch geprüft.", "success");
+      button.disabled = false;
+      await ladeProdukte();
+    }
+
+    function neueWalletReferenz() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return "sim_" + window.crypto.randomUUID();
+      }
+      return "sim_" + Date.now() + "_" + Math.random().toString(36).slice(2, 12);
+    }
+
+    function setCheckoutMessage(message, type = "") {
+      walletCheckoutStatus.textContent = message;
+      walletCheckoutStatus.className = type;
+    }
+
+    document.getElementById("walletTopupButton").addEventListener("click", () => {
+      walletSimulationReference = neueWalletReferenz();
+      walletCheckoutReference.textContent = walletSimulationReference;
+      setCheckoutMessage("");
+      walletCheckoutSection.hidden = false;
+      walletCheckoutSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("walletCancelButton").addEventListener("click", () => {
+      walletCheckoutSection.hidden = true;
+      setCheckoutMessage("Zahlungssimulation geschlossen.");
+    });
+
+    document.getElementById("walletPayButton").addEventListener("click", async () => {
+      const button = document.getElementById("walletPayButton");
+      const scenario = walletPaymentScenario.value;
+      const amountCents = Number(walletTopupAmount.value);
+
+      if (!currentUserId || !walletSimulationReference) {
+        setCheckoutMessage("Die Sitzung ist nicht vollständig. Bitte lade die Partnerseite neu.", "error");
+        return;
+      }
+      if (![1000, 2500, 5000, 10000].includes(amountCents)) {
+        setCheckoutMessage("Ungültiger Testbetrag.", "error");
+        return;
+      }
+      if (scenario === "cancel") {
+        setCheckoutMessage("Zahlung wurde abgebrochen. Es wurde kein Guthaben gutgeschrieben.");
+        walletSimulationReference = null;
+        return;
+      }
+      if (scenario === "declined") {
+        setCheckoutMessage("Testzahlung abgelehnt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        walletSimulationReference = null;
+        return;
+      }
+
+      if (!window.confirm("Testzahlung über " + formatEuroFromCents(amountCents) + " simulieren? Es wird kein echtes Geld bewegt.")) return;
+
+      button.disabled = true;
+      setCheckoutMessage("Testzahlung wird serverseitig verarbeitet ...");
+      const { data, error } = await supabaseClient.rpc("simulate_partner_wallet_topup", {
+        p_amount_cents: amountCents,
+        p_reference: walletSimulationReference
+      });
+      button.disabled = false;
+
+      if (error) {
+        setCheckoutMessage("Testzahlung nicht gutgeschrieben: " + error.message, "error");
+        return;
+      }
+      if (!data || data.success !== true) {
+        setCheckoutMessage("Die Testzahlung wurde nicht bestätigt. Es wurde kein Guthaben gutgeschrieben.", "error");
+        return;
+      }
+
+      setCheckoutMessage("Testzahlung erfolgreich. " + formatEuroFromCents(amountCents) +
+        " wurden gutgeschrieben. Neuer Kontostand: " + formatEuroFromCents(data.balance_cents) + ".", "success");
+      walletSimulationReference = null;
+      await ladeWallet();
+    });
+
+    document.getElementById("walletRefreshButton").addEventListener("click", ladeWallet);
+    document.getElementById("partnerPlanSelect").addEventListener("change", zeigePartnertarifDetails);
+    document.getElementById("purchasePartnerPlanButton").addEventListener("click", kaufePartnertarif);
+    document.getElementById("reloadPartnerPlansButton").addEventListener("click", async () => {
+      const button = document.getElementById("reloadPartnerPlansButton");
+      if (!currentUserId) return;
+
+      button.disabled = true;
+      try {
+        await ladeTarif(currentUserId);
+        await Promise.all([
+          ladePartnertarife(),
+          ladeGeschaeftsbereiche(),
+          ladeEigeneAngebote()
+        ]);
+      } finally {
+        button.disabled = false;
+      }
+    });
+    document.getElementById("addBusinessAreaButton").addEventListener("click", fuegeGeschaeftsbereichHinzu);
+
+    document.getElementById("businessAreaSuggestionForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const button = document.getElementById("submitBusinessAreaSuggestionButton");
+      const status = document.getElementById("businessAreaSuggestionStatus");
+      const nameInput = document.getElementById("suggestedBusinessAreaName");
+      const descriptionInput = document.getElementById("suggestedBusinessAreaDescription");
+      const proposedName = nameInput.value.trim();
+      const description = descriptionInput.value.trim();
+
+      if (!currentPartnerId || !currentUserId) {
+        setMessage(status, "Partnerkonto konnte nicht eindeutig zugeordnet werden. Bitte melde dich erneut an.", "error");
+        return;
+      }
+      if (!proposedName) {
+        setMessage(status, "Bitte gib einen Namen für den Geschäftsbereich ein.", "error");
+        return;
+      }
+      if (availableBusinessAreas.some(area => area.name.toLocaleLowerCase("de-DE") === proposedName.toLocaleLowerCase("de-DE"))) {
+        setMessage(status, "Dieser Geschäftsbereich ist bereits vorhanden. Bitte wähle ihn oben aus.", "error");
+        return;
+      }
+
+      button.disabled = true;
+      setMessage(status, "Vorschlag wird eingereicht ...");
+      const { error } = await supabaseClient.from("business_area_suggestions").insert({
+        proposed_name: proposedName,
+        description: description || null,
+        customer_id: null,
+        partner_id: currentPartnerId,
+        status: "pending"
+      });
+
+      if (error) {
+        setMessage(status, "Vorschlag konnte nicht eingereicht werden: " + error.message, "error");
+      } else {
+        form.reset();
+        setMessage(status, "Vorschlag wurde eingereicht und wartet auf die Freigabe durch den Admin.", "success");
+      }
+      button.disabled = false;
+    });
+
+    productPriceType.addEventListener("change", updateProductPriceField);
+    document.getElementById("cancelProductEditButton").addEventListener("click", () => {
+      resetProductForm();
+      setProductMessage("Bearbeitung abgebrochen.");
+    });
+    productForm.addEventListener("submit", speichereProdukt);
+    updateProductPriceField();
+
+    document.getElementById("ownOfferForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = document.getElementById("saveOwnOfferButton");
+      button.disabled = true;
+      const { error } = await supabaseClient.from("user_offers").insert({
+        user_id: currentUserId,
+        business_area_id: ownOfferArea.value,
+        offer_title: document.getElementById("ownOfferTitle").value.trim(),
+        description: document.getElementById("ownOfferDescription").value.trim(),
+        status: "pending"
+      });
+      if (error) {
+        setMessage(ownOffersStatus, "Angebot konnte nicht eingereicht werden: " + error.message, "error");
+      } else {
+        document.getElementById("ownOfferForm").reset();
+        setMessage(ownOffersStatus, "Angebot wurde zur Prüfung eingereicht.", "success");
+      }
+      await ladeEigeneAngebote();
+    });
+
+    async function pruefePartner() {
+      const { data: sessionData, error: sessionError } =
+        await supabaseClient.auth.getSession();
+
+      if (sessionError || !sessionData.session) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const user = sessionData.session.user;
+      const { data: partner, error } = await supabaseClient
+        .from("partners")
+        .select("id, partner_number, first_name, last_name, status")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+
+      if (error) {
+        info.textContent = "Partnerdaten konnten nicht geladen werden: " + error.message;
+        return;
+      }
+
+      if (!partner || partner.status !== "approved") {
+        info.textContent = "Kein freigegebener Partnerzugang gefunden.";
+        return;
+      }
+
+      currentUserId = user.id;
+      currentPartnerId = partner.id;
+      const partnerNav = document.getElementById("partnerSectionNav");
+      if (partnerNav) partnerNav.hidden = false;
+      const settingsButton = document.getElementById("partnerSettingsButton");
+      const newMessagesButton = document.getElementById("partnerNewMessagesButton");
+      if (settingsButton) settingsButton.hidden = false;
+      if (newMessagesButton) newMessagesButton.hidden = false;
+
+      info.textContent = "Willkommen " + partner.first_name + " " + partner.last_name +
+        " (" + partner.partner_number + ").";
+
+      // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
+      await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
+      await Promise.all([
+        ladeWallet(),
+        ladeGeschaeftsbereiche(),
+        ladeEigeneAngebote(),
+        ladeProdukte()
+      ]);
+
+      // Bestehende Vermittlungsanfragen bleiben unverändert.
+      offersSection.hidden = false;
+      await ladeVermittlungsangebote();
+      if (window.pkOpenPartnerSection) window.pkOpenPartnerSection("offersSection");
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", async () => {
+      const button = document.getElementById("logoutButton");
+      const status = document.getElementById("status");
+      button.disabled = true;
+      status.textContent = "Abmeldung wird durchgeführt ...";
+
+      const { error: auditError } = await supabaseClient.rpc(
+        "log_my_auth_event",
+        { p_event_type: "logout" }
+      );
+      if (auditError) console.error("Logout-Protokollierung fehlgeschlagen:", auditError);
+
+      const { error: logoutError } = await supabaseClient.auth.signOut();
+      if (logoutError) {
+        status.textContent = "Abmeldung fehlgeschlagen: " + logoutError.message;
+        button.disabled = false;
+        return;
+      }
+      window.location.href = "login.html";
+    });
+
+    pruefePartner();
+  </script>
+
+<style id="pk-partner-customer-spacing-match">
+/* Äußere Gestaltung wie im Kundenbereich; Inhalte und Funktionen unverändert. */
+.partner-shell {
+  padding: 32px 18px 48px !important;
+}
+header.partner-heading {
+  margin-bottom: 24px !important;
+}
+@media (max-width: 600px) {
+  .partner-shell {
+    padding: 22px 10px 32px !important;
+  }
+}
+</style>
+
+
+<style id="pk-partner-outer-frame-and-nav-final">
+/* Äußerer Rahmen breit wie die Startseite; der innere Doppelrahmen entfällt. */
+.partner-shell {
+  width: min(1600px, calc(100% - 160px)) !important;
+  max-width: none !important;
+  margin: 12px auto !important;
+  padding: 28px 22px 48px !important;
+  border: 1.5px solid #c9a65b !important;
+  border-radius: 18px !important;
+  box-sizing: border-box !important;
+}
+main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box !important;
+}
+/* Die Buttonleiste erhält wieder einen eigenen, dezenten Goldrahmen. */
+.partner-section-nav {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px 10px !important;
+  margin: 10px 0 18px !important;
+  padding: 10px !important;
+  border: 1px solid #c9a65b !important;
+  border-radius: 14px !important;
+  background: rgba(247, 251, 254, .82) !important;
+  box-shadow: 0 2px 9px rgba(23, 52, 77, .05) !important;
+}
+.partner-section-button {
+  min-height: 36px !important;
+  border-radius: 9px !important;
+}
+@media (max-width: 700px) {
+  .partner-shell {
+    width: calc(100% - 16px) !important;
+    margin: 8px auto !important;
+    padding: 22px 12px 32px !important;
+  }
+  .partner-section-nav {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    padding: 8px !important;
+  }
+}
+</style>
+
+
+<style id="pk-partner-action-and-project-buttons-final">
+/* Abmelden rechts oben im Kontobereich; Einstellungen und Nachrichten bleiben links. */
+.partner-account-actions {
+  display:flex !important;
+  align-items:flex-start !important;
+  flex-wrap:wrap !important;
+  gap:9px !important;
+  width:100% !important;
+}
+#partnerSettingsButton { order:1 !important; margin:0 !important; }
+#partnerNewMessagesButton { order:2 !important; margin:0 !important; }
+#logoutButton { order:3 !important; margin:0 0 0 auto !important; }
+/* Projekt-/Bereichsbuttons horizontal hintereinander, bei Bedarf automatisch zweite Zeile. */
+.partner-section-nav {
+  display:flex !important;
+  flex-flow:row wrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+}
+.partner-section-button {
+  flex:0 1 auto !important;
+  width:auto !important;
+  min-width:0 !important;
+  min-height:36px !important;
+  padding:7px 13px !important;
+  white-space:nowrap !important;
+  text-align:center !important;
+}
+@media(max-width:700px) {
+  .partner-section-nav { gap:7px !important; }
+  .partner-section-button {
+    flex:1 1 calc(50% - 7px) !important;
+    white-space:normal !important;
+  }
+  #logoutButton { margin-left:auto !important; }
+}
+</style>
+
+</body>
+</html>
+
+<style id="pk-partner-layout-requested-final">
+/* Abmelden auf Höhe der Überschrift; Aktionsbuttons mittig im Kontorahmen. */
+.partner-title-row {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:16px !important;
+  width:100% !important;
+}
+.partner-title-row h1 { margin:0 !important; }
+.partner-title-row #logoutButton {
+  position:static !important;
+  order:initial !important;
+  flex:0 0 auto !important;
+  margin:0 !important;
+}
+.partner-account-actions {
+  position:static !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  flex-wrap:wrap !important;
+  gap:10px !important;
+  width:100% !important;
+  min-height:0 !important;
+  padding:0 !important;
+}
+#partnerSettingsButton, #partnerNewMessagesButton {
+  position:static !important;
+  order:initial !important;
+  margin:0 !important;
+}
+@media(max-width:600px) {
+  .partner-title-row { align-items:center !important; }
+  .partner-title-row h1 { font-size:clamp(22px,5vw,30px) !important; }
+  .partner-account-actions { justify-content:center !important; }
+}
+</style>
