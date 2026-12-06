@@ -225,15 +225,15 @@ header.partner-heading {
 }
 .partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); }
 .partner-title-row {
-  display:flex; align-items:center; justify-content:space-between;
-  gap:16px; width:100%;
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center; gap:16px; width:100%;
 }
-.partner-title-row h1 { margin:0; }
-.partner-title-row #logoutButton { position:static; flex:0 0 auto; margin:0; }
+.partner-title-row h1 { margin:0; justify-self:start; }
+.partner-title-row #logoutButton { position:static; justify-self:end; margin:0; }
 .partner-account-actions {
   display:flex; align-items:center; justify-content:center;
-  flex-wrap:wrap; gap:10px; width:100%; min-height:0;
-  margin-top:14px; padding:0;
+  flex-wrap:wrap; gap:10px; width:auto; min-height:0;
+  margin:0; padding:0;
 }
 #partnerSettingsButton, #partnerNewMessagesButton { position:static; margin:0; }
 /* Der Arbeitsbereich nutzt die volle Breite des äußeren Rahmens; kein zweiter Main-Rahmen. */
@@ -278,12 +278,14 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 @media(max-width:700px) {
   .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; }
   main > .card { padding:17px; }
-  .partner-title-row h1 { font-size:clamp(22px,5vw,30px); }
+  .partner-title-row { grid-template-columns:1fr auto; row-gap:12px; }
+  .partner-title-row h1 { grid-column:1; grid-row:1; font-size:clamp(22px,5vw,30px); }
+  .partner-title-row #logoutButton { grid-column:2; grid-row:1; }
+  .partner-account-actions { grid-column:1 / -1; grid-row:2; justify-self:center; }
   .partner-section-nav { gap:7px; padding:8px; }
   .partner-section-button { flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
   .card-toggle { font-size:19px !important; }
 }
-
 </style>
 </head>
 <body>
@@ -297,13 +299,13 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
     <section class="card">
       <div class="partner-title-row">
         <h1>Partnerbereich</h1>
+        <div class="partner-account-actions">
+          <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
+          <button id="partnerNewMessagesButton" type="button">Neue Nachrichten <span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+        </div>
         <button id="logoutButton" type="button">Abmelden</button>
       </div>
       <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
-      <div class="partner-account-actions">
-        <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
-        <button id="partnerNewMessagesButton" type="button">Neue Nachrichten <span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
-      </div>
       <p id="status" aria-live="polite"></p>
     </section>
 
