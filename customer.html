@@ -376,10 +376,18 @@ button:disabled { opacity: .6; cursor: wait; }
 <div class="customer-account-details">
   <p id="welcome">Kundenkonto wird geladen ...</p>
   <p id="customerNumber"></p>
-  <p class="muted" id="customerEmail"></p>
+  <p class="muted" id="customerEmail" hidden></p>
 </div>
 <section id="customerSettingsPanel" class="customer-settings-panel" hidden>
   <h3>Kontoeinstellungen</h3>
+  <div class="customer-setting-row" style="display:block;margin-bottom:16px">
+    <strong>Mein Profil</strong>
+    <div class="form-field" style="margin-top:10px">
+      <label for="customerProfileEmail">Meine E-Mail-Adresse</label>
+      <input id="customerProfileEmail" type="email" readonly aria-readonly="true" autocomplete="email">
+    </div>
+    <p class="muted">Diese Adresse ist nur für dich in deinen Profileinstellungen sichtbar.</p>
+  </div>
   <div class="customer-setting-row" style="display:block;margin-bottom:16px">
     <strong>Mein Anzeigename</strong>
     <p class="muted">Dieser Name wird anderen Nutzern angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
@@ -840,8 +848,10 @@ button:disabled { opacity: .6; cursor: wait; }
     customerNumberElement.textContent =
       "Deine Kundennummer: " + customer.customer_number;
 
-    document.getElementById("customerEmail").textContent =
-      customer.email ? "E-Mail: " + customer.email : "";
+    // Die E-Mail-Adresse wird ausschließlich im persönlichen Profil angezeigt.
+    document.getElementById("customerEmail").textContent = "";
+    document.getElementById("customerProfileEmail").value =
+      customer.email || user.email || "";
 
     await loadWallet();
     await loadCustomerPlans();

@@ -311,6 +311,12 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 
     <section class="card partner-settings-panel" id="partnerSettingsPanel" hidden>
       <h2>Kontoeinstellungen</h2>
+      <div class="field" style="max-width:560px;padding:14px;border:1px solid #d5e5ef;border-radius:9px;background:#fff">
+        <h3 style="margin:0;color:#80652f">Mein Profil</h3>
+        <label for="partnerProfileEmail">Meine E-Mail-Adresse</label>
+        <input id="partnerProfileEmail" type="email" readonly aria-readonly="true" autocomplete="email">
+        <p class="muted">Diese Adresse ist nur für dich in deinen Profileinstellungen sichtbar.</p>
+      </div>
       <div class="field" style="max-width:560px">
         <label for="partnerDisplayName">Mein Anzeigename</label>
         <p class="muted">Dieser Name wird Kunden bei Angeboten und in der Kommunikation angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
@@ -1835,6 +1841,8 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+      const partnerProfileEmail = document.getElementById("partnerProfileEmail");
+      if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
       document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
