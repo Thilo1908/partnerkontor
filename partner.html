@@ -796,7 +796,14 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
           const offerPanel = document.createElement("section");
           offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
           const panelTitle = document.createElement("h4");
-          panelTitle.textContent = "Preisangebot";
+          const { data: customerDisplayName, error: customerNameError } = await supabaseClient.rpc(
+            "get_customer_display_name_for_my_inquiry",
+            { p_inquiry_id: offer.inquiry_id }
+          );
+          if (customerNameError) {
+            console.error("Kunden-Anzeigename konnte nicht geladen werden:", customerNameError);
+          }
+          panelTitle.textContent = "Preisangebot – " + (customerDisplayName || "Kunde");
           offerPanel.appendChild(panelTitle);
           const { data: existingOffers, error: offersError } = await supabaseClient
             .from("inquiry_offers")
