@@ -308,6 +308,34 @@ button:disabled { opacity: .6; cursor: wait; }
 .product-detail-button { margin-top:10px; }
 @media(max-width:600px){ .product-catalog-tools { grid-template-columns:1fr; } .product-catalog-image { height:150px; } .product-detail-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .product-detail-gallery img { height:145px; } }
 </style>
+
+<style>
+.customer-section-nav {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  margin:14px 0 16px; padding:13px;
+  border:1.5px solid #c9a65b; border-radius:16px;
+  background:linear-gradient(145deg,#f8fbfe 0%,#eaf4fb 100%);
+  box-shadow:0 3px 12px rgba(23,52,77,.07);
+}
+.customer-section-button {
+  min-height:48px; padding:11px 14px; border:1px solid #c9a65b;
+  border-radius:11px; background:#fff; color:#17344d;
+  font:inherit; font-weight:650; text-align:left; cursor:pointer;
+  transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.customer-section-button:hover,
+.customer-section-button[aria-expanded="true"] {
+  background:#e4f1fa; box-shadow:0 0 0 2px rgba(201,166,91,.18);
+}
+.customer-section-button[aria-expanded="true"] { border-color:#ad8740; color:#80652f; }
+.customer-section-card { margin-top:0; border:1.5px solid #c9a65b; border-radius:15px; }
+.customer-section-card[hidden] { display:none !important; }
+@media(max-width:600px) {
+  .customer-section-nav { grid-template-columns:1fr; gap:8px; padding:10px; border-radius:13px; }
+  .customer-section-button { min-height:44px; }
+}
+</style>
+
 </head>
 <body>
 <main class="customer-shell">
@@ -321,7 +349,7 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <div class="customer-account-actions">
   <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
-  <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen" hidden>
+  <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen">
     <span class="account-unread-dot" aria-hidden="true"></span>
     <span>Neue Nachrichten</span>
     <span id="pkUnreadCount" class="unread-count-circle">0</span>
@@ -355,7 +383,15 @@ button:disabled { opacity: .6; cursor: wait; }
   <p id="customerSettingsMessage" class="muted" aria-live="polite">Einstellungen werden geladen ...</p>
 </section>
 </div>
-<section class="card" hidden id="productCatalogCard">
+<nav class="customer-section-nav" id="customerSectionNav" aria-label="Kundenbereich">
+  <button type="button" class="customer-section-button" data-section="productCatalogCard">Produktangebote unserer Partner</button>
+  <button type="button" class="customer-section-button" data-section="walletCard">Mein Guthaben</button>
+  <button type="button" class="customer-section-button" data-section="approvedOffersCard">Freigegebene Partnerangebote</button>
+  <button type="button" class="customer-section-button" data-section="newRequestCard">Anfrage zu einem Partnerangebot</button>
+  <button type="button" class="customer-section-button" data-section="businessSuggestionCard">Neuen Geschäftsbereich vorschlagen</button>
+  <button type="button" class="customer-section-button" data-section="requestsCard">Meine Anfragen</button>
+</nav>
+<section class="card customer-section-card" hidden id="productCatalogCard">
   <h2>Produktangebote unserer Partner</h2>
   <p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
   <div class="product-catalog-tools">
@@ -374,7 +410,7 @@ button:disabled { opacity: .6; cursor: wait; }
   </section>
   <button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
 </section>
-<section class="card" hidden id="walletCard">
+<section class="card customer-section-card" hidden id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
@@ -438,7 +474,7 @@ button:disabled { opacity: .6; cursor: wait; }
   <p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
 </div>
 </section>
-<section class="card" hidden id="approvedOffersCard">
+<section class="card customer-section-card" hidden id="approvedOffersCard">
 <h2>Freigegebene Partnerangebote</h2>
 <p class="muted">Hier findest du Angebote, die von PARTNERKONTOR geprüft und freigegeben wurden.</p>
 <div class="request-list" id="approvedOffersList">
@@ -450,7 +486,7 @@ button:disabled { opacity: .6; cursor: wait; }
 <p aria-live="polite" id="approvedOffersMessage"></p>
 <button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
 </section>
-<section class="card" hidden id="newRequestCard">
+<section class="card customer-section-card" hidden id="newRequestCard">
 <h2>Anfrage zu einem Partnerangebot</h2>
 <p class="muted">Wähle zuerst das Angebot und den gewünschten Partner aus. Deine Anfrage wird deinem Kundenkonto und genau diesem Angebot zugeordnet.</p>
 <form id="requestForm">
@@ -491,7 +527,7 @@ button:disabled { opacity: .6; cursor: wait; }
 <button class="gold-button" id="submitRequestButton" type="submit">Anfrage absenden</button>
 </form>
 </section>
-<section class="card" hidden="" id="businessSuggestionCard">
+<section class="card customer-section-card" hidden="" id="businessSuggestionCard">
 <h2>Neuen Geschäftsbereich vorschlagen</h2>
 <p class="muted">Fehlt ein Geschäftsbereich auf PARTNERKONTOR? Teile uns deinen Vorschlag mit. Nach einer Prüfung durch die Administration kann er in die Plattform aufgenommen werden.</p>
 <form id="businessSuggestionForm">
@@ -509,7 +545,7 @@ button:disabled { opacity: .6; cursor: wait; }
 <button class="gold-button" id="submitBusinessSuggestionButton" type="submit">Vorschlag einreichen</button>
 </form>
 </section>
-<section class="card" hidden="" id="requestsCard">
+<section class="card customer-section-card" hidden="" id="requestsCard">
 <h2>Meine Anfragen</h2>
 <p class="muted">Hier siehst du den aktuellen Stand deiner Anfragen.</p>
 <div class="request-list" id="requestList">
@@ -602,14 +638,37 @@ button:disabled { opacity: .6; cursor: wait; }
     latestUnreadInquiryIds = unreadRows.map(row => row.inquiry_id);
     const total = unreadRows.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
     count.textContent = total > 99 ? "99+" : String(total);
-    badge.hidden = total === 0;
-    badge.setAttribute("aria-label", total + " ungelesene Nachrichten oder Meldungen anzeigen");
+    // Der Einstieg bleibt dauerhaft sichtbar; nur der Zählerkreis erscheint bei ungelesenen Meldungen.
+    badge.hidden = false;
+    count.hidden = total === 0;
+    badge.setAttribute("aria-label", total > 0
+      ? total + " ungelesene Nachrichten oder Meldungen anzeigen"
+      : "Nachrichten und Meldungen anzeigen");
   }
 
+  const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "newRequestCard", "businessSuggestionCard", "requestsCard"];
+  function closeCustomerSections() {
+    customerSectionIds.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
+    document.querySelectorAll(".customer-section-button").forEach(button => button.setAttribute("aria-expanded", "false"));
+  }
+  function showCustomerSection(sectionId, scroll = true) {
+    if (!customerSectionIds.includes(sectionId)) return;
+    const target = document.getElementById(sectionId);
+    const wasOpen = target && !target.hidden;
+    closeCustomerSections();
+    if (target && !wasOpen) {
+      target.hidden = false;
+      const button = document.querySelector('.customer-section-button[data-section="' + sectionId + '"]');
+      if (button) button.setAttribute("aria-expanded", "true");
+      if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  document.querySelectorAll(".customer-section-button").forEach(button => {
+    button.addEventListener("click", () => showCustomerSection(button.dataset.section, false));
+  });
+
   document.getElementById("pkUnreadCircle").addEventListener("click", async () => {
-    const requestsCard = document.getElementById("requestsCard");
-    requestsCard.hidden = false;
-    requestsCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (document.getElementById("requestsCard").hidden) showCustomerSection("requestsCard", true);
     const targetId = latestUnreadInquiryIds[0];
     const selector = document.getElementById("customerRequestSelector");
     if (!selector || !targetId) {
@@ -720,17 +779,12 @@ button:disabled { opacity: .6; cursor: wait; }
     document.getElementById("customerEmail").textContent =
       customer.email ? "E-Mail: " + customer.email : "";
 
-    document.getElementById("approvedOffersCard").hidden = false;
-    document.getElementById("newRequestCard").hidden = false;
-    document.getElementById("businessSuggestionCard").hidden = false;
-    document.getElementById("requestsCard").hidden = false;
-
     await loadWallet();
-      await loadCustomerPlans();
+    await loadCustomerPlans();
     await loadRequests();
     await loadApprovedOffers();
-    document.getElementById("productCatalogCard").hidden = false;
     await loadPublishedProducts();
+    closeCustomerSections();
   }
 
   // Ausschließlich veröffentlichte Produkte anzeigen; getrennt von user_offers.
@@ -1131,7 +1185,7 @@ button:disabled { opacity: .6; cursor: wait; }
       button.addEventListener("click", () => {
         select.value = offer.id;
         updateSelectedOfferInfo();
-        document.getElementById("newRequestCard").scrollIntoView({behavior:"smooth",block:"start"});
+        showCustomerSection("newRequestCard", true);
       });
       offerDetails.append(meta, price, description, button);
     }
