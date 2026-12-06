@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PARTNERKONTOR – Administration</title>
-
-<style>
+<style id="admin-unified-styles">
 * { box-sizing: border-box; }
 
 body {
@@ -336,9 +332,7 @@ footer {
   #notebookSection .notebook-content { padding: 9px; }
   #notebookLauncher { right: 12px; bottom: 12px; }
 }
-</style>
 
-<style id="admin-dashboard-klappkacheln">
 #dashboardGrid > .card > h2 {
   display:flex;
   align-items:center;
@@ -359,23 +353,114 @@ footer {
 #dashboardGrid > .card.is-collapsed > h2 ~ * {
   display:none !important;
 }
+
+
+/* PARTNERKONTOR – einheitliches Admin-Layout; alte Layoutkonflikte werden hier zentral aufgehoben. */
+html, body { width:100%; min-height:100%; margin:0; }
+body { min-height:100vh; background:#eaf4fb !important; color:#20364a !important; font-family:Arial,sans-serif; }
+.admin-shell {
+  width:min(1600px, calc(100% - 160px)); max-width:none;
+  min-height:calc(100vh - 24px); margin:12px auto; padding:28px 22px 40px;
+  border:1.5px solid #c9a65b; border-radius:18px;
+  background:rgba(247,251,254,.48);
+  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
+}
+header.admin-brand {
+  position:relative; display:block; margin:0 0 22px; padding:4px 0 18px !important;
+  text-align:center; background:transparent !important; color:#17344d !important;
+  border:0 !important; font-size:inherit;
+}
+.admin-brand h1 { margin:0; font-size:clamp(27px,4vw,38px); letter-spacing:.4px; color:#17344d; }
+.brand-partner { color:#17344d !important; }
+.brand-kontor { color:#b28a3e !important; }
+.brand-swoosh { width:125px; height:3px; margin:9px auto 0; border-radius:50%; background:linear-gradient(90deg,transparent,#c9a65b 20%,#e6ca82 50%,#c9a65b 80%,transparent); }
+main { width:100%; max-width:none; margin:0 auto !important; padding:0 !important; color:#20364a; }
+.admin-title-card {
+  margin:0 0 18px; padding:22px; background:#f7fbfe;
+  border:1.5px solid #c9a65b; border-radius:12px; box-shadow:none;
+}
+.admin-title-row { display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.admin-title-row h1 { margin:0; color:#17344d; font-size:clamp(22px,3vw,29px); }
+.admin-title-row .subtitle { margin:7px 0 0; color:#52677b; }
+#logout { float:none; margin:0; padding:10px 18px; background:#dceefa !important; color:#173b57 !important; border:1px solid #c9b47e !important; border-radius:9px !important; box-shadow:none !important; }
+#status { margin:0 0 18px; background:#f7fbfe !important; border:1.5px solid #c9a65b !important; border-radius:12px !important; color:#40566b; }
+.admin-navigation {
+  position:static; display:flex; flex-flow:row wrap; align-items:center; justify-content:center;
+  gap:8px; width:100%; margin:0 0 18px; padding:10px;
+  background:rgba(247,251,254,.88) !important; border:1.5px solid #c9a65b !important;
+  border-radius:12px; box-shadow:none !important;
+}
+.admin-navigation button {
+  flex:0 1 auto; min-width:0; padding:8px 13px !important; white-space:nowrap;
+  background:#dceefa !important; color:#173b57 !important;
+  border:1px solid #c9b47e !important; border-radius:9px !important; box-shadow:none !important;
+}
+.admin-navigation button.active, .admin-navigation button[aria-current="page"] {
+  background:#c9e3f4 !important; border-color:#ad8740 !important; color:#705522 !important;
+}
+.admin-navigation button:disabled { opacity:.6 !important; }
+.grid { margin-top:0; }
+.card, .panel, #status {
+  background:#f7fbfe !important; border:1.5px solid #c9a65b !important;
+  border-radius:12px !important; box-shadow:none !important;
+}
+.card, .panel { border-top:1.5px solid #c9a65b !important; }
+.card h2, .panel h2 { color:#8a6825; }
+button, .primary, .secondary, .danger {
+  border:1px solid #c9b47e !important; border-radius:8px !important;
+  box-shadow:none !important; font-weight:600;
+}
+.primary, .secondary {
+  background:#dceefa !important; color:#173b57 !important;
+}
+.primary:hover, .secondary:hover { background:#c9e3f4 !important; border-color:#ad8740 !important; }
+.danger { background:#f8eaea !important; color:#8b3030 !important; }
+input, select, textarea { border:1px solid #b9d1e2 !important; border-radius:7px !important; }
+th { background:#e6f2fa !important; color:#20364a !important; }
+footer { color:#52677b; }
+@media(max-width:900px) {
+  .admin-shell { width:calc(100% - 32px); }
+}
+@media(max-width:600px) {
+  .admin-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 30px; border-radius:15px; }
+  .admin-title-card { padding:16px; }
+  .admin-title-row { align-items:flex-start; }
+  .admin-title-row h1 { font-size:22px; }
+  .admin-navigation { gap:7px; padding:8px; }
+  .admin-navigation button { flex:1 1 calc(50% - 7px); white-space:normal; padding:8px !important; }
+  .card, .panel { padding:17px !important; }
+}
+
 </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARTNERKONTOR – Administration</title>
+
+
+
+
 
 </head>
 
 <body>
 
-<header>
-  PARTNER<span>KONTOR</span>
-  <button id="logout" style="display:none">Abmelden</button>
+<div class="admin-shell">
+<header class="admin-brand">
+  <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
+  <div class="brand-swoosh" aria-hidden="true"></div>
 </header>
 
 <main>
 
-<h1>PARTNERKONTOR Verwaltungsbereich</h1>
-<p class="subtitle">
-Zentrale Verwaltung der PARTNERKONTOR-Plattform
-</p>
+<section class="admin-title-card">
+  <div class="admin-title-row">
+    <div>
+      <h1>Verwaltungsbereich</h1>
+      <p class="subtitle">Zentrale Verwaltung der PARTNERKONTOR-Plattform</p>
+    </div>
+    <button id="logout" style="display:none">Abmelden</button>
+  </div>
+</section>
 
 <div id="status">Zugang wird geprüft ...</div>
 
@@ -1019,6 +1104,7 @@ Abbrechen
 <footer>
 PARTNERKONTOR – Administration
 </footer>
+</div><!-- /.admin-shell -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
@@ -3551,111 +3637,7 @@ document.querySelectorAll("#dashboardGrid > .card > h2").forEach((heading) => {
 </script>
 
 
-<style id="pk-admin-iceblue-design">
-/* PARTNERKONTOR-Verwaltung: an die Iceblue-Weiß-Schwarz-Gold-Gestaltung angepasst.
-   Verwaltungsfunktionen, IDs und Datenbanklogik bleiben unverändert. */
-body {
-  background: #f4faff !important;
-  color: #172b3b !important;
-}
-header {
-  position: relative;
-  background: linear-gradient(110deg, #102943 0%, #173b57 100%) !important;
-  color: #ffffff !important;
-  border-bottom: 1px solid #bd984f !important;
-}
-header::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  bottom: 5px;
-  width: 185px;
-  height: 3px;
-  border-radius: 100% 12% 100% 12%;
-  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%);
-  transform: skewX(-28deg) rotate(-1.5deg);
-  box-shadow: 0 1px 7px rgba(226,177,83,.35);
-  pointer-events: none;
-}
-.admin-navigation {
-  background: linear-gradient(110deg, #eaf6fc 0%, #d9edf8 100%) !important;
-  border-bottom: 1px solid rgba(189,152,79,.65) !important;
-  box-shadow: 0 3px 12px rgba(32,66,91,.08) !important;
-}
-.admin-navigation button {
-  background: #ffffff !important;
-  color: #17384a !important;
-  border: 1px solid #b7d4e8 !important;
-  border-radius: 8px !important;
-}
-.admin-navigation button.active,
-.admin-navigation button[aria-current="page"] {
-  background: linear-gradient(110deg, #dff3fc, #bfe5f6, #eaf8fd) !important;
-  color: #17384a !important;
-  border-color: #9bd2ed !important;
-  box-shadow: inset 0 0 14px rgba(255,255,255,.55), 0 0 7px rgba(190,231,250,.5) !important;
-}
-.admin-navigation button:disabled {
-  opacity: .55 !important;
-}
-main {
-  color: #172b3b;
-}
-h1, h2, h3, h4 {
-  color: #17384a;
-}
-.card, .panel, #status {
-  background: linear-gradient(145deg, #ffffff 0%, #edf8fd 100%) !important;
-  border: 1px solid rgba(189,152,79,.48) !important;
-  border-top: 3px solid #c49b55 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 4px 14px rgba(32,66,91,.07) !important;
-}
-th {
-  background: #dff2fb !important;
-  color: #172b3b !important;
-  border-bottom: 1px solid #b7d4e8 !important;
-}
-input, select, textarea {
-  border: 1px solid #b9d7e8 !important;
-  border-radius: 7px !important;
-  background: #ffffff !important;
-  color: #172b3b !important;
-}
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid rgba(155,210,237,.65) !important;
-  outline-offset: 1px;
-}
-.primary {
-  background: linear-gradient(110deg, #dff3fc, #c8e8f7) !important;
-  color: #17384a !important;
-  border: 1px solid #9fc8e2 !important;
-  border-radius: 8px !important;
-}
-.secondary {
-  background: #ffffff !important;
-  color: #17384a !important;
-  border: 1px solid #b7d4e8 !important;
-  border-radius: 8px !important;
-}
-#logout {
-  background: #dff2fb !important;
-  color: #17384a !important;
-  border: 1px solid #c49b55 !important;
-  border-radius: 8px !important;
-}
-.badge.test-account-badge {
-  background: #fff8e8 !important;
-  color: #76520b !important;
-  border-color: #c49b55 !important;
-}
-@media (max-width: 700px) {
-  header { padding-bottom: 18px !important; }
-  header::after { left: 6%; width: 145px; }
-  .admin-navigation { gap: 6px !important; }
-  .admin-navigation button { padding: 8px 10px !important; }
-}
-</style>
+
 
 </body>
 </html>
