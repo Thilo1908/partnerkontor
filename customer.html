@@ -307,57 +307,76 @@ button:disabled { opacity: .6; cursor: wait; }
 .product-detail-provider { margin-top:14px; padding:11px 13px; background:#edf6fc; border-left:3px solid #c3a15b; border-radius:6px; }
 .product-detail-button { margin-top:10px; }
 @media(max-width:600px){ .product-catalog-tools { grid-template-columns:1fr; } .product-catalog-image { height:150px; } .product-detail-gallery { grid-template-columns:repeat(2,minmax(0,1fr)); } .product-detail-gallery img { height:145px; } }
-</style>
 
-<style>
+/* Konsolidiertes Kundenbereich-Layout – gleiche Anordnung wie im Partnerbereich. */
+.customer-shell {
+  width:min(1600px, calc(100% - 160px)); max-width:none;
+  min-height:calc(100vh - 24px); margin:12px auto;
+  padding:28px 22px 48px; box-sizing:border-box;
+}
+#customerCard { width:100%; margin:0 0 18px; padding:22px; }
+.customer-title-row {
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center; gap:16px; width:100%; margin-bottom:12px;
+}
+.customer-title-row h2 { margin:0; justify-self:start; }
+.customer-title-row #logoutButton { justify-self:end; margin:0; }
+.customer-account-actions {
+  display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:10px; width:auto; min-height:0; margin:0; padding:0;
+}
+.customer-account-details { display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; }
 .customer-section-nav {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px;
-  margin:10px 0 0; padding:8px;
-  border:1.5px solid #c9a65b; border-radius:14px;
-  background:linear-gradient(145deg,#f8fbfe 0%,#eaf4fb 100%);
-  box-shadow:0 3px 12px rgba(23,52,77,.06);
+  display:flex; flex-flow:row wrap; align-items:center; justify-content:center;
+  gap:8px; width:100%; margin:14px 0 0; padding:10px;
+  border:1px solid #c9a65b; border-radius:14px;
+  background:rgba(247,251,254,.82); box-shadow:0 2px 9px rgba(23,52,77,.05);
 }
 .customer-section-button {
-  min-height:36px; padding:6px 11px; border:1px solid #c9a65b;
-  border-radius:9px; background:#fff; color:#17344d;
-  font:inherit; font-size:.94em; font-weight:650; text-align:left; cursor:pointer;
-  transition:background .18s ease, box-shadow .18s ease, transform .18s ease;
+  flex:0 1 auto; width:auto; min-width:0; min-height:36px;
+  padding:7px 13px; border:1px solid #c9b47e !important;
+  border-radius:9px; white-space:nowrap; text-align:center;
 }
 .customer-section-button:hover,
 .customer-section-button[aria-expanded="true"] {
   background:#e4f1fa; box-shadow:0 0 0 2px rgba(201,166,91,.18);
 }
-.customer-section-button[aria-expanded="true"] { border-color:#ad8740; color:#80652f; }
-.customer-section-card { margin-top:0; border:1.5px solid #c9a65b; border-radius:15px; }
-.customer-wallet-inline { margin-top:12px; padding:16px; border:1.5px solid #c9a65b; border-radius:13px; background:linear-gradient(145deg,#f8fbfe 0%,#edf6fc 100%); }
-.customer-wallet-inline[hidden] { display:none !important; }
-#customerCard > .customer-section-nav { margin:14px 0 0; }
-.customer-section-card[hidden] { display:none !important; }
-@media(max-width:600px) {
-  .customer-section-nav { grid-template-columns:1fr; gap:6px; padding:8px; border-radius:13px; }
-  .customer-section-button { min-height:36px; padding:7px 10px; }
+.customer-section-card[hidden], .customer-wallet-inline[hidden] { display:none !important; }
+@media(max-width:700px) {
+  .customer-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; }
+  #customerCard { padding:17px; }
+  .customer-title-row { grid-template-columns:1fr auto; row-gap:12px; }
+  .customer-title-row h2 { grid-column:1; grid-row:1; }
+  .customer-title-row #logoutButton { grid-column:2; grid-row:1; }
+  .customer-account-actions { grid-column:1 / -1; grid-row:2; justify-self:center; }
+  .customer-section-nav { gap:7px; padding:8px; }
+  .customer-section-button { flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
 }
 </style>
+
+
 
 </head>
 <body>
 <main class="customer-shell">
   <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
-<h2>Mein Kundenkonto</h2>
+<div class="customer-title-row">
+  <h2>Mein Kundenkonto</h2>
+  <div class="customer-account-actions">
+    <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
+    <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen">
+      <span class="account-unread-dot" aria-hidden="true"></span>
+      <span>Neue Nachrichten</span>
+      <span id="pkUnreadCount" class="unread-count-circle">0</span>
+    </button>
+  </div>
+  <button id="logoutButton" type="button">Abmelden</button>
+</div>
 <div class="customer-account-details">
   <p id="welcome">Kundenkonto wird geladen ...</p>
   <p id="customerNumber"></p>
   <p class="muted" id="customerEmail"></p>
-</div>
-<div class="customer-account-actions">
-  <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
-  <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen">
-    <span class="account-unread-dot" aria-hidden="true"></span>
-    <span>Neue Nachrichten</span>
-    <span id="pkUnreadCount" class="unread-count-circle">0</span>
-  </button>
-  <button id="logoutButton" type="button">Abmelden</button>
 </div>
 <section id="customerSettingsPanel" class="customer-settings-panel" hidden>
   <h3>Kontoeinstellungen</h3>
