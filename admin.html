@@ -415,10 +415,9 @@ footer { color:#52677b; }
   min-height:64px; margin:0 0 16px; padding:10px 18px;
   background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px;
 }
-.admin-top-button {
-  padding:10px 20px !important; background:#dceefa !important;
-  color:#173b57 !important; border:1px solid #c9b47e !important;
-  border-radius:9px !important; font-weight:600;
+.admin-access-status {
+  margin:0 !important; padding:0 !important; background:transparent !important;
+  border:0 !important; color:#173b57 !important; font-weight:600;
 }
 .admin-navigation { transition:none; }
 .admin-navigation button { flex:0 1 auto; }
@@ -450,14 +449,12 @@ footer { color:#52677b; }
 <main>
 
 <section class="admin-title-card admin-account-bar">
-  <button type="button" id="openAdminMenu" class="admin-top-button" aria-expanded="false">Verwaltung</button>
+  <div id="status" class="admin-access-status" role="status">Zugang wird geprüft ...</div>
   <button id="logout" style="display:none">Abmelden</button>
 </section>
 
-<div id="status">Zugang wird geprüft ...</div>
-
 <div id="dashboard" class="hidden">
-  <nav class="admin-navigation hidden" id="adminNavigation">
+  <nav class="admin-navigation" id="adminNavigation">
   <button type="button" data-page="partners">Partnerverwaltung</button>
   <button type="button" data-page="applications">Partnerbewerbungen</button>
   <button type="button" data-page="customers">Kundenverwaltung</button>
@@ -1075,10 +1072,6 @@ const notebookSection = document.getElementById("notebookSection");
       button.classList.toggle("active", button.dataset.page === page);
     });
 
-  if (page === "home") {
-      adminNavigation.classList.remove("hidden");
-    adminMenuButton.setAttribute("aria-expanded", "true");
-  }
 
   if (page === "partners") {
     partnerSection.classList.remove("hidden");
@@ -1138,13 +1131,7 @@ const notebookSection = document.getElementById("notebookSection");
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-const adminMenuButton = document.getElementById("openAdminMenu");
 const adminNavigation = document.getElementById("adminNavigation");
-adminMenuButton.addEventListener("click", () => {
-  const isOpen = !adminNavigation.classList.contains("hidden");
-  adminNavigation.classList.toggle("hidden", isOpen);
-  adminMenuButton.setAttribute("aria-expanded", String(!isOpen));
-});
 
 document.querySelectorAll("#adminNavigation button[data-page]")
   .forEach(button => {
