@@ -1363,7 +1363,7 @@ function checkoutMeldung(text, type="") {
     const transactionsElement = document.getElementById("walletTransactions");
     const message = document.getElementById("walletMessage");
     if (!currentUser) return;
-    card.hidden = false;
+    // Der Bereich bleibt verborgen, bis der Kunde "Mein Guthaben" auswählt.
     balanceElement.textContent = "Guthaben wird geladen ...";
     const transactionSelector = document.getElementById("walletTransactionSelector");
     const transactionDetails = document.getElementById("walletTransactionDetails");
@@ -2002,44 +2002,7 @@ function checkoutMeldung(text, type="") {
   loadCustomer();
 
 
-  // Hauptkacheln direkt initialisieren; funktioniert auch bei zunächst verstecktem Wallet.
-  (function initCustomerAccordions() {
-    const cards = Array.from(document.querySelectorAll("main > .card")).filter(card => card.id !== "customerCard");
-    cards.forEach((card, index) => {
-      const heading = card.querySelector("h2");
-      if (!heading || card.querySelector(":scope > .card-content")) return;
-      const toggle = document.createElement("button");
-      toggle.type = "button";
-      toggle.className = "card-toggle";
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-controls", `customer-card-content-${index}`);
-      const title = document.createElement("span");
-      title.textContent = heading.textContent.trim();
-      const icon = document.createElement("span");
-      icon.className = "card-toggle-icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = "+";
-      toggle.append(title, icon);
-      const content = document.createElement("div");
-      content.className = "card-content";
-      content.id = `customer-card-content-${index}`;
-      let node = heading.nextSibling;
-      while (node) {
-        const next = node.nextSibling;
-        content.appendChild(node);
-        node = next;
-      }
-      heading.replaceWith(toggle);
-      content.hidden = true;
-      card.appendChild(content);
-      toggle.addEventListener("click", () => {
-        const open = toggle.getAttribute("aria-expanded") === "true";
-        toggle.setAttribute("aria-expanded", String(!open));
-        content.hidden = open;
-        icon.textContent = open ? "+" : "−";
-      });
-    });
-  })();
+  // Die Inhaltsbereiche werden ausschließlich über die Button-Leiste im Kundenkonto gesteuert.
 
 
 
