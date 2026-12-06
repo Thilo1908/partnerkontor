@@ -307,6 +307,15 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 }
 
 </style>
+
+<style id="partner-section-nav-style">
+.partner-section-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0 0;padding:8px;border:1.5px solid #c9a65b;border-radius:14px;background:linear-gradient(145deg,#f8fbfe 0%,#eaf4fb 100%);box-shadow:0 3px 12px rgba(23,52,77,.06)}
+.partner-section-button{min-height:36px;padding:6px 11px;border:1px solid #c9a65b;border-radius:9px;background:#fff;color:#17344d;font:inherit;font-size:.94em;font-weight:650;text-align:left;cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+.partner-section-button:hover,.partner-section-button[aria-expanded="true"]{background:#e4f1fa;box-shadow:0 0 0 2px rgba(201,166,91,.18)}
+.partner-section-button[aria-expanded="true"]{border-color:#ad8740;color:#80652f}
+.partner-section-nav[hidden],.partner-main-section[hidden]{display:none!important}
+@media(max-width:600px){.partner-section-nav{grid-template-columns:1fr;gap:6px;padding:8px;border-radius:13px}.partner-section-button{min-height:36px;padding:7px 10px}}
+</style>
 </head>
 <body>
   <div class="partner-shell">
@@ -323,8 +332,17 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       <p id="status" aria-live="polite"></p>
     </section>
 
+    <nav id="partnerSectionNav" class="partner-section-nav" aria-label="Partnerbereich" hidden>
+      <button type="button" class="partner-section-button" data-section="subscriptionSection" aria-expanded="false">Tarifübersicht</button>
+      <button type="button" class="partner-section-button" data-section="walletSection" aria-expanded="false">Mein Guthaben</button>
+      <button type="button" class="partner-section-button" data-section="businessAreasSection" aria-expanded="false">Meine Geschäftsbereiche</button>
+      <button type="button" class="partner-section-button" data-section="ownOffersSection" aria-expanded="false">Meine Angebote</button>
+      <button type="button" class="partner-section-button" data-section="productSection" aria-expanded="false">Meine Produkte</button>
+      <button type="button" class="partner-section-button" data-section="offersSection" aria-expanded="false">Meine Vermittlungsangebote</button>
+      <button type="button" class="partner-section-button" data-section="acceptedChatsSection" aria-expanded="false">Nachrichten</button>
+    </nav>
 
-    <section class="card" id="subscriptionSection" hidden>
+    <section class="card partner-main-section" id="subscriptionSection" hidden>
       <h2>Mein Tarif</h2>
       <p id="subscriptionInfo" class="muted">Tarifdaten werden geladen ...</p>
       <p id="subscriptionQuota" class="quota"></p>
@@ -340,7 +358,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       <p id="partnerPlanMessage" aria-live="polite"></p>
     </section>
 
-    <section class="card" id="walletSection" hidden>
+    <section class="card partner-main-section" id="walletSection" hidden>
       <h2>Meine Wallet</h2>
       <p class="muted">Dein verfügbares Guthaben für Tarifkäufe und weitere freigeschaltete Plattformleistungen.</p>
       <div id="walletBalance" class="wallet-balance" aria-live="polite">Guthaben wird geladen ...</div>
@@ -387,7 +405,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       <p id="walletCheckoutStatus" aria-live="polite"></p>
     </section>
 
-    <section class="card" id="businessAreasSection" hidden>
+    <section class="card partner-main-section" id="businessAreasSection" hidden>
       <h2>Meine Geschäftsbereiche</h2>
       <p class="muted">Hier verwaltest du die Branchen, in denen du tätig bist. Die zulässige Anzahl richtet sich nach deinem Tarif.</p>
       <p id="businessAreasStatus" aria-live="polite"></p>
@@ -416,7 +434,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       </div>
     </section>
 
-    <section class="card" id="ownOffersSection" hidden>
+    <section class="card partner-main-section" id="ownOffersSection" hidden>
       <h2>Meine eigenen Angebote</h2>
       <p class="muted">Diese Angebote sind von deinen Vermittlungsanfragen getrennt. Neue Angebote werden zunächst zur Prüfung eingereicht.</p>
       <p id="ownOffersStatus" aria-live="polite"></p>
@@ -439,7 +457,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
     </section>
 
 
-    <section class="card" id="productSection" hidden>
+    <section class="card partner-main-section" id="productSection" hidden>
       <h2>Meine Produkte</h2>
       <p class="muted">Hier verwaltest du deine eigenen Produkte getrennt von deinen Vermittlungsangeboten. Vollständige Produkte werden automatisch veröffentlicht.</p>
       <p id="productStatus" aria-live="polite"></p>
@@ -491,14 +509,14 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       <div id="productList" class="offer-list"></div>
     </section>
 
-    <section class="card" id="offersSection" hidden>
+    <section class="card partner-main-section" id="offersSection" hidden>
       <h2>Meine Vermittlungsangebote</h2>
       <p>Hier findest du passende Kundenanfragen. Kundentelefonnummer und E-Mail-Adresse werden erst später freigegeben.</p>
       <p id="offersStatus" aria-live="polite">Angebote werden geladen ...</p>
       <div id="offerList" class="offer-list"></div>
     </section>
 
-    <section class="card" id="acceptedChatsSection" hidden>
+    <section class="card partner-main-section" id="acceptedChatsSection" hidden>
       <h2>Nachrichten zu angenommenen Anfragen</h2>
       <p>Hier kommunizierst du direkt mit dem jeweiligen Kunden. Kontaktdaten bleiben zunächst verborgen.</p>
       <p id="acceptedChatsStatus" aria-live="polite">Angenommene Anfragen werden geladen ...</p>
@@ -508,48 +526,22 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 
 
   <script>
-    // Alle Partner-Kacheln außer "Partnerbereich" lassen sich ein- und ausklappen.
+    // Partnerbereiche einzeln über die kompakte Buttonleiste öffnen.
     document.addEventListener("DOMContentLoaded", () => {
-      const cards = Array.from(document.querySelectorAll("main > section.card"));
-      cards.slice(1).forEach((card, index) => {
-        const heading = card.querySelector("h2");
-        if (!heading) return;
-
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "card-toggle";
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-controls", `partner-card-content-${index}`);
-
-        const title = document.createElement("span");
-        title.textContent = heading.textContent.trim();
-        const icon = document.createElement("span");
-        icon.className = "card-toggle-icon";
-        icon.setAttribute("aria-hidden", "true");
-        icon.textContent = "+";
-        toggle.append(title, icon);
-
-        const content = document.createElement("div");
-        content.className = "card-content";
-        content.id = `partner-card-content-${index}`;
-        content.hidden = true;
-
-        let node = heading.nextSibling;
-        while (node) {
-          const next = node.nextSibling;
-          content.appendChild(node);
-          node = next;
-        }
-        heading.replaceWith(toggle);
-        card.appendChild(content);
-
-        toggle.addEventListener("click", () => {
-          const expanded = toggle.getAttribute("aria-expanded") === "true";
-          toggle.setAttribute("aria-expanded", String(!expanded));
-          content.hidden = expanded;
-          icon.textContent = expanded ? "+" : "−";
-        });
-      });
+      const nav = document.getElementById("partnerSectionNav");
+      const buttons = Array.from(nav.querySelectorAll("[data-section]"));
+      const sections = buttons.map(button => document.getElementById(button.dataset.section)).filter(Boolean);
+      function openPartnerSection(sectionId) {
+        sections.forEach(section => { section.hidden = section.id !== sectionId; });
+        buttons.forEach(button => button.setAttribute("aria-expanded", String(button.dataset.section === sectionId)));
+      }
+      buttons.forEach(button => button.addEventListener("click", () => {
+        if (button.getAttribute("aria-expanded") === "true") {
+          sections.forEach(section => { section.hidden = true; });
+          buttons.forEach(item => item.setAttribute("aria-expanded", "false"));
+        } else openPartnerSection(button.dataset.section);
+      }));
+      window.pkOpenPartnerSection = openPartnerSection;
     });
   </script>
 
@@ -1813,6 +1805,8 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+      const partnerNav = document.getElementById("partnerSectionNav");
+      if (partnerNav) partnerNav.hidden = false;
 
       info.textContent = "Willkommen " + partner.first_name + " " + partner.last_name +
         " (" + partner.partner_number + ").";
@@ -1829,6 +1823,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
       // Bestehende Vermittlungsanfragen bleiben unverändert.
       offersSection.hidden = false;
       await ladeVermittlungsangebote();
+      if (window.pkOpenPartnerSection) window.pkOpenPartnerSection("offersSection");
     }
 
     document.getElementById("logoutButton").addEventListener("click", async () => {
