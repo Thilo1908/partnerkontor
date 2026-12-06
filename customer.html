@@ -667,6 +667,9 @@ button:disabled { opacity: .6; cursor: wait; }
     button.addEventListener("click", () => showCustomerSection(button.dataset.section, false));
   });
 
+  // Beim Öffnen des Kundenbereichs den Produktkatalog direkt anzeigen.
+  showCustomerSection("productCatalogCard", false);
+
   document.getElementById("pkUnreadCircle").addEventListener("click", async () => {
     if (document.getElementById("requestsCard").hidden) showCustomerSection("requestsCard", true);
     const targetId = latestUnreadInquiryIds[0];
