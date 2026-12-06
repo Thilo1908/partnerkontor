@@ -333,28 +333,6 @@ footer {
   #notebookLauncher { right: 12px; bottom: 12px; }
 }
 
-#dashboardGrid > .card > h2 {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  cursor:pointer;
-  user-select:none;
-}
-#dashboardGrid > .card > h2::after {
-  content:"−";
-  color:#b18a3d;
-  font-weight:700;
-  font-size:1.15em;
-}
-#dashboardGrid > .card.is-collapsed > h2::after {
-  content:"+";
-}
-#dashboardGrid > .card.is-collapsed > h2 ~ * {
-  display:none !important;
-}
-
-
 /* PARTNERKONTOR – einheitliches Admin-Layout; alte Layoutkonflikte werden hier zentral aufgehoben. */
 html, body { width:100%; min-height:100%; margin:0; }
 body { min-height:100vh; background:#eaf4fb !important; color:#20364a !important; font-family:Arial,sans-serif; }
@@ -431,6 +409,25 @@ footer { color:#52677b; }
   .card, .panel { padding:17px !important; }
 }
 
+
+.admin-account-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  min-height:64px; margin:0 0 16px; padding:10px 18px;
+  background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px;
+}
+.admin-top-button {
+  padding:10px 20px !important; background:#dceefa !important;
+  color:#173b57 !important; border:1px solid #c9b47e !important;
+  border-radius:9px !important; font-weight:600;
+}
+.admin-navigation { transition:none; }
+.admin-navigation button { flex:0 1 auto; }
+@media(max-width:600px) {
+  .admin-account-bar { padding:9px 12px; }
+  .admin-navigation { justify-content:center; }
+  .admin-navigation button { flex:1 1 calc(50% - 7px); white-space:normal; }
+}
+
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -452,21 +449,15 @@ footer { color:#52677b; }
 
 <main>
 
-<section class="admin-title-card">
-  <div class="admin-title-row">
-    <div>
-      <h1>Verwaltungsbereich</h1>
-      <p class="subtitle">Zentrale Verwaltung der PARTNERKONTOR-Plattform</p>
-    </div>
-    <button id="logout" style="display:none">Abmelden</button>
-  </div>
+<section class="admin-title-card admin-account-bar">
+  <button type="button" id="openAdminMenu" class="admin-top-button" aria-expanded="false">Verwaltung</button>
+  <button id="logout" style="display:none">Abmelden</button>
 </section>
 
 <div id="status">Zugang wird geprüft ...</div>
 
 <div id="dashboard" class="hidden">
-  <nav class="admin-navigation" id="adminNavigation">
-  <button type="button" data-page="home" class="active">Verwaltungsbereich</button>
+  <nav class="admin-navigation hidden" id="adminNavigation">
   <button type="button" data-page="partners">Partnerverwaltung</button>
   <button type="button" data-page="applications">Partnerbewerbungen</button>
   <button type="button" data-page="customers">Kundenverwaltung</button>
@@ -485,7 +476,7 @@ footer { color:#52677b; }
   <button type="button" id="navBack">Zurück</button>
 </nav>
 
-<div class="grid" id="dashboardGrid">
+<div class="grid hidden" id="dashboardGrid">
 
 <div class="card">
 <h2>Partnerverwaltung</h2>
@@ -1189,7 +1180,9 @@ const notebookSection = document.getElementById("notebookSection");
     });
 
   if (page === "home") {
-    dashboardGrid.classList.remove("hidden");
+    dashboardGrid.classList.add("hidden");
+    adminNavigation.classList.remove("hidden");
+    adminMenuButton.setAttribute("aria-expanded", "true");
   }
 
   if (page === "partners") {
@@ -1249,6 +1242,14 @@ const notebookSection = document.getElementById("notebookSection");
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+const adminMenuButton = document.getElementById("openAdminMenu");
+const adminNavigation = document.getElementById("adminNavigation");
+adminMenuButton.addEventListener("click", () => {
+  const isOpen = !adminNavigation.classList.contains("hidden");
+  adminNavigation.classList.toggle("hidden", isOpen);
+  adminMenuButton.setAttribute("aria-expanded", String(!isOpen));
+});
 
 document.querySelectorAll("#adminNavigation button[data-page]")
   .forEach(button => {
@@ -3614,27 +3615,7 @@ async function starteNotizbuch() {
 </script>
 
 
-<script id="admin-dashboard-klappkacheln-js">
-document.querySelectorAll("#dashboardGrid > .card > h2").forEach((heading) => {
-  heading.setAttribute("role", "button");
-  heading.setAttribute("tabindex", "0");
-  heading.setAttribute("aria-expanded", "true");
 
-  const toggleCard = () => {
-    const card = heading.parentElement;
-    const collapsed = card.classList.toggle("is-collapsed");
-    heading.setAttribute("aria-expanded", String(!collapsed));
-  };
-
-  heading.addEventListener("click", toggleCard);
-  heading.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      toggleCard();
-    }
-  });
-});
-</script>
 
 
 
