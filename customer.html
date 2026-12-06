@@ -271,6 +271,16 @@ button:disabled { opacity: .6; cursor: wait; }
 
 
 
+.customer-account-actions { display:flex; flex-wrap:wrap; gap:9px; align-items:center; margin-top:10px; }
+.customer-settings-panel { margin-top:14px; padding:15px; border:1px solid #d5e5ef; border-radius:10px; background:#f2f8fc; }
+.customer-settings-panel h3 { margin:0 0 12px; color:#80652f; }
+.customer-setting-row { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:11px 12px; border:1px solid #d5e5ef; border-radius:8px; background:#fff; }
+.customer-setting-row p { margin:5px 0 0; font-size:13px; }
+.customer-switch { display:flex; align-items:center; gap:8px; white-space:nowrap; cursor:pointer; }
+.customer-switch input { width:18px; height:18px; accent-color:#b28a3e; }
+.customer-switch-label { min-width:28px; color:#80652f; font-weight:700; }
+@media(max-width:600px) { .customer-setting-row { align-items:flex-start; flex-direction:column; } }
+
 /* Produktkatalog – eigenständiger Bereich, getrennt von Vermittlungsangeboten */
 .product-catalog-tools { display:grid; grid-template-columns:1fr 220px; gap:10px; margin:12px 0 16px; }
 .product-catalog-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
@@ -300,7 +310,25 @@ button:disabled { opacity: .6; cursor: wait; }
   <p id="customerNumber"></p>
   <p class="muted" id="customerEmail"></p>
 </div>
-<button id="logoutButton">Abmelden</button>
+<div class="customer-account-actions">
+  <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
+  <button id="logoutButton" type="button">Abmelden</button>
+</div>
+<section id="customerSettingsPanel" class="customer-settings-panel" hidden>
+  <h3>Kontoeinstellungen</h3>
+  <div class="customer-setting-row">
+    <div>
+      <strong>Lesebestätigungen senden</strong>
+      <p class="muted">Andere dürfen sehen, wann du ihre Nachrichten gelesen hast.</p>
+    </div>
+    <label class="customer-switch">
+      <input id="customerReadReceiptsToggle" type="checkbox" checked>
+      <span class="customer-switch-track" aria-hidden="true"></span>
+      <span class="customer-switch-label" id="customerReadReceiptsLabel">Ein</span>
+    </label>
+  </div>
+  <p id="customerSettingsMessage" class="muted" aria-live="polite">Einstellungen werden geladen ...</p>
+</section>
 </div>
 <section class="card" hidden id="productCatalogCard">
   <h2>Produktangebote unserer Partner</h2>
@@ -480,6 +508,65 @@ button:disabled { opacity: .6; cursor: wait; }
   let currentCustomer = null;
   let currentUser = null;
 
+  async function loadCustomerSettings() {
+    const toggle = document.getElementById("customerReadReceiptsToggle");
+    const label = document.getElementById("customerReadReceiptsLabel");
+    const message = document.getElementById("customerSettingsMessage");
+    if (!toggle || !label || !message) return;
+
+    message.textContent = "Einstellungen werden geladen ...";
+    const { data, error } = await supabaseClient.rpc("get_my_customer_settings");
+    if (error || !data || !data.length) {
+      console.error("Kundeneinstellungen konnten nicht geladen werden:", error);
+      message.textContent = "Einstellungen konnten nicht geladen werden.";
+      toggle.disabled = true;
+      return;
+    }
+
+    toggle.checked = data[0].send_read_receipts !== false;
+    label.textContent = toggle.checked ? "Ein" : "Aus";
+    toggle.disabled = false;
+    message.textContent = "Deine Einstellung wird in deinem Kundenkonto gespeichert.";
+  }
+
+  async function saveCustomerReadReceiptSetting() {
+    const toggle = document.getElementById("customerReadReceiptsToggle");
+    const label = document.getElementById("customerReadReceiptsLabel");
+    const message = document.getElementById("customerSettingsMessage");
+    if (!toggle || !label || !message) return;
+
+    const desiredValue = toggle.checked;
+    toggle.disabled = true;
+    message.textContent = "Einstellung wird gespeichert ...";
+    const { error } = await supabaseClient.rpc("update_my_customer_read_receipts", {
+      p_send_read_receipts: desiredValue
+    });
+    toggle.disabled = false;
+
+    if (error) {
+      toggle.checked = !desiredValue;
+      label.textContent = toggle.checked ? "Ein" : "Aus";
+      message.textContent = "Speichern fehlgeschlagen: " + error.message;
+      return;
+    }
+
+    label.textContent = desiredValue ? "Ein" : "Aus";
+    message.textContent = desiredValue
+      ? "Lesebestätigungen sind eingeschaltet."
+      : "Lesebestätigungen sind ausgeschaltet.";
+  }
+
+  document.getElementById("settingsToggleButton").addEventListener("click", () => {
+    const button = document.getElementById("settingsToggleButton");
+    const panel = document.getElementById("customerSettingsPanel");
+    const open = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!open));
+    panel.hidden = open;
+    button.textContent = open ? "Einstellungen" : "Einstellungen schließen";
+  });
+
+  document.getElementById("customerReadReceiptsToggle").addEventListener("change", saveCustomerReadReceiptSetting);
+
   function updateUnreadCircle(rows) {
     let badge = document.getElementById("pkUnreadCircle");
     if (!badge) {
@@ -579,6 +666,8 @@ button:disabled { opacity: .6; cursor: wait; }
 
     currentCustomer = customer;
     currentUser = user;
+
+    await loadCustomerSettings();
 
     welcome.textContent =
       "Willkommen " + customer.first_name + " " +
