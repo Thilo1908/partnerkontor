@@ -5,7 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PARTNERKONTOR – Partnerbereich</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
+  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -191,215 +206,85 @@
       .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; border-radius:15px; }
       .card { padding:16px !important; }
     }
-  </style>
-
-<style id="pk-goldrahmen-einheitlich">
-/* Einheitlicher PARTNERKONTOR-Rahmen und klar erkennbare Klappfunktionen */
-html { min-height:100%; border:1px solid #c5a15b; }
-body { min-height:100vh; background:#eaf4fc !important; }
-main { border:1px solid #c5a15b !important; border-radius:16px !important; padding:22px !important; background:rgba(255,255,255,.32) !important; box-shadow:0 0 0 3px rgba(197,161,91,.08) !important; }
-main > .card { border:1px solid #c5a15b !important; border-radius:13px !important; box-shadow:0 3px 14px rgba(20,45,70,.07) !important; }
-.card-toggle { width:100% !important; min-height:44px !important; padding:10px 14px !important; border:1px solid #c5a15b !important; border-radius:9px !important; background:linear-gradient(180deg,#f8fcff,#e6f2fb) !important; color:#80652f !important; text-align:left !important; font-weight:700 !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; }
-.card-toggle::after { content:'Bereich öffnen / schließen'; font-size:11px; font-weight:400; color:#65778a; margin-left:auto; }
-.card-toggle[aria-expanded="true"]::after { content:'Bereich schließen'; }
-.card-toggle-icon { display:inline-flex !important; align-items:center; justify-content:center; min-width:25px; height:25px; border:1px solid #c5a15b; border-radius:50%; background:#fff; color:#9b7838 !important; font-size:18px !important; }
-@media(max-width:600px){ main{margin:14px auto !important;padding:12px !important;} .card-toggle::after{font-size:10px;} }
-</style>
-
-<style id="pk-kundenstil-partnerbereich">
-
-/* Einheitliche Kundenseiten-Gestaltung für den Partnerbereich */
-html { min-height:100%; }
-body {
-  min-height:100vh !important;
-  font-family:Arial, sans-serif !important;
-  color:#20364a !important;
-  background:#eaf4fb !important;
+  
+/* Konsolidiertes PARTNERKONTOR-Layout – ersetzt widersprüchliche Nachtragsregeln. */
+html, body { min-height:100%; width:100%; margin:0; }
+body { min-height:100vh; background:#eaf4fb !important; color:#20364a; }
+.partner-shell {
+  width:min(1600px, calc(100% - 160px)); max-width:none;
+  min-height:calc(100vh - 24px); margin:12px auto;
+  padding:28px 22px 48px; box-sizing:border-box;
+  border:1.5px solid #c9a65b; border-radius:18px;
+  background:rgba(247,251,254,.42);
+  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
 }
+header.partner-heading {
+  margin:0 0 24px; padding:4px 0 20px !important;
+  text-align:center; background:transparent !important;
+  color:#17344d !important; border:0 !important; font-size:inherit;
+}
+.partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); }
+.partner-title-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:16px; width:100%;
+}
+.partner-title-row h1 { margin:0; }
+.partner-title-row #logoutButton { position:static; flex:0 0 auto; margin:0; }
+.partner-account-actions {
+  display:flex; align-items:center; justify-content:center;
+  flex-wrap:wrap; gap:10px; width:100%; min-height:0;
+  margin-top:14px; padding:0;
+}
+#partnerSettingsButton, #partnerNewMessagesButton { position:static; margin:0; }
+/* Der Arbeitsbereich nutzt die volle Breite des äußeren Rahmens; kein zweiter Main-Rahmen. */
 main {
-  width:min(1200px, calc(100% - 72px)) !important;
-  min-height:calc(100vh - 24px) !important;
-  max-width:none !important;
-  margin:12px auto !important;
-  padding:32px 18px 48px !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
+  width:100%; max-width:none; min-height:0; margin:0 auto;
+  padding:0; border:0; border-radius:0;
+  background:transparent; box-shadow:none; box-sizing:border-box;
 }
 main > .card {
-  margin:0 0 18px !important;
-  padding:22px !important;
-  color:#20364a !important;
-  background:#f7fbfe !important;
-  border:1.5px solid #c9a65b !important;
-  border-radius:12px !important;
-  box-shadow:none !important;
+  margin:0 0 18px; padding:22px; color:#20364a;
+  background:#f7fbfe; border:1.5px solid #c9a65b;
+  border-radius:12px; box-shadow:none;
 }
-main > .card h2 {
-  margin:0 0 14px !important;
-  color:#8a6825 !important;
-  font-size:21px !important;
-}
+main > .card h2 { margin:0 0 14px; color:#8a6825; font-size:21px; }
 main > .card p { line-height:1.55; }
-/* Dieselbe klare Plus/Minus-Bedienung wie auf der Kundenseite */
-.card-toggle {
-  display:flex !important;
-  width:100% !important;
-  align-items:center !important;
-  justify-content:space-between !important;
-  gap:16px !important;
-  margin:0 0 16px !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-  color:#102943 !important;
-  text-align:left !important;
-  cursor:pointer !important;
-  font:700 21px Arial,sans-serif !important;
-}
-.card-toggle:hover {
-  background:transparent !important;
-  box-shadow:none !important;
-  color:#80652f !important;
-}
-.card-toggle::after { content:none !important; display:none !important; }
-.card-toggle-icon {
-  display:inline !important;
-  flex:0 0 auto !important;
-  min-width:0 !important;
-  width:auto !important;
-  height:auto !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  color:#b89550 !important;
-  font-size:20px !important;
-  line-height:1 !important;
-}
-.card-content[hidden] { display:none !important; }
 button:not(.card-toggle) {
-  padding:11px 18px !important;
-  color:#173b57 !important;
-  background:#dceefa !important;
-  border:1px solid #b7d4e8 !important;
-  border-radius:7px !important;
-  font:600 15px Arial,sans-serif !important;
+  color:#173b57 !important; background:#dceefa !important;
+  border:1px solid #c9b47e !important; border-radius:9px !important;
   box-shadow:none !important;
 }
 button:not(.card-toggle):hover:not(:disabled) {
-  background:#c9e3f4 !important;
-  border-color:#9fc8e2 !important;
+  background:#c9e3f4 !important; border-color:#ad8740 !important;
 }
-button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px !important; }
-@media(max-width:600px) {
-  main {
-    width:calc(100% - 16px) !important;
-    margin:8px auto !important;
-    padding:22px 10px 32px !important;
-    border-radius:14px !important;
-  }
-  main > .card { padding:17px !important; }
+button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
+.partner-section-nav {
+  display:flex; flex-flow:row wrap; align-items:center; justify-content:flex-start;
+  gap:8px; width:100%; margin:10px 0 18px; padding:10px;
+  border:1px solid #c9a65b; border-radius:14px;
+  background:rgba(247,251,254,.82); box-shadow:0 2px 9px rgba(23,52,77,.05);
+}
+.partner-section-button {
+  flex:0 1 auto; width:auto; min-width:0; min-height:36px;
+  padding:7px 13px; border:1px solid #c9b47e !important;
+  border-radius:9px; white-space:nowrap; text-align:center;
+}
+.partner-section-nav[hidden], .partner-main-section[hidden] { display:none !important; }
+.card-toggle { display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px; padding:0; border:0 !important; border-radius:0; background:transparent !important; box-shadow:none !important; color:#102943 !important; text-align:left; cursor:pointer; font:700 21px Arial,sans-serif !important; }
+.card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
+.card-toggle::after { content:none !important; display:none !important; }
+.card-toggle-icon { display:inline; flex:0 0 auto; width:auto; height:auto; padding:0; border:0; border-radius:0; background:transparent; color:#b89550 !important; font-size:20px; line-height:1; }
+.card-content[hidden] { display:none !important; }
+@media(max-width:700px) {
+  .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; }
+  main > .card { padding:17px; }
+  .partner-title-row h1 { font-size:clamp(22px,5vw,30px); }
+  .partner-section-nav { gap:7px; padding:8px; }
+  .partner-section-button { flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
   .card-toggle { font-size:19px !important; }
 }
 
 </style>
-
-<style id="partner-section-nav-style">
-.partner-account-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:12px}
-.partner-account-actions button{min-height:38px;padding:8px 15px}
-.partner-message-count{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;margin-left:5px;padding:0 5px;border:1px solid #c9b47e;border-radius:50%;background:#fff;color:#80652f;font-size:12px;font-weight:700}
-.partner-message-count[hidden]{display:none!important}
-.partner-settings-panel{margin-top:12px;background:linear-gradient(145deg,#f8fbfe 0%,#edf5fb 100%);border:1px solid #c9b47e}
-.partner-settings-panel li{padding:7px 0;border-bottom:1px solid #e6edf2}
-.partner-section-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;row-gap:20px;margin:10px 0 18px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-.partner-section-button{min-height:36px;padding:6px 11px;border:1px solid #c9a65b;border-radius:9px;background:#fff;color:#17344d;font:inherit;font-size:.94em;font-weight:650;text-align:left;cursor:pointer;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
-.partner-section-button:hover,.partner-section-button[aria-expanded="true"]{background:#e4f1fa;box-shadow:0 0 0 2px rgba(201,166,91,.18)}
-.partner-section-button[aria-expanded="true"]{border-color:#ad8740;color:#80652f}
-.partner-section-nav[hidden],.partner-main-section[hidden]{display:none!important}
-@media(max-width:600px){.partner-section-nav{grid-template-columns:1fr;column-gap:0;row-gap:12px;margin-bottom:16px}.partner-section-button{min-height:36px;padding:7px 10px}}
-</style>
-
-<style id="partner-buttonleiste-feinschliff">
-/* Partner-Aktionsbuttons: Nachrichten rechts am Rahmen, übrige links */
-.partner-account-actions{
-  display:flex !important;
-  align-items:center !important;
-  flex-wrap:wrap !important;
-  gap:9px !important;
-  width:100% !important;
-}
-#partnerSettingsButton{order:1}
-#logoutButton{order:2; margin:0 0 0 0 !important}
-#partnerNewMessagesButton{order:3; margin-left:auto !important}
-/* Dezenter Goldrahmen für sämtliche Bedienbuttons */
-button:not(.card-toggle){
-  border:1px solid #c9b47e !important;
-  border-radius:9px !important;
-}
-/* Kompakte, horizontale Buttonleiste mit eigenem Goldrahmen */
-.partner-section-nav{
-  display:flex !important;
-  flex-wrap:wrap !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:7px !important;
-  width:100% !important;
-  margin:10px 0 18px !important;
-  padding:9px !important;
-  border:1px solid #c9a65b !important;
-  border-radius:12px !important;
-  background:rgba(247,251,254,.78) !important;
-  box-shadow:0 2px 8px rgba(23,52,77,.04) !important;
-}
-.partner-section-button{
-  flex:0 1 auto !important;
-  width:auto !important;
-  min-height:32px !important;
-  padding:6px 11px !important;
-  white-space:nowrap !important;
-  font-size:14px !important;
-  border:1px solid #c9b47e !important;
-  border-radius:8px !important;
-}
-@media(max-width:600px){
-  .partner-section-nav{gap:6px !important;padding:8px !important}
-  .partner-section-button{white-space:normal !important;flex:1 1 calc(50% - 6px) !important;padding:7px 8px !important}
-  #partnerNewMessagesButton{margin-left:auto !important}
-}
-</style>
-
-
-<style id="pk-partner-account-actions-correction">
-/* Einstellungen und Neue Nachrichten bleiben gemeinsam links; Abmelden sitzt oben rechts. */
-.partner-account-actions {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
-  flex-wrap: wrap !important;
-  gap: 9px !important;
-  padding-right: 112px !important;
-  min-height: 44px !important;
-}
-#partnerSettingsButton { order: 1 !important; margin: 0 !important; }
-#partnerNewMessagesButton { order: 2 !important; margin: 0 !important; }
-#logoutButton {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  margin: 0 !important;
-}
-@media (max-width: 600px) {
-  .partner-account-actions { padding-right: 0 !important; padding-top: 42px !important; }
-  #logoutButton { top: 0 !important; right: 0 !important; }
-  #partnerNewMessagesButton { margin-left: 0 !important; }
-}
-</style>
-
 </head>
 <body>
   <div class="partner-shell">
@@ -410,12 +295,14 @@ button:not(.card-toggle){
 
   <main>
     <section class="card">
-      <h1>Partnerbereich</h1>
+      <div class="partner-title-row">
+        <h1>Partnerbereich</h1>
+        <button id="logoutButton" type="button">Abmelden</button>
+      </div>
       <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
       <div class="partner-account-actions">
         <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
         <button id="partnerNewMessagesButton" type="button">Neue Nachrichten <span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
-        <button id="logoutButton" type="button">Abmelden</button>
       </div>
       <p id="status" aria-live="polite"></p>
     </section>
@@ -1973,113 +1860,15 @@ button:not(.card-toggle){
     pruefePartner();
   </script>
 
-<style id="pk-partner-customer-spacing-match">
-/* Äußere Gestaltung wie im Kundenbereich; Inhalte und Funktionen unverändert. */
-.partner-shell {
-  padding: 32px 18px 48px !important;
-}
-header.partner-heading {
-  margin-bottom: 24px !important;
-}
-@media (max-width: 600px) {
-  .partner-shell {
-    padding: 22px 10px 32px !important;
-  }
-}
-</style>
 
 
-<style id="pk-partner-outer-frame-and-nav-final">
-/* Äußerer Rahmen breit wie die Startseite; der innere Doppelrahmen entfällt. */
-.partner-shell {
-  width: min(1600px, calc(100% - 160px)) !important;
-  max-width: none !important;
-  margin: 12px auto !important;
-  padding: 28px 22px 48px !important;
-  border: 1.5px solid #c9a65b !important;
-  border-radius: 18px !important;
-  box-sizing: border-box !important;
-}
-main {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  box-sizing: border-box !important;
-}
-/* Die Buttonleiste erhält wieder einen eigenen, dezenten Goldrahmen. */
-.partner-section-nav {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 8px 10px !important;
-  margin: 10px 0 18px !important;
-  padding: 10px !important;
-  border: 1px solid #c9a65b !important;
-  border-radius: 14px !important;
-  background: rgba(247, 251, 254, .82) !important;
-  box-shadow: 0 2px 9px rgba(23, 52, 77, .05) !important;
-}
-.partner-section-button {
-  min-height: 36px !important;
-  border-radius: 9px !important;
-}
-@media (max-width: 700px) {
-  .partner-shell {
-    width: calc(100% - 16px) !important;
-    margin: 8px auto !important;
-    padding: 22px 12px 32px !important;
-  }
-  .partner-section-nav {
-    grid-template-columns: 1fr !important;
-    gap: 8px !important;
-    padding: 8px !important;
-  }
-}
-</style>
 
 
-<style id="pk-partner-action-and-project-buttons-final">
-/* Abmelden rechts oben im Kontobereich; Einstellungen und Nachrichten bleiben links. */
-.partner-account-actions {
-  display:flex !important;
-  align-items:flex-start !important;
-  flex-wrap:wrap !important;
-  gap:9px !important;
-  width:100% !important;
-}
-#partnerSettingsButton { order:1 !important; margin:0 !important; }
-#partnerNewMessagesButton { order:2 !important; margin:0 !important; }
-#logoutButton { order:3 !important; margin:0 0 0 auto !important; }
-/* Projekt-/Bereichsbuttons horizontal hintereinander, bei Bedarf automatisch zweite Zeile. */
-.partner-section-nav {
-  display:flex !important;
-  flex-flow:row wrap !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:8px !important;
-}
-.partner-section-button {
-  flex:0 1 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  min-height:36px !important;
-  padding:7px 13px !important;
-  white-space:nowrap !important;
-  text-align:center !important;
-}
-@media(max-width:700px) {
-  .partner-section-nav { gap:7px !important; }
-  .partner-section-button {
-    flex:1 1 calc(50% - 7px) !important;
-    white-space:normal !important;
-  }
-  #logoutButton { margin-left:auto !important; }
-}
-</style>
+
+
+
 
 </body>
 </html>
+
+
