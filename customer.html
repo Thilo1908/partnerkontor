@@ -248,6 +248,15 @@ button:disabled { opacity: .6; cursor: wait; }
     .entry-detail-body { padding:0 13px 13px; }
     .unread-count-circle { flex:0 0 27px; width:27px; height:27px; display:inline-flex; align-items:center; justify-content:center; border:1px solid #c9b47e; border-radius:50%; background:#fff; color:#80652f; font-size:12px; font-weight:700; line-height:1; }
     .unread-count-circle[hidden] { display:none !important; }
+    .account-unread-button { display:inline-flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid #c9b47e; border-radius:20px; background:#edf6fc; color:#17344d; font-weight:650; cursor:pointer; }
+    .account-unread-button[hidden] { display:none !important; }
+    .account-unread-dot { width:9px; height:9px; border-radius:50%; background:#c49a43; box-shadow:0 0 0 3px rgba(196,154,67,.16); }
+    .customer-settings-list { margin-top:14px; padding:12px 14px; border:1px solid #d5e5ef; border-radius:9px; background:#fff; }
+    .customer-settings-list h4 { margin:0 0 8px; color:#80652f; }
+    .customer-settings-list ul { margin:0; padding-left:19px; }
+    .customer-settings-list li { padding:7px 0; color:#17344d; border-bottom:1px solid #edf2f6; }
+    .customer-settings-list li:last-child { border-bottom:0; }
+    .customer-settings-list li span { float:right; color:#718293; font-size:12px; }
     .entry-summary-title { flex:1; min-width:0; }
     .inquiry-chat-messages { height:300px; max-height:45vh; overflow-y:auto; overscroll-behavior:contain; padding:9px; border:1px solid #d5e5ef; border-radius:8px; background:#fff; }
     .inquiry-chat-form { position:sticky; bottom:0; z-index:1; padding-top:8px; background:#f5faff; }
@@ -312,6 +321,11 @@ button:disabled { opacity: .6; cursor: wait; }
 </div>
 <div class="customer-account-actions">
   <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
+  <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen" hidden>
+    <span class="account-unread-dot" aria-hidden="true"></span>
+    <span>Neue Nachrichten</span>
+    <span id="pkUnreadCount" class="unread-count-circle">0</span>
+  </button>
   <button id="logoutButton" type="button">Abmelden</button>
 </div>
 <section id="customerSettingsPanel" class="customer-settings-panel" hidden>
@@ -326,6 +340,17 @@ button:disabled { opacity: .6; cursor: wait; }
       <span class="customer-switch-track" aria-hidden="true"></span>
       <span class="customer-switch-label" id="customerReadReceiptsLabel">Ein</span>
     </label>
+  </div>
+  <div class="customer-settings-list" aria-label="Weitere Kontoeinstellungen">
+    <h4>Kontoverwaltung</h4>
+    <ul>
+      <li>Kundendaten bearbeiten <span>In Vorbereitung</span></li>
+      <li>Adresse ändern <span>In Vorbereitung</span></li>
+      <li>E-Mail-Adresse ändern <span>In Vorbereitung</span></li>
+      <li>Telefonnummer ändern <span>In Vorbereitung</span></li>
+      <li>Bedingungen einsehen und Änderungen verwalten <span>In Vorbereitung</span></li>
+      <li>Tarifübersicht <span>In Vorbereitung</span></li>
+    </ul>
   </div>
   <p id="customerSettingsMessage" class="muted" aria-live="polite">Einstellungen werden geladen ...</p>
 </section>
@@ -567,21 +592,37 @@ button:disabled { opacity: .6; cursor: wait; }
 
   document.getElementById("customerReadReceiptsToggle").addEventListener("change", saveCustomerReadReceiptSetting);
 
+  let latestUnreadInquiryIds = [];
+
   function updateUnreadCircle(rows) {
-    let badge = document.getElementById("pkUnreadCircle");
-    if (!badge) {
-      badge = document.createElement("div");
-      badge.id = "pkUnreadCircle";
-      badge.setAttribute("role", "status");
-      badge.setAttribute("aria-live", "polite");
-      badge.setAttribute("aria-label", "Ungelesene Meldungen");
-      badge.style.cssText = "position:fixed;top:14px;right:16px;z-index:9998;width:34px;height:34px;border:1px solid #c9b47e;border-radius:50%;background:#eaf4fb;color:#80652f;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;box-shadow:0 1px 4px #17344d12;pointer-events:none";
-      document.body.appendChild(badge);
-    }
-    const total = (rows || []).reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
-    badge.textContent = total > 99 ? "99+" : String(total);
-    badge.style.display = total > 0 ? "flex" : "none";
+    const badge = document.getElementById("pkUnreadCircle");
+    const count = document.getElementById("pkUnreadCount");
+    if (!badge || !count) return;
+    const unreadRows = (rows || []).filter(row => Number(row.unread_count || 0) > 0);
+    latestUnreadInquiryIds = unreadRows.map(row => row.inquiry_id);
+    const total = unreadRows.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
+    count.textContent = total > 99 ? "99+" : String(total);
+    badge.hidden = total === 0;
+    badge.setAttribute("aria-label", total + " ungelesene Nachrichten oder Meldungen anzeigen");
   }
+
+  document.getElementById("pkUnreadCircle").addEventListener("click", async () => {
+    const requestsCard = document.getElementById("requestsCard");
+    requestsCard.hidden = false;
+    requestsCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    const targetId = latestUnreadInquiryIds[0];
+    const selector = document.getElementById("customerRequestSelector");
+    if (!selector || !targetId) {
+      await loadRequests();
+    }
+    const refreshedSelector = document.getElementById("customerRequestSelector");
+    if (refreshedSelector && targetId) {
+      refreshedSelector.value = targetId;
+      refreshedSelector.dispatchEvent(new Event("change"));
+      const target = document.querySelector('.request-item[data-inquiry-id="' + targetId + '"]');
+      if (target) target.open = true;
+    }
+  });
 
   // Gemeinsamer Zähler: Chatnachrichten plus neue Partnerangebote.
   async function refreshUnreadCircle() {
@@ -1418,6 +1459,7 @@ function checkoutMeldung(text, type="") {
     for (const request of data) {
       const item = document.createElement("details");
       item.className = "entry-details request-item";
+      item.dataset.inquiryId = request.id;
       item.open = true;
       item.hidden = true;
 
