@@ -669,7 +669,7 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
 
       setOffersMessage(data.length + (data.length === 1 ? " Angebot gefunden." : " Angebote gefunden."));
 
-      data.forEach((offer) => {
+      for (const offer of data) {
         const article = document.createElement("article");
         article.className = "offer";
 
@@ -732,8 +732,64 @@ button:focus-visible { outline:2px solid #8a6825 !important; outline-offset:2px 
           article.appendChild(actions);
         }
 
+        if (offer.match_status === "accepted") {
+          const offerPanel = document.createElement("section");
+          offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
+          const panelTitle = document.createElement("h4");
+          panelTitle.textContent = "Preisangebot";
+          offerPanel.appendChild(panelTitle);
+          const { data: existingOffers, error: offersError } = await supabaseClient
+            .from("inquiry_offers")
+            .select("id, offer_version, amount, currency, scope, terms, status, customer_confirmed_at, partner_confirmed_at")
+            .eq("inquiry_id", offer.inquiry_id)
+            .order("offer_version", { ascending: false });
+          if (offersError) {
+            const err = document.createElement("p");
+            err.textContent = "Angebotsstatus konnte nicht geladen werden: " + offersError.message;
+            offerPanel.appendChild(err);
+          } else {
+            const current = (existingOffers || []).find(row => ["pending_customer", "accepted"].includes(row.status));
+            if (current) {
+              const summary = document.createElement("p");
+              summary.textContent = "Angebot v" + current.offer_version + ": " + Number(current.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + current.currency + " – " + current.scope + " (" + (current.status === "accepted" ? "beidseitig bestätigt" : current.customer_confirmed_at ? "Kunde hat bestätigt – deine Bestätigung fehlt" : "Warte auf Kundenentscheidung") + ")";
+              offerPanel.appendChild(summary);
+              if (current.terms) { const terms = document.createElement("p"); terms.textContent = "Bedingungen: " + current.terms; offerPanel.appendChild(terms); }
+              if (current.status === "pending_customer" && current.customer_confirmed_at) {
+                const confirm = document.createElement("button");
+                confirm.type = "button"; confirm.className = "accept-button"; confirm.textContent = "Angebot abschließend bestätigen";
+                confirm.addEventListener("click", async () => {
+                  confirm.disabled = true;
+                  const { error } = await supabaseClient.rpc("confirm_inquiry_offer_by_partner", { p_offer_id: current.id });
+                  if (error) { setOffersMessage("Bestätigung fehlgeschlagen: " + error.message, "error"); confirm.disabled = false; return; }
+                  setOffersMessage("Angebot beidseitig bestätigt. Die Anfrage ist jetzt freigegeben.", "success");
+                  await ladeVermittlungsangebote();
+                });
+                offerPanel.appendChild(confirm);
+              }
+            } else {
+              const form = document.createElement("form");
+              form.style.cssText = "display:grid;gap:8px;margin-top:8px";
+              const amount = document.createElement("input"); amount.type = "number"; amount.min = "0"; amount.step = "0.01"; amount.required = true; amount.placeholder = "Preis in EUR"; amount.setAttribute("aria-label", "Preis in Euro");
+              const scope = document.createElement("textarea"); scope.required = true; scope.maxLength = 5000; scope.rows = 3; scope.placeholder = "Leistungsumfang / angebotene Leistung";
+              const terms = document.createElement("textarea"); terms.maxLength = 5000; terms.rows = 2; terms.placeholder = "Zusätzliche Bedingungen (optional)";
+              const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Preisangebot an Kunden senden";
+              const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
+              form.append(amount, scope, terms, submit, feedback);
+              form.addEventListener("submit", async event => {
+                event.preventDefault(); submit.disabled = true; feedback.textContent = "Angebot wird gespeichert ...";
+                const { error } = await supabaseClient.rpc("create_inquiry_offer", { p_inquiry_id: offer.inquiry_id, p_amount: Number(amount.value), p_scope: scope.value.trim(), p_terms: terms.value.trim() || null });
+                if (error) { feedback.textContent = "Angebot konnte nicht gesendet werden: " + error.message; submit.disabled = false; return; }
+                feedback.textContent = "Angebot wurde an den Kunden übermittelt.";
+                await ladeVermittlungsangebote();
+              });
+              offerPanel.appendChild(form);
+            }
+          }
+          article.appendChild(offerPanel);
+        }
+
         offerList.appendChild(article);
-      });
+      }
     }
 
     async function ladeAngenommeneAnfragenNachrichten() {

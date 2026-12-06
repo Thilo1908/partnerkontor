@@ -1350,6 +1350,50 @@ function checkoutMeldung(text, type="") {
 
       detailBody.append(meta, description);
 
+      const offerPanel = document.createElement("section");
+      offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
+      const offerHeading = document.createElement("h4"); offerHeading.textContent = "Angebot des Partners";
+      offerPanel.appendChild(offerHeading);
+      const { data: requestOffers, error: requestOffersError } = await supabaseClient
+        .from("inquiry_offers")
+        .select("id, offer_version, amount, currency, scope, terms, status, customer_confirmed_at, partner_confirmed_at")
+        .eq("inquiry_id", request.id)
+        .order("offer_version", { ascending: false });
+      if (requestOffersError) {
+        const offerError = document.createElement("p"); offerError.textContent = "Angebot konnte nicht geladen werden: " + requestOffersError.message; offerPanel.appendChild(offerError);
+      } else {
+        const activeOffer = (requestOffers || []).find(row => ["pending_customer", "accepted"].includes(row.status));
+        if (activeOffer) {
+          const offerSummary = document.createElement("p");
+          offerSummary.textContent = "Angebot v" + activeOffer.offer_version + ": " + Number(activeOffer.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + activeOffer.currency;
+          const offerScope = document.createElement("p"); offerScope.style.whiteSpace = "pre-wrap"; offerScope.textContent = activeOffer.scope;
+          offerPanel.append(offerSummary, offerScope);
+          if (activeOffer.terms) { const offerTerms = document.createElement("p"); offerTerms.style.whiteSpace = "pre-wrap"; offerTerms.textContent = "Zusätzliche Bedingungen: " + activeOffer.terms; offerPanel.appendChild(offerTerms); }
+          const offerState = document.createElement("p");
+          offerState.textContent = activeOffer.status === "accepted" ? "Beidseitig bestätigt – die Vermittlung ist freigegeben." : activeOffer.customer_confirmed_at ? "Du hast bestätigt. Die abschließende Bestätigung des Partners steht noch aus." : "Bitte prüfe das Angebot und entscheide, ob du es annimmst.";
+          offerPanel.appendChild(offerState);
+          if (activeOffer.status === "pending_customer" && !activeOffer.customer_confirmed_at) {
+            const actions = document.createElement("div"); actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
+            const accept = document.createElement("button"); accept.type = "button"; accept.textContent = "Angebot annehmen";
+            const reject = document.createElement("button"); reject.type = "button"; reject.textContent = "Angebot ablehnen";
+            const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
+            const decide = async decision => {
+              if (decision === "reject" && !window.confirm("Möchtest du dieses Angebot wirklich ablehnen?")) return;
+              accept.disabled = true; reject.disabled = true; feedback.textContent = "Deine Entscheidung wird gespeichert ...";
+              const { error } = await supabaseClient.rpc("respond_to_inquiry_offer", { p_offer_id: activeOffer.id, p_decision: decision });
+              if (error) { feedback.textContent = "Entscheidung fehlgeschlagen: " + error.message; accept.disabled = false; reject.disabled = false; return; }
+              feedback.textContent = decision === "accept" ? "Du hast das Angebot angenommen. Der Partner muss noch abschließend bestätigen." : "Du hast das Angebot abgelehnt.";
+              await loadRequests();
+            };
+            accept.addEventListener("click", () => decide("accept")); reject.addEventListener("click", () => decide("reject"));
+            actions.append(accept, reject); offerPanel.append(actions, feedback);
+          }
+        } else {
+          const waiting = document.createElement("p"); waiting.textContent = "Noch liegt kein Preisangebot des Partners vor."; offerPanel.appendChild(waiting);
+        }
+      }
+      detailBody.appendChild(offerPanel);
+
       if (request.status === "partner_found") {
         const partner = partnerByUser[request.partner_user_id];
         const partnerInfo = document.createElement("div");
