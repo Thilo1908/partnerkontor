@@ -1758,7 +1758,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 /* Aktive Seite: goldene Sonne mit sanftem Lichtschein */
 
 
-@media(max-width:700px){}
 
 
 /* Nur die Position des Registrieren-Buttons korrigieren: innerhalb des goldenen Banners anzeigen. */
@@ -2593,7 +2592,7 @@ async function initializeAuthReturn() {
     // Den einmaligen Code aus der Adresszeile entfernen.
     url.searchParams.delete("code");
     url.searchParams.delete("type");
-    window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+, document.title, url.pathname + url.search + url.hash);
   }
 
   // Supabase kann den Hash-Token asynchron verarbeiten. Sitzung kurz danach abfragen.
