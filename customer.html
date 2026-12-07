@@ -823,15 +823,39 @@ button:disabled { opacity: .6; cursor: wait; }
     const customerNumberElement =
       document.getElementById("customerNumber");
 
-    const { data: sessionData, error: sessionError } =
-      await supabaseClient.auth.getSession();
+    // Nach einem Seiten-Neuladen zuerst die gespeicherte Anmeldung erneuern.
+    // Dadurch wird die Kundenabfrage nicht mit einer veralteten Session-ID gestartet.
+    const settingsPanel = document.getElementById("customerSettingsPanel");
+    const settingsButton = document.getElementById("settingsToggleButton");
+    if (settingsPanel) settingsPanel.hidden = true;
+    if (settingsButton) {
+      settingsButton.setAttribute("aria-expanded", "false");
+      settingsButton.textContent = "Einstellungen";
+    }
+    closeCustomerSections();
 
-    if (sessionError || !sessionData.session) {
+    let session = null;
+    let sessionError = null;
+    const { data: refreshedSession, error: refreshError } =
+      await supabaseClient.auth.refreshSession();
+
+    if (!refreshError && refreshedSession?.session) {
+      session = refreshedSession.session;
+    } else {
+      // Falls kein Refresh-Token vorhanden ist, die vorhandene Session prüfen.
+      const { data: currentSession, error: currentSessionError } =
+        await supabaseClient.auth.getSession();
+      session = currentSession?.session || null;
+      sessionError = currentSessionError || refreshError;
+    }
+
+    if (sessionError || !session) {
+      console.error("Kundenanmeldung konnte nicht wiederhergestellt werden:", sessionError);
       window.location.href = "login.html";
       return;
     }
 
-    const user = sessionData.session.user;
+    const user = session.user;
 
     const { data: customer, error } = await supabaseClient
       .from("customers")
