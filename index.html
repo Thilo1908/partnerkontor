@@ -261,7 +261,20 @@ body > footer .footer-links a:hover { color:#b99045; }
 #pk-registration-modal .choice h2 { display:flex; align-items:center; justify-content:center; min-height:2.5em; margin:0 0 12px; color:#8a6425; font-size:21px; line-height:1.25; text-align:center; }
 #pk-registration-modal .choice p { flex:1 1 auto; width:100%; margin:0 0 20px; color:#20384b; font-size:15px; line-height:1.55; text-align:center; }
 #pk-registration-modal .gold-button, #pk-registration-modal .back { display:flex; align-items:center; justify-content:center; border:1px solid #e6c57e; border-radius:11px; text-decoration:none; box-shadow:0 4px 14px rgba(65,160,211,.30),0 0 7px rgba(112,194,231,.18); transition:box-shadow .2s ease,filter .2s ease,border-color .2s ease,transform .2s ease; }
-#pk-registration-modal .gold-button { width:100%; min-height:52px; margin-top:auto; padding:12px 14px; background:linear-gradient(110deg,#f2d58e,#c8943d); color:#152238; font-size:15px; font-weight:700; }
+#pk-registration-modal .gold-button {
+  width:100%; min-height:52px; margin-top:auto; padding:12px 14px;
+  background:linear-gradient(110deg,#f7fcff 0%,#dceff8 52%,#c7e4f2 100%);
+  border:1px solid rgba(190,218,232,.98); color:#20384b;
+  font-size:15px; font-weight:700;
+  box-shadow:0 2px 7px rgba(56,112,145,.10);
+}
+#pk-registration-modal .gold-button:hover,
+#pk-registration-modal .gold-button:focus-visible {
+  background:linear-gradient(110deg,#f7fcff 0%,#e6f4fa 100%);
+  border-color:#c49b55; color:#9a742f;
+  box-shadow:0 2px 8px rgba(56,112,145,.12);
+  filter:none; transform:translateY(-1px); outline:none;
+}
 #pk-registration-modal .back { display:inline-block; margin-top:25px; padding:9px 15px; color:#76551f; font-size:14px; }
 #pk-registration-modal .gold-button:hover, #pk-registration-modal .gold-button:focus-visible, #pk-registration-modal .back:hover, #pk-registration-modal .back:focus-visible { border-color:#8ed8f5; filter:brightness(1.06); transform:translateY(-2px); box-shadow:0 0 12px rgba(79,177,225,.65),0 0 25px rgba(79,177,225,.40),0 5px 16px rgba(65,160,211,.32); outline:none; }
 @media (max-width:1100px) {
@@ -423,6 +436,25 @@ body > main#pk-main-kachel {
 html, body { background-color: #ffffff !important; background-image: none !important; }
 body { background: #ffffff !important; }
 </style>
+
+<style id="pk-registration-button-delicate-gold-frame">
+/* Feiner PARTNERKONTOR-Goldrahmen an den Iceblue-Registrierungsbuttons */
+#pk-registration-modal .gold-button {
+  border: 1px solid rgba(196, 155, 85, .72) !important;
+  border-radius: 11px !important;
+  box-shadow: 0 2px 7px rgba(56, 112, 145, .10) !important;
+}
+#pk-registration-modal .gold-button:hover,
+#pk-registration-modal .gold-button:focus-visible {
+  border: 1px solid #c49b55 !important;
+  color: #9a742f !important;
+  box-shadow: 0 2px 8px rgba(56, 112, 145, .12) !important;
+  filter: none !important;
+  transform: translateY(-1px) !important;
+  outline: none !important;
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
