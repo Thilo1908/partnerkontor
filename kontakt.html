@@ -2863,7 +2863,6 @@ body > main#pk-main-kachel {
   box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
 }
 </style>
-
 <style id="pk-main-scroll-behavior">
 /* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
 html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
@@ -2883,11 +2882,204 @@ body > main#pk-main-kachel {
   body > main#pk-main-kachel { width:calc(100% - 28px) !important; max-width:none !important; }
 }
 </style>
-
 <style id="pk-aussenbereich-weiss">
 /* Außerhalb des großen Hauptfensters bleibt der Seitenhintergrund weiß. */
 html, body { background-color: #ffffff !important; background-image: none !important; }
 body { background: #ffffff !important; }
+</style>
+<style id="pk-kontakt-eine-iceblue-flaeche">
+/* Der Iceblue-Verlauf liegt ausschließlich auf dem äußeren Hauptfenster. */
+body > main#pk-main-kachel {
+  background: linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
+  background-color: #e6f4fb !important;
+}
+/* Alle inneren großen Container sind transparent: keine zweite blaue Fläche. */
+body > main#pk-main-kachel > #pk-page-content,
+body > main#pk-main-kachel > .pk-page-content,
+#pk-page-content #kontakt,
+#pk-page-content #kontakt .intro,
+#pk-page-content #kontakt .form-grid {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* Keine zusätzliche große Umrandung um den gesamten Kontaktinhalt. */
+#pk-page-content #kontakt {
+  border: 0 !important;
+  border-radius: 0 !important;
+  isolation: auto !important;
+}
+/* Der obere Titelbereich behält nur seinen feinen Goldrahmen. */
+#pk-page-content #kontakt .intro {
+  border: 1px solid rgba(196,155,85,.62) !important;
+  border-radius: 14px !important;
+}
+/* Die Formular- und Infokacheln bleiben als eigene weiße/helle Karten erhalten. */
+#pk-page-content #kontakt .form-card {
+  background: rgba(255,255,255,.96) !important;
+  border: 1px solid rgba(196,155,85,.48) !important;
+  box-shadow: none !important;
+}
+#pk-page-content #kontakt .contact-process {
+  background: rgba(255,255,255,.72) !important;
+  border: 1px solid rgba(196,155,85,.55) !important;
+  box-shadow: none !important;
+}
+</style>
+<style id="pk-kontakt-unterer-rahmen-und-iceblue-button">
+/* Der gesamte untere Kontaktbereich erhält einen durchgehenden, geschlossenen Goldrahmen. */
+#pk-page-content #kontakt .form-grid {
+  display: grid !important;
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  padding: 10px !important;
+  margin: 0 auto !important;
+  border: 1px solid rgba(196,155,85,.72) !important;
+  border-radius: 17px !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+/* Kontaktbutton: Iceblue mit feinem Goldrahmen; Hover mit goldener Schrift und Kontur. */
+#pk-page-content #kontakt .contact-form-left button {
+  background: linear-gradient(110deg,#f5fbff 0%,#dceff8 52%,#c9e6f4 100%) !important;
+  color: #20384b !important;
+  border: 1px solid rgba(196,155,85,.72) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: color .18s ease,border-color .18s ease,background .18s ease !important;
+}
+#pk-page-content #kontakt .contact-form-left button:hover,
+#pk-page-content #kontakt .contact-form-left button:focus-visible {
+  color: #9a742f !important;
+  border-color: #c49b55 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+</style>
+<style id="pk-markenlogo-schwarz-gold-schweif">
+/* PARTNER schwarz, KONTOR gold – mit sichtbarem goldenen Schweif in Kopf- und Fußzeile. */
+body > header .logo,
+body > footer .footer-logo {
+  color: #111111 !important;
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 11px !important;
+  white-space: nowrap !important;
+}
+body > header .logo span,
+body > footer .footer-logo span {
+  color: #d5ad68 !important;
+}
+body > header .logo::after,
+body > footer .footer-logo::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 2px !important;
+  width: 94% !important;
+  height: 3px !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 55%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+}
+body > header .logo .pk-logo-swoosh,
+body > footer .footer-logo .pk-logo-swoosh {
+  display: none !important;
+}
+</style>
+<style id="pk-schweif-unter-jedem-markenschriftzug">
+/* Goldener Schweif unter jedem sichtbaren PARTNERKONTOR-Schriftzug im Seiteninhalt. */
+.pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding-bottom: 7px !important;
+  line-height: 1.5 !important;
+}
+.pk-inline-brand .pk-inline-partner {
+  color: #111111 !important;
+}
+.pk-inline-brand .pk-inline-kontor {
+  color: #d5ad68 !important;
+}
+.pk-inline-brand::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 1px !important;
+  width: 94% !important;
+  height: 2px !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 55%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+</style>
+<style id="pk-schweif-nachricht-an-sichtbar">
+/* Der markierte PARTNERKONTOR-Schriftzug unter „Nachricht an“ erhält ebenfalls den Schweif. */
+h3.contact-heading-left .pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  overflow: visible !important;
+  vertical-align: baseline !important;
+  padding-bottom: 9px !important;
+}
+h3.contact-heading-left .pk-inline-brand::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 1px !important;
+  width: 100% !important;
+  height: 2px !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  border: 0 !important;
+  border-radius: 100% 10% 100% 10% !important;
+  transform: skewX(-25deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+</style>
+
+<style id="pk-schweif-unter-jedem-partnerkontor">
+/* Einheitliche Marke: PARTNER schwarz, KONTOR gold, goldener Schweif darunter. */
+.pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding-bottom: .28em !important;
+  line-height: 1.55 !important;
+  vertical-align: baseline !important;
+  color: #111 !important;
+}
+.pk-inline-brand .pk-inline-kontor {
+  color: #d5ad68 !important;
+}
+.pk-inline-brand::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: .04em !important;
+  width: 96% !important;
+  height: 2px !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-27deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
 </style>
 </head>
 <body><header>
@@ -2903,11 +3095,7 @@ body { background: #ffffff !important; }
 </nav>
 <a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
-<!--
-    FESTE PARTNERKONTOR-GRUNDKACHEL:
-    Künftig wird ausschließlich der jeweilige Seiteninhalt in
-    #pk-page-content eingefügt. Kopfzeile, Fußzeile und Kachel bleiben bestehen.
-  -->
+
 <div class="pk-page-content" id="pk-page-content"><section class="contact" id="kontakt">
 <div class="intro">
 <div class="section-label">Wir sind für Sie da</div>
@@ -2916,7 +3104,7 @@ body { background: #ffffff !important; }
       Sie haben eine allgemeine Frage, eine Anregung oder möchten uns etwas mitteilen?
       Schreiben Sie uns. Wir freuen uns auf <span style="white-space:nowrap;">Ihre Nachricht.</span>
 </p>
-<h3 class="contact-heading-left">Nachricht an <span style="color:#ffffff;">PARTNER</span><span style="color:#e7c36f;">KONTOR</span></h3>
+<h3 class="contact-heading-left">Nachricht an <span class="pk-inline-brand"><span class="pk-inline-partner">PARTNER</span><span class="pk-inline-kontor">KONTOR</span></span></h3>
 </div>
 <div class="form-grid">
 <div class="form-card">
@@ -2943,7 +3131,7 @@ body { background: #ffffff !important; }
 </form>
 </div>
 <div class="contact-process">
-<h4>So funktioniert <span style="color:#ffffff;">PARTNER</span><span style="color:#e7c36f;">KONTOR</span></h4>
+<h4>So funktioniert <span class="pk-inline-brand"><span class="pk-inline-partner">PARTNER</span><span class="pk-inline-kontor">KONTOR</span></span></h4>
 <div class="contact-process-step">
 <span class="contact-step-number">1</span>
 <div><strong>Anliegen übermitteln</strong><p>Kunden senden ihre Anfrage bequem über die Plattform.</p></div>
