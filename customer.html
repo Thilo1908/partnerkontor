@@ -1792,7 +1792,15 @@ function checkoutMeldung(text, type="") {
             bubble.append(sender, body, stamp); chatMessages.appendChild(bubble);
           });
           chatMessages.scrollTop = chatMessages.scrollHeight;
-          if (item.open) await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: match.match_id });
+          if (item.open) {
+            const { error: readError } = await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: match.match_id });
+            if (readError) {
+              console.error("Chatnachrichten konnten nicht als gelesen markiert werden:", readError);
+            } else {
+              // Zähler unmittelbar nach erfolgreicher Lesemarkierung neu aus der Datenbank laden.
+              await refreshUnreadCircle();
+            }
+          }
         };
         chatForm.addEventListener("submit", async event => {
           event.preventDefault(); const text = chatInput.value.trim(); if (!text || !currentUser) return;
