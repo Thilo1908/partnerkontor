@@ -528,16 +528,6 @@ textarea {
       </div>
       <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
       <p id="status" aria-live="polite"></p>
-      <section id="partnerAuthDiagnostic" style="margin-top:14px;padding:14px;background:#fff;border:1px solid #c9a65b;border-radius:9px;text-align:left" aria-live="polite">
-        <strong style="color:#80652f">Vorübergehende Anmeldung-Diagnose</strong>
-        <p style="margin:8px 0 4px"><strong>Angemeldete E-Mail-Adresse:</strong> <code id="diagUserEmail">Wird geprüft ...</code></p>
-        <p style="margin:4px 0"><strong>Angemeldete Benutzer-ID:</strong> <code id="diagUserId">Wird geprüft ...</code></p>
-        <p style="margin:4px 0"><strong>Gefundene Partnernummer:</strong> <code id="diagPartnerNumber">–</code></p>
-        <p style="margin:4px 0"><strong>Partner auth_user_id:</strong> <code id="diagPartnerAuthId">–</code></p>
-        <p style="margin:4px 0"><strong>Freigabestatus:</strong> <code id="diagPartnerStatus">–</code></p>
-        <p style="margin:4px 0"><strong>Abfrageergebnis:</strong> <code id="diagQueryResult">Wird geprüft ...</code></p>
-        <p class="muted" style="margin:8px 0 0">Diese Anzeige ist nur zur Fehlersuche eingebaut. Sie zeigt keine Sitzungstoken.</p>
-      </section>
     </section>
 
     <section class="card partner-settings-panel" id="partnerSettingsPanel" hidden>
@@ -802,9 +792,11 @@ textarea {
     const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
+    // Gleiche dauerhafte Sitzungseinstellungen wie auf login.html.
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
-      SUPABASE_ANON_KEY
+      SUPABASE_ANON_KEY,
+      { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
     );
 
     const info = document.getElementById("partnerInfo");
@@ -2021,55 +2013,49 @@ textarea {
     });
 
     async function pruefePartner() {
-      const diag = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = value == null || value === "" ? "(leer)" : String(value);
-      };
-      diag("diagQueryResult", "Supabase-Sitzung wird gelesen ...");
-      const { data: sessionData, error: sessionError } =
+      // Sitzung zuerst lokal laden und anschließend beim Supabase-Server verifizieren.
+      let { data: sessionData, error: sessionError } =
         await supabaseClient.auth.getSession();
 
-      if (sessionError) {
-        diag("diagQueryResult", "Sitzungsfehler: " + sessionError.message);
-      }
       if (sessionError || !sessionData.session) {
-        diag("diagUserId", "Keine aktive Sitzung");
-        if (!sessionError) diag("diagQueryResult", "Keine aktive Sitzung vorhanden");
         window.location.href = "login.html";
         return;
       }
 
-      const user = sessionData.session.user;
-      diag("diagUserEmail", user.email || "Keine E-Mail im Benutzerkonto hinterlegt");
-      diag("diagUserId", user.id);
-      diag("diagQueryResult", "Partnerdatensatz wird anhand auth_user_id gesucht ...");
+      let { data: verifiedData, error: verifiedError } =
+        await supabaseClient.auth.getUser();
+
+      // Falls die gespeicherte Sitzung veraltet ist, einmalig erneuern und erneut prüfen.
+      if (verifiedError || !verifiedData?.user) {
+        const { data: refreshedData, error: refreshError } =
+          await supabaseClient.auth.refreshSession();
+        if (!refreshError && refreshedData?.session) {
+          sessionData = refreshedData;
+          const verification = await supabaseClient.auth.getUser();
+          verifiedData = verification.data;
+          verifiedError = verification.error;
+        }
+      }
+
+      if (verifiedError || !verifiedData?.user) {
+        await supabaseClient.auth.signOut();
+        window.location.href = "login.html";
+        return;
+      }
+
+      const user = verifiedData.user;
       const { data: partner, error } = await supabaseClient
         .from("partners")
-        .select("id, partner_number, company_name, first_name, last_name, display_name, status, auth_user_id")
+        .select("id, partner_number, company_name, first_name, last_name, display_name, status")
         .eq("auth_user_id", user.id)
         .maybeSingle();
 
       if (error) {
-        diag("diagQueryResult", "Datenbankfehler: " + error.message);
         info.textContent = "Partnerdaten konnten nicht geladen werden: " + error.message;
         return;
       }
 
-      if (!partner) {
-        diag("diagPartnerNumber", "Kein Datensatz gefunden");
-        diag("diagPartnerAuthId", "–");
-        diag("diagPartnerStatus", "–");
-        diag("diagQueryResult", "Abfrage erfolgreich, aber kein Partnerdatensatz mit dieser Benutzer-ID gefunden");
-        info.textContent = "Kein freigegebener Partnerzugang gefunden.";
-        return;
-      }
-
-      diag("diagPartnerNumber", partner.partner_number);
-      diag("diagPartnerAuthId", partner.auth_user_id);
-      diag("diagPartnerStatus", partner.status);
-      diag("diagQueryResult", partner.status === "approved" ? "Partner gefunden und freigegeben" : "Partner gefunden, aber nicht freigegeben");
-
-      if (partner.status !== "approved") {
+      if (!partner || partner.status !== "approved") {
         info.textContent = "Kein freigegebener Partnerzugang gefunden.";
         return;
       }
