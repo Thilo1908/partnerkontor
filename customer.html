@@ -741,9 +741,9 @@ button:disabled { opacity: .6; cursor: wait; }
     latestUnreadInquiryIds = unreadRows.map(row => row.inquiry_id);
     const total = unreadRows.reduce((sum, row) => sum + Number(row.unread_count || 0), 0);
     count.textContent = total > 99 ? "99+" : String(total);
-    // Der Einstieg bleibt dauerhaft sichtbar; nur der Zählerkreis erscheint bei ungelesenen Meldungen.
+    // Button und goldener Zählerkreis bleiben dauerhaft sichtbar, auch bei 0.
     badge.hidden = false;
-    count.hidden = total === 0;
+    count.hidden = false;
     badge.setAttribute("aria-label", total > 0
       ? total + " ungelesene Nachrichten oder Meldungen anzeigen"
       : "Nachrichten und Meldungen anzeigen");
