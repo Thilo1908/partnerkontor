@@ -546,132 +546,37 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style id="pk-unified-index-navigation">
-/* Einheitliche PARTNERKONTOR-Kopfzeile nach dem Startseiten-Layout */
-body > header {
-  position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
-  width:100% !important; height:76px !important; min-height:76px !important; max-height:76px !important;
-  margin:0 !important; padding:10px 4% !important; box-sizing:border-box !important;
-  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
-  align-items:center !important; justify-content:space-between !important; gap:12px !important;
-  background:#fff !important; color:#172b3b !important;
-  border:0 !important; border-bottom:1px solid #bd984f !important;
-  box-shadow:none !important; transform:none !important;
-}
-body > header .logo {
-  position:relative !important; display:inline-block !important; flex:0 0 auto !important;
-  padding-bottom:11px !important; color:#172b3b !important; font-size:25px !important;
-  font-weight:700 !important; letter-spacing:1.5px !important; white-space:nowrap !important;
-}
-body > header .logo span { color:#d5ad68 !important; }
-body > header .logo > .pk-logo-swoosh {
-  position:absolute !important; left:1px !important; bottom:2px !important; display:block !important;
-  width:92% !important; height:3px !important; border:0 !important;
-  border-radius:100% 12% 100% 12% !important;
-  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
-  transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;
-  box-shadow:0 1px 7px rgba(226,177,83,.48) !important; pointer-events:none !important;
-}
-body > header nav {
-  position:relative !important; display:flex !important; flex:1 1 auto !important;
-  min-width:0 !important; max-width:none !important; width:auto !important;
-  align-items:center !important; justify-content:center !important; flex-wrap:nowrap !important;
-  gap:clamp(5px,1vw,15px) !important; margin:0 !important; padding:0 !important;
-  background:transparent !important; isolation:auto !important;
-}
-body > header nav::before, body > header nav::after {
-  content:none !important; display:none !important;
-}
-body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-  position:relative !important; display:inline-flex !important; flex:0 0 auto !important;
-  align-items:center !important; justify-content:center !important; min-height:38px !important;
-  padding:8px 13px !important; border:1px solid rgba(135,190,220,.35) !important;
-  border-radius:24px !important; background:#fff !important; color:#263b4b !important;
-  text-decoration:none !important; font-family:Arial,sans-serif !important;
-  font-size:14px !important; font-weight:600 !important; line-height:normal !important;
-  white-space:nowrap !important; box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
-  text-shadow:none !important; transform:none !important;
-  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease !important;
-}
-body > header nav a:hover, body > header .pk-header-help:hover, body > header .pk-header-login:hover,
-body > header nav a:focus-visible, body > header .pk-header-help:focus-visible, body > header .pk-header-login:focus-visible {
-  background:#eaf4fb !important; border-color:#c49b55 !important; color:#80652f !important;
-  box-shadow:0 0 10px rgba(145,211,240,.45) !important; outline:none !important;
-}
-body > header nav a[aria-current="page"], body > header .pk-header-login[aria-current="page"] {
-  color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
-  border-color:#9bd2ed !important; box-shadow:inset 0 0 18px rgba(255,255,255,.45) !important;
-}
-body > header nav a[aria-current="page"]:hover, body > header .pk-header-login[aria-current="page"]:hover { transform:none !important; }
-body > header .pk-header-help { color:#52677b !important; border-color:#c9dce9 !important; }
-body > header .pk-header-login { color:#80652f !important; border-color:#d9c99f !important; }
 
-@media (max-width:1100px) {
-  body > header {
-    height:auto !important; min-height:76px !important; max-height:none !important;
-    flex-wrap:wrap !important; justify-content:center !important; align-content:center !important;
-    gap:6px 10px !important; padding:8px 3% !important;
-  }
-  body > header .pk-header-help { order:0 !important; }
-  body > header .logo { order:1 !important; font-size:22px !important; }
-  body > header .pk-header-login { order:2 !important; }
-  body > header nav {
-    order:3 !important; flex:1 1 100% !important; width:100% !important;
-    flex-wrap:wrap !important; justify-content:center !important; gap:5px 8px !important;
-  }
-  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-    min-height:32px !important; padding:6px 9px !important; font-size:12px !important;
-  }
+<style id="pk-brand-final-fix">
+/* Verbindliche PARTNERKONTOR-Wortmarke: KONTOR gold, ein sichtbarer Schweif */
+body > header .logo, body > footer .footer-logo {
+  position: relative !important; display: inline-block !important;
+  padding-bottom: 13px !important; overflow: visible !important;
 }
-@media (max-width:390px) {
-  body > header { gap:4px 5px !important; padding:7px 8px !important; }
-  body > header nav { gap:4px 5px !important; }
-  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-    padding:6px 7px !important; font-size:11px !important;
-  }
+body > header .logo span, body > footer .footer-logo span {
+  color: #d5ad68 !important;
 }
-</style>
-<style id="pk-mainfenster-einheitlich">
-/* Einheitlicher Hintergrund des Hauptfensters – entspricht der Startseite */
-body > main#pk-main-kachel {
-  border: 1px solid var(--pk-gold, #c49b55) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(145deg, #edf9fe 0%, #d8eef8 52%, #eaf7fc 100%) !important;
-  background-color: #e6f4fb !important;
-  color: var(--pk-ink, #172b3b) !important;
-  box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
+body > header .logo::after, body > footer .footer-logo::after {
+  content: none !important; display: none !important;
+}
+body > header .logo > .pk-logo-swoosh,
+body > footer .footer-logo > .pk-logo-swoosh {
+  display: block !important; visibility: visible !important; opacity: 1 !important;
+  position: absolute !important; left: 1px !important; bottom: 3px !important;
+  width: 96% !important; height: 3px !important; z-index: 50 !important;
+  border: 0 !important; border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg, #b88a3d 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 7px rgba(226,177,83,.65) !important;
+  pointer-events: none !important;
 }
 </style>
 
-<style id="pk-main-scroll-behavior">
-/* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
-html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; z-index:10000 !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; z-index:10000 !important; }
-body > main#pk-main-kachel {
-  position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important;
-  right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important;
-  width:calc(100% - 48px) !important; max-width:1348px !important;
-  height:auto !important; min-height:0 !important; max-height:none !important;
-  margin:0 auto !important; overflow-x:hidden !important; overflow-y:auto !important;
-  overscroll-behavior:contain !important; scrollbar-gutter:stable !important;
-  -webkit-overflow-scrolling:touch !important;
-}
-@media (max-width:760px) {
-  body > main#pk-main-kachel { width:calc(100% - 28px) !important; max-width:none !important; }
-}
-</style>
-
-<style id="pk-aussenbereich-weiss">
-/* Außerhalb des großen Hauptfensters bleibt der Seitenhintergrund weiß. */
-html, body { background-color: #ffffff !important; background-image: none !important; }
-body { background: #ffffff !important; }
-</style>
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<div class="logo">PARTNER<span>KONTOR</span><i class="pk-brand-swoosh" aria-hidden="true"></i><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <nav>
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
@@ -682,11 +587,6 @@ body { background: #ffffff !important; }
 </nav>
 <a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
-<!--
-    FESTE PARTNERKONTOR-GRUNDKACHEL:
-    Künftig wird ausschließlich der jeweilige Seiteninhalt in
-    #pk-page-content eingefügt. Kopfzeile, Fußzeile und Kachel bleiben bestehen.
-  -->
 <div class="pk-page-content" id="pk-page-content"><section id="bereiche">
 <div class="intro">
 <div class="section-label">Unser Netzwerk</div>
@@ -697,30 +597,30 @@ body { background: #ffffff !important; }
       </p>
 </div>
 <div class="business-content-row">
-<div class="business-left-column">
-<div class="business-banner-heading">
-<div class="business-banner-title">PARTNERKONTOR</div>
-<div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
-</div>
-<div aria-label="Partnerangebote durchsuchen" class="public-catalog-controls">
-<input aria-label="Angebote suchen" id="publicOfferSearch" placeholder="Angebote suchen ..." type="search"/>
-<select aria-label="Geschäftsbereich filtern" id="publicOfferArea">
-<option value="">Alle Geschäftsbereiche</option>
-</select>
-<select aria-label="Angebote sortieren" id="publicOfferSort">
-<option value="area_asc">Geschäftsbereich A–Z</option>
-<option value="title_asc">Angebot A–Z</option>
-<option value="title_desc">Angebot Z–A</option>
-</select>
-<select aria-label="Anzahl Angebote pro Seite" id="publicOfferPageSize">
-<option value="10">10 Angebote</option>
-<option selected="" value="20">20 Angebote</option>
-</select>
-</div>
-<div aria-live="polite" class="business-areas-status" id="businessAreasStatus">Geschäftsbereiche werden geladen ...</div>
-<div aria-label="Geschäftsbereiche" class="business-side-list" id="businessAreasList"></div>
-<div aria-label="Seitennavigation" class="public-offer-pagination" id="publicOfferPagination"></div>
-</div>
+  <div class="business-left-column">
+    <div class="business-banner-heading">
+      <div class="business-banner-title"><span class="pk-inline-brand"><span class="pk-inline-partner">PARTNER</span><span class="pk-inline-kontor">KONTOR</span><i class="pk-brand-swoosh" aria-hidden="true"></i></span></div>
+      <div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
+    </div>
+    <div class="public-catalog-controls" aria-label="Partnerangebote durchsuchen">
+      <input id="publicOfferSearch" type="search" placeholder="Angebote suchen ..." aria-label="Angebote suchen">
+      <select id="publicOfferArea" aria-label="Geschäftsbereich filtern">
+        <option value="">Alle Geschäftsbereiche</option>
+      </select>
+      <select id="publicOfferSort" aria-label="Angebote sortieren">
+        <option value="area_asc">Geschäftsbereich A–Z</option>
+        <option value="title_asc">Angebot A–Z</option>
+        <option value="title_desc">Angebot Z–A</option>
+      </select>
+      <select id="publicOfferPageSize" aria-label="Anzahl Angebote pro Seite">
+        <option value="10">10 Angebote</option>
+        <option value="20" selected>20 Angebote</option>
+      </select>
+    </div>
+    <div id="businessAreasStatus" class="business-areas-status" aria-live="polite">Geschäftsbereiche werden geladen ...</div>
+    <div id="businessAreasList" class="business-side-list" aria-label="Geschäftsbereiche"></div>
+    <div id="publicOfferPagination" class="public-offer-pagination" aria-label="Seitennavigation"></div>
+  </div>
 </div>
 </section></div>
 </main><footer>
@@ -805,6 +705,7 @@ body > footer {
   }
 }
 </style>
+
 <script>
 (() => {
   const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
@@ -943,9 +844,10 @@ body > footer {
     list.innerHTML = businessAreas.map(areaItem => {
       const name = String(areaItem.name || "");
       const description = beschreibungen[name] || "Weitere Informationen und passende Ansprechpartner zu diesem Geschäftsbereich finden Sie über PARTNERKONTOR.";
+      const descriptionHTML = escapeHTML(description).replace(/PARTNERKONTOR/g, '<span class="pk-inline-brand"><span class="pk-inline-partner">PARTNER</span><span class="pk-inline-kontor">KONTOR</span><i class="pk-brand-swoosh" aria-hidden="true"></i></span>');
       return `<article class="card">
         <h3>${escapeHTML(name)}</h3>
-        <p>${escapeHTML(description)}</p>
+        <p>${descriptionHTML}</p>
         ${renderAngebote(rows, name)}
       </article>`;
     }).join("");
@@ -1016,6 +918,7 @@ body > footer {
   body { padding-top: 126px !important; }
 }
 </style>
+
 <style id="pk-startseiten-rahmen-exakt">
 /* Äußere Iceblue-Grundkachel: visuelle Werte exakt aus index.html übernommen. */
 body > main#pk-main-kachel {
@@ -1035,21 +938,303 @@ body > main#pk-main-kachel {
 }
 </style>
 
-<style id="pk-recovery-layout-final">
-/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
-:root { --pk-header-h:76px; --pk-footer-h:48px; }
-html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
-body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-@media (max-width:760px) {
- :root { --pk-header-h:76px; --pk-footer-h:68px; }
- body > header { padding:6px 8px !important; }
- body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
- body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
+
+<style id="pk-main-frame-scroll">
+/* Kopfzeile wie index.html; der bestehende Main-Rahmen scrollt innen. */
+:root {
+  --pk-header-h: 76px;
+  --pk-footer-h: 48px;
+}
+html, body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+body {
+  position: relative !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body > header {
+  position: fixed !important;
+  inset: 0 0 auto !important;
+  z-index: 10000 !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: var(--pk-header-h) !important;
+  min-height: var(--pk-header-h) !important;
+  padding: 10px 4% !important;
+  box-sizing: border-box !important;
+  background: #fff !important;
+  color: #172b3b !important;
+  border-bottom: 1px solid #bd984f !important;
+}
+body > header .logo {
+  position: relative !important;
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  padding: 0 0 13px !important;
+  overflow: visible !important;
+  color: #172b3b !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+}
+body > header .logo span { color: #d5ad68 !important; }
+body > header .logo::after { content: none !important; display: none !important; }
+body > header .logo > .pk-logo-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 3px !important;
+  width: 96% !important;
+  height: 3px !important;
+  z-index: 50 !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#b88a3d 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 7px rgba(226,177,83,.65) !important;
+  pointer-events: none !important;
+}
+body > header nav {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(5px,1vw,15px) !important;
+}
+body > header nav a,
+body > header .pk-header-help,
+body > header .pk-header-login {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 8px 13px !important;
+  border: 1px solid rgba(135,190,220,.35) !important;
+  border-radius: 24px !important;
+  background: #fff !important;
+  color: #263b4b !important;
+  text-decoration: none !important;
+  font-family: Arial,sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 8px rgba(32,66,91,.08) !important;
+}
+body > header .pk-header-help { color: #52677b !important; border-color: #c9dce9 !important; }
+body > header .pk-header-login { color: #80652f !important; border-color: #d9c99f !important; }
+body > header nav a:hover,
+body > header .pk-header-help:hover,
+body > header .pk-header-login:hover,
+body > header nav a:focus-visible,
+body > header .pk-header-help:focus-visible,
+body > header .pk-header-login:focus-visible {
+  background: #eaf4fb !important;
+  border-color: #c49b55 !important;
+  color: #80652f !important;
+  text-decoration: none !important;
+  box-shadow: 0 0 10px rgba(145,211,240,.45) !important;
+  outline: none !important;
+}
+body > header nav a[aria-current="page"] {
+  color: #17384a !important;
+  background: linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+  border-color: #9bd2ed !important;
+  box-shadow: inset 0 0 18px rgba(255,255,255,.45) !important;
+}
+body > main#pk-main-kachel {
+  position: fixed !important;
+  top: calc(var(--pk-header-h) + 10px) !important;
+  right: 0 !important;
+  bottom: calc(var(--pk-footer-h) + 10px) !important;
+  left: 0 !important;
+  width: calc(100% - 48px) !important;
+  max-width: 1348px !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain !important;
+  scrollbar-gutter: stable !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+body > main#pk-main-kachel > #pk-page-content {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow: visible !important;
+}
+body > footer {
+  position: fixed !important;
+  inset: auto 0 0 !important;
+  z-index: 10000 !important;
+  height: var(--pk-footer-h) !important;
+  min-height: var(--pk-footer-h) !important;
+}
+@media (max-width: 760px) {
+  :root { --pk-header-h: 112px; --pk-footer-h: 68px; }
+  body > header {
+    flex-wrap: wrap !important;
+    gap: 5px 8px !important;
+    padding: 8px 12px !important;
+  }
+  body > header nav {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    gap: 4px 8px !important;
+  }
+  body > header nav a,
+  body > header .pk-header-help,
+  body > header .pk-header-login {
+    min-height: 32px !important;
+    padding: 6px 9px !important;
+    font-size: 12px !important;
+  }
+  body > main#pk-main-kachel {
+    top: calc(var(--pk-header-h) + 10px) !important;
+    bottom: calc(var(--pk-footer-h) + 10px) !important;
+    width: calc(100% - 28px) !important;
+  }
+}
+@media (max-width: 390px) {
+  :root { --pk-header-h: 126px; }
+  body > header { gap: 4px 5px !important; padding: 7px 8px !important; }
+  body > header nav { gap: 4px 5px !important; }
+  body > header nav a { padding: 6px 7px !important; font-size: 11px !important; }
+  body > main#pk-main-kachel { width: calc(100% - 12px) !important; }
 }
 </style>
+
+
+<style id="pk-footer-datenschutz-gold">
+body > footer .footer-links a[href="datenschutz.html"] {
+  color: #b58a3d !important;
+  text-decoration-color: #b58a3d !important;
+}
+body > footer .footer-links a[href="datenschutz.html"]:hover,
+body > footer .footer-links a[href="datenschutz.html"]:focus-visible {
+  color: #8f6b2e !important;
+  text-decoration-color: #8f6b2e !important;
+}
+</style>
+
+
+<style id="pk-inline-wordmark-rule">
+/* Verbindliche Wortmarke auch innerhalb von Texten und Kacheln. */
+.pk-inline-wordmark {
+  display: inline-block;
+  position: relative;
+  white-space: nowrap;
+  padding-bottom: 5px;
+  line-height: 1.15;
+  vertical-align: baseline;
+  font-weight: 700;
+  letter-spacing: .15px;
+}
+.pk-inline-wordmark .pk-inline-partner { color: #26364a !important; }
+.pk-inline-wordmark .pk-inline-kontor { color: #98712d !important; }
+.pk-inline-wordmark > i {
+  position: absolute;
+  left: 0;
+  bottom: 1px;
+  width: 96%;
+  height: 2px;
+  border-radius: 100% 12% 100% 12%;
+  background: linear-gradient(90deg, #98712d 0%, #c49b55 58%, rgba(196,155,85,0) 100%);
+  transform: skewX(-28deg) rotate(-1.5deg);
+  transform-origin: left center;
+  pointer-events: none;
+}
+</style>
+
+
+<style id="pk-swoosh-final-visible">
+/* Ein verbindlicher, sichtbarer Schweif unter jeder PARTNERKONTOR-Wortmarke */
+body > header .logo, body > footer .footer-logo {
+  position: relative !important; display: inline-block !important;
+  padding-bottom: 12px !important; overflow: visible !important;
+}
+body > header .logo::after, body > footer .footer-logo::after {
+  content: "" !important; display: block !important;
+  position: absolute !important; left: 0 !important; bottom: 2px !important;
+  width: 96% !important; height: 3px !important;
+  border: 0 !important; border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg, #9b702b 0%, #bd9145 65%, rgba(189,145,69,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 5px rgba(155,112,43,.35) !important;
+  pointer-events: none !important;
+}
+body > header .logo > .pk-logo-swoosh, body > footer .footer-logo > .pk-logo-swoosh { display: none !important; }
+body > header .logo span, body > footer .footer-logo span { color: #9b702b !important; }
+</style>
+
+<style id="pk-brand-swoosh-final">
+/* Verbindliche PARTNERKONTOR-Wortmarke: PARTNER dunkel, KONTOR dunkelgold, Schweif darunter. */
+.pk-inline-brand,
+.logo,
+.pk-brand,
+[class*="partnerkontor-brand"] {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  padding-bottom: 0.34em !important;
+  isolation: isolate;
+}
+.pk-inline-brand .pk-inline-partner { color: #172b3b !important; -webkit-text-fill-color: #172b3b !important; }
+.pk-inline-brand .pk-inline-kontor { color: #9a6d20 !important; -webkit-text-fill-color: #9a6d20 !important; }
+.logo > span, .pk-brand .pk-inline-kontor { color: #9a6d20 !important; -webkit-text-fill-color: #9a6d20 !important; }
+
+/* Use a real child element instead of pseudo-elements, so older ::after rules cannot hide it. */
+.pk-inline-brand > .pk-brand-swoosh,
+.logo > .pk-brand-swoosh,
+.pk-brand > .pk-brand-swoosh,
+[class*="partnerkontor-brand"] > .pk-brand-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 2% !important;
+  bottom: 0.06em !important;
+  width: 96% !important;
+  height: 3px !important;
+  min-height: 3px !important;
+  background: linear-gradient(90deg,#9a6d20 0%,#bd984f 55%,rgba(189,152,79,0) 100%) !important;
+  border: 0 !important;
+  border-radius: 100% 10% 100% 10% !important;
+  transform: skewX(-26deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 5px rgba(154,109,32,.45) !important;
+  pointer-events: none !important;
+  z-index: 20 !important;
+}
+.pk-inline-brand::after, .logo::after, .pk-brand::after {
+  content: none !important;
+  display: none !important;
+}
+</style>
+
 </body>
 </html>
