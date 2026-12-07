@@ -8,283 +8,470 @@
   
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f1f3f7;
-      color: #26364a;
-    }
-    header {
-      background: #102943;
-      color: white;
-      padding: 22px 7%;
-      border-bottom: 3px solid #c49b55;
-      font-size: 24px;
-      font-weight: bold;
-    }
-    .brand-partner { color: #fff; }
-    .brand-kontor { color: #d5ad67; }
-    main {
-      max-width: 1200px;
-      margin: 32px auto;
-      padding: 0 22px 40px;
-    }
-    .card {
-      background: white;
-      padding: 28px;
-      border-radius: 10px;
-      box-shadow: 0 3px 15px #00000010;
-      margin-bottom: 22px;
-    }
-    h1, h2 { margin-top: 0; color: #102943; }
-    h1 { font-size: 27px; }
-    h2 { font-size: 21px; }
-    /* Einheitliche helle PARTNERKONTOR-Buttons – mit Vorrang vor älteren Stilregeln */
-    button,
-    button:link,
-    button:visited,
-    button:not(:disabled) {
-      background: linear-gradient(180deg, #ffffff 0%, #eaf3fa 100%) !important;
-      background-color: #ffffff !important;
-      color: #80652f !important;
-      border: 1px solid #c9b47e !important;
-      padding: 12px 20px;
-      border-radius: 7px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: 600;
-      box-shadow: 0 2px 6px #10294312 !important;
-      transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    button:hover:not(:disabled) {
-      background: #dcecf7 !important;
-      background-color: #dcecf7 !important;
-      color: #705522 !important;
-      border-color: #b89550 !important;
-      box-shadow: 0 0 0 2px #d9eaf5, 0 3px 10px #10294318 !important;
-    }
-    button:focus-visible { outline: 2px solid #b89550; outline-offset: 2px; }
-    button:disabled {
-      background: #edf2f6 !important;
-      background-color: #edf2f6 !important;
-      color: #8a806b !important;
-      border-color: #d7cfbd !important;
-      opacity: .75;
-      cursor: not-allowed;
-      box-shadow: none !important;
-    }
+* {
+  box-sizing: border-box;
+}
 
-    /* Aufklappbare Partner-Kacheln; die erste Kachel Partnerbereich bleibt statisch */
-    .card-toggle {
-      display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px;
-      margin:0 0 16px; padding:0; border:0 !important; border-radius:0;
-      background:transparent !important; box-shadow:none !important;
-      color:#102943 !important; text-align:left; cursor:pointer;
-      font-size:21px; font-weight:700;
-    }
-    .card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
-    .card-toggle-icon { color:#b89550; font-size:20px; line-height:1; }
-    .card-content[hidden] { display:none !important; }
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
 
-    #logoutButton { margin-top: 8px; }
-    #status, #offersStatus { margin-top: 16px; }
-    .offer-list { display: grid; gap: 16px; }
-    .offer {
-      border: 1px solid #dce2e9;
-      border-left: 4px solid #c49b55;
-      border-radius: 8px;
-      padding: 20px;
-      background: #fff;
-    }
-    .offer h3 { margin: 0 0 12px; color: #102943; font-size: 19px; }
-    .offer p { margin: 8px 0; line-height: 1.5; overflow-wrap: anywhere; }
-    .offer-meta { color: #536579; font-size: 14px; }
-    .offer-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .accept-button, .reject-button { background: linear-gradient(180deg, #ffffff 0%, #f2f7fb 100%); color: #80652f; border: 1px solid #c9b47e; }
-    .accept-button:hover, .reject-button:hover { background: #eaf4fb; }
-    .offer-state {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 5px 9px;
-      border-radius: 4px;
-      background: #f3ead9;
-      color: #6f5122;
-      font-size: 13px;
-    }
-    .empty-state { color: #536579; padding: 12px 0; }
-    .error { color: #a12b2b; }
-    .success { color: #246b43; }
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #20364a;
+  background: #eaf4fb;
+}
 
-    .grid-two { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
-    .field { display:grid; gap:7px; margin:12px 0; }
-    .field label { font-weight:600; color:#26364a; }
-    input, select, textarea { width:100%; padding:11px 12px; border:1px solid #cbd5df; border-radius:6px; font:inherit; background:#fff; color:#26364a; }
-    textarea { min-height:100px; resize:vertical; }
-    .muted { color:#536579; font-size:14px; }
-    .area-list { display:flex; flex-wrap:wrap; gap:9px; margin:12px 0; }
-    .area-chip { display:flex; align-items:center; gap:8px; border:1px solid #dce2e9; border-radius:20px; padding:7px 11px; background:#f7f9fb; }
-    .area-chip button { padding:4px 8px; font-size:12px; }
-    .quota { font-weight:600; color:#102943; }
-    .wallet-balance { font-size:30px; font-weight:700; color:#102943; margin:8px 0 18px; }
-    .wallet-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0; }
-    .wallet-table { width:100%; border-collapse:collapse; margin-top:14px; }
-    .wallet-table th, .wallet-table td { padding:10px 8px; border-bottom:1px solid #e3e8ee; text-align:left; font-size:14px; }
-    .wallet-table th { color:#536579; font-weight:600; }
-    .wallet-positive { color:#246b43; font-weight:600; }
-    .wallet-negative { color:#a12b2b; font-weight:600; }
-    .wallet-note { background:#eef5fa; border-left:4px solid #c49b55; padding:12px 14px; border-radius:6px; }
-    .wallet-scroll { overflow-x:auto; }
-\n    @media (max-width: 600px) {
-      main { margin: 22px auto; padding: 0 14px 28px; }
-      .card { padding: 20px 17px; }
-      header { padding: 18px 20px; font-size: 21px; }
-      .offer { padding: 16px; }
-      .offer-actions button { flex: 1 1 130px; }
-    }
-
-    /* PARTNERKONTOR – Kopfbereich und Kacheln im Kundendesign */
-    html, body { min-height:100%; margin:0; width:100%; }
-    body { min-height:100vh; background:#eaf4fb !important; color:#20364a; }
-    .partner-shell {
-      width:min(920px, calc(100% - 32px));
-      min-height:calc(100vh - 24px);
-      margin:12px auto;
-      padding:28px 18px 48px;
-      border:1.5px solid #c9a65b;
-      border-radius:18px;
-      background:rgba(247,251,254,.42);
-      box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
-    }
-    header.partner-heading {
-      background:transparent !important;
-      color:#17344d !important;
-      border:0 !important;
-      padding:4px 0 20px !important;
-      margin:0 0 18px;
-      text-align:center;
-      font-size:inherit;
-    }
-    .partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); letter-spacing:.4px; color:#17344d; }
-    .partner-heading .brand-partner { color:#17344d !important; }
-    .partner-heading .brand-kontor { color:#b28a3e !important; }
-    .brand-swoosh { width:125px; height:3px; margin:9px auto 0; border-radius:50%; background:linear-gradient(90deg,transparent,#c9a65b 20%,#e6ca82 50%,#c9a65b 80%,transparent); }
-    main { max-width:100%; margin:0 auto !important; padding:0 !important; }
-    .card {
-      background:#f7fbfe !important;
-      border:1.5px solid #c9a65b !important;
-      border-radius:12px !important;
-      box-shadow:none !important;
-      padding:22px !important;
-      margin:0 0 18px !important;
-    }
-    .card-toggle {
-      min-height:48px;
-      padding:10px 14px !important;
-      border:1px solid #d8c99f !important;
-      border-radius:9px !important;
-      background:linear-gradient(180deg,#f9fcfe 0%,#eaf4fb 100%) !important;
-      color:#8a6825 !important;
-    }
-    .card-toggle:hover { background:#eaf4fb !important; border-color:#c9a65b !important; }
-    .card-toggle-icon { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; border:1px solid #c9a65b; border-radius:50%; background:#fff; color:#8a6825 !important; }
-    .offer { border-radius:10px !important; }
-    @media(max-width:600px) {
-      .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; border-radius:15px; }
-      .card { padding:16px !important; }
-    }
-  
-/* Konsolidiertes PARTNERKONTOR-Layout – ersetzt widersprüchliche Nachtragsregeln. */
-html, body { min-height:100%; width:100%; margin:0; }
-body { min-height:100vh; background:#eaf4fb !important; color:#20364a; }
 .partner-shell {
-  width:min(1600px, calc(100% - 160px)); max-width:none;
-  min-height:calc(100vh - 24px); margin:12px auto;
-  padding:28px 22px 48px; box-sizing:border-box;
-  border:1.5px solid #c9a65b; border-radius:18px;
-  background:rgba(247,251,254,.42);
-  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
+  width: min(1600px, calc(100% - 160px));
+  min-height: calc(100vh - 24px);
+  margin: 12px auto;
+  padding: 28px 22px 48px;
+  border: 1.5px solid #c9a65b;
+  border-radius: 18px;
+  background: rgba(247, 251, 254, .42);
+  box-shadow: 0 0 0 1px rgba(201, 166, 91, .12), 0 3px 14px rgba(23, 52, 77, .06);
 }
+
 header.partner-heading {
-  margin:0 0 24px; padding:4px 0 20px !important;
-  text-align:center; background:transparent !important;
-  color:#17344d !important; border:0 !important; font-size:inherit;
+  margin: 0 0 24px;
+  padding: 14px 16px 18px !important;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #102943, #173b57) !important;
+  border: 1px solid #c9a65b !important;
+  border-radius: 12px;
+  font-size: inherit;
 }
-.partner-heading h1 { margin:0; font-size:clamp(27px,4vw,38px); }
-.partner-title-row {
-  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  align-items:center; gap:16px; width:100%;
+
+.partner-heading h1 {
+  margin: 0;
+  font-size: clamp(27px, 4vw, 38px);
+  letter-spacing: .4px;
+  color: #fff;
 }
-.partner-title-row h1 { margin:0; justify-self:start; }
-.partner-title-row #logoutButton { position:static; justify-self:end; margin:0; }
-.partner-account-actions {
-  display:flex; align-items:center; justify-content:center;
-  flex-wrap:wrap; gap:10px; width:auto; min-height:0;
-  margin:0; padding:0;
+
+.partner-heading .brand-partner {
+  color: #fff !important;
 }
-#partnerSettingsButton, #partnerNewMessagesButton { position:static; margin:0; }
-/* Der Arbeitsbereich nutzt die volle Breite des äußeren Rahmens; kein zweiter Main-Rahmen. */
+
+.partner-heading .brand-kontor {
+  color: #d5ad67 !important;
+}
+
+.brand-swoosh {
+  width: 125px;
+  height: 3px;
+  margin: 9px auto 0;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #c9a65b 20%, #e6ca82 50%, #c9a65b 80%, transparent);
+}
+
 main {
-  width:100%; max-width:none; min-height:0; margin:0 auto;
-  padding:0; border:0; border-radius:0;
-  background:transparent; box-shadow:none; box-sizing:border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
+
 main > .card {
-  margin:0 0 18px; padding:22px; color:#20364a;
-  background:#f7fbfe; border:1.5px solid #c9a65b;
-  border-radius:12px; box-shadow:none;
+  margin: 0 0 18px;
+  padding: 22px;
+  color: #20364a;
+  background: #f7fbfe;
+  border: 1.5px solid #c9a65b;
+  border-radius: 12px;
+  box-shadow: none;
 }
-main > .card h2 { margin:0 0 14px; color:#8a6825; font-size:21px; }
-main > .card p { line-height:1.55; }
-button:not(.card-toggle) {
-  color:#173b57 !important; background:#dceefa !important;
-  border:1px solid #c9b47e !important; border-radius:9px !important;
-  box-shadow:none !important;
+
+main > .card h2 {
+  margin: 0 0 14px;
+  color: #8a6825;
+  font-size: 21px;
 }
-button:not(.card-toggle):hover:not(:disabled) {
-  background:#c9e3f4 !important; border-color:#ad8740 !important;
+
+main > .card p {
+  line-height: 1.55;
 }
-button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 27px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+button {
+  padding: 12px 20px;
+  color: #173b57 !important;
+  background: #dceefa !important;
+  border: 1px solid #c9b47e !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  font: 600 15px Arial, sans-serif;
+  transition: background .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+button:hover:not(:disabled) {
+  color: #705522 !important;
+  background: #c9e3f4 !important;
+  border-color: #ad8740 !important;
+}
+
+button:focus-visible {
+  outline: 2px solid #8a6825;
+  outline-offset: 2px;
+}
+
+button:disabled {
+  color: #8a806b !important;
+  background: #edf2f6 !important;
+  border-color: #d7cfbd !important;
+  opacity: .75;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+.partner-section-nav[hidden],
+.partner-main-section[hidden] {
+  display: none !important;
+}
+
+#logoutButton {
+  margin-top: 0;
+}
+
+#status,
+#offersStatus {
+  margin-top: 16px;
+}
+
+.partner-title-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.partner-title-row h1 {
+  margin: 0;
+  justify-self: start;
+}
+
+.partner-title-row #logoutButton {
+  position: static;
+  justify-self: end;
+  margin: 0;
+}
+
+.partner-account-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+#partnerSettingsButton,
+#partnerNewMessagesButton {
+  position: static;
+  margin: 0;
+}
+
 .partner-section-nav {
-  display:flex; flex-flow:row wrap; align-items:center; justify-content:flex-start;
-  gap:8px; width:100%; margin:10px 0 18px; padding:10px;
-  border:1px solid #c9a65b; border-radius:14px;
-  background:rgba(247,251,254,.82); box-shadow:0 2px 9px rgba(23,52,77,.05);
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  margin: 10px 0 18px;
+  padding: 10px;
+  background: rgba(247, 251, 254, .82);
+  border: 1px solid #c9a65b;
+  border-radius: 14px;
+  box-shadow: 0 2px 9px rgba(23, 52, 77, .05);
 }
+
 .partner-section-button {
-  flex:0 1 auto; width:auto; min-width:0; min-height:36px;
-  padding:7px 13px; border:1px solid #c9b47e !important;
-  border-radius:9px; white-space:nowrap; text-align:center;
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+  min-height: 36px;
+  padding: 7px 13px;
+  border-radius: 9px !important;
+  text-align: center;
+  white-space: nowrap;
 }
-.partner-section-nav[hidden], .partner-main-section[hidden] { display:none !important; }
-.card-toggle { display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px; padding:0; border:0 !important; border-radius:0; background:transparent !important; box-shadow:none !important; color:#102943 !important; text-align:left; cursor:pointer; font:700 21px Arial,sans-serif !important; }
-.card-toggle:hover { background:transparent !important; box-shadow:none !important; color:#80652f !important; }
-.card-toggle::after { content:none !important; display:none !important; }
-.card-toggle-icon { display:inline; flex:0 0 auto; width:auto; height:auto; padding:0; border:0; border-radius:0; background:transparent; color:#b89550 !important; font-size:20px; line-height:1; }
-.card-content[hidden] { display:none !important; }
-@media(max-width:700px) {
-  .partner-shell { width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; }
-  main > .card { padding:17px; }
-  .partner-title-row { grid-template-columns:1fr auto; row-gap:12px; }
-  .partner-title-row h1 { grid-column:1; grid-row:1; font-size:clamp(22px,5vw,30px); }
-  .partner-title-row #logoutButton { grid-column:2; grid-row:1; }
-  .partner-account-actions { grid-column:1 / -1; grid-row:2; justify-self:center; }
-  .partner-section-nav { gap:7px; padding:8px; }
-  .partner-section-button { flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
-  .card-toggle { font-size:19px !important; }
+
+.offer-list {
+  display: grid;
+  gap: 16px;
+}
+
+.offer {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dce2e9;
+  border-left: 4px solid #c49b55;
+  border-radius: 10px;
+}
+
+.offer h3 {
+  margin: 0 0 12px;
+  color: #102943;
+  font-size: 19px;
+}
+
+.offer p {
+  margin: 8px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.offer-meta {
+  color: #536579;
+  font-size: 14px;
+}
+
+.offer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.accept-button,
+.reject-button {
+  background: linear-gradient(180deg, #fff 0%, #f2f7fb 100%) !important;
+}
+
+.accept-button:hover,
+.reject-button:hover {
+  background: #eaf4fb !important;
+}
+
+.offer-state {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 5px 9px;
+  color: #6f5122;
+  background: #f3ead9;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.empty-state {
+  padding: 12px 0;
+  color: #536579;
+}
+
+.error {
+  color: #a12b2b;
+}
+
+.success {
+  color: #246b43;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.field label {
+  color: #26364a;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: #26364a;
+  background: #fff;
+  border: 1px solid #cbd5df;
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.muted {
+  color: #536579;
+  font-size: 14px;
+}
+
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.area-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  background: #f7f9fb;
+  border: 1px solid #dce2e9;
+  border-radius: 20px;
+}
+
+.area-chip button {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.quota {
+  color: #102943;
+  font-weight: 600;
+}
+
+.wallet-balance {
+  margin: 8px 0 18px;
+  color: #102943;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.wallet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.wallet-table {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+
+.wallet-table th,
+.wallet-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e3e8ee;
+  text-align: left;
+  font-size: 14px;
+}
+
+.wallet-table th {
+  color: #536579;
+  font-weight: 600;
+}
+
+.wallet-positive {
+  color: #246b43;
+  font-weight: 600;
+}
+
+.wallet-negative {
+  color: #a12b2b;
+  font-weight: 600;
+}
+
+.wallet-note {
+  padding: 12px 14px;
+  background: #eef5fa;
+  border-left: 4px solid #c49b55;
+  border-radius: 6px;
+}
+
+.wallet-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 700px) {
+  .partner-shell {
+    width: calc(100% - 16px);
+    margin: 8px auto;
+    padding: 22px 12px 32px;
+  }
+
+  main > .card {
+    padding: 17px;
+  }
+
+  .partner-title-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 12px;
+  }
+
+  .partner-title-row h1 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(22px, 5vw, 30px);
+  }
+
+  .partner-title-row #logoutButton {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .partner-account-actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  .partner-section-nav {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .partner-section-button {
+    flex: 1 1 calc(50% - 7px);
+    padding: 7px 8px;
+    white-space: normal;
+  }
+
+  .card-toggle {
+    font-size: 19px !important;
+  }
+
+  .offer {
+    padding: 16px;
+  }
+
+  .offer-actions button {
+    flex: 1 1 130px;
+  }
 }
 </style>
 </head>
@@ -1910,14 +2097,5 @@ button:focus-visible { outline:2px solid #8a6825; outline-offset:2px; }
   </script>
 
 
-
-
-
-
-
-
-
 </body>
 </html>
-
-
