@@ -1750,7 +1750,30 @@ async function zeigeForm(partner = null) {
   document.getElementById("partnerFormPanel")
     .scrollIntoView({ behavior: "smooth" });
 }
-  async function speicherePartner(event) {
+  // Ordnet bereits vorhandene, offene Kundenanfragen einem neu passenden
+// freigegebenen Partner zu. Bereits zugeordnete Anfragen bleiben unverändert.
+async function verteileOffeneAnfragenNachPartnerzuordnung(partnerId, areaIds) {
+  if (!partnerId || !Array.isArray(areaIds) || areaIds.length === 0) return 0;
+
+  const { data, error } = await supabaseClient
+    .from("inquiries")
+    .update({
+      partner_id: partnerId,
+      status: "assigned"
+    })
+    .is("partner_id", null)
+    .in("business_area_id", areaIds)
+    .in("status", ["new", "reviewing"])
+    .select("id");
+
+  if (error) {
+    throw new Error("Partner wurde gespeichert, aber offene Anfragen konnten nicht nachverteilt werden: " + error.message);
+  }
+
+  return (data || []).length;
+}
+
+async function speicherePartner(event) {
   event.preventDefault();
 
   const button = document.getElementById("savePartnerButton");
@@ -1823,9 +1846,23 @@ async function zeigeForm(partner = null) {
       if (insertError) throw insertError;
     }
 
-    alert(id
-      ? "Partner und Geschäftsbereiche erfolgreich aktualisiert."
-      : "Partner erfolgreich angelegt."
+    let nachverteilteAnfragen = 0;
+    if (partnerData.status === "approved") {
+      try {
+        nachverteilteAnfragen =
+          await verteileOffeneAnfragenNachPartnerzuordnung(partnerId, selectedAreas);
+      } catch (distributionError) {
+        alert(distributionError.message);
+      }
+    }
+
+    alert(
+      (id
+        ? "Partner und Geschäftsbereiche erfolgreich aktualisiert."
+        : "Partner erfolgreich angelegt.") +
+      (nachverteilteAnfragen > 0
+        ? "\\n" + nachverteilteAnfragen + " passende offene Kundenanfrage(n) wurden automatisch zugeordnet."
+        : "")
     );
 
     document.getElementById("partnerFormPanel")
@@ -1854,6 +1891,29 @@ async function aendereStatus(id, neuerStatus) {
     alert("Status konnte nicht geändert werden: " + error.message);
     await ladePartner();
     return;
+  }
+
+  if (neuerStatus === "approved") {
+    const { data: assignments, error: assignmentError } = await supabaseClient
+      .from("partner_business_areas")
+      .select("business_area_id")
+      .eq("partner_id", id);
+
+    if (assignmentError) {
+      alert("Partnerstatus wurde freigegeben, aber die Geschäftsbereiche konnten für die Nachverteilung nicht geladen werden: " + assignmentError.message);
+    } else {
+      try {
+        const count = await verteileOffeneAnfragenNachPartnerzuordnung(
+          id,
+          (assignments || []).map(row => row.business_area_id)
+        );
+        if (count > 0) {
+          alert(count + " passende offene Kundenanfrage(n) wurden diesem Partner automatisch zugeordnet.");
+        }
+      } catch (distributionError) {
+        alert(distributionError.message);
+      }
+    }
   }
 
   await ladePartner();
