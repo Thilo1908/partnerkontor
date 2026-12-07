@@ -1052,7 +1052,6 @@ textarea {
       const section = document.getElementById("acceptedChatsSection");
       const status = document.getElementById("acceptedChatsStatus");
       const list = document.getElementById("acceptedChatsList");
-      section.hidden = false;
       status.textContent = "Angenommene Anfragen werden geladen ...";
       list.replaceChildren();
       const { data: inquiries, error } = await supabaseClient.rpc("get_my_partner_chat_matches");
@@ -1188,7 +1187,6 @@ textarea {
         .limit(1)
         .maybeSingle();
 
-      subscriptionSection.hidden = false;
       if (error || !data || !data.subscription_plans) {
         currentPlan = null;
         subscriptionInfo.textContent = error
@@ -1308,7 +1306,6 @@ textarea {
     }
 
     async function ladeWallet() {
-      walletSection.hidden = false;
       walletBalance.textContent = "Guthaben wird geladen ...";
       walletTransactions.replaceChildren();
 
@@ -1378,7 +1375,6 @@ textarea {
     }
 
     async function ladeGeschaeftsbereiche() {
-      businessAreasSection.hidden = false;
       const [areasResult, assignedResult] = await Promise.all([
         supabaseClient.from("business_areas").select("id, name").eq("active", true).order("sort_order"),
         supabaseClient.from("partner_business_areas").select("id, business_area_id, business_areas(name)").eq("partner_id", currentPartnerId)
@@ -1463,7 +1459,6 @@ textarea {
     }
 
     async function ladeEigeneAngebote() {
-      ownOffersSection.hidden = false;
       const { data, error } = await supabaseClient
         .from("user_offers")
         .select("id, offer_title, description, status, business_area_id, business_areas(name), created_at, public_display_approved, public_display_approved_at")
@@ -1567,7 +1562,6 @@ textarea {
     }
 
     async function ladeProdukte() {
-      productSection.hidden = false;
       const areaSelect = document.getElementById("productBusinessArea");
       const { data: activeAreas, error: areasError } = await supabaseClient
         .from("business_areas")
@@ -2085,10 +2079,9 @@ textarea {
         ladeProdukte()
       ]);
 
-      // Bestehende Vermittlungsanfragen bleiben unverändert.
-      offersSection.hidden = false;
+      // Daten im Hintergrund laden, aber beim Seitenstart keinen Anwendungsbereich öffnen.
+      // Alle Partnerbereiche bleiben geschlossen, bis der Partner sie selbst auswählt.
       await ladeVermittlungsangebote();
-      if (window.pkOpenPartnerSection) window.pkOpenPartnerSection("offersSection");
     }
 
     document.getElementById("logoutButton").addEventListener("click", async () => {
