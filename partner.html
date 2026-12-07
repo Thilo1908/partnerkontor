@@ -760,6 +760,10 @@ textarea {
         if (settingsButton) settingsButton.setAttribute("aria-expanded", "false");
         sections.forEach(section => { section.hidden = section.id !== sectionId; });
         buttons.forEach(button => button.setAttribute("aria-expanded", String(button.dataset.section === sectionId)));
+        // Erst beim bewussten Öffnen des Nachrichtenbereichs als gelesen markieren.
+        if (sectionId === "acceptedChatsSection") {
+          window.pkMarkPartnerChatsRead?.();
+        }
       }
       settingsButton?.addEventListener("click", () => {
         const opening = settingsPanel.hidden;
@@ -875,6 +879,17 @@ textarea {
       updateUnreadCircle(combined);
       return combined;
     }
+
+    // Erst wenn der Partner den Nachrichtenbereich tatsächlich öffnet, werden dessen Chats gelesen markiert.
+    window.pkMarkPartnerChatsRead = async function () {
+      const { data: chats, error } = await supabaseClient.rpc("get_my_partner_chat_matches");
+      if (error) { console.error("Nachrichten konnten nicht als gelesen markiert werden:", error); return; }
+      for (const chat of (chats || [])) {
+        const { error: readError } = await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: chat.match_id });
+        if (readError) console.error("Chat konnte nicht als gelesen markiert werden:", readError);
+      }
+      await refreshUnreadCircle();
+    };
 
     function showMessageNotice(text) {
     let notice = document.getElementById("messageNotice");
@@ -1083,7 +1098,7 @@ textarea {
             const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
             bubble.append(sender, body, stamp); messages.appendChild(bubble);
           });
-          await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: inquiry.match_id });
+          // Das bloße Laden der Chatliste darf Nachrichten NICHT als gelesen markieren.
           conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
             ? "Neue Nachricht"
             : "Gespräch aktiv";
