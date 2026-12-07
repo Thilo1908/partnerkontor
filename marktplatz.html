@@ -2642,7 +2642,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   background:linear-gradient(145deg,#f8fdff 0%,#edf8fc 100%) !important;
 }
 </style>
-
 <style id="pk-top-kachel-ueberschriften-zentriert">
 /* Nur die drei Überschriften der oberen Prozesskacheln zentrieren. */
 #pk-page-content > .pk-steps-top > .pk-compact-step p > strong{
@@ -2652,8 +2651,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   text-align:center !important;
 }
 </style>
-
-
 <style id="pk-banner-hauptueberschrift-zentriert">
 /* Hauptüberschrift im Registrierungsbanner mittig ausrichten. */
 #pk-page-content .hero-label-wrap .hero-label > span:first-child{
@@ -2662,8 +2659,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   text-align:center !important;
 }
 </style>
-
-
 <style id="pk-geschaeftsbereiche-ueberschrift-zentriert">
 /* Überschrift „Unsere Geschäftsbereiche“ mittig in ihrem Abschnitt ausrichten. */
 #pk-page-content .pk-industries > #pk-industries-title,
@@ -2680,8 +2675,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   text-align:center !important;
 }
 </style>
-
-
 <style id="pk-geschaeftsbereiche-kacheln-kompakt">
 /* Geschäftsbereich-Kacheln: nur so breit und hoch wie für Inhalt und Beschriftung nötig. */
 #pk-page-content .pk-industries .pk-industry-grid{
@@ -2726,8 +2719,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   }
 }
 </style>
-
-
 <style id="pk-prozess-ueberschrift-zentriert">
 /* Überschrift „So einfach funktioniert PARTNERKONTOR“ mittig ausrichten. */
 #pk-page-content .pk-process > #pk-process-title,
@@ -2744,8 +2735,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   text-align:center !important;
 }
 </style>
-
-
 <style id="pk-startseitentext-zweizeilig">
 /* Die beiden Sätze stehen auf Desktop jeweils in einer eigenen Zeile. */
 #pk-page-content > section.hero#start > p{
@@ -2753,8 +2742,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   line-height:1.45 !important;
 }
 </style>
-
-
 <style id="pk-einleitungskachel-breiter">
 /* Einleitungskachel verbreitern, damit jeder Satz in einer eigenen Zeile steht. */
 @media (min-width: 769px) {
@@ -2767,8 +2754,6 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   }
 }
 </style>
-
-
 <style id="pk-marketplace-foundation">
 #pk-marketplace{width:100%;max-width:1180px;margin:0 auto;color:#26364a}
 #pk-marketplace .pk-market-hero{padding:clamp(24px,4vw,48px) clamp(18px,4vw,42px);border:1px solid rgba(190,157,91,.58);border-radius:22px;background:linear-gradient(125deg,rgba(226,243,250,.97),rgba(255,255,255,.97) 58%,rgba(239,247,251,.98));box-shadow:0 8px 24px rgba(34,75,100,.09);text-align:center}
@@ -2825,8 +2810,6 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
-
-
 <style id="pk-marketplace-external-styles">
 .pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
 .pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
@@ -2835,107 +2818,194 @@ document.addEventListener('DOMContentLoaded',function(){
 .pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
 @media(max-width:640px){.pk-market-external .pk-market-trust{padding:18px 16px}}
 </style>
-</head>
+<style id="pk-unified-index-navigation">
+/* Einheitliche PARTNERKONTOR-Kopfzeile nach dem Startseiten-Layout */
+body > header {
+  position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
+  width:100% !important; height:76px !important; min-height:76px !important; max-height:76px !important;
+  margin:0 !important; padding:10px 4% !important; box-sizing:border-box !important;
+  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
+  align-items:center !important; justify-content:space-between !important; gap:12px !important;
+  background:#fff !important; color:#172b3b !important;
+  border:0 !important; border-bottom:1px solid #bd984f !important;
+  box-shadow:none !important; transform:none !important;
+}
+body > header .logo {
+  position:relative !important; display:inline-block !important; flex:0 0 auto !important;
+  padding-bottom:11px !important; color:#172b3b !important; font-size:25px !important;
+  font-weight:700 !important; letter-spacing:1.5px !important; white-space:nowrap !important;
+}
+body > header .logo span { color:#d5ad68 !important; }
+body > header .logo > .pk-logo-swoosh {
+  position:absolute !important; left:1px !important; bottom:2px !important; display:block !important;
+  width:92% !important; height:3px !important; border:0 !important;
+  border-radius:100% 12% 100% 12% !important;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;
+  box-shadow:0 1px 7px rgba(226,177,83,.48) !important; pointer-events:none !important;
+}
+body > header nav {
+  position:relative !important; display:flex !important; flex:1 1 auto !important;
+  min-width:0 !important; max-width:none !important; width:auto !important;
+  align-items:center !important; justify-content:center !important; flex-wrap:nowrap !important;
+  gap:clamp(5px,1vw,15px) !important; margin:0 !important; padding:0 !important;
+  background:transparent !important; isolation:auto !important;
+}
+body > header nav::before, body > header nav::after {
+  content:none !important; display:none !important;
+}
+body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
+  position:relative !important; display:inline-flex !important; flex:0 0 auto !important;
+  align-items:center !important; justify-content:center !important; min-height:38px !important;
+  padding:8px 13px !important; border:1px solid rgba(135,190,220,.35) !important;
+  border-radius:24px !important; background:#fff !important; color:#263b4b !important;
+  text-decoration:none !important; font-family:Arial,sans-serif !important;
+  font-size:14px !important; font-weight:600 !important; line-height:normal !important;
+  white-space:nowrap !important; box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+  text-shadow:none !important; transform:none !important;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease !important;
+}
+body > header nav a:hover, body > header .pk-header-help:hover, body > header .pk-header-login:hover,
+body > header nav a:focus-visible, body > header .pk-header-help:focus-visible, body > header .pk-header-login:focus-visible {
+  background:#eaf4fb !important; border-color:#c49b55 !important; color:#80652f !important;
+  box-shadow:0 0 10px rgba(145,211,240,.45) !important; outline:none !important;
+}
+body > header nav a[aria-current="page"], body > header .pk-header-login[aria-current="page"] {
+  color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+  border-color:#9bd2ed !important; box-shadow:inset 0 0 18px rgba(255,255,255,.45) !important;
+}
+body > header nav a[aria-current="page"]:hover, body > header .pk-header-login[aria-current="page"]:hover { transform:none !important; }
+body > header .pk-header-help { color:#52677b !important; border-color:#c9dce9 !important; }
+body > header .pk-header-login { color:#80652f !important; border-color:#d9c99f !important; }
+
+@media (max-width:1100px) {
+  body > header {
+    height:auto !important; min-height:76px !important; max-height:none !important;
+    flex-wrap:wrap !important; justify-content:center !important; align-content:center !important;
+    gap:6px 10px !important; padding:8px 3% !important;
+  }
+  body > header .pk-header-help { order:0 !important; }
+  body > header .logo { order:1 !important; font-size:22px !important; }
+  body > header .pk-header-login { order:2 !important; }
+  body > header nav {
+    order:3 !important; flex:1 1 100% !important; width:100% !important;
+    flex-wrap:wrap !important; justify-content:center !important; gap:5px 8px !important;
+  }
+  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
+    min-height:32px !important; padding:6px 9px !important; font-size:12px !important;
+  }
+}
+@media (max-width:390px) {
+  body > header { gap:4px 5px !important; padding:7px 8px !important; }
+  body > header nav { gap:4px 5px !important; }
+  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
+    padding:6px 7px !important; font-size:11px !important;
+  }
+}
+</style></head>
 <body><header>
+<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a href="geschaeftsbereiche.html">Geschäftsbereiche</a><a aria-current="page" href="marktplatz.html">Marktplatz</a><a href="kontakt.html">Kontakt</a><a href="login.html">Login</a><a href="fragen-hilfe.html">Fragen &amp; Hilfe</a><a href="produkte.html">Produkte</a></nav>
+<nav>
+<a href="index.html">Start</a>
+<a href="ueber-uns.html">Über uns</a>
+<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
+<a href="kontakt.html">Kontakt</a>
+<a aria-current="page" href="marktplatz.html">Marktplatz</a>
+<a href="produkte.html">Produkte</a>
+</nav>
+<a class="pk-header-login" href="login.html">Login</a>
 </header>
 <main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
 <section id="pk-marketplace">
-  <div class="pk-market-hero">
-    <p class="pk-market-eyebrow">PARTNERKONTOR · MARKTPLATZ</p>
-    <h1>Finden. Anbieten. Vermitteln.</h1>
-    <p>Ein Marktplatz für Produkte, Gesuche, Dienstleistungen, Aufträge und neue Geschäftsmöglichkeiten – für Privatpersonen, Selbstständige und Unternehmen.</p>
-    <div class="pk-market-actions">
-      <a class="pk-market-button pk-market-button-gold" href="produkte.html">Produkte entdecken</a>
-      <a class="pk-market-button pk-market-button-light" href="login.html?aktion=marktplatz">Angebot oder Gesuch einstellen</a>
-    </div>
-  </div>
-
-  <div class="pk-market-search">
-    <label for="pkMarketSearch">Was suchen Sie?</label>
-    <input id="pkMarketSearch" type="search" placeholder="z. B. Kfz-Teile, Entrümpelung, Rechtsberatung, Mitarbeiter …" autocomplete="off">
-    <p>Durchsuchen Sie die Bereiche oder wählen Sie direkt eine Kategorie.</p>
-  </div>
-
-  <div class="pk-market-section-heading">
-    <div><span>UNSER MARKTPLATZ</span><h2>Ein Bereich für viele Möglichkeiten</h2></div>
-    <p>Neue Branchen können jederzeit vorgeschlagen und nach Prüfung ergänzt werden.</p>
-  </div>
-
-  <div class="pk-market-grid" id="pkMarketGrid">
-    <article class="pk-market-card" data-search="produkte waren handel kaufen verkaufen artikel shop">
-      <div class="pk-market-icon">01</div><h3>Produkte & Waren</h3>
-      <p>Produkte unserer Partner entdecken, vergleichen und bei Interesse Kontakt aufnehmen.</p>
-      <a href="produkte.html">Produkte ansehen</a>
-    </article>
-    <article class="pk-market-card" data-search="ich suche gesuch suchanzeige bedarf artikel ersatzteil dienstleister">
-      <div class="pk-market-icon">02</div><h3>Ich suche</h3>
-      <p>Ein Gesuch veröffentlichen – andere Mitglieder können passende Angebote machen.</p>
-      <a href="login.html?aktion=gesuch-erstellen">Gesuch einstellen</a>
-    </article>
-    <article class="pk-market-card" data-search="sonderposten restposten lagerbestand einzelstück sonderangebot b ware">
-      <div class="pk-market-icon">03</div><h3>Sonder- & Restposten</h3>
-      <p>Überschüsse, Einzelstücke und Angebote, die nicht im öffentlichen Produktkatalog stehen.</p>
-      <a href="login.html?aktion=sonderangebot">Angebot einstellen</a>
-    </article>
-    <article class="pk-market-card" data-search="flohmarkt gebraucht privat gebrauchtwaren werkzeug möbel sammler">
-      <div class="pk-market-icon">04</div><h3>Flohmarkt</h3>
-      <p>Private und gewerbliche gebrauchte Waren anbieten oder gezielt danach suchen.</p>
-      <a href="login.html?aktion=flohmarkt">Zum Flohmarkt</a>
-    </article>
-    <article class="pk-market-card" data-search="haushaltsauflösung nachlass wohnung haus möbel ankauf verwertung">
-      <div class="pk-market-icon">05</div><h3>Haushalts- & Nachlassauflösung</h3>
-      <p>Aufträge ausschreiben, Anbieter finden oder Haushaltsgegenstände zur Verwertung anbieten.</p>
-      <a href="login.html?aktion=haushaltsaufloesung">Anfrage einstellen</a>
-    </article>
-    <article class="pk-market-card" data-search="entrümpelung rückbau räumung keller garage gewerbe entsorgung demontage">
-      <div class="pk-market-icon">06</div><h3>Entrümpelung & Rückbau</h3>
-      <p>Räumungen, Demontagen und Rückbauarbeiten suchen oder als Dienstleistung anbieten.</p>
-      <a href="login.html?aktion=entruempelung">Auftrag einstellen</a>
-    </article>
-    <article class="pk-market-card" data-search="jobs stellenangebote arbeit mitarbeiter aushilfe selbstständig aufträge">
-      <div class="pk-market-icon">07</div><h3>Jobs & Aufträge</h3>
-      <p>Mitarbeiter suchen, Arbeit finden oder als Selbstständiger neue Aufträge erhalten.</p>
-      <a href="login.html?aktion=jobangebot">Job oder Auftrag einstellen</a>
-    </article>
-    <article class="pk-market-card" data-search="dienstleistungen handwerk beratung anwalt rechtsberatung steuerberater versicherung">
-      <div class="pk-market-icon">08</div><h3>Dienstleistungen & Beratung</h3>
-      <p>Von Handwerk und Transport bis zu Rechts-, Steuer- und Fachberatung.</p>
-      <a href="geschaeftsbereiche.html">Anbieter entdecken</a>
-    </article>
-  </div>
-  <div class="pk-market-no-results" id="pkMarketNoResults" hidden>Für diesen Suchbegriff wurde in den Kategorien nichts gefunden.</div>
-
-  <section class="pk-market-trust">
-    <div><span>VERTRAUEN SCHAFFT VERBINDUNG</span><h2>Geprüfte Partner. Nachvollziehbare Bewertungen.</h2>
-      <p>Gewerbliche Partner sollen vor der Freigabe die je nach Tätigkeit erforderlichen Nachweise einreichen. Nach tatsächlichen Vermittlungen können Kunden und Partner sich gegenseitig bewerten.</p>
-    </div>
-    <div class="pk-market-trust-points">
-      <p><strong>Partnerprüfung</strong><br>Gewerbe- und Zulassungsnachweise abhängig von Branche und Rechtsform.</p>
-      <p><strong>Gegenseitige Bewertungen</strong><br>Rückmeldungen von Kunden und Partnern nach bestätigter Zusammenarbeit.</p>
-      <p><strong>Neue Branchen</strong><br>Mitglieder können weitere Branchen und Leistungen vorschlagen.</p>
-    </div>
-  
-    <section class="pk-market-external" aria-labelledby="pk-external-title">
-      <div class="pk-market-trust">
-        <p class="pk-market-eyebrow">PARTNERANGEBOTE</p>
-        <h2 id="pk-external-title">Auch Angebote externer Partner entdecken</h2>
-        <p>PARTNERKONTOR kann ausgewählte Produkte externer Anbieter präsentieren. Der jeweilige Anbieter bleibt Verkäufer. Bestellung, Bezahlung, Versand, Rückgabe und Reklamation erfolgen direkt über dessen Plattform.</p>
-        <p>Bei technisch angebundenen Partnern können Produktdaten und Verfügbarkeiten automatisch übernommen werden. Erfolgreiche Vermittlungen werden – sofern die Partnerplattform eine entsprechende Rückmeldung ermöglicht – zugeordnet und nach der vereinbarten Pauschale abgerechnet.</p>
-        <p class="pk-market-note">Externe Produktangebote werden erst angezeigt, wenn eine Datenanbindung und die Vermittlungsvereinbarung mit dem Anbieter eingerichtet sind.</p>
-      </div>
-    </section>
+<div class="pk-market-hero">
+<p class="pk-market-eyebrow">PARTNERKONTOR · MARKTPLATZ</p>
+<h1>Finden. Anbieten. Vermitteln.</h1>
+<p>Ein Marktplatz für Produkte, Gesuche, Dienstleistungen, Aufträge und neue Geschäftsmöglichkeiten – für Privatpersonen, Selbstständige und Unternehmen.</p>
+<div class="pk-market-actions">
+<a class="pk-market-button pk-market-button-gold" href="produkte.html">Produkte entdecken</a>
+<a class="pk-market-button pk-market-button-light" href="login.html?aktion=marktplatz">Angebot oder Gesuch einstellen</a>
+</div>
+</div>
+<div class="pk-market-search">
+<label for="pkMarketSearch">Was suchen Sie?</label>
+<input autocomplete="off" id="pkMarketSearch" placeholder="z. B. Kfz-Teile, Entrümpelung, Rechtsberatung, Mitarbeiter …" type="search"/>
+<p>Durchsuchen Sie die Bereiche oder wählen Sie direkt eine Kategorie.</p>
+</div>
+<div class="pk-market-section-heading">
+<div><span>UNSER MARKTPLATZ</span><h2>Ein Bereich für viele Möglichkeiten</h2></div>
+<p>Neue Branchen können jederzeit vorgeschlagen und nach Prüfung ergänzt werden.</p>
+</div>
+<div class="pk-market-grid" id="pkMarketGrid">
+<article class="pk-market-card" data-search="produkte waren handel kaufen verkaufen artikel shop">
+<div class="pk-market-icon">01</div><h3>Produkte &amp; Waren</h3>
+<p>Produkte unserer Partner entdecken, vergleichen und bei Interesse Kontakt aufnehmen.</p>
+<a href="produkte.html">Produkte ansehen</a>
+</article>
+<article class="pk-market-card" data-search="ich suche gesuch suchanzeige bedarf artikel ersatzteil dienstleister">
+<div class="pk-market-icon">02</div><h3>Ich suche</h3>
+<p>Ein Gesuch veröffentlichen – andere Mitglieder können passende Angebote machen.</p>
+<a href="login.html?aktion=gesuch-erstellen">Gesuch einstellen</a>
+</article>
+<article class="pk-market-card" data-search="sonderposten restposten lagerbestand einzelstück sonderangebot b ware">
+<div class="pk-market-icon">03</div><h3>Sonder- &amp; Restposten</h3>
+<p>Überschüsse, Einzelstücke und Angebote, die nicht im öffentlichen Produktkatalog stehen.</p>
+<a href="login.html?aktion=sonderangebot">Angebot einstellen</a>
+</article>
+<article class="pk-market-card" data-search="flohmarkt gebraucht privat gebrauchtwaren werkzeug möbel sammler">
+<div class="pk-market-icon">04</div><h3>Flohmarkt</h3>
+<p>Private und gewerbliche gebrauchte Waren anbieten oder gezielt danach suchen.</p>
+<a href="login.html?aktion=flohmarkt">Zum Flohmarkt</a>
+</article>
+<article class="pk-market-card" data-search="haushaltsauflösung nachlass wohnung haus möbel ankauf verwertung">
+<div class="pk-market-icon">05</div><h3>Haushalts- &amp; Nachlassauflösung</h3>
+<p>Aufträge ausschreiben, Anbieter finden oder Haushaltsgegenstände zur Verwertung anbieten.</p>
+<a href="login.html?aktion=haushaltsaufloesung">Anfrage einstellen</a>
+</article>
+<article class="pk-market-card" data-search="entrümpelung rückbau räumung keller garage gewerbe entsorgung demontage">
+<div class="pk-market-icon">06</div><h3>Entrümpelung &amp; Rückbau</h3>
+<p>Räumungen, Demontagen und Rückbauarbeiten suchen oder als Dienstleistung anbieten.</p>
+<a href="login.html?aktion=entruempelung">Auftrag einstellen</a>
+</article>
+<article class="pk-market-card" data-search="jobs stellenangebote arbeit mitarbeiter aushilfe selbstständig aufträge">
+<div class="pk-market-icon">07</div><h3>Jobs &amp; Aufträge</h3>
+<p>Mitarbeiter suchen, Arbeit finden oder als Selbstständiger neue Aufträge erhalten.</p>
+<a href="login.html?aktion=jobangebot">Job oder Auftrag einstellen</a>
+</article>
+<article class="pk-market-card" data-search="dienstleistungen handwerk beratung anwalt rechtsberatung steuerberater versicherung">
+<div class="pk-market-icon">08</div><h3>Dienstleistungen &amp; Beratung</h3>
+<p>Von Handwerk und Transport bis zu Rechts-, Steuer- und Fachberatung.</p>
+<a href="geschaeftsbereiche.html">Anbieter entdecken</a>
+</article>
+</div>
+<div class="pk-market-no-results" hidden="" id="pkMarketNoResults">Für diesen Suchbegriff wurde in den Kategorien nichts gefunden.</div>
+<section class="pk-market-trust">
+<div><span>VERTRAUEN SCHAFFT VERBINDUNG</span><h2>Geprüfte Partner. Nachvollziehbare Bewertungen.</h2>
+<p>Gewerbliche Partner sollen vor der Freigabe die je nach Tätigkeit erforderlichen Nachweise einreichen. Nach tatsächlichen Vermittlungen können Kunden und Partner sich gegenseitig bewerten.</p>
+</div>
+<div class="pk-market-trust-points">
+<p><strong>Partnerprüfung</strong><br/>Gewerbe- und Zulassungsnachweise abhängig von Branche und Rechtsform.</p>
+<p><strong>Gegenseitige Bewertungen</strong><br/>Rückmeldungen von Kunden und Partnern nach bestätigter Zusammenarbeit.</p>
+<p><strong>Neue Branchen</strong><br/>Mitglieder können weitere Branchen und Leistungen vorschlagen.</p>
+</div>
+<section aria-labelledby="pk-external-title" class="pk-market-external">
+<div class="pk-market-trust">
+<p class="pk-market-eyebrow">PARTNERANGEBOTE</p>
+<h2 id="pk-external-title">Auch Angebote externer Partner entdecken</h2>
+<p>PARTNERKONTOR kann ausgewählte Produkte externer Anbieter präsentieren. Der jeweilige Anbieter bleibt Verkäufer. Bestellung, Bezahlung, Versand, Rückgabe und Reklamation erfolgen direkt über dessen Plattform.</p>
+<p>Bei technisch angebundenen Partnern können Produktdaten und Verfügbarkeiten automatisch übernommen werden. Erfolgreiche Vermittlungen werden – sofern die Partnerplattform eine entsprechende Rückmeldung ermöglicht – zugeordnet und nach der vereinbarten Pauschale abgerechnet.</p>
+<p class="pk-market-note">Externe Produktangebote werden erst angezeigt, wenn eine Datenanbindung und die Vermittlungsvereinbarung mit dem Anbieter eingerichtet sind.</p>
+</div>
 </section>
-
-  <section class="pk-market-suggest">
-    <div><span>DER MARKTPLATZ WÄCHST MIT SEINEN MITGLIEDERN</span><h2>Fehlt eine Branche?</h2>
-      <p>Schlagen Sie uns eine Branche oder Dienstleistung vor. Wir prüfen den Vorschlag und können den Marktplatz gezielt erweitern.</p>
-    </div>
-    <a class="pk-market-button pk-market-button-gold" href="kontakt.html?thema=branchenvorschlag">Branche vorschlagen</a>
-  </section>
-  <p class="pk-market-note">PARTNERKONTOR vermittelt Kontakte. Kauf-, Dienstleistungs- und Arbeitsverträge werden direkt zwischen den Beteiligten geschlossen. Für reglementierte Tätigkeiten gelten die jeweils erforderlichen gesetzlichen Zulassungen.</p>
+</section>
+<section class="pk-market-suggest">
+<div><span>DER MARKTPLATZ WÄCHST MIT SEINEN MITGLIEDERN</span><h2>Fehlt eine Branche?</h2>
+<p>Schlagen Sie uns eine Branche oder Dienstleistung vor. Wir prüfen den Vorschlag und können den Marktplatz gezielt erweitern.</p>
+</div>
+<a class="pk-market-button pk-market-button-gold" href="kontakt.html?thema=branchenvorschlag">Branche vorschlagen</a>
+</section>
+<p class="pk-market-note">PARTNERKONTOR vermittelt Kontakte. Kauf-, Dienstleistungs- und Arbeitsverträge werden direkt zwischen den Beteiligten geschlossen. Für reglementierte Tätigkeiten gelten die jeweils erforderlichen gesetzlichen Zulassungen.</p>
 </section>
 </div>
 </main>
@@ -3930,7 +4000,6 @@ body > footer {
   text-shadow:0 0 5px rgba(255,224,153,.95), 0 0 12px rgba(242,189,85,.85), 0 0 24px rgba(230,158,45,.65) !important;
 }
 </style>
-
 <style id="pk-inline-brand-swoosh-layout-fix">
 /* Inline-Schriftzüge: Schweif direkt unter dem Wort, ohne den Textfluss zu verschieben. */
 #pk-page-content .pk-brand-inline{
