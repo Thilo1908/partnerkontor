@@ -38,32 +38,38 @@ body {
   box-shadow: 0 0 0 1px rgba(201, 166, 91, .12), 0 3px 14px rgba(23, 52, 77, .06);
 }
 
-.partner-heading {
-  text-align: center;
+header.partner-heading {
   margin: 0 0 24px;
+  padding: 14px 16px 18px !important;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #102943, #173b57) !important;
+  border: 1px solid #c9a65b !important;
+  border-radius: 12px;
+  font-size: inherit;
 }
 
 .partner-heading h1 {
   margin: 0;
   font-size: clamp(27px, 4vw, 38px);
   letter-spacing: .4px;
+  color: #fff;
 }
 
-.brand-partner { color: #17344d; }
-.brand-kontor { color: #b28a3e; }
+.partner-heading .brand-partner {
+  color: #fff !important;
+}
+
+.partner-heading .brand-kontor {
+  color: #d5ad67 !important;
+}
 
 .brand-swoosh {
   width: 125px;
   height: 3px;
-  margin: 9px auto 11px;
+  margin: 9px auto 0;
   border-radius: 50%;
   background: linear-gradient(90deg, transparent, #c9a65b 20%, #e6ca82 50%, #c9a65b 80%, transparent);
-}
-
-.partner-heading p {
-  margin: 0;
-  color: #40566b;
-  font-size: 16px;
 }
 
 main {
@@ -471,7 +477,10 @@ textarea {
 </head>
 <body>
   <div class="partner-shell">
-    <div class="partner-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Partnerbereich</p></div>
+    <header class="partner-heading">
+      <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
+      <div class="brand-swoosh" aria-hidden="true"></div>
+    </header>
 
   <main>
     <section class="card">
@@ -828,21 +837,12 @@ textarea {
       }
     }
 
-    // Gemeinsamer Zähler: Chatnachrichten plus Kundenentscheidungen zu Angeboten.
+    // Ungelesene Chatnachrichten anzeigen.
     async function refreshUnreadCircle() {
-      const [{ data: messageRows, error: messageError }, { data: offerRows, error: offerError }] = await Promise.all([
-        supabaseClient.rpc("get_my_unread_message_counts"),
-        supabaseClient.from("inquiry_offers").select("inquiry_id, status, partner_read_at, customer_confirmed_at")
-      ]);
+      const { data: messageRows, error: messageError } = await supabaseClient.rpc("get_my_unread_message_counts");
       if (messageError) console.error("Ungelesene Chatnachrichten konnten nicht geladen werden:", messageError);
-      if (offerError) console.error("Ungelesene Kundenentscheidungen konnten nicht geladen werden:", offerError);
       const counts = new Map();
       (messageRows || []).forEach(row => counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + Number(row.unread_count || 0)));
-      (offerRows || []).forEach(row => {
-        if (row.status === "pending_customer" && !!row.customer_confirmed_at && !row.partner_read_at) {
-          counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + 1);
-        }
-      });
       const combined = [...counts.entries()].map(([inquiry_id, unread_count]) => ({ inquiry_id, unread_count }));
       updateUnreadCircle(combined);
       return combined;
@@ -975,66 +975,27 @@ textarea {
           offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
           const panelTitle = document.createElement("h4");
           const { data: customerDisplayName, error: customerNameError } = await supabaseClient.rpc(
-            "get_customer_display_name_for_my_inquiry",
-            { p_inquiry_id: offer.inquiry_id }
+            "get_customer_display_name_for_my_inquiry", { p_inquiry_id: offer.inquiry_id }
           );
-          if (customerNameError) {
-            console.error("Kunden-Anzeigename konnte nicht geladen werden:", customerNameError);
-          }
+          if (customerNameError) console.error("Kunden-Anzeigename konnte nicht geladen werden:", customerNameError);
           panelTitle.textContent = "Preisangebot – " + (customerDisplayName || "Kunde");
           offerPanel.appendChild(panelTitle);
-          const { data: existingOffers, error: offersError } = await supabaseClient
-            .from("inquiry_offers")
-            .select("id, offer_version, amount, currency, scope, terms, status, customer_confirmed_at, partner_confirmed_at, partner_read_at")
-            .eq("inquiry_id", offer.inquiry_id)
-            .order("offer_version", { ascending: false });
-          if (offersError) {
-            const err = document.createElement("p");
-            err.textContent = "Angebotsstatus konnte nicht geladen werden: " + offersError.message;
-            offerPanel.appendChild(err);
-          } else {
-            const current = (existingOffers || []).find(row => ["pending_customer", "accepted"].includes(row.status));
-            if (current) {
-              const summary = document.createElement("p");
-              summary.textContent = "Angebot v" + current.offer_version + ": " + Number(current.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + current.currency + " – " + current.scope + " (" + (current.status === "accepted" ? "beidseitig bestätigt" : current.customer_confirmed_at ? "Kunde hat bestätigt – deine Bestätigung fehlt" : "Warte auf Kundenentscheidung") + ")";
-              offerPanel.appendChild(summary);
-              if (current.terms) { const terms = document.createElement("p"); terms.textContent = "Bedingungen: " + current.terms; offerPanel.appendChild(terms); }
-              if (current.status === "pending_customer" && current.customer_confirmed_at) {
-                if (!current.partner_read_at) {
-                  const { error: markError } = await supabaseClient.rpc("mark_inquiry_offer_read", { p_offer_id: current.id });
-                  if (markError) console.error("Kundenentscheidung konnte nicht als gelesen markiert werden:", markError);
-                  else await refreshUnreadCircle();
-                }
-                const confirm = document.createElement("button");
-                confirm.type = "button"; confirm.className = "accept-button"; confirm.textContent = "Angebot abschließend bestätigen";
-                confirm.addEventListener("click", async () => {
-                  confirm.disabled = true;
-                  const { error } = await supabaseClient.rpc("confirm_inquiry_offer_by_partner", { p_offer_id: current.id });
-                  if (error) { setOffersMessage("Bestätigung fehlgeschlagen: " + error.message, "error"); confirm.disabled = false; return; }
-                  setOffersMessage("Angebot beidseitig bestätigt. Die Anfrage ist jetzt freigegeben.", "success");
-                  await ladeVermittlungsangebote();
-                });
-                offerPanel.appendChild(confirm);
-              }
-            } else {
-              const form = document.createElement("form");
-              form.style.cssText = "display:grid;gap:8px;margin-top:8px";
-              const amount = document.createElement("input"); amount.type = "number"; amount.min = "0"; amount.step = "0.01"; amount.required = true; amount.placeholder = "Preis in EUR"; amount.setAttribute("aria-label", "Preis in Euro");
-              const scope = document.createElement("textarea"); scope.required = true; scope.maxLength = 5000; scope.rows = 3; scope.placeholder = "Leistungsumfang / angebotene Leistung";
-              const terms = document.createElement("textarea"); terms.maxLength = 5000; terms.rows = 2; terms.placeholder = "Zusätzliche Bedingungen (optional)";
-              const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Preisangebot an Kunden senden";
-              const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
-              form.append(amount, scope, terms, submit, feedback);
-              form.addEventListener("submit", async event => {
-                event.preventDefault(); submit.disabled = true; feedback.textContent = "Angebot wird gespeichert ...";
-                const { error } = await supabaseClient.rpc("create_inquiry_offer", { p_inquiry_id: offer.inquiry_id, p_amount: Number(amount.value), p_scope: scope.value.trim(), p_terms: terms.value.trim() || null });
-                if (error) { feedback.textContent = "Angebot konnte nicht gesendet werden: " + error.message; submit.disabled = false; return; }
-                feedback.textContent = "Angebot wurde an den Kunden übermittelt.";
-                await ladeVermittlungsangebote();
-              });
-              offerPanel.appendChild(form);
-            }
-          }
+          const form = document.createElement("form");
+          form.style.cssText = "display:grid;gap:8px;margin-top:8px";
+          const amount = document.createElement("input"); amount.type = "number"; amount.min = "0"; amount.step = "0.01"; amount.required = true; amount.placeholder = "Preis in EUR"; amount.setAttribute("aria-label", "Preis in Euro");
+          const scope = document.createElement("textarea"); scope.required = true; scope.maxLength = 5000; scope.rows = 3; scope.placeholder = "Leistungsumfang / angebotene Leistung";
+          const terms = document.createElement("textarea"); terms.maxLength = 5000; terms.rows = 2; terms.placeholder = "Zusätzliche Bedingungen (optional)";
+          const submit = document.createElement("button"); submit.type = "submit"; submit.textContent = "Preisangebot an Kunden senden";
+          const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
+          form.append(amount, scope, terms, submit, feedback);
+          form.addEventListener("submit", async event => {
+            event.preventDefault(); submit.disabled = true; feedback.textContent = "Angebot wird gespeichert ...";
+            const { error } = await supabaseClient.rpc("create_inquiry_offer", { p_inquiry_id: offer.inquiry_id, p_amount: Number(amount.value), p_scope: scope.value.trim(), p_terms: terms.value.trim() || null });
+            if (error) { feedback.textContent = "Angebot konnte nicht gesendet werden: " + error.message; submit.disabled = false; return; }
+            feedback.textContent = "Angebot wurde an den Kunden übermittelt.";
+            submit.disabled = false;
+          });
+          offerPanel.appendChild(form);
           article.appendChild(offerPanel);
         }
 
@@ -1049,7 +1010,7 @@ textarea {
       section.hidden = false;
       status.textContent = "Angenommene Anfragen werden geladen ...";
       list.replaceChildren();
-      const { data: inquiries, error } = await supabaseClient.rpc("get_my_accepted_inquiries");
+      const { data: inquiries, error } = await supabaseClient.rpc("get_my_partner_chat_matches");
       if (error) { status.textContent = "Angenommene Anfragen konnten nicht geladen werden: " + error.message; return; }
       if (!inquiries || !inquiries.length) { status.textContent = "Du hast noch keine Anfrage angenommen."; return; }
       status.textContent = inquiries.length + (inquiries.length === 1 ? " angenommene Anfrage" : " angenommene Anfragen");
@@ -1057,7 +1018,7 @@ textarea {
         const card = document.createElement("article");
         card.className = "offer";
         const title = document.createElement("h3");
-        title.textContent = inquiry.subject || "Kundenanfrage";
+        title.textContent = (inquiry.subject || "Kundenanfrage") + " · " + (inquiry.customer_display_name || "Kunde");
         const conversationStatus = document.createElement("span");
         conversationStatus.textContent = "Gespräch aktiv";
         conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
@@ -1080,7 +1041,7 @@ textarea {
         const load = async () => {
           messages.textContent = "Nachrichten werden geladen ...";
           const { data, error: readError } = await supabaseClient.rpc("get_inquiry_messages", {
-            p_inquiry_id: inquiry.inquiry_id
+            p_match_id: inquiry.match_id
           });
           if (readError) { messages.textContent = "Laden fehlgeschlagen: " + readError.message; return; }
           messages.replaceChildren();
@@ -1089,12 +1050,12 @@ textarea {
             const bubble = document.createElement("div");
             bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUserId ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
             const sender = document.createElement("strong");
-            sender.textContent = entry.sender_user_id === currentUserId ? "Du" : "Kunde";
+            sender.textContent = entry.sender_user_id === currentUserId ? "Du" : (inquiry.customer_display_name || "Kunde");
             const body = document.createElement("div"); body.style.whiteSpace = "pre-wrap"; body.textContent = entry.message;
             const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
             bubble.append(sender, body, stamp); messages.appendChild(bubble);
           });
-          await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: inquiry.inquiry_id });
+          await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: inquiry.match_id });
           conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
             ? "Neue Nachricht"
             : "Gespräch aktiv";
@@ -1107,7 +1068,7 @@ textarea {
           event.preventDefault(); const text = input.value.trim(); if (!text || !currentUserId) return;
           send.disabled = true; feedback.textContent = "Nachricht wird gesendet ...";
           const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
-            p_inquiry_id: inquiry.inquiry_id, p_message: text
+            p_match_id: inquiry.match_id, p_message: text
           });
           send.disabled = false;
           if (sendError) { feedback.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }

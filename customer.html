@@ -785,21 +785,12 @@ button:disabled { opacity: .6; cursor: wait; }
     }
   });
 
-  // Gemeinsamer Zähler: Chatnachrichten plus neue Partnerangebote.
+  // Ungelesene Chatnachrichten anzeigen.
   async function refreshUnreadCircle() {
-    const [{ data: messageRows, error: messageError }, { data: offerRows, error: offerError }] = await Promise.all([
-      supabaseClient.rpc("get_my_unread_message_counts"),
-      supabaseClient.from("inquiry_offers").select("inquiry_id, status, customer_read_at, customer_confirmed_at")
-    ]);
+    const { data: messageRows, error: messageError } = await supabaseClient.rpc("get_my_unread_message_counts");
     if (messageError) console.error("Ungelesene Chatnachrichten konnten nicht geladen werden:", messageError);
-    if (offerError) console.error("Ungelesene Partnerangebote konnten nicht geladen werden:", offerError);
     const counts = new Map();
     (messageRows || []).forEach(row => counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + Number(row.unread_count || 0)));
-    (offerRows || []).forEach(row => {
-      if (row.status === "pending_customer" && !row.customer_read_at) {
-        counts.set(row.inquiry_id, (counts.get(row.inquiry_id) || 0) + 1);
-      }
-    });
     const combined = [...counts.entries()].map(([inquiry_id, unread_count]) => ({ inquiry_id, unread_count }));
     updateUnreadCircle(combined);
     return combined;
@@ -1658,32 +1649,17 @@ function checkoutMeldung(text, type="") {
     (initialUnreadRows || []).forEach(row => {
       unreadByInquiry[row.inquiry_id] = Number(row.unread_count || 0);
     });
-    const offerReadIdsByInquiry = {};
 
-    // Partnernamen nur für tatsächlich angenommene Anfragen auflösen.
-    // Die vorhandene RPC gibt nur Daten zu freigegebenen Partnerangeboten zurück.
-    const acceptedPartnerUserIds = [...new Set(
-      data
-        .filter(request => request.status === "partner_found" && request.partner_user_id)
-        .map(request => request.partner_user_id)
-    )];
-    const partnerByUser = {};
 
-    if (acceptedPartnerUserIds.length) {
-      const { data: partnerRows, error: partnerLookupError } = await supabaseClient
-        .rpc("get_approved_offer_partners", {
-          p_partner_user_ids: acceptedPartnerUserIds
-        });
-
-      if (partnerLookupError) {
-        console.error("Angenommene Partner konnten nicht zugeordnet werden:", partnerLookupError);
-      } else {
-        (partnerRows || []).forEach(partner => {
-          partnerByUser[partner.partner_user_id] = partner;
-        });
-      }
+    const { data: customerMatches, error: customerMatchesError } = await supabaseClient.rpc("get_my_customer_inquiry_matches");
+    if (customerMatchesError) {
+      console.error("Partnerzuordnungen konnten nicht geladen werden:", customerMatchesError);
     }
-
+    const matchesByInquiry = {};
+    (customerMatches || []).forEach(match => {
+      if (!matchesByInquiry[match.inquiry_id]) matchesByInquiry[match.inquiry_id] = [];
+      matchesByInquiry[match.inquiry_id].push(match);
+    });
     const requestItems = new Map();
 
     for (const request of data) {
@@ -1728,180 +1704,107 @@ function checkoutMeldung(text, type="") {
 
       const offerPanel = document.createElement("section");
       offerPanel.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
-      const offerHeading = document.createElement("h4"); offerHeading.textContent = "Angebot des Partners";
+      const offerHeading = document.createElement("h4");
+      offerHeading.textContent = "Preisangebot des Partners";
       offerPanel.appendChild(offerHeading);
       const { data: requestOffers, error: requestOffersError } = await supabaseClient
         .from("inquiry_offers")
-        .select("id, offer_version, amount, currency, scope, terms, status, customer_confirmed_at, partner_confirmed_at, customer_read_at")
+        .select("id, offer_version, amount, currency, scope, terms, status")
         .eq("inquiry_id", request.id)
         .order("offer_version", { ascending: false });
       if (requestOffersError) {
-        const offerError = document.createElement("p"); offerError.textContent = "Angebot konnte nicht geladen werden: " + requestOffersError.message; offerPanel.appendChild(offerError);
+        const offerError = document.createElement("p");
+        offerError.textContent = "Preisangebot konnte nicht geladen werden: " + requestOffersError.message;
+        offerPanel.appendChild(offerError);
       } else {
-        const activeOffer = (requestOffers || []).find(row => ["pending_customer", "accepted"].includes(row.status));
-        if (activeOffer) {
-          if (activeOffer.status === "pending_customer" && !activeOffer.customer_read_at) {
-            offerReadIdsByInquiry[request.id] = activeOffer.id;
-          }
+        const currentOffer = (requestOffers || []).find(row => !["rejected", "withdrawn"].includes(row.status));
+        if (currentOffer) {
           const offerSummary = document.createElement("p");
-          offerSummary.textContent = "Angebot v" + activeOffer.offer_version + ": " + Number(activeOffer.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + activeOffer.currency;
-          const offerScope = document.createElement("p"); offerScope.style.whiteSpace = "pre-wrap"; offerScope.textContent = activeOffer.scope;
+          offerSummary.textContent = "Angebot v" + currentOffer.offer_version + ": " + Number(currentOffer.amount).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " " + currentOffer.currency;
+          const offerScope = document.createElement("p");
+          offerScope.style.whiteSpace = "pre-wrap";
+          offerScope.textContent = currentOffer.scope || "";
           offerPanel.append(offerSummary, offerScope);
-          if (activeOffer.terms) { const offerTerms = document.createElement("p"); offerTerms.style.whiteSpace = "pre-wrap"; offerTerms.textContent = "Zusätzliche Bedingungen: " + activeOffer.terms; offerPanel.appendChild(offerTerms); }
-          const offerState = document.createElement("p");
-          offerState.textContent = activeOffer.status === "accepted" ? "Beidseitig bestätigt – die Vermittlung ist freigegeben." : activeOffer.customer_confirmed_at ? "Du hast bestätigt. Die abschließende Bestätigung des Partners steht noch aus." : "Bitte prüfe das Angebot und entscheide, ob du es annimmst.";
-          offerPanel.appendChild(offerState);
-          if (activeOffer.status === "pending_customer" && !activeOffer.customer_confirmed_at) {
-            const actions = document.createElement("div"); actions.style.cssText = "display:flex;gap:8px;flex-wrap:wrap";
-            const accept = document.createElement("button"); accept.type = "button"; accept.textContent = "Angebot annehmen";
-            const reject = document.createElement("button"); reject.type = "button"; reject.textContent = "Angebot ablehnen";
-            const feedback = document.createElement("p"); feedback.setAttribute("aria-live", "polite");
-            const decide = async decision => {
-              if (decision === "reject" && !window.confirm("Möchtest du dieses Angebot wirklich ablehnen?")) return;
-              accept.disabled = true; reject.disabled = true; feedback.textContent = "Deine Entscheidung wird gespeichert ...";
-              const { error } = await supabaseClient.rpc("respond_to_inquiry_offer", { p_offer_id: activeOffer.id, p_decision: decision });
-              if (error) { feedback.textContent = "Entscheidung fehlgeschlagen: " + error.message; accept.disabled = false; reject.disabled = false; return; }
-              feedback.textContent = decision === "accept" ? "Du hast das Angebot angenommen. Der Partner muss noch abschließend bestätigen." : "Du hast das Angebot abgelehnt.";
-              await loadRequests();
-            };
-            accept.addEventListener("click", () => decide("accept")); reject.addEventListener("click", () => decide("reject"));
-            actions.append(accept, reject); offerPanel.append(actions, feedback);
+          if (currentOffer.terms) {
+            const offerTerms = document.createElement("p");
+            offerTerms.style.whiteSpace = "pre-wrap";
+            offerTerms.textContent = "Zusätzliche Bedingungen: " + currentOffer.terms;
+            offerPanel.appendChild(offerTerms);
           }
         } else {
-          const waiting = document.createElement("p"); waiting.textContent = "Noch liegt kein Preisangebot des Partners vor."; offerPanel.appendChild(waiting);
+          const waiting = document.createElement("p");
+          waiting.textContent = "Noch liegt kein Preisangebot des Partners vor.";
+          offerPanel.appendChild(waiting);
         }
       }
       detailBody.appendChild(offerPanel);
 
-      if (request.status === "partner_found") {
-        const partner = partnerByUser[request.partner_user_id];
-        const partnerInfo = document.createElement("div");
-        partnerInfo.className = "request-partner";
-        partnerInfo.textContent = partner
-          ? "Angenommen von: " + (partner.company_name || "Partner") +
-            (partner.partner_number ? " · " + partner.partner_number : "")
-          : "Ein Partner hat deine Anfrage angenommen.";
-        detailBody.appendChild(partnerInfo);
-
+      const requestChatLoaders = [];
+      const requestMatches = (matchesByInquiry[request.id] || []).filter(match => match.match_status === "accepted");
+      if (requestMatches.length) {
+        const chatsHeading = document.createElement("h4");
+        chatsHeading.textContent = "Nachrichten mit zugeordneten Partnern";
+        detailBody.appendChild(chatsHeading);
+      }
+      for (const match of requestMatches) {
         const chat = document.createElement("section");
         chat.className = "inquiry-chat";
         chat.style.cssText = "margin-top:12px;padding:12px;border:1px solid #d5e5ef;border-radius:10px;background:#f5faff";
+        const partnerName = match.partner_display_name || "Partner";
         const chatTitle = document.createElement("h4");
-        chatTitle.textContent = "Nachrichten mit dem Partner";
+        chatTitle.textContent = "Chat mit " + partnerName;
         const conversationStatus = document.createElement("span");
         conversationStatus.textContent = "Gespräch aktiv";
         conversationStatus.style.cssText = "display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#eaf4fb;color:#38566e;font-size:12px;font-weight:600";
         const chatMessages = document.createElement("div");
         chatMessages.className = "inquiry-chat-messages";
-        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0;flex:0 0 240px;height:240px;min-height:0;max-height:32vh;overflow-y:scroll;overscroll-behavior:contain;scrollbar-gutter:stable;padding:9px;border:1px solid #d5e5ef;border-radius:8px;background:#fff";
+        chatMessages.style.cssText = "display:flex;flex-direction:column;gap:8px;margin:10px 0;height:240px;max-height:32vh;overflow-y:auto;overscroll-behavior:contain;padding:9px;border:1px solid #d5e5ef;border-radius:8px;background:#fff";
         chatMessages.textContent = "Nachrichten werden geladen ...";
         const chatForm = document.createElement("form");
-        chatForm.className = "inquiry-chat-form";
         chatForm.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;background:#f5faff";
         const chatInput = document.createElement("textarea");
-        chatInput.required = true;
-        chatInput.maxLength = 5000;
-        chatInput.rows = 2;
+        chatInput.required = true; chatInput.maxLength = 5000; chatInput.rows = 2;
         chatInput.placeholder = "Nachricht schreiben ...";
         chatInput.style.cssText = "flex:1;min-width:180px;padding:10px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17212b";
         const chatSend = document.createElement("button");
-        chatSend.type = "submit";
-        chatSend.textContent = "Senden";
+        chatSend.type = "submit"; chatSend.textContent = "Senden";
+        const chatStatus = document.createElement("p"); chatStatus.setAttribute("aria-live", "polite");
         chatForm.append(chatInput, chatSend);
-        const chatStatus = document.createElement("p");
-        chatStatus.setAttribute("aria-live", "polite");
         chat.append(chatTitle, conversationStatus, chatMessages, chatForm, chatStatus);
         detailBody.appendChild(chat);
 
         const loadChatMessages = async () => {
-          chatMessages.textContent = "Nachrichten werden geladen ...";
-          const { data: messages, error: messagesError } = await supabaseClient
-            .rpc("get_inquiry_messages", { p_inquiry_id: request.id });
-          if (messagesError) {
-            chatMessages.textContent = "Nachrichten konnten nicht geladen werden: " + messagesError.message;
-            return;
-          }
+          const { data: messages, error: messagesError } = await supabaseClient.rpc("get_inquiry_messages", { p_match_id: match.match_id });
+          if (messagesError) { chatMessages.textContent = "Nachrichten konnten nicht geladen werden: " + messagesError.message; return; }
           chatMessages.replaceChildren();
-          if (!messages || !messages.length) {
-            chatMessages.textContent = "Noch keine Nachrichten vorhanden.";
-            return;
-          }
-          messages.forEach(entry => {
+          if (!messages || !messages.length) chatMessages.textContent = "Noch keine Nachrichten vorhanden.";
+          (messages || []).forEach(entry => {
             const bubble = document.createElement("div");
             bubble.style.cssText = "padding:8px 10px;border-radius:8px;background:" + (entry.sender_user_id === currentUser.id ? "#e4f1fb" : "#fff") + ";border:1px solid #dce8f0";
             const sender = document.createElement("strong");
-            sender.textContent = entry.sender_user_id === currentUser.id ? (currentCustomer?.display_name || "Du") : (partner?.company_name || "Partner");
-            const body = document.createElement("div");
-            body.style.whiteSpace = "pre-wrap";
-            body.textContent = entry.message;
-            const stamp = document.createElement("small");
-            stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
-            bubble.append(sender, body, stamp);
-            chatMessages.appendChild(bubble);
+            sender.textContent = entry.sender_user_id === currentUser.id ? (currentCustomer?.display_name || "Du") : partnerName;
+            const body = document.createElement("div"); body.style.whiteSpace = "pre-wrap"; body.textContent = entry.message;
+            const stamp = document.createElement("small"); stamp.textContent = new Date(entry.created_at).toLocaleString("de-DE");
+            bubble.append(sender, body, stamp); chatMessages.appendChild(bubble);
           });
           chatMessages.scrollTop = chatMessages.scrollHeight;
-          if (item.open) {
-            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
-          }
-          conversationStatus.textContent = conversationStatus.dataset.newMessage === "true"
-            ? "Neue Nachricht"
-            : "Gespräch aktiv";
-          if (conversationStatus.dataset.newMessage === "true") {
-            conversationStatus.style.background = "#fff2d6";
-            conversationStatus.style.color = "#76551b";
-          }
+          if (item.open) await supabaseClient.rpc("mark_inquiry_messages_read", { p_match_id: match.match_id });
         };
         chatForm.addEventListener("submit", async event => {
-          event.preventDefault();
-          const text = chatInput.value.trim();
-          if (!text || !currentUser) return;
-          chatSend.disabled = true;
-          chatStatus.textContent = "Nachricht wird gesendet ...";
-          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", {
-            p_inquiry_id: request.id, p_message: text
-          });
+          event.preventDefault(); const text = chatInput.value.trim(); if (!text || !currentUser) return;
+          chatSend.disabled = true; chatStatus.textContent = "Nachricht wird gesendet ...";
+          const { error: sendError } = await supabaseClient.rpc("send_inquiry_message", { p_match_id: match.match_id, p_message: text });
           chatSend.disabled = false;
-          if (sendError) {
-            chatStatus.textContent = "Senden fehlgeschlagen: " + sendError.message;
-            return;
-          }
-          chatInput.value = "";
-          chatStatus.textContent = "Nachricht gesendet.";
-          await loadChatMessages();
+          if (sendError) { chatStatus.textContent = "Senden fehlgeschlagen: " + sendError.message; return; }
+          chatInput.value = ""; chatStatus.textContent = "Nachricht gesendet."; await loadChatMessages();
         });
         const refreshChat = document.createElement("button");
-        refreshChat.type = "button";
-        refreshChat.textContent = "Nachrichten aktualisieren";
-        refreshChat.addEventListener("click", async () => {
-          conversationStatus.dataset.newMessage = "false";
-          conversationStatus.textContent = "Gespräch aktiv";
-          conversationStatus.style.background = "#eaf4fb";
-          conversationStatus.style.color = "#38566e";
-          await loadChatMessages();
-        });
+        refreshChat.type = "button"; refreshChat.textContent = "Nachrichten aktualisieren";
+        refreshChat.addEventListener("click", loadChatMessages);
         chat.appendChild(refreshChat);
+        requestChatLoaders.push(loadChatMessages);
         await loadChatMessages();
-        window.setInterval(async () => {
-          const unreadRows = await refreshUnreadCircle();
-          const unread = (unreadRows || []).find(row => row.inquiry_id === request.id);
-          const count = Number(unread?.unread_count || 0);
-          unreadBadge.textContent = String(count);
-          unreadBadge.hidden = count === 0;
-          if (item.open && count > 0) {
-            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
-            unreadBadge.hidden = true;
-            unreadBadge.textContent = "0";
-          }
-          if (count > 0 && !item.open) {
-            conversationStatus.dataset.newMessage = "true";
-            conversationStatus.textContent = count === 1 ? "1 neue Nachricht" : count + " neue Nachrichten";
-            conversationStatus.style.background = "#fff2d6";
-            conversationStatus.style.color = "#76551b";
-            showMessageNotice("Neue Nachricht von deinem Partner: " + (request.subject || "Anfrage"));
-          } else if (item.open) {
-            await loadChatMessages();
-          }
-        }, 20000);
+        window.setInterval(loadChatMessages, 20000);
       }
 
       item.addEventListener("toggle", async () => {
@@ -1909,12 +1812,7 @@ function checkoutMeldung(text, type="") {
           requestList.querySelectorAll("details.request-item").forEach(other => {
             if (other !== item) other.open = false;
           });
-          if (request.status === "partner_found") {
-            await loadChatMessages();
-            await supabaseClient.rpc("mark_inquiry_messages_read", { p_inquiry_id: request.id });
-            unreadBadge.hidden = true;
-            unreadBadge.textContent = "0";
-          }
+          await Promise.all(requestChatLoaders.map(load => load()));
         }
       });
       item.append(detailSummary, detailBody);
@@ -1929,12 +1827,6 @@ function checkoutMeldung(text, type="") {
         entry.hidden = !selected;
         entry.open = selected;
       });
-      const offerId = offerReadIdsByInquiry[selectedId];
-      if (offerId) {
-        const { error: readError } = await supabaseClient.rpc("mark_inquiry_offer_read", { p_offer_id: offerId });
-        if (readError) console.error("Partnerangebot konnte nicht als gelesen markiert werden:", readError);
-        else delete offerReadIdsByInquiry[selectedId];
-      }
       await refreshUnreadCircle();
     });
 
