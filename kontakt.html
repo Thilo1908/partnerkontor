@@ -3330,5 +3330,63 @@ body > footer { position:fixed !important; right:0 !important; bottom:0 !importa
  body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
 }
 </style>
+
+
+
+
+
+
+<style id="pk-contact-final-brand-and-privacy">
+/* Datenschutzhinweise im Kontaktformular: dunkles Gold wie die Überschrift. */
+#generalContactForm .contact-form-left label[style] #contactPrivacy + span a[href="datenschutz.html"] {
+  color: #9a6d20 !important;
+  -webkit-text-fill-color: #9a6d20 !important;
+  text-decoration-color: #9a6d20 !important;
+}
+#generalContactForm .contact-form-left label[style] #contactPrivacy + span a[href="datenschutz.html"]:hover,
+#generalContactForm .contact-form-left label[style] #contactPrivacy + span a[href="datenschutz.html"]:focus-visible {
+  color: #805817 !important;
+  -webkit-text-fill-color: #805817 !important;
+  text-decoration-color: #805817 !important;
+}
+
+/* Markenregel im Kontakt-Seitenbereich: PARTNER schwarz, KONTOR dunkles Gold, Schweif sichtbar darunter. */
+body > main#pk-main-kachel .contact-process h4 .pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding: 0 0 10px !important;
+  line-height: 1.5 !important;
+  color: #111111 !important;
+  overflow: visible !important;
+}
+body > main#pk-main-kachel .contact-process h4 .pk-inline-brand .pk-inline-partner {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+}
+body > main#pk-main-kachel .contact-process h4 .pk-inline-brand .pk-inline-kontor {
+  color: #9a6d20 !important;
+  -webkit-text-fill-color: #9a6d20 !important;
+}
+body > main#pk-main-kachel .contact-process h4 .pk-inline-brand::after {
+  content: "" !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 2px !important;
+  width: 96% !important;
+  height: 2px !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#9a6d20 0%,#c9a65f 60%,rgba(201,166,95,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 5px rgba(154,109,32,.35) !important;
+  pointer-events: none !important;
+}
+</style>
+
 </body>
 </html>
