@@ -530,7 +530,8 @@ textarea {
       <p id="status" aria-live="polite"></p>
       <section id="partnerAuthDiagnostic" style="margin-top:14px;padding:14px;background:#fff;border:1px solid #c9a65b;border-radius:9px;text-align:left" aria-live="polite">
         <strong style="color:#80652f">Vorübergehende Anmeldung-Diagnose</strong>
-        <p style="margin:8px 0 4px"><strong>Angemeldete Benutzer-ID:</strong> <code id="diagUserId">Wird geprüft ...</code></p>
+        <p style="margin:8px 0 4px"><strong>Angemeldete E-Mail-Adresse:</strong> <code id="diagUserEmail">Wird geprüft ...</code></p>
+        <p style="margin:4px 0"><strong>Angemeldete Benutzer-ID:</strong> <code id="diagUserId">Wird geprüft ...</code></p>
         <p style="margin:4px 0"><strong>Gefundene Partnernummer:</strong> <code id="diagPartnerNumber">–</code></p>
         <p style="margin:4px 0"><strong>Partner auth_user_id:</strong> <code id="diagPartnerAuthId">–</code></p>
         <p style="margin:4px 0"><strong>Freigabestatus:</strong> <code id="diagPartnerStatus">–</code></p>
@@ -2039,6 +2040,7 @@ textarea {
       }
 
       const user = sessionData.session.user;
+      diag("diagUserEmail", user.email || "Keine E-Mail im Benutzerkonto hinterlegt");
       diag("diagUserId", user.id);
       diag("diagQueryResult", "Partnerdatensatz wird anhand auth_user_id gesucht ...");
       const { data: partner, error } = await supabaseClient
