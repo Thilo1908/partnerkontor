@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 
 <html lang="de">
 <head>
@@ -321,7 +322,6 @@ body > footer .footer-links a:hover { color:#b99045; }
   *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
 </style>
-
 <style id="pk-mainfenster-einheitlich">
 /* Einheitlicher Hintergrund des Hauptfensters – entspricht der Startseite */
 body > main#pk-main-kachel {
@@ -333,7 +333,6 @@ body > main#pk-main-kachel {
   box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
 }
 </style>
-
 <style id="pk-main-scroll-behavior">
 /* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
 html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
@@ -354,17 +353,35 @@ body > main#pk-main-kachel {
 }
 </style>
 
-<style id="pk-aussenbereich-weiss">
-/* Außerhalb des großen Hauptfensters bleibt der Seitenhintergrund weiß. */
-html, body { background-color: #ffffff !important; background-image: none !important; }
-body { background: #ffffff !important; }
+<style id="pk-schweif-unter-jedem-partnerkontor">
+/* Einheitliche Marke: PARTNER schwarz, KONTOR gold, goldener Schweif darunter. */
+.pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding-bottom: .28em !important;
+  line-height: 1.55 !important;
+  vertical-align: baseline !important;
+  color: #111 !important;
+}
+.pk-inline-brand .pk-inline-kontor {
+  color: #d5ad68 !important;
+}
+.pk-inline-brand::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: .04em !important;
+  width: 96% !important;
+  height: 2px !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-27deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
 </style>
-
-<style id="pk-produkte-aussen-weiss">
-/* Außenfläche außerhalb der großen Hauptkachel wie auf den übrigen Seiten weiß halten. */
-html, body { background:#fff !important; }
-</style>
-
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -375,32 +392,32 @@ html, body { background:#fff !important; }
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
 <a href="kontakt.html">Kontakt</a>
 <a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html" aria-current="page">Produkte</a>
+<a aria-current="page" href="produkte.html">Produkte</a>
 </nav>
 <a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
-  <section class="pk-products-intro" aria-labelledby="pk-products-title">
-    <div class="pk-products-eyebrow">PARTNERKONTOR · MARKTPLATZ</div>
-    <h1 id="pk-products-title">Produkte entdecken</h1>
-    <p>Hier finden Sie Produkte, die von teilnehmenden Partnern bei PARTNERKONTOR angeboten werden. Wählen Sie ein Angebot aus, um weitere Informationen zu erhalten und mit dem Anbieter in Kontakt zu treten.</p>
-  </section>
-  <section class="pk-products-panel" aria-labelledby="pk-products-list-title">
-    <div class="pk-products-panel-head">
-      <div>
-        <h2 id="pk-products-list-title">Produktangebote</h2>
-        <p>Die verfügbaren Angebote werden hier angezeigt, sobald Partner Produkte eingestellt haben und diese freigegeben wurden.</p>
-      </div>
-    </div>
-    <div class="pk-products-empty" role="status">
-      <div class="pk-products-empty-icon" aria-hidden="true">▤</div>
-      <h3>Aktuell sind noch keine Produkte freigeschaltet.</h3>
-      <p>Schauen Sie später wieder vorbei. Neue Produktangebote werden nach der Freigabe hier sichtbar.</p>
-      <a class="pk-products-link" href="marktplatz.html">Zum Marktplatz</a>
-    </div>
-  </section>
-  <section class="pk-products-note" aria-label="Hinweis zu Produktangeboten">
-    <strong>Hinweis:</strong> Produktangebote stammen von den jeweiligen Partnern. Fragen zu einem Produkt richten Sie bitte direkt an den Anbieter.
+<section aria-labelledby="pk-products-title" class="pk-products-intro">
+<div class="pk-products-eyebrow"><span class="pk-inline-brand">PARTNER<span class="pk-inline-kontor">KONTOR</span></span> · MARKTPLATZ</div>
+<h1 id="pk-products-title">Produkte entdecken</h1>
+<p>Hier finden Sie Produkte, die von teilnehmenden Partnern bei <span class="pk-inline-brand">PARTNER<span class="pk-inline-kontor">KONTOR</span></span> angeboten werden. Wählen Sie ein Angebot aus, um weitere Informationen zu erhalten und mit dem Anbieter in Kontakt zu treten.</p>
+</section>
+<section aria-labelledby="pk-products-list-title" class="pk-products-panel">
+<div class="pk-products-panel-head">
+<div>
+<h2 id="pk-products-list-title">Produktangebote</h2>
+<p>Die verfügbaren Angebote werden hier angezeigt, sobald Partner Produkte eingestellt haben und diese freigegeben wurden.</p>
+</div>
+</div>
+<div class="pk-products-empty" role="status">
+<div aria-hidden="true" class="pk-products-empty-icon">▤</div>
+<h3>Aktuell sind noch keine Produkte freigeschaltet.</h3>
+<p>Schauen Sie später wieder vorbei. Neue Produktangebote werden nach der Freigabe hier sichtbar.</p>
+<a class="pk-products-link" href="marktplatz.html">Zum Marktplatz</a>
+</div>
+</section>
+<section aria-label="Hinweis zu Produktangeboten" class="pk-products-note">
+<strong>Hinweis:</strong> Produktangebote stammen von den jeweiligen Partnern. Fragen zu einem Produkt richten Sie bitte direkt an den Anbieter.
   </section>
 </div>
 <style>
@@ -432,8 +449,6 @@ html, body { background:#fff !important; }
 </div>
 </div>
 </footer>
-
-
 <style id="pk-recovery-layout-final">
 /* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
 :root { --pk-header-h:76px; --pk-footer-h:48px; }
