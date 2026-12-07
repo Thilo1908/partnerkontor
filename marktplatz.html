@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
 <meta charset="utf-8"/>
@@ -23,7 +22,61 @@ window.addEventListener("load", pkZumStartDerScrolleinheit);
 window.addEventListener("pageshow", pkZumStartDerScrolleinheit);
 document.addEventListener("DOMContentLoaded", pkZumStartDerScrolleinheit);
 </script>
-<style id="pk-cleaned-styles">*{box-sizing: border-box; scroll-behavior: smooth;}html, body{width: 100%; max-width: 100%; overflow-x: clip;}body{margin: 0; font-family: Arial, sans-serif; color: #26364a;}.logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}.logo span{color: #d5ad68;}.logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}@media (max-width: 700px) {footer{padding: 9px 5px; font-size: 9px;}.footer-row{grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 6px;}footer .footer-logo{font-size: 11px; letter-spacing: 0;}.footer-links{gap: 8px;}.footer-tagline, .footer-status, .footer-links a{white-space: normal;}}@media (max-width: 650px) {header{justify-content: center; text-align: center;}nav{width: 100%; justify-content: center; gap: 12px;}nav a{font-size: 13px;}}*{box-sizing: border-box;}body{margin: 0; font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column;}header{padding: 12px 7%; color: white; border-bottom: 3px solid #c49b55; font-size: 23px; font-weight: bold;}header span{color: #d5ad68;}header .logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}header .logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}main{flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 35px 20px;}footer{text-align: center; padding: 22px; color: #c49b55; font-size: 12px;}html, body{width:100%; height:100%; min-height:100%;}body{min-height:100vh; height:100vh; overflow:hidden;}main{flex:1 1 auto; min-height:0; padding:12px 16px; gap:12px;}@media (max-height:760px) {header{padding-top:12px; padding-bottom:12px;}main{padding-top:8px; padding-bottom:8px; gap:8px;}}@media (max-width:600px) {body{overflow:hidden;}main{padding:8px 12px;}}input[type="submit"]:focus-visible, input[type="button"]:focus-visible{outline: 2px solid rgba(255,240,189,.98); outline-offset: 4px; box-shadow:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  const input=document.getElementById('pkMarketSearch');
+  const cards=Array.from(document.querySelectorAll('#pkMarketGrid .pk-market-card'));
+  const empty=document.getElementById('pkMarketNoResults');
+  if(!input)return;
+  input.addEventListener('input',function(){
+    const term=input.value.trim().toLocaleLowerCase('de');
+    let visible=0;
+    cards.forEach(function(card){
+      const haystack=(card.innerText+' '+(card.getAttribute('data-search')||'')).toLocaleLowerCase('de');
+      const match=!term||haystack.includes(term);
+      card.hidden=!match;
+      if(match)visible++;
+    });
+    empty.hidden=visible!==0;
+  });
+});
+</script>
+
+
+
+
+
+
+
+<style id="pk-marktplatz-cleaned-styles">
+*{box-sizing: border-box; scroll-behavior: smooth;}html, body{width: 100%; max-width: 100%; overflow-x: clip;}body{margin: 0; font-family: Arial, sans-serif; color: #26364a;}.logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}.logo span{color: #d5ad68;}.logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}@media (max-width: 700px) {footer{padding: 9px 5px; font-size: 9px;}.footer-row{grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 6px;}footer .footer-logo{font-size: 11px; letter-spacing: 0;}.footer-links{gap: 8px;}.footer-tagline, .footer-status, .footer-links a{white-space: normal;}}@media (max-width: 650px) {header{justify-content: center; text-align: center;}nav{width: 100%; justify-content: center; gap: 12px;}nav a{font-size: 13px;}}*{box-sizing: border-box;}body{margin: 0; font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column;}header{padding: 12px 7%; color: white; border-bottom: 3px solid #c49b55; font-size: 23px; font-weight: bold;}header span{color: #d5ad68;}header .logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}header .logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}main{flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 35px 20px;}footer{text-align: center; padding: 22px; color: #c49b55; font-size: 12px;}html, body{width:100%; height:100%; min-height:100%;}body{min-height:100vh; height:100vh; overflow:hidden;}main{flex:1 1 auto; min-height:0; padding:12px 16px; gap:12px;}@media (max-height:760px) {header{padding-top:12px; padding-bottom:12px;}main{padding-top:8px; padding-bottom:8px; gap:8px;}}@media (max-width:600px) {body{overflow:hidden;}main{padding:8px 12px;}}input[type="submit"]:focus-visible, input[type="button"]:focus-visible{outline: 2px solid rgba(255,240,189,.98); outline-offset: 4px; box-shadow:
     0 0 8px 3px rgba(255,224,153,.95),
     0 0 22px 9px rgba(255,180,67,.7),
     0 0 40px 15px rgba(225,139,28,.35);}main{position: relative; z-index: 1;}html, body{width:100% !important; height:100% !important; min-height:100% !important;}body{margin:0 !important; min-height:100vh !important; height:100vh !important; overflow:hidden !important; position:relative !important; background-color:#dff2fb !important; background-image:linear-gradient(145deg,#eaf8ff 0%,#c8e9f8 52%,#eaf8ff 100%) !important; background-attachment:fixed !important;}body > header{position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; min-height:var(--pk-header-h) !important; padding:12px 7% !important; margin:0 !important; display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px 24px !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-bottom:3px solid #c49b55 !important; box-shadow:0 3px 12px rgba(135,190,220,.16) !important;}body > header .logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:8px !important; color:#000000 !important; font-size:25px !important; font-weight:bold !important; letter-spacing:1.5px !important;}body > header .logo span{color:#d5ad68 !important;}body > header .logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:3px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important; box-shadow:0 1px 7px rgba(226,177,83,.48) !important;}body > header nav{position:relative !important; display:flex !important; flex:0 1 auto !important; align-items:center !important; justify-content:flex-end !important; flex-wrap:wrap !important; gap:8px 25px !important; min-width:0 !important; max-width:100% !important; margin:0 !important; padding:0 !important; background:transparent !important;}body > header nav a{display:inline-block !important; color:#000000 !important; text-decoration:none !important; font-family:Arial,sans-serif !important; font-size:14px !important; font-weight:600 !important; line-height:1.25 !important; padding:9px 13px !important; border:1px solid rgba(135,190,220,.28) !important; border-radius:30px !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; white-space:nowrap !important; transition:all .2s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58) !important; transform:translateY(-1px) !important; outline:none !important;}body > footer{position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; margin:0 !important; padding:8px 7% !important; display:flex !important; align-items:center !important; justify-content:center !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-top:1px solid #b99045 !important; box-shadow:0 -3px 12px rgba(135,190,220,.12) !important;}body > footer .footer-row{width:100% !important; max-width:1500px !important; margin:0 auto !important; display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important; gap:10px 18px !important;}body > footer .footer-logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:6px !important; color:#000000 !important; font-size:16px !important; font-weight:700 !important; letter-spacing:1.5px !important;}body > footer .footer-logo span{color:#d5ad68 !important;}body > footer .footer-logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:2px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;}body > footer .footer-tagline{color:#55585e !important; font-size:12px !important; margin:0 !important;}body > footer .footer-status{color:#55585e !important; font-size:11px !important; margin:0 !important; white-space:nowrap !important;}body > footer .footer-links{display:flex !important; align-items:center !important; gap:18px !important; margin:0 0 0 auto !important; padding:0 !important;}body > footer .footer-links p{margin:0 !important; padding:0 !important;}body > footer .footer-links a{color:#b99045 !important; font-size:12px !important; text-decoration:none !important; white-space:nowrap !important;}body > footer .footer-links a:hover{color:#ffffff !important;}body > main{position:fixed !important; top:var(--pk-header-h) !important; right:0 !important; bottom:var(--pk-footer-h) !important; left:0 !important; box-sizing:border-box !important; width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:12px 16px !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important;}@media (max-width:760px) {body > header{padding:10px 16px !important; align-content:center !important; justify-content:center !important; gap:6px 12px !important;}body > header .logo{font-size:22px !important;}body > header nav{width:100% !important; justify-content:center !important; gap:5px 8px !important;}body > header nav a{font-size:12px !important; padding:7px 9px !important;}body > footer{padding:6px 10px !important;}body > footer .footer-row{flex-wrap:wrap !important; justify-content:center !important; gap:3px 12px !important; text-align:center !important;}body > footer .footer-logo{font-size:14px !important;}body > footer .footer-tagline{font-size:10px !important;}body > footer .footer-status{font-size:10px !important;}body > footer .footer-links{width:100% !important; justify-content:center !important; gap:16px !important; margin:0 !important;}body > footer .footer-links a{font-size:11px !important;}body > main{padding:10px 8px !important;}}@media (max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > header{display:flex !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px !important; background:#ffffff !important; color:#000000 !important; border-bottom:1px solid #b99045 !important;}body > header nav{position:relative !important; min-width:0 !important; max-width:100% !important; display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:flex-end !important; gap:12px !important; padding:0 !important; background:transparent !important; isolation:auto !important;}body > header nav::before, body > header nav::after{content:none !important; display:none !important;}body > header nav a{position:relative !important; z-index:auto !important; color:#d7b56d !important; text-decoration:none !important; font-size:14px !important; font-weight:400 !important; padding:9px 13px !important; border-radius:30px !important; border:1px solid rgba(135,190,220,.28) !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; text-shadow:none !important; transform:none !important; transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),
@@ -267,8 +320,7 @@ document.addEventListener("DOMContentLoaded", pkZumStartDerScrolleinheit);
 @media (prefers-reduced-motion: reduce){
   #pk-page-content .hero-label-wrap .hero-label .pk-register-script{ animation: none !important; }
 }
-</style>
-<style id="pk-identical-header-footer-lines">
+
 /* Obere Trennlinie: dieselbe 1px-Goldlinie wie am oberen Rand der Fusszeile. */
 body > header {
   position: fixed !important;
@@ -299,8 +351,7 @@ body > header nav::after {
 body > footer {
   border-top: 1px solid #bd984f !important;
 }
-</style>
-<style id="pk-header-line-exact-footer-match">
+
 /* Kopfzeilenlinie: exakt dieselbe CSS-Linie wie die Fusszeilenlinie. */
 body > header {
   border-bottom: 1px solid #bd984f !important;
@@ -312,8 +363,7 @@ body > header::after {
 body > footer {
   border-top: 1px solid #bd984f !important;
 }
-</style>
-<style>
+
 /* PARTNERKONTOR-Schweif: identisch unter dem Schriftzug in Kopf- und Fußzeile */
 body > header .logo,
 body > footer .footer-logo {
@@ -337,8 +387,7 @@ body > footer .footer-logo::after {
   box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
   pointer-events: none !important;
 }
-</style>
-<style id="pk-visible-logo-swoosh">
+
 /* Sichtbarer PARTNERKONTOR-Schweif als echtes Element */
 body > header .logo,
 body > footer .footer-logo {
@@ -366,8 +415,7 @@ body > footer .footer-logo > .pk-logo-swoosh {
   box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
   pointer-events: none !important;
 }
-</style>
-<style id="pk-active-nav-no-hover">
+
 /* Aktiver Navigationspunkt: keine Hover-Animation und keine optische Reaktion */
 body > header nav a[aria-current="page"],
 body > header nav a[aria-current="page"]:hover,
@@ -383,14 +431,12 @@ body > header nav a[aria-current="page"]:active {
   cursor: default !important;
   outline: none !important;
 }
-</style>
-<style id="pk-iceblue-hauptrahmen-wiederhergestellt">
+
 html,body{background:#fff!important;background-color:#fff!important;background-image:none!important;}
 body{display:block!important;min-height:100vh!important;min-height:100svh!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;padding-top:var(--pk-header-h)!important;padding-bottom:var(--pk-footer-h)!important;box-sizing:border-box!important;}
 body>main{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;display:block!important;box-sizing:border-box!important;width:calc(100% - 152px)!important;max-width:1348px!important;min-width:0!important;height:auto!important;min-height:calc(100svh - 148px)!important;margin:10px auto!important;padding:clamp(12px,1.8vw,24px)!important;overflow:visible!important;border:1px solid #bd984f!important;border-radius:24px!important;background:#e6f4fb!important;background-color:#e6f4fb!important;background-image:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%)!important;color:#172b3b!important;box-shadow:none!important;transform:none!important;transition:none!important;}
 @media(max-width:760px){body>main{width:calc(100% - 28px)!important;max-width:none!important;min-height:calc(100svh - 124px)!important;margin:7px auto!important;padding:10px 8px!important;border-radius:18px!important;}}
-</style>
-<style id="pk-iceblue-frame-header-clearance-fix">
+
 /* Der Rahmen beginnt sicher unterhalb der fixierten Kopfzeile. */
 html, body {
   width: 100% !important;
@@ -459,13 +505,11 @@ body > footer {
     border-radius: 16px !important;
   }
 }
-</style>
-<style id="pk-footer-slightly-shorter">
+
 /* Fusszeile etwas flacher, ohne Inhalt oder Anordnung zu verändern */
 body > footer { height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
 @media (max-width: 760px) { body > footer { height: 68px !important; min-height: 68px !important; max-height: 68px !important; padding-top: 4px !important; padding-bottom: 4px !important; } }
-</style>
-<style id="pk-main-equal-header-footer-spacing">
+
 /* Hauptkachel mit identischem Abstand zu Kopf- und Fußzeile */
 body > main {
   position: fixed !important;
@@ -495,8 +539,7 @@ body > main {
     bottom: calc(var(--pk-footer-h, 68px) + 8px) !important;
   }
 }
-</style>
-<style id="pk-page-content-area">
+
 /* Arbeitsbereich innerhalb der festen Iceblue-Grundkachel */
 body > main#pk-main-kachel > #pk-page-content {
   display: block;
@@ -511,8 +554,7 @@ body > main#pk-main-kachel > #pk-page-content {
 body > main#pk-main-kachel > #pk-page-content > :first-child {
   margin-top: 0;
 }
-</style>
-<style id="pk-startseite-inhaltsgestaltung">
+
 /* Aus der bisherigen Startseite übernommene, auf den Inhaltsbereich begrenzte Gestaltung. */
 
     #pk-page-content *{
@@ -2472,289 +2514,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
     margin-bottom: 6px !important;
   }
 }
-</style>
-<style id="pk-banner-kachel-weiss">
-/* Banner-Kachel: weißer Hintergrund passend zu den übrigen weißen Flächen */
-#pk-page-content .hero-label-wrap .hero-label{
-  background:#ffffff !important;
-}
-</style>
-<style id="pk-register-iceblue-in-card">
-/* Registrieren: vollständig innerhalb der weißen Banner-Kachel */
-#pk-page-content .hero-label-wrap .hero-label{
-  position:relative !important;
-  display:grid !important;
-  grid-template-columns:minmax(0,1fr) auto !important;
-  grid-template-rows:auto auto !important;
-  align-items:center !important;
-  column-gap:clamp(12px,2vw,28px) !important;
-  row-gap:5px !important;
-  padding:16px 26px !important;
-  overflow:hidden !important;
-  background:#fff !important;
-  border-radius:26px !important;
-}
-#pk-page-content .hero-label-wrap .hero-label > span:first-child{
-  grid-column:1 !important; grid-row:1 !important;
-  width:100% !important; text-align:left !important;
-}
-#pk-page-content .hero-label-wrap .hero-label small{
-  grid-column:1 !important; grid-row:2 !important;
-  text-align:left !important; white-space:normal !important;
-}
-#pk-page-content .hero-label-wrap .hero-label .pk-register-script{
-  position:relative !important; inset:auto !important;
-  grid-column:2 !important; grid-row:1 / span 2 !important;
-  align-self:center !important; justify-self:center !important;
-  display:block !important; width:auto !important; max-width:100% !important;
-  margin:0 !important; padding:7px 12px !important;
-  color:#42b9e8 !important; font-size:clamp(25px,3.2vw,41px) !important;
-  line-height:1.05 !important; white-space:nowrap !important;
-  transform:rotate(-7deg) !important; text-decoration:underline !important;
-  text-decoration-thickness:2px !important; text-underline-offset:5px !important;
-  text-shadow:0 0 5px rgba(91,202,244,.65),0 0 13px rgba(91,202,244,.55) !important;
-  animation:pkRegisterIceblueBlink 1.45s ease-in-out infinite !important;
-}
-@keyframes pkRegisterIceblueBlink{
-  0%,100%{color:#55c7f0 !important; opacity:1; filter:brightness(1); text-shadow:0 0 4px rgba(85,199,240,.55),0 0 10px rgba(85,199,240,.45);}
-  50%{color:#159bd4 !important; opacity:.72; filter:brightness(1.18); text-shadow:0 0 8px rgba(85,199,240,1),0 0 20px rgba(85,199,240,.95),0 0 30px rgba(85,199,240,.65);}
-}
-@media(max-width:760px){
- #pk-page-content .hero-label-wrap .hero-label{grid-template-columns:minmax(0,1fr) auto !important;padding:12px 12px !important;column-gap:7px !important;}
- #pk-page-content .hero-label-wrap .hero-label > span:first-child{font-size:clamp(10px,2.8vw,13px) !important;letter-spacing:1.4px !important;}
- #pk-page-content .hero-label-wrap .hero-label small{font-size:clamp(8px,2.1vw,10px) !important;letter-spacing:.4px !important;}
- #pk-page-content .hero-label-wrap .hero-label .pk-register-script{font-size:clamp(19px,5vw,27px) !important;padding:5px 2px !important;}
-}
-@media(prefers-reduced-motion:reduce){#pk-page-content .hero-label-wrap .hero-label .pk-register-script{animation:none !important;}}
-</style>
-<style id="pk-info-texte-endgueltig-linksbundig">
-/* Infotexte beginnen direkt rechts neben dem Symbol und laufen linksbündig */
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body{
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:flex-start !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  width:100% !important;
-  min-width:0 !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-icon{
-  flex:0 0 38px !important;
-  align-self:flex-start !important;
-  margin:2px 0 0 !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-copy{
-  flex:1 1 0 !important;
-  min-width:0 !important;
-  width:auto !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-copy p{
-  width:100% !important;
-  margin:0 !important;
-  text-align:left !important;
-  text-indent:0 !important;
-}
-</style>
-<style id="pk-infokacheln-text-sichtbar-final">
-/* Infokacheln: Symbol links, Text sichtbar und linksbündig daneben */
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: flex-start !important;
-  justify-content: flex-start !important;
-  gap: 12px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  text-align: left !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-icon {
-  display: flex !important;
-  flex: 0 0 38px !important;
-  width: 38px !important;
-  visibility: visible !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-copy {
-  display: block !important;
-  flex: 1 1 0% !important;
-  width: auto !important;
-  min-width: 0 !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  color: #263b4b !important;
-  text-align: left !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-copy p {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  color: #263b4b !important;
-  text-align: left !important;
-  text-align-last: left !important;
-  line-height: 1.5 !important;
-}
-</style>
-<style id="pk-register-hover-iceblue-only">
-/* Registrieren: Hover-Effekt bleibt gleich, nur die Leuchtfarbe wechselt zu Iceblue. */
-#pk-page-content .hero-label-wrap .hero-label .pk-register-script:hover,
-#pk-page-content .hero-label-wrap .hero-label .pk-register-script:focus-visible{
-  color:#dff7ff !important;
-  text-shadow:0 0 5px rgba(220,247,255,1), 0 0 12px rgba(117,213,245,1), 0 0 24px rgba(66,185,232,.98), 0 0 36px rgba(66,185,232,.8) !important;
-  filter:brightness(1.28) !important;
-}
-</style>
-<style id="pk-info-texte-linksbuendig-korrektur">
-/* Alle sechs Beschreibungstexte in den Infokacheln linksbündig ausrichten. */
-#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-body,
-#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-copy {
-  text-align: left !important;
-}
-#pk-page-content #pk-start-intro .pk-info-grid .pk-info-tile .pk-info-copy p {
-  display: block !important;
-  width: 100% !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  text-align: left !important;
-  text-align-last: left !important;
-}
-</style>
-<style id="pk-info-kacheln-helles-iceblue-ohne-nummern">
-/* Sechs Infokacheln: helle Iceblue-Fläche und keine Nummern an Überschriften. */
-#pk-page-content .pk-info-grid > .pk-info-tile{
-  position:relative !important;
-  padding:12px !important;
-  border:1px solid rgba(190,155,78,.48) !important;
-  border-radius:16px !important;
-  background:linear-gradient(140deg,#eef9fd 0%,#dff1f9 55%,#eaf7fc 100%) !important;
-  box-shadow:0 4px 13px rgba(37,83,110,.09) !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading::before,
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading::after{
-  content:none !important;
-  display:none !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-heading{
-  background:linear-gradient(145deg,#f7fcff 0%,#e5f4fb 100%) !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile .pk-info-body{
-  background:linear-gradient(145deg,#f8fdff 0%,#edf8fc 100%) !important;
-}
-</style>
-<style id="pk-top-kachel-ueberschriften-zentriert">
-/* Nur die drei Überschriften der oberen Prozesskacheln zentrieren. */
-#pk-page-content > .pk-steps-top > .pk-compact-step p > strong{
-  display:block !important;
-  width:100% !important;
-  margin:0 0 3px !important;
-  text-align:center !important;
-}
-</style>
-<style id="pk-banner-hauptueberschrift-zentriert">
-/* Hauptüberschrift im Registrierungsbanner mittig ausrichten. */
-#pk-page-content .hero-label-wrap .hero-label > span:first-child{
-  display:block !important;
-  width:100% !important;
-  text-align:center !important;
-}
-</style>
-<style id="pk-geschaeftsbereiche-ueberschrift-zentriert">
-/* Überschrift „Unsere Geschäftsbereiche“ mittig in ihrem Abschnitt ausrichten. */
-#pk-page-content .pk-industries > #pk-industries-title,
-#pk-page-content .pk-industries > .pk-section-title{
-  display:flex !important;
-  justify-content:center !important;
-  align-items:center !important;
-  width:100% !important;
-  text-align:center !important;
-}
-#pk-page-content .pk-industries > .pk-section-title > span{
-  display:block !important;
-  width:100% !important;
-  text-align:center !important;
-}
-</style>
-<style id="pk-geschaeftsbereiche-kacheln-kompakt">
-/* Geschäftsbereich-Kacheln: nur so breit und hoch wie für Inhalt und Beschriftung nötig. */
-#pk-page-content .pk-industries .pk-industry-grid{
-  display:grid !important;
-  grid-template-columns:repeat(4, max-content) !important;
-  justify-content:center !important;
-  align-items:start !important;
-  gap:10px 12px !important;
-}
-#pk-page-content .pk-industries .pk-industry-card{
-  width:max-content !important;
-  min-width:160px !important;
-  max-width:240px !important;
-  height:auto !important;
-  min-height:0 !important;
-  padding:0 !important;
-}
-#pk-page-content .pk-industries .pk-industry-art{
-  height:58px !important;
-  min-height:58px !important;
-  font-size:36px !important;
-}
-#pk-page-content .pk-industries .pk-industry-card strong{
-  display:block !important;
-  padding:9px 13px 10px !important;
-  line-height:1.25 !important;
-  text-align:center !important;
-  white-space:nowrap !important;
-}
-@media(max-width:760px){
-  #pk-page-content .pk-industries .pk-industry-grid{
-    grid-template-columns:repeat(2, minmax(0, max-content)) !important;
-    gap:10px !important;
-  }
-  #pk-page-content .pk-industries .pk-industry-card{
-    min-width:0 !important;
-    max-width:calc((100vw - 90px)/2) !important;
-  }
-  #pk-page-content .pk-industries .pk-industry-card strong{
-    white-space:normal !important;
-    overflow-wrap:anywhere !important;
-  }
-}
-</style>
-<style id="pk-prozess-ueberschrift-zentriert">
-/* Überschrift „So einfach funktioniert PARTNERKONTOR“ mittig ausrichten. */
-#pk-page-content .pk-process > #pk-process-title,
-#pk-page-content .pk-process > .pk-section-title{
-  display:block !important;
-  width:100% !important;
-  margin-left:auto !important;
-  margin-right:auto !important;
-  text-align:center !important;
-}
-#pk-page-content .pk-process > .pk-section-title > span{
-  display:block !important;
-  width:100% !important;
-  text-align:center !important;
-}
-</style>
-<style id="pk-startseitentext-zweizeilig">
-/* Die beiden Sätze stehen auf Desktop jeweils in einer eigenen Zeile. */
-#pk-page-content > section.hero#start > p{
-  font-size:clamp(15px,1.4vw,18px) !important;
-  line-height:1.45 !important;
-}
-</style>
-<style id="pk-einleitungskachel-breiter">
-/* Einleitungskachel verbreitern, damit jeder Satz in einer eigenen Zeile steht. */
-@media (min-width: 769px) {
-  #pk-page-content > section.hero#start > p{
-    width:82% !important;
-    max-width:1000px !important;
-    margin-left:auto !important;
-    margin-right:auto !important;
-    white-space:normal !important;
-  }
-}
-</style>
-<style id="pk-marketplace-foundation">
+
 #pk-marketplace{width:100%;max-width:1180px;margin:0 auto;color:#26364a}
 #pk-marketplace .pk-market-hero{padding:clamp(24px,4vw,48px) clamp(18px,4vw,42px);border:1px solid rgba(190,157,91,.58);border-radius:22px;background:linear-gradient(125deg,rgba(226,243,250,.97),rgba(255,255,255,.97) 58%,rgba(239,247,251,.98));box-shadow:0 8px 24px rgba(34,75,100,.09);text-align:center}
 #pk-marketplace .pk-market-eyebrow,#pk-marketplace .pk-market-section-heading span,#pk-marketplace .pk-market-trust span,#pk-marketplace .pk-market-suggest span{display:block;color:#a27c38;font-size:11px;font-weight:700;letter-spacing:2px}
@@ -2790,35 +2550,14 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 #pk-marketplace .pk-market-note{margin:18px 4px 4px;color:#718391;font-size:11px;line-height:1.5;text-align:center}
 @media(max-width:900px){#pk-marketplace .pk-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#pk-marketplace .pk-market-section-heading{display:block}#pk-marketplace .pk-market-section-heading>p{margin-top:8px}#pk-marketplace .pk-market-grid{grid-template-columns:1fr;gap:10px}#pk-marketplace .pk-market-card{min-height:0;padding:16px}#pk-marketplace .pk-market-trust{grid-template-columns:1fr;gap:15px;padding:18px}#pk-marketplace .pk-market-suggest{align-items:flex-start;flex-direction:column;padding:18px}#pk-marketplace .pk-market-actions{flex-direction:column}#pk-marketplace .pk-market-button{width:100%}}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  const input=document.getElementById('pkMarketSearch');
-  const cards=Array.from(document.querySelectorAll('#pkMarketGrid .pk-market-card'));
-  const empty=document.getElementById('pkMarketNoResults');
-  if(!input)return;
-  input.addEventListener('input',function(){
-    const term=input.value.trim().toLocaleLowerCase('de');
-    let visible=0;
-    cards.forEach(function(card){
-      const haystack=(card.innerText+' '+(card.getAttribute('data-search')||'')).toLocaleLowerCase('de');
-      const match=!term||haystack.includes(term);
-      card.hidden=!match;
-      if(match)visible++;
-    });
-    empty.hidden=visible!==0;
-  });
-});
-</script>
-<style id="pk-marketplace-external-styles">
+
 .pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
 .pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
 .pk-market-external h2{color:#9a773c;margin:8px 0 12px}
 .pk-market-external p{line-height:1.65}
 .pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
 @media(max-width:640px){.pk-market-external .pk-market-trust{padding:18px 16px}}
-</style>
-<style id="pk-unified-index-navigation">
+
 /* Einheitliche PARTNERKONTOR-Kopfzeile nach dem Startseiten-Layout */
 body > header {
   position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
@@ -2902,8 +2641,7 @@ body > header .pk-header-login { color:#80652f !important; border-color:#d9c99f 
     padding:6px 7px !important; font-size:11px !important;
   }
 }
-</style>
-<style id="pk-mainfenster-einheitlich">
+
 /* Einheitlicher Hintergrund des Hauptfensters – entspricht der Startseite */
 body > main#pk-main-kachel {
   border: 1px solid var(--pk-gold, #c49b55) !important;
@@ -2913,9 +2651,7 @@ body > main#pk-main-kachel {
   color: var(--pk-ink, #172b3b) !important;
   box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
 }
-</style>
 
-<style id="pk-main-scroll-behavior">
 /* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
 html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
 body { height:100vh !important; height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
@@ -2933,12 +2669,385 @@ body > main#pk-main-kachel {
 @media (max-width:760px) {
   body > main#pk-main-kachel { width:calc(100% - 28px) !important; max-width:none !important; }
 }
-</style>
 
-<style id="pk-aussenbereich-weiss">
-/* Außerhalb des großen Hauptfensters bleibt der Seitenhintergrund weiß. */
-html, body { background-color: #ffffff !important; background-image: none !important; }
-body { background: #ffffff !important; }
+/* Einheitliche Marke: PARTNER schwarz, KONTOR gold, goldener Schweif darunter. */
+.pk-inline-brand {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  padding-bottom: .28em !important;
+  line-height: 1.55 !important;
+  vertical-align: baseline !important;
+  color: #111 !important;
+}
+.pk-inline-brand .pk-inline-kontor {
+  color: #d5ad68 !important;
+}
+.pk-inline-brand::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: .04em !important;
+  width: 96% !important;
+  height: 2px !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-27deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+
+/* Fußzeile nicht mehr fixieren: Sie folgt dem Inhalt und steht bei kurzen Seiten unten. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding-top: 76px !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+body > header {
+  position: fixed !important;
+  top: 0 !important;
+}
+body > main {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  flex: 1 0 auto !important;
+  min-height: calc(100svh - 76px - 48px - 24px) !important;
+  height: auto !important;
+  margin: 12px auto !important;
+}
+body > footer {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  flex: 0 0 48px !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 760px) {
+  body {
+    padding-top: 112px !important;
+    padding-bottom: 0 !important;
+  }
+  body > main {
+    min-height: calc(100svh - 112px - 68px - 20px) !important;
+    margin: 10px auto !important;
+  }
+  body > footer {
+    flex-basis: 68px !important;
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+}
+@media (max-width: 390px) {
+  body {
+    padding-top: 126px !important;
+  }
+  body > main {
+    min-height: calc(100svh - 126px - 68px - 16px) !important;
+    margin: 8px auto !important;
+  }
+}
+
+/* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body > main {
+  position: relative !important;
+  flex: 1 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+body > main #pk-page-content,
+#pk-page-content {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  scrollbar-gutter: auto !important;
+}
+body > footer {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 48px !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 760px) {
+  body { padding-top: 112px !important; padding-bottom: 0 !important; }
+  body > main #pk-page-content, #pk-page-content { padding: 12px 8px !important; }
+  body > footer { min-height: 68px !important; }
+}
+@media (max-width: 390px) {
+  body { padding-top: 126px !important; }
+}
+
+/* Registrierungs-Auswahlfenster: vollständig deckend, damit der Seiteninhalt nicht durchscheint */
+#pk-registration-modal {
+  background: transparent !important; /* außerhalb der großen Kachel bleibt der Seitenhintergrund sichtbar */
+  opacity: 1 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  isolation: isolate;
+}
+#pk-registration-modal > main.registration-card {
+  background: #eaf6fc !important;
+  background-image: none !important;
+  opacity: 1 !important;
+  color: #172b3d !important;
+}
+#pk-registration-modal h1,
+#pk-registration-modal .choice h2 {
+  color: #8a6425 !important;
+}
+#pk-registration-modal .intro,
+#pk-registration-modal .choice p {
+  color: #20384b !important;
+}
+#pk-registration-modal .choice {
+  background: #f5fbff !important;
+  opacity: 1 !important;
+}
+#pk-registration-modal .back {
+  color: #76551f !important;
+}
+
+/* Auswahlfenster auf Desktop um etwa 8 cm schmaler */
+#pk-registration-modal > main.registration-card {
+  width: min(100%, 458px) !important;
+  max-width: 458px !important;
+}
+@media (max-width: 600px) {
+  #pk-registration-modal > main.registration-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Auswahlfenster nochmals um etwa 1,5 cm verbreitert. */
+@media (min-width: 601px) {
+  #pk-registration-modal > main.registration-card {
+    width: min(calc(100vw - 48px), 666px) !important;
+    max-width: 666px !important;
+  }
+}
+@media (max-width: 600px) {
+  #pk-registration-modal > main.registration-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Einheitlicher Iceblue-Schatten für sämtliche Schaltflächen im Registrierungs-Auswahlfenster */
+#pk-registration-modal .gold-button,
+#pk-registration-modal .back {
+  box-shadow: 0 4px 14px rgba(65, 160, 211, .38), 0 0 7px rgba(112, 194, 231, .22) !important;
+  transition: box-shadow .2s ease, filter .2s ease, border-color .2s ease, transform .2s ease !important;
+}
+#pk-registration-modal .gold-button:hover,
+#pk-registration-modal .gold-button:focus-visible,
+#pk-registration-modal .back:hover,
+#pk-registration-modal .back:focus-visible {
+  box-shadow: 0 0 12px rgba(79, 177, 225, .78), 0 0 25px rgba(79, 177, 225, .55), 0 5px 16px rgba(65, 160, 211, .42) !important;
+  border-color: #8ed8f5 !important;
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+/* Goldener Schweif unter jedem PARTNERKONTOR-Schriftzug im Seiteninhalt. */
+#pk-page-content .pk-brand-inline{
+  position:relative !important;
+  display:inline-block !important;
+  padding-bottom:8px !important;
+  white-space:nowrap !important;
+  overflow:visible !important;
+  vertical-align:baseline !important;
+  color:inherit !important;
+}
+#pk-page-content .pk-brand-inline > span{color:#d5ad68 !important;}
+#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
+  display:block !important;
+  position:absolute !important;
+  left:1px !important;
+  bottom:1px !important;
+  width:92% !important;
+  height:2px !important;
+  border:0 !important;
+  border-radius:100% 12% 100% 12% !important;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform:skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin:left center !important;
+  box-shadow:0 1px 6px rgba(226,177,83,.4) !important;
+  pointer-events:none !important;
+}
+
+/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
+:root { --pk-header-h:76px; --pk-footer-h:48px; }
+html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
+body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
+body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
+body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
+body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
+body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
+@media (max-width:760px) {
+ :root { --pk-header-h:76px; --pk-footer-h:68px; }
+ body > header { padding:6px 8px !important; }
+ body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
+ body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
+}
+
+#pk-registration-modal .pk-brand-inline {
+  position: relative !important;
+  display: inline-block !important;
+  padding-bottom: 11px !important;
+  overflow: visible !important;
+  vertical-align: baseline;
+}
+#pk-registration-modal .pk-brand-inline::after { display: none !important; }
+#pk-registration-modal .pk-brand-inline > .pk-logo-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  left: 1px !important;
+  bottom: 2px !important;
+  width: 92% !important;
+  height: 3px !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
+  transform: skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
+  pointer-events: none !important;
+}
+
+/* Inline-Schriftzüge: Schweif direkt unter dem Wort, ohne den Textfluss zu verschieben. */
+#pk-page-content .pk-brand-inline{
+  position:relative !important;
+  display:inline-block !important;
+  padding:0 !important;
+  margin:0 !important;
+  line-height:inherit !important;
+  vertical-align:baseline !important;
+  white-space:nowrap !important;
+}
+#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
+  position:absolute !important;
+  display:block !important;
+  left:0 !important;
+  bottom:-3px !important;
+  width:92% !important;
+  height:1.5px !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+  border:0 !important;
+  border-radius:100% 12% 100% 12% !important;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
+  transform:skewX(-28deg) rotate(-1.5deg) !important;
+  transform-origin:left center !important;
+  box-shadow:0 1px 4px rgba(226,177,83,.28) !important;
+}
+/* Überschriften bleiben ein zusammenhängender, mittig ausgerichteter Text. */
+#pk-page-content .pk-info-tile .pk-info-heading{
+  display:block !important;
+  text-align:center !important;
+  line-height:1.3 !important;
+}
+
+.pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
+.pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
+.pk-market-external h2{color:#9a773c;margin:8px 0 12px}
+.pk-market-external p{line-height:1.65}
+.pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
+@media(max-width:640px){.pk-market-external .pk-market-trust{padding:18px 16px}}
+</style>
+<style id="pk-branding-final">
+/* PARTNERKONTOR-Wortmarken: ein Wort, KONTOR gold, genau ein Schweif */
+.logo, .footer-logo, .pk-inline-brand, .pk-brand-inline {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  word-spacing: 0 !important;
+  overflow: visible !important;
+}
+.logo > span, .footer-logo > span,
+.pk-inline-brand > .pk-inline-kontor, .pk-brand-inline > span {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+.pk-inline-brand { padding-bottom: .28em !important; }
+.pk-inline-brand::after { content: none !important; display: none !important; }
+.pk-inline-brand > .pk-logo-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: .04em !important;
+  width: 96% !important;
+  height: 2px !important;
+  opacity: 1 !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-27deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  pointer-events: none !important;
+}
+
+
+/* Einheitlicher, zierlicher Goldrand für sichtbare Umrandungen */
+body * {
+  border-color: rgba(190, 155, 78, 0.52) !important;
+  border-width: 1px !important;
+}
+
+/* Feiner Goldrand fuer die drei Hinweisfelder im Vertrauensbereich */
+.pk-market-trust-points > p {
+  border: 1px solid rgba(198, 166, 104, 0.72) !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+}
 </style>
 </head>
 <body><header>
@@ -2958,7 +3067,7 @@ body { background: #ffffff !important; }
 <div class="pk-page-content" id="pk-page-content">
 <section id="pk-marketplace">
 <div class="pk-market-hero">
-<p class="pk-market-eyebrow">PARTNERKONTOR · MARKTPLATZ</p>
+<p class="pk-market-eyebrow"><span class="pk-inline-brand">PARTNER<span class="pk-inline-kontor">KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> · MARKTPLATZ</p>
 <h1>Finden. Anbieten. Vermitteln.</h1>
 <p>Ein Marktplatz für Produkte, Gesuche, Dienstleistungen, Aufträge und neue Geschäftsmöglichkeiten – für Privatpersonen, Selbstständige und Unternehmen.</p>
 <div class="pk-market-actions">
@@ -3031,7 +3140,7 @@ body { background: #ffffff !important; }
 <div class="pk-market-trust">
 <p class="pk-market-eyebrow">PARTNERANGEBOTE</p>
 <h2 id="pk-external-title">Auch Angebote externer Partner entdecken</h2>
-<p>PARTNERKONTOR kann ausgewählte Produkte externer Anbieter präsentieren. Der jeweilige Anbieter bleibt Verkäufer. Bestellung, Bezahlung, Versand, Rückgabe und Reklamation erfolgen direkt über dessen Plattform.</p>
+<p><span class="pk-inline-brand">PARTNER<span class="pk-inline-kontor">KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> kann ausgewählte Produkte externer Anbieter präsentieren. Der jeweilige Anbieter bleibt Verkäufer. Bestellung, Bezahlung, Versand, Rückgabe und Reklamation erfolgen direkt über dessen Plattform.</p>
 <p>Bei technisch angebundenen Partnern können Produktdaten und Verfügbarkeiten automatisch übernommen werden. Erfolgreiche Vermittlungen werden – sofern die Partnerplattform eine entsprechende Rückmeldung ermöglicht – zugeordnet und nach der vereinbarten Pauschale abgerechnet.</p>
 <p class="pk-market-note">Externe Produktangebote werden erst angezeigt, wenn eine Datenanbindung und die Vermittlungsvereinbarung mit dem Anbieter eingerichtet sind.</p>
 </div>
@@ -3043,7 +3152,7 @@ body { background: #ffffff !important; }
 </div>
 <a class="pk-market-button pk-market-button-gold" href="kontakt.html?thema=branchenvorschlag">Branche vorschlagen</a>
 </section>
-<p class="pk-market-note">PARTNERKONTOR vermittelt Kontakte. Kauf-, Dienstleistungs- und Arbeitsverträge werden direkt zwischen den Beteiligten geschlossen. Für reglementierte Tätigkeiten gelten die jeweils erforderlichen gesetzlichen Zulassungen.</p>
+<p class="pk-market-note"><span class="pk-inline-brand">PARTNER<span class="pk-inline-kontor">KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> vermittelt Kontakte. Kauf-, Dienstleistungs- und Arbeitsverträge werden direkt zwischen den Beteiligten geschlossen. Für reglementierte Tätigkeiten gelten die jeweils erforderlichen gesetzlichen Zulassungen.</p>
 </section>
 </div>
 </main>
@@ -3058,77 +3167,7 @@ body { background: #ffffff !important; }
 </div>
 </div>
 </footer>
-<style id="pk-footer-at-document-end">
-/* Fußzeile nicht mehr fixieren: Sie folgt dem Inhalt und steht bei kurzen Seiten unten. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-body {
-  display: flex !important;
-  flex-direction: column !important;
-  min-height: 100vh !important;
-  min-height: 100svh !important;
-  height: auto !important;
-  padding-top: 76px !important;
-  padding-bottom: 0 !important;
-  box-sizing: border-box !important;
-}
-body > header {
-  position: fixed !important;
-  top: 0 !important;
-}
-body > main {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  flex: 1 0 auto !important;
-  min-height: calc(100svh - 76px - 48px - 24px) !important;
-  height: auto !important;
-  margin: 12px auto !important;
-}
-body > footer {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  flex: 0 0 48px !important;
-  width: 100% !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  max-height: none !important;
-  margin-top: 0 !important;
-}
-@media (max-width: 760px) {
-  body {
-    padding-top: 112px !important;
-    padding-bottom: 0 !important;
-  }
-  body > main {
-    min-height: calc(100svh - 112px - 68px - 20px) !important;
-    margin: 10px auto !important;
-  }
-  body > footer {
-    flex-basis: 68px !important;
-    height: 68px !important;
-    min-height: 68px !important;
-  }
-}
-@media (max-width: 390px) {
-  body {
-    padding-top: 126px !important;
-  }
-  body > main {
-    min-height: calc(100svh - 126px - 68px - 16px) !important;
-    margin: 8px auto !important;
-  }
-}
-</style>
+
 <div aria-hidden="true" hidden="" id="pk-registration-modal">
 <main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
 <h1 id="pk-registration-title">Wie möchten Sie sich registrieren?</h1>
@@ -3194,905 +3233,24 @@ document.addEventListener("DOMContentLoaded", function () {
   if (main) main.scrollTop = 0;
 });
 </script>
-<style id="pk-final-page-scroll-fix">
-/* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-body {
-  display: flex !important;
-  flex-direction: column !important;
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100svh !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-body > main {
-  position: relative !important;
-  flex: 1 0 auto !important;
-  height: auto !important;
-  min-height: 0 !important;
-  overflow: visible !important;
-}
-body > main #pk-page-content,
-#pk-page-content {
-  position: relative !important;
-  inset: auto !important;
-  width: 100% !important;
-  height: auto !important;
-  min-height: 0 !important;
-  max-height: none !important;
-  margin: 0 !important;
-  overflow: visible !important;
-  overscroll-behavior: auto !important;
-  scrollbar-gutter: auto !important;
-}
-body > footer {
-  position: relative !important;
-  flex: 0 0 auto !important;
-  height: auto !important;
-  min-height: 48px !important;
-  margin-top: 0 !important;
-}
-@media (max-width: 760px) {
-  body { padding-top: 112px !important; padding-bottom: 0 !important; }
-  body > main #pk-page-content, #pk-page-content { padding: 12px 8px !important; }
-  body > footer { min-height: 68px !important; }
-}
-@media (max-width: 390px) {
-  body { padding-top: 126px !important; }
-}
-</style>
-<style id="pk-banner-text-groesser">
-/* Banner-Slogan etwas größer, damit die weiße Kachel optisch besser gefüllt wird. */
-#pk-page-content .hero-label-wrap .hero-label > span:first-child{
-  font-size: clamp(18px, 1.65vw, 22px) !important;
-  line-height: 1.3 !important;
-  letter-spacing: 4px !important;
-}
-#pk-page-content .hero-label-wrap .hero-label small{
-  font-size: clamp(11px, 1.05vw, 15px) !important;
-  line-height: 1.35 !important;
-  letter-spacing: 1px !important;
-  text-align: center !important;
-  white-space: nowrap !important;
-  width: 100% !important;
-  display: block !important;
-}
-@media (max-width:760px){
-  #pk-page-content .hero-label-wrap .hero-label > span:first-child{
-    font-size: clamp(13px, 3.6vw, 16px) !important;
-    letter-spacing: 1.5px !important;
-  }
-  #pk-page-content .hero-label-wrap .hero-label small{
-    font-size: clamp(8px, 1.7vw, 11px) !important;
-    letter-spacing: .35px !important;
-    text-align: center !important;
-    white-space: nowrap !important;
-  }
-}
-</style>
-<style id="pk-einleitung-iceblue-an-erste-kachel">
-/* Einleitungskachel: gleiche Iceblue-Gestaltung wie die drei oberen Kacheln.
-   Linke Kante bündig mit dem goldenen Rand der ersten oberen Kachel. */
-#pk-page-content > section.hero#start{
-  width:100% !important;
-  max-width:1240px !important;
-  box-sizing:border-box !important;
-  margin:0 auto 22px !important;
-  padding:0 8px !important;
-}
-#pk-page-content > section.hero#start > p{
-  width:56% !important;
-  max-width:none !important;
-  margin:4px 0 8px 0 !important;
-  box-sizing:border-box !important;
-  padding:18px 22px !important;
-  border:1px solid rgba(190,155,78,.68) !important;
-  border-radius:18px !important;
-  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(220,241,250,.94)) !important;
-  color:#172b3b !important;
-  box-shadow:0 5px 16px rgba(35,75,100,.12),inset 0 0 14px rgba(255,255,255,.6) !important;
-  text-align:center !important;
-}
-@media (max-width:760px){
-  #pk-page-content > section.hero#start{
-    width:100% !important;
-    padding:0 8px !important;
-  }
-  #pk-page-content > section.hero#start > p{
-    width:100% !important;
-    margin:4px 0 8px !important;
-    padding:14px 16px !important;
-  }
-}
-</style>
-<style id="pk-korrektur-einleitungstextkachel-position">
-/* Einleitungskachel auf Desktop mittig ausrichten; Mobilansicht bleibt unverändert. */
-@media (min-width: 769px) {
-  #pk-page-content > section.hero#start > p {
-    margin: 4px auto 8px !important;
-    transform: none !important;
-  }
-}
-@media (max-width: 768px) {
-  #pk-page-content > section.hero#start > p {
-    margin: 4px 0 8px !important;
-    transform: none !important;
-  }
-}
-</style>
-<style id="pk-infokacheln-weiss-lesbar">
-/* Informationskacheln: ruhiges Raster, heller Hintergrund und gut lesbare Schrift */
-#pk-page-content > section#pk-start-intro .pk-compact-grid{
-  display:grid !important;
-  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  align-items:stretch !important;
-  gap:18px !important;
-  margin:0 0 18px !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-grid.pk-info-more{
-  margin-top:0 !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-card,
-#pk-page-content > section#pk-start-intro .pk-compact-card:nth-child(n){
-  display:flex !important;
-  align-items:flex-start !important;
-  gap:12px !important;
-  grid-column:auto !important;
-  transform:none !important;
-  min-width:0 !important;
-  min-height:150px !important;
-  box-sizing:border-box !important;
-  padding:22px 24px !important;
-  border:1px solid rgba(190,155,78,.48) !important;
-  border-radius:16px !important;
-  background:#ffffff !important;
-  box-shadow:0 3px 12px rgba(30,55,75,.08) !important;
-  backdrop-filter:none !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-card p{
-  margin:0 !important;
-  color:#243746 !important;
-  font-size:15px !important;
-  line-height:1.65 !important;
-  overflow-wrap:anywhere !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-mark{
-  flex:0 0 7px !important;
-  width:7px !important;
-  height:7px !important;
-  margin-top:9px !important;
-  border-radius:50% !important;
-  background:#c6a45c !important;
-  box-shadow:0 0 5px rgba(198,164,92,.25) !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-closing{
-  color:#243746 !important;
-}
-@media(max-width:900px){
-  #pk-page-content > section#pk-start-intro .pk-compact-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  }
-  #pk-page-content > section#pk-start-intro .pk-compact-card{
-    min-height:0 !important;
-  }
-}
-@media(max-width:560px){
-  #pk-page-content > section#pk-start-intro .pk-compact-grid{
-    grid-template-columns:1fr !important;
-    gap:12px !important;
-  }
-  #pk-page-content > section#pk-start-intro .pk-compact-card,
-  #pk-page-content > section#pk-start-intro .pk-compact-card:nth-child(n){
-    min-height:0 !important;
-    padding:17px 18px !important;
-  }
-  #pk-page-content > section#pk-start-intro .pk-compact-card p{
-    font-size:14px !important;
-    line-height:1.6 !important;
-  }
-}
-</style>
-<style id="pk-infokacheln-zentriert-ohne-punkte">
-#pk-page-content > section#pk-start-intro .pk-compact-mark{
-  display:none !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-card,
-#pk-page-content > section#pk-start-intro .pk-compact-card:nth-child(n){
-  justify-content:center !important;
-  align-items:center !important;
-  text-align:center !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-card p{
-  width:100% !important;
-  text-align:center !important;
-}
-</style>
-<style id="pk-letzte-kachel-iceblue">
-#pk-page-content > section#pk-start-intro .pk-compact-closing{
-  background:linear-gradient(135deg,#eef9fd 0%,#dceff8 52%,#e8f6fb 100%) !important;
-  border:1px solid rgba(190,155,78,.48) !important;
-  border-radius:16px !important;
-  box-shadow:0 3px 12px rgba(30,55,75,.08) !important;
-  color:#243746 !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-closing p{
-  color:#243746 !important;
-}
-</style>
-<style id="pk-letzte-kachel-iceblue-heller">
-#pk-page-content > section#pk-start-intro .pk-compact-closing{
-  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
-}
-</style>
-<style id="pk-homepage-muster-final">
-/* Informationskarten */
-#pk-page-content > section#pk-start-intro .pk-compact-grid{
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  gap:14px 16px !important;
-  margin:0 0 14px !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-grid.pk-info-more{
-  margin-top:0 !important;
-}
-#pk-page-content > section#pk-start-intro .pk-compact-card,
-#pk-page-content > section#pk-start-intro .pk-compact-card:nth-child(n){
-  display:flex !important;
-  align-items:flex-start !important;
-  gap:13px !important;
-  grid-column:auto !important;
-  transform:none !important;
-  min-height:142px !important;
-  padding:17px 18px !important;
-  border:1px solid rgba(190,155,78,.55) !important;
-  border-radius:16px !important;
-  background:linear-gradient(140deg,#ffffff 0%,#f3faff 100%) !important;
-  box-shadow:0 4px 13px rgba(37,83,110,.09) !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-icon{
-  flex:0 0 42px;
-  width:42px;height:42px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:12px;
-  color:#a87918;
-  background:linear-gradient(145deg,#fff8e6,#f5e4b9);
-  border:1px solid rgba(190,155,78,.35);
-  font-size:25px;font-weight:700;
-}
-#pk-page-content .pk-info-copy{min-width:0;flex:1;}
-#pk-page-content .pk-info-copy h3{
-  margin:0 0 7px !important;
-  color:#8b5e0b !important;
-  font-size:17px !important;
-  line-height:1.25 !important;
-  font-weight:700 !important;
-}
-#pk-page-content .pk-info-copy p{
-  margin:0 !important;
-  color:#243746 !important;
-  font-size:14px !important;
-  line-height:1.48 !important;
-}
-/* Geschäftsbereiche */
-#pk-page-content .pk-industries,
-#pk-page-content .pk-process{
-  width:100%;
-  margin:22px 0 0;
-}
-#pk-page-content .pk-section-title{
-  display:flex;align-items:center;gap:16px;
-  margin:0 0 14px !important;
-  color:#8b5e0b !important;
-  text-align:center;
-  font-size:25px !important;
-  line-height:1.2 !important;
-  font-weight:700 !important;
-}
-#pk-page-content .pk-section-title:before,
-#pk-page-content .pk-section-title:after{
-  content:"";height:1px;flex:1;
-  background:linear-gradient(90deg,transparent,#c49b55);
-}
-#pk-page-content .pk-section-title:after{
-  background:linear-gradient(90deg,#c49b55,transparent);
-}
-#pk-page-content .pk-industry-grid{
-  display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  gap:10px;
-}
-#pk-page-content .pk-industry-card{
-  min-width:0;overflow:hidden;
-  display:flex;flex-direction:column;
-  align-items:stretch;justify-content:flex-start;
-  text-decoration:none;color:#172b3b;
-  border:1px solid rgba(190,155,78,.65);
-  border-radius:14px;
-  background:#fff;
-  box-shadow:0 4px 12px rgba(37,83,110,.10);
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-#pk-page-content .pk-industry-card:hover{
-  transform:translateY(-3px);
-  box-shadow:0 7px 18px rgba(37,83,110,.17);
-}
-#pk-page-content .pk-industry-art{
-  height:74px;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(145deg,#e9f8ff,#cceafa 55%,#f7fcff);
-  color:#a87918;
-  font-size:40px;
-  border-bottom:1px solid rgba(190,155,78,.32);
-}
-#pk-page-content .pk-industry-card strong{
-  min-height:43px;
-  display:flex;align-items:center;justify-content:center;
-  padding:7px 5px;
-  text-align:center;
-  font-size:12px;line-height:1.25;
-}
-/* Vermittlungsablauf */
-#pk-page-content .pk-process-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
-}
-#pk-page-content .pk-process-card{
-  display:flex;align-items:center;gap:12px;
-  min-width:0;min-height:104px;
-  padding:14px 15px;
-  border:1px solid rgba(190,155,78,.55);
-  border-radius:15px;
-  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%);
-  box-shadow:0 4px 12px rgba(37,83,110,.08);
-}
-#pk-page-content .pk-process-icon{
-  flex:0 0 42px;
-  width:42px;height:42px;
-  display:flex;align-items:center;justify-content:center;
-  color:#a87918;font-size:31px;font-weight:600;
-}
-#pk-page-content .pk-process-card h3{
-  margin:0 0 5px;color:#172b3b;font-size:15px;line-height:1.25;
-}
-#pk-page-content .pk-process-card p{
-  margin:0;color:#34495a;font-size:13px;line-height:1.4;
-}
-#pk-page-content .pk-trust-row{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
-  margin:18px auto 8px;
-}
-#pk-page-content .pk-trust-row span{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:9px 15px;
-  border:1px solid rgba(190,155,78,.58);
-  border-radius:30px;
-  background:linear-gradient(120deg,#fff,#eff9fd);
-  color:#243746;font-size:13px;font-weight:600;
-}
-#pk-page-content .pk-trust-row b{color:#a87918;font-size:17px;}
-#pk-page-content > section#pk-start-intro .pk-compact-closing{
-  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
-  border:1px solid rgba(190,155,78,.55) !important;
-  border-radius:16px !important;
-  color:#243746 !important;
-}
-@media(max-width:1050px){
-  #pk-page-content .pk-industry-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
-  #pk-page-content .pk-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-}
-@media(max-width:760px){
-  #pk-page-content > section#pk-start-intro .pk-compact-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-    gap:10px !important;
-  }
-  #pk-page-content > section#pk-start-intro .pk-compact-card{
-    min-height:0 !important;padding:14px 13px !important;gap:9px !important;
-  }
-  #pk-page-content .pk-info-icon{flex-basis:32px;width:32px;height:32px;font-size:20px;}
-  #pk-page-content .pk-info-copy h3{font-size:14px !important;}
-  #pk-page-content .pk-info-copy p{font-size:12px !important;line-height:1.45 !important;}
-  #pk-page-content .pk-section-title{font-size:20px !important;}
-}
-@media(max-width:560px){
-  #pk-page-content > section#pk-start-intro .pk-compact-grid{grid-template-columns:1fr !important;}
-  #pk-page-content > section#pk-start-intro .pk-compact-card{padding:15px 16px !important;}
-  #pk-page-content .pk-info-copy h3{font-size:16px !important;}
-  #pk-page-content .pk-info-copy p{font-size:14px !important;}
-  #pk-page-content .pk-industry-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-  #pk-page-content .pk-industry-art{height:85px;font-size:42px;}
-  #pk-page-content .pk-industry-card strong{font-size:13px;min-height:42px;}
-  #pk-page-content .pk-process-grid{grid-template-columns:1fr;gap:10px;}
-  #pk-page-content .pk-process-card{min-height:84px;}
-  #pk-page-content .pk-section-title{font-size:18px !important;gap:8px;}
-  #pk-page-content .pk-trust-row{gap:8px;}
-  #pk-page-content .pk-trust-row span{font-size:11px;padding:8px 11px;}
-}
-</style>
-<style id="pk-startseite-layout-bereinigt">
-/* Informationsbereich: ein einziger Raster-Container, keine verschachtelten oder überlagernden Kachelgruppen */
-#pk-page-content > section#pk-start-intro{
-  display:block !important;
-  width:100% !important;
-  max-width:1240px !important;
-  box-sizing:border-box !important;
-  margin:0 auto 24px !important;
-  padding:0 8px !important;
-}
-#pk-page-content #pk-start-info-content{
-  display:block !important;
-  width:100% !important;
-  max-width:100% !important;
-  min-width:0 !important;
-  box-sizing:border-box !important;
-  margin:0 !important;
-  padding:0 !important;
-}
-#pk-page-content .pk-info-grid{
-  display:grid !important;
-  width:100% !important;
-  max-width:100% !important;
-  min-width:0 !important;
-  box-sizing:border-box !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  grid-auto-rows:1fr !important;
-  align-items:stretch !important;
-  gap:16px !important;
-  margin:0 0 18px !important;
-  padding:0 !important;
-}
-#pk-page-content .pk-info-grid > .pk-compact-card{
-  position:relative !important;
-  inset:auto !important;
-  float:none !important;
-  width:100% !important;
-  min-width:0 !important;
-  max-width:none !important;
-  min-height:160px !important;
-  height:100% !important;
-  box-sizing:border-box !important;
-  margin:0 !important;
-  padding:19px 17px !important;
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:flex-start !important;
-  justify-content:flex-start !important;
-  gap:12px !important;
-  transform:none !important;
-  border:1px solid rgba(190,155,78,.55) !important;
-  border-radius:16px !important;
-  background:#fff !important;
-  box-shadow:0 4px 13px rgba(37,83,110,.08) !important;
-  text-align:left !important;
-  overflow-wrap:anywhere !important;
-}
-#pk-page-content .pk-info-grid .pk-info-icon{
-  position:static !important;
-  flex:0 0 38px !important;
-  width:38px !important;
-  height:38px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  box-sizing:border-box !important;
-  margin:0 !important;
-  border:1px solid rgba(190,155,78,.35) !important;
-  border-radius:10px !important;
-  background:linear-gradient(145deg,#fff9eb,#f4e7c9) !important;
-  color:#9b711f !important;
-  font-size:22px !important;
-}
-#pk-page-content .pk-info-grid .pk-info-copy{
-  position:static !important;
-  flex:1 1 auto !important;
-  width:auto !important;
-  min-width:0 !important;
-  margin:0 !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-grid .pk-info-copy h3{
-  margin:0 0 8px !important;
-  color:#8b641b !important;
-  font-size:16px !important;
-  line-height:1.3 !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-grid .pk-info-copy p{
-  margin:0 !important;
-  color:#263b4b !important;
-  font-size:14px !important;
-  line-height:1.5 !important;
-  text-align:left !important;
-}
-/* Nachfolgende Bereiche fließen normal im Dokument; keine schwebenden Überlagerungen */
-#pk-page-content .pk-industries,
-#pk-page-content .pk-process,
-#pk-page-content .pk-trust-row,
-#pk-page-content .pk-compact-closing{
-  position:relative !important;
-  float:none !important;
-  clear:both !important;
-  inset:auto !important;
-  transform:none !important;
-}
-#pk-page-content .pk-industries,
-#pk-page-content .pk-process{
-  width:100% !important;
-  max-width:100% !important;
-  margin:22px 0 0 !important;
-}
-#pk-page-content .pk-industry-grid{
-  display:grid !important;
-  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:12px !important;
-}
-#pk-page-content .pk-process-grid{
-  display:grid !important;
-  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  gap:12px !important;
-}
-@media(max-width:950px){
-  #pk-page-content .pk-info-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  }
-  #pk-page-content .pk-industry-grid{
-    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
-  }
-  #pk-page-content .pk-process-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  }
-}
-@media(max-width:600px){
-  #pk-page-content .pk-info-grid{
-    grid-template-columns:1fr !important;
-    gap:11px !important;
-  }
-  #pk-page-content .pk-info-grid > .pk-compact-card{
-    min-height:0 !important;
-    height:auto !important;
-    padding:16px !important;
-  }
-  #pk-page-content .pk-industry-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
-  }
-  #pk-page-content .pk-process-grid{
-    grid-template-columns:1fr !important;
-  }
-}
-</style>
-<style id="pk-info-heading-tiles">
-/* Jede Informationskachel besteht aus einer eigenen Überschriften- und Textkachel. */
-#pk-page-content .pk-info-grid{
-  display:grid !important;
-  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-  align-items:stretch !important;
-  gap:18px !important;
-}
-#pk-page-content .pk-info-grid > .pk-info-tile{
-  display:flex !important;
-  flex-direction:column !important;
-  align-items:stretch !important;
-  justify-content:flex-start !important;
-  gap:8px !important;
-  min-width:0 !important;
-  min-height:0 !important;
-  height:100% !important;
-  margin:0 !important;
-  padding:0 !important;
-  border:0 !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
-  overflow:visible !important;
-}
-#pk-page-content .pk-info-tile .pk-info-heading{
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  box-sizing:border-box !important;
-  width:100% !important;
-  min-height:54px !important;
-  margin:0 !important;
-  padding:12px 14px !important;
-  border:1px solid rgba(190,155,78,.55) !important;
-  border-radius:14px !important;
-  background:linear-gradient(145deg,#ffffff 0%,#eaf7fc 100%) !important;
-  box-shadow:0 3px 10px rgba(37,83,110,.07) !important;
-  color:#263b4b !important;
-  font-size:16px !important;
-  line-height:1.3 !important;
-  text-align:center !important;
-}
-#pk-page-content .pk-info-tile .pk-info-body{
-  display:flex !important;
-  flex:1 1 auto !important;
-  align-items:center !important;
-  gap:13px !important;
-  box-sizing:border-box !important;
-  width:100% !important;
-  min-width:0 !important;
-  min-height:132px !important;
-  margin:0 !important;
-  padding:17px !important;
-  border:1px solid rgba(190,155,78,.38) !important;
-  border-radius:14px !important;
-  background:#fff !important;
-  box-shadow:0 4px 12px rgba(37,83,110,.07) !important;
-}
-#pk-page-content .pk-info-tile .pk-info-icon{
-  position:static !important;
-  flex:0 0 38px !important;
-  width:38px !important;
-  height:38px !important;
-  display:flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  margin:0 !important;
-  border:1px solid rgba(190,155,78,.35) !important;
-  border-radius:10px !important;
-  background:#eef8fc !important;
-  color:#9b711f !important;
-  font-size:21px !important;
-}
-#pk-page-content .pk-info-tile .pk-info-copy{
-  flex:1 1 auto !important;
-  min-width:0 !important;
-  width:auto !important;
-  margin:0 !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-tile .pk-info-copy p{
-  margin:0 !important;
-  color:#263b4b !important;
-  font-size:14px !important;
-  line-height:1.5 !important;
-  text-align:left !important;
-}
-@media(max-width:950px){
-  #pk-page-content .pk-info-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
-}
-@media(max-width:600px){
-  #pk-page-content .pk-info-grid{grid-template-columns:1fr !important;gap:14px !important;}
-  #pk-page-content .pk-info-tile .pk-info-body{min-height:0 !important;padding:15px !important;}
-}
-</style>
-<style id="pk-infokacheln-endgueltig-linksbundig">
-/* Korrektur: Symbol links, Textblock daneben und vollständig linksbündig */
-#pk-page-content .pk-info-tile .pk-info-body{
-  display:flex !important;
-  flex-direction:row !important;
-  align-items:flex-start !important;
-  justify-content:flex-start !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-tile .pk-info-copy{
-  display:block !important;
-  flex:1 1 0% !important;
-  width:0 !important;
-  min-width:0 !important;
-  align-self:flex-start !important;
-  margin:0 !important;
-  text-align:left !important;
-}
-#pk-page-content .pk-info-tile .pk-info-copy p{
-  display:block !important;
-  width:100% !important;
-  margin:0 !important;
-  text-align:left !important;
-  text-align-last:left !important;
-}
-</style>
-<style id="pk-registration-modal-solid-override">
-/* Registrierungs-Auswahlfenster: vollständig deckend, damit der Seiteninhalt nicht durchscheint */
-#pk-registration-modal {
-  background: transparent !important; /* außerhalb der großen Kachel bleibt der Seitenhintergrund sichtbar */
-  opacity: 1 !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  isolation: isolate;
-}
-#pk-registration-modal > main.registration-card {
-  background: #eaf6fc !important;
-  background-image: none !important;
-  opacity: 1 !important;
-  color: #172b3d !important;
-}
-#pk-registration-modal h1,
-#pk-registration-modal .choice h2 {
-  color: #8a6425 !important;
-}
-#pk-registration-modal .intro,
-#pk-registration-modal .choice p {
-  color: #20384b !important;
-}
-#pk-registration-modal .choice {
-  background: #f5fbff !important;
-  opacity: 1 !important;
-}
-#pk-registration-modal .back {
-  color: #76551f !important;
-}
-</style>
-<style id="pk-registration-modal-narrower">
-/* Auswahlfenster auf Desktop um etwa 8 cm schmaler */
-#pk-registration-modal > main.registration-card {
-  width: min(100%, 458px) !important;
-  max-width: 458px !important;
-}
-@media (max-width: 600px) {
-  #pk-registration-modal > main.registration-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-</style>
-<style id="pk-registration-modal-width-correction">
-/* Auswahlfenster nochmals um etwa 1,5 cm verbreitert. */
-@media (min-width: 601px) {
-  #pk-registration-modal > main.registration-card {
-    width: min(calc(100vw - 48px), 666px) !important;
-    max-width: 666px !important;
-  }
-}
-@media (max-width: 600px) {
-  #pk-registration-modal > main.registration-card {
-    width: 100% !important;
-    max-width: 100% !important;
-  }
-}
-</style>
-<style id="pk-registration-buttons-iceblue-shadow">
-/* Einheitlicher Iceblue-Schatten für sämtliche Schaltflächen im Registrierungs-Auswahlfenster */
-#pk-registration-modal .gold-button,
-#pk-registration-modal .back {
-  box-shadow: 0 4px 14px rgba(65, 160, 211, .38), 0 0 7px rgba(112, 194, 231, .22) !important;
-  transition: box-shadow .2s ease, filter .2s ease, border-color .2s ease, transform .2s ease !important;
-}
-#pk-registration-modal .gold-button:hover,
-#pk-registration-modal .gold-button:focus-visible,
-#pk-registration-modal .back:hover,
-#pk-registration-modal .back:focus-visible {
-  box-shadow: 0 0 12px rgba(79, 177, 225, .78), 0 0 25px rgba(79, 177, 225, .55), 0 5px 16px rgba(65, 160, 211, .42) !important;
-  border-color: #8ed8f5 !important;
-  filter: brightness(1.06);
-  transform: translateY(-2px);
-  outline: none;
-}
-</style>
-<style id="pk-prozesskarten-exakt-hell-wie-abschlusskachel">
-#pk-page-content .pk-process-grid > .pk-process-card{
-  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
-  background-color:#f8fdff !important;
-  opacity:1 !important;
-}
-</style>
-<style id="pk-all-brand-swooshes">
-/* Goldener Schweif unter jedem PARTNERKONTOR-Schriftzug im Seiteninhalt. */
-#pk-page-content .pk-brand-inline{
-  position:relative !important;
-  display:inline-block !important;
-  padding-bottom:8px !important;
-  white-space:nowrap !important;
-  overflow:visible !important;
-  vertical-align:baseline !important;
-  color:inherit !important;
-}
-#pk-page-content .pk-brand-inline > span{color:#d5ad68 !important;}
-#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
-  display:block !important;
-  position:absolute !important;
-  left:1px !important;
-  bottom:1px !important;
-  width:92% !important;
-  height:2px !important;
-  border:0 !important;
-  border-radius:100% 12% 100% 12% !important;
-  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
-  transform:skewX(-28deg) rotate(-1.5deg) !important;
-  transform-origin:left center !important;
-  box-shadow:0 1px 6px rgba(226,177,83,.4) !important;
-  pointer-events:none !important;
-}
-</style>
-<style id="pk-recovery-layout-final">
-/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
-:root { --pk-header-h:76px; --pk-footer-h:48px; }
-html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
-body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-@media (max-width:760px) {
- :root { --pk-header-h:76px; --pk-footer-h:68px; }
- body > header { padding:6px 8px !important; }
- body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
- body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
-}
-</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </body>
 </html>
-<style id="pk-registration-brand-swoosh-final">
-#pk-registration-modal .pk-brand-inline {
-  position: relative !important;
-  display: inline-block !important;
-  padding-bottom: 11px !important;
-  overflow: visible !important;
-  vertical-align: baseline;
-}
-#pk-registration-modal .pk-brand-inline::after { display: none !important; }
-#pk-registration-modal .pk-brand-inline > .pk-logo-swoosh {
-  display: block !important;
-  visibility: visible !important;
-  position: absolute !important;
-  left: 1px !important;
-  bottom: 2px !important;
-  width: 92% !important;
-  height: 3px !important;
-  opacity: 1 !important;
-  z-index: 2 !important;
-  border: 0 !important;
-  border-radius: 100% 12% 100% 12% !important;
-  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
-  transform: skewX(-28deg) rotate(-1.5deg) !important;
-  transform-origin: left center !important;
-  box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
-  pointer-events: none !important;
-}
-</style>
-<style id="pk-register-hover-gold">
-/* Beim Darüberfahren wird nur der Schriftzug REGISTRIEREN gold. */
-#pk-page-content .hero-label-wrap .hero-label .pk-register-script:hover,
-#pk-page-content .hero-label-wrap .hero-label .pk-register-script:focus-visible{
-  color:#f2bd55 !important;
-  text-shadow:0 0 5px rgba(255,224,153,.95), 0 0 12px rgba(242,189,85,.85), 0 0 24px rgba(230,158,45,.65) !important;
-}
-</style>
-<style id="pk-inline-brand-swoosh-layout-fix">
-/* Inline-Schriftzüge: Schweif direkt unter dem Wort, ohne den Textfluss zu verschieben. */
-#pk-page-content .pk-brand-inline{
-  position:relative !important;
-  display:inline-block !important;
-  padding:0 !important;
-  margin:0 !important;
-  line-height:inherit !important;
-  vertical-align:baseline !important;
-  white-space:nowrap !important;
-}
-#pk-page-content .pk-brand-inline > .pk-logo-swoosh{
-  position:absolute !important;
-  display:block !important;
-  left:0 !important;
-  bottom:-3px !important;
-  width:92% !important;
-  height:1.5px !important;
-  opacity:1 !important;
-  pointer-events:none !important;
-  border:0 !important;
-  border-radius:100% 12% 100% 12% !important;
-  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
-  transform:skewX(-28deg) rotate(-1.5deg) !important;
-  transform-origin:left center !important;
-  box-shadow:0 1px 4px rgba(226,177,83,.28) !important;
-}
-/* Überschriften bleiben ein zusammenhängender, mittig ausgerichteter Text. */
-#pk-page-content .pk-info-tile .pk-info-heading{
-  display:block !important;
-  text-align:center !important;
-  line-height:1.3 !important;
-}
-
-.pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
-.pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
-.pk-market-external h2{color:#9a773c;margin:8px 0 12px}
-.pk-market-external p{line-height:1.65}
-.pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
-@media(max-width:640px){.pk-market-external .pk-market-trust{padding:18px 16px}}
-</style>
