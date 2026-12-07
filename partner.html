@@ -38,38 +38,32 @@ body {
   box-shadow: 0 0 0 1px rgba(201, 166, 91, .12), 0 3px 14px rgba(23, 52, 77, .06);
 }
 
-header.partner-heading {
-  margin: 0 0 24px;
-  padding: 14px 16px 18px !important;
+.partner-heading {
   text-align: center;
-  color: #fff;
-  background: linear-gradient(135deg, #102943, #173b57) !important;
-  border: 1px solid #c9a65b !important;
-  border-radius: 12px;
-  font-size: inherit;
+  margin: 0 0 24px;
 }
 
 .partner-heading h1 {
   margin: 0;
   font-size: clamp(27px, 4vw, 38px);
   letter-spacing: .4px;
-  color: #fff;
 }
 
-.partner-heading .brand-partner {
-  color: #fff !important;
-}
-
-.partner-heading .brand-kontor {
-  color: #d5ad67 !important;
-}
+.brand-partner { color: #17344d; }
+.brand-kontor { color: #b28a3e; }
 
 .brand-swoosh {
   width: 125px;
   height: 3px;
-  margin: 9px auto 0;
+  margin: 9px auto 11px;
   border-radius: 50%;
   background: linear-gradient(90deg, transparent, #c9a65b 20%, #e6ca82 50%, #c9a65b 80%, transparent);
+}
+
+.partner-heading p {
+  margin: 0;
+  color: #40566b;
+  font-size: 16px;
 }
 
 main {
@@ -477,10 +471,7 @@ textarea {
 </head>
 <body>
   <div class="partner-shell">
-    <header class="partner-heading">
-      <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
-      <div class="brand-swoosh" aria-hidden="true"></div>
-    </header>
+    <div class="partner-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Partnerbereich</p></div>
 
   <main>
     <section class="card">
