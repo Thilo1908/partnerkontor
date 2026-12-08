@@ -1303,6 +1303,16 @@ h3.contact-heading-left .pk-inline-brand::after {
   pointer-events: none !important;
 }
 </style>
+
+<style id="pk-kontakt-mainrahmen-mobile-abstand">
+/* Nur in der Handyansicht den äußeren Inhaltsrahmen etwas weiter nach unten setzen. */
+@media (max-width:760px) {
+  body > main#pk-main-kachel {
+    top: calc(var(--pk-header-h) + 22px) !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
