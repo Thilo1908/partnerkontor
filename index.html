@@ -181,6 +181,17 @@ body > main#pk-main-kachel {
   content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#c49b55);
 }
 #pk-page-content .pk-section-title::after { background:linear-gradient(90deg,#c49b55,transparent); }
+
+#pk-page-content .pk-industries-dropdown { width:100%; max-width:760px; margin:0 auto; border:1px solid rgba(190,155,78,.65); border-radius:13px; background:linear-gradient(135deg,#f8fdff,#eaf6fb); box-shadow:0 4px 12px rgba(37,83,110,.08); overflow:hidden; }
+#pk-page-content .pk-industries-dropdown > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; padding:13px 17px; color:#263b4b; font-size:15px; font-weight:700; cursor:pointer; list-style:none; }
+#pk-page-content .pk-industries-dropdown > summary::-webkit-details-marker { display:none; }
+#pk-page-content .pk-industries-chevron { color:#a87918; font-size:23px; line-height:1; transition:transform .2s ease; }
+#pk-page-content .pk-industries-dropdown[open] .pk-industries-chevron { transform:rotate(180deg); }
+#pk-page-content .pk-industries-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 14px; margin:0; padding:0 15px 12px; list-style:none; border-top:1px solid rgba(190,155,78,.3); }
+#pk-page-content .pk-industries-list li { min-width:0; border-bottom:1px solid rgba(190,155,78,.2); }
+#pk-page-content .pk-industries-list a { display:flex; align-items:center; gap:10px; min-height:43px; padding:7px 5px; color:#263b4b; font-size:14px; text-decoration:none; }
+#pk-page-content .pk-industries-list a span { width:25px; flex:0 0 25px; text-align:center; font-size:18px; }
+#pk-page-content .pk-industries-list a:hover { color:#946a18; }
 #pk-page-content .pk-industry-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 #pk-page-content .pk-industry-card {
   display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-width:0; overflow:hidden;
@@ -310,6 +321,7 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-info-tile .pk-info-body { min-height:0; padding:15px; }
   #pk-page-content .pk-info-copy p { font-size:14px; }
   #pk-page-content .pk-industry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #pk-page-content .pk-industries-list { grid-template-columns:1fr; }
   #pk-page-content .pk-industry-art { height:85px; font-size:42px; }
   #pk-page-content .pk-industry-card strong { min-height:42px; font-size:13px; }
   #pk-page-content .pk-process-grid { grid-template-columns:1fr; gap:10px; }
@@ -612,17 +624,35 @@ body { background: #ffffff !important; }
 }
 </style>
 <style id="pk-kontakt-footer-mobile-dezent">
-/* Dezenter Fußbereich auf dem Handy: im normalen Seitenfluss ganz unten. */
+/* Mobile: Main bleibt intern scrollbar; die Seite selbst kann bis zur Fußzeile weiterlaufen. */
 @media (max-width:700px) {
-  body > footer {
+  html { overflow-x:hidden !important; overflow-y:auto !important; }
+  body {
+    height:auto !important;
+    min-height:100dvh !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  body > main#pk-main-kachel {
     position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    height:calc(100dvh - 78px) !important;
+    min-height:0 !important;
+    margin:78px 0 0 !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  body > footer {
+    position:static !important;
     inset:auto !important;
     z-index:1 !important;
     display:block !important;
     width:100% !important;
     height:auto !important;
     min-height:0 !important;
-    margin:18px 0 0 !important;
+    margin:0 !important;
     padding:9px 10px 11px !important;
     border-top:1px solid rgba(196,155,85,.28) !important;
     background:rgba(255,255,255,.72) !important;
@@ -630,49 +660,34 @@ body { background: #ffffff !important; }
     color:#68727a !important;
     font-size:10px !important;
   }
-
   body > footer .footer-row {
     display:grid !important;
-    grid-template-columns:auto minmax(0,1fr) !important;
-    grid-template-areas:
-      "brand tagline"
-      "status links" !important;
+    grid-template-columns:max-content minmax(0,1fr) !important;
+    grid-template-areas:"brand tagline" "status links" !important;
     align-items:center !important;
-    justify-content:center !important;
     column-gap:9px !important;
-    row-gap:3px !important;
+    row-gap:4px !important;
     width:100% !important;
     max-width:none !important;
     margin:0 auto !important;
     text-align:left !important;
   }
-
   body > footer .footer-logo {
     grid-area:brand !important;
     justify-self:start !important;
     padding:0 0 5px !important;
-    font-size:12px !important;
-    letter-spacing:.7px !important;
-    line-height:1.15 !important;
-    white-space:nowrap !important;
+    font-size:11px !important;
+    letter-spacing:.6px !important;
+    line-height:1.2 !important;
   }
-
-  body > footer .footer-logo::after {
-    height:1.5px !important;
-    opacity:.7 !important;
-    box-shadow:none !important;
-  }
-
   body > footer .footer-tagline {
     grid-area:tagline !important;
     justify-self:end !important;
   }
-
   body > footer .footer-status {
     grid-area:status !important;
     justify-self:start !important;
   }
-
   body > footer .footer-tagline,
   body > footer .footer-status {
     position:static !important;
@@ -683,18 +698,16 @@ body { background: #ffffff !important; }
     line-height:1.3 !important;
     white-space:normal !important;
   }
-
   body > footer .footer-links {
     grid-area:links !important;
     display:flex !important;
     justify-content:flex-end !important;
     align-items:center !important;
-    gap:11px !important;
+    gap:10px !important;
     width:100% !important;
     margin:0 !important;
     white-space:nowrap !important;
   }
-
   body > footer .footer-links p { margin:0 !important; }
   body > footer .footer-links a {
     color:#68727a !important;
@@ -702,29 +715,12 @@ body { background: #ffffff !important; }
     text-decoration:none !important;
   }
 }
-
-@media (max-width:380px) {
-  body > footer .footer-row {
-    column-gap:6px !important;
-  }
-  body > footer .footer-logo {
-    font-size:11px !important;
-  }
-  body > footer .footer-tagline,
-  body > footer .footer-status,
-  body > footer .footer-links a {
-    font-size:8px !important;
-  }
-  body > footer .footer-links {
-    gap:8px !important;
-  }
-}
 </style>
 
 <style id="pk-index-mobile-three-steps-clean">
 /* Drei Startseiten-Kacheln: mobil rahmenlos, gleichmäßig und zentriert. */
 @media (max-width:700px) {
-  :root { --pk-header-h:68px; --pk-footer-h:0px; }
+  :root { --pk-header-h:68px; --pk-footer-h:64px; }
   #pk-page-content > .pk-steps-top {
     display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important;
     align-items:start !important; gap:8px !important; width:100% !important;
@@ -782,6 +778,163 @@ body > main#pk-main-kachel {
     border:0 !important; border-radius:0 !important;
     background:transparent !important; box-shadow:none !important;
   }
+}
+</style>
+
+
+<style id="pk-kontakt-background-mobile">
+@media (max-width: 760px) {
+  body {
+    background: linear-gradient(145deg,#eaf8ff 0%,#d8eef8 52%,#edf9fe 100%) !important;
+    background-color: #eaf8ff !important;
+  }
+}
+</style>
+
+<style id="pk-start-intro-text-ohne-kachel">
+/* Der Einleitungstext steht direkt auf dem Seitenhintergrund – ohne eigene Kachel. */
+#pk-page-content > section.hero#start {
+  width:100% !important;
+  max-width:900px !important;
+  margin:0 auto 20px !important;
+  padding:0 8px !important;
+  text-align:center !important;
+}
+#pk-page-content > section.hero#start > p {
+  width:100% !important;
+  max-width:780px !important;
+  margin:0 auto !important;
+  padding:10px 12px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#263b4b !important;
+  font-size:clamp(16px, 1.7vw, 20px) !important;
+  line-height:1.65 !important;
+  font-weight:400 !important;
+  text-align:center !important;
+  text-shadow:none !important;
+}
+@media (max-width:760px) {
+  #pk-page-content > section.hero#start {
+    margin:0 auto 18px !important;
+    padding:0 5px !important;
+  }
+  #pk-page-content > section.hero#start > p {
+    max-width:100% !important;
+    padding:7px 4px !important;
+    font-size:clamp(16px, 4.2vw, 18px) !important;
+    line-height:1.6 !important;
+    letter-spacing:0 !important;
+  }
+}
+</style>
+
+
+<style id="pk-vier-schritte-eine-kachel">
+/* Vier Prozessschritte als eine gemeinsame Kachel */
+#pk-page-content .pk-process-grid.pk-process-combined {
+  display:flex !important;
+  flex-direction:column !important;
+  gap:0 !important;
+  width:100% !important;
+  padding:8px 20px !important;
+  border:1px solid rgba(190,155,78,.55) !important;
+  border-radius:17px !important;
+  background:linear-gradient(135deg,#f8fdff 0%,#edf8fc 52%,#f5fbfe 100%) !important;
+  box-shadow:0 4px 12px rgba(37,83,110,.08) !important;
+}
+#pk-page-content .pk-process-combined .pk-process-item {
+  display:flex !important;
+  align-items:center !important;
+  gap:15px !important;
+  min-width:0 !important;
+  padding:14px 4px !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(190,155,78,.28) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#pk-page-content .pk-process-combined .pk-process-item:last-child {
+  border-bottom:0 !important;
+}
+#pk-page-content .pk-process-combined .pk-process-icon {
+  flex:0 0 42px !important;
+}
+#pk-page-content .pk-process-combined .pk-process-item h3 {
+  margin:0 0 4px !important;
+  color:#172b3b !important;
+  font-size:16px !important;
+  line-height:1.3 !important;
+}
+#pk-page-content .pk-process-combined .pk-process-item p {
+  margin:0 !important;
+  color:#34495a !important;
+  font-size:14px !important;
+  line-height:1.45 !important;
+}
+@media (max-width:700px) {
+  #pk-page-content .pk-process-grid.pk-process-combined {
+    padding:5px 13px !important;
+    gap:0 !important;
+  }
+  #pk-page-content .pk-process-combined .pk-process-item {
+    gap:13px !important;
+    padding:13px 2px !important;
+  }
+  #pk-page-content .pk-process-combined .pk-process-icon {
+    flex-basis:38px !important;
+    width:38px !important;
+    font-size:29px !important;
+  }
+  #pk-page-content .pk-process-combined .pk-process-item h3 {
+    font-size:15px !important;
+  }
+  #pk-page-content .pk-process-combined .pk-process-item p {
+    font-size:13px !important;
+    line-height:1.45 !important;
+  }
+}
+</style>
+
+
+<style id="pk-process-headings-left-aligned">
+/* Überschriften der vier Prozessschritte linksbündig zum jeweiligen Beschreibungstext */
+#pk-page-content .pk-process-combined .pk-process-item h3 {
+  width:100% !important;
+  text-align:left !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+}
+</style>
+
+
+<style id="pk-process-headings-above-icons">
+/* Überschrift steht linksbündig oberhalb von Symbol und Beschreibung */
+#pk-page-content .pk-process-combined .pk-process-item {
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:stretch !important;
+  gap:7px !important;
+}
+#pk-page-content .pk-process-combined .pk-process-item h3 {
+  display:block !important;
+  width:100% !important;
+  margin:0 !important;
+  text-align:left !important;
+}
+#pk-page-content .pk-process-combined .pk-process-detail {
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  width:100% !important;
+  min-width:0 !important;
+}
+#pk-page-content .pk-process-combined .pk-process-detail p {
+  flex:1 1 auto !important;
+  min-width:0 !important;
 }
 </style>
 
@@ -868,24 +1021,27 @@ body > main#pk-main-kachel {
 </div>
 <section aria-labelledby="pk-industries-title" class="pk-industries">
 <h2 class="pk-section-title" id="pk-industries-title"><span>Unsere Geschäftsbereiche</span></h2>
-<div class="pk-industry-grid">
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚘</span><strong>Automotive</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚚</span><strong>Transport &amp; Logistik</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">💡</span><strong>Werbetechnik</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">▦</span><strong>Bodenbeschichtungen</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🛒</span><strong>Handel</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◆</span><strong>Edelmetalle &amp; Investment</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◇</span><strong>Versicherungen</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🏗</span><strong>Rückbau</strong></a>
-</div>
+<details class="pk-industries-dropdown">
+<summary><span>Geschäftsbereiche anzeigen</span><span class="pk-industries-chevron" aria-hidden="true">⌄</span></summary>
+<ul class="pk-industries-list">
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">🚘</span> Automotive</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">🚚</span> Transport &amp; Logistik</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">💡</span> Werbetechnik</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">▦</span> Bodenbeschichtungen</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">🛒</span> Handel</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">◆</span> Edelmetalle &amp; Investment</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">◇</span> Versicherungen</a></li>
+<li><a href="geschaeftsbereiche.html"><span aria-hidden="true">🏗</span> Rückbau</a></li>
+</ul>
+</details>
 </section>
 <section aria-labelledby="pk-process-title" class="pk-process">
 <h2 class="pk-section-title" id="pk-process-title"><span>So einfach funktioniert <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span></span></h2>
-<div class="pk-process-grid">
-<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">✎</span><div><h3>Anfrage stellen</h3><p>Teilen Sie uns Ihr Anliegen oder Ihr Projekt mit.</p></div></article>
-<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">⌕</span><div><h3>Passende Partner finden</h3><p>Wir vermitteln Ihre Anfrage an geeignete Partner.</p></div></article>
-<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">☏</span><div><h3>Kontakt aufnehmen</h3><p>Sie treten direkt miteinander in Kontakt.</p></div></article>
-<article class="pk-process-card"><span aria-hidden="true" class="pk-process-icon">⇄</span><div><h3>Zusammenarbeit starten</h3><p>Aus dem Kontakt kann eine erfolgreiche Partnerschaft entstehen.</p></div></article>
+<div class="pk-process-grid pk-process-combined">
+<div class="pk-process-item"><h3>Anfrage stellen</h3><div class="pk-process-detail"><span aria-hidden="true" class="pk-process-icon">✎</span><p>Teilen Sie uns Ihr Anliegen oder Ihr Projekt mit.</p></div></div>
+<div class="pk-process-item"><h3>Passende Partner finden</h3><div class="pk-process-detail"><span aria-hidden="true" class="pk-process-icon">⌕</span><p>Wir vermitteln Ihre Anfrage an geeignete Partner.</p></div></div>
+<div class="pk-process-item"><h3>Kontakt aufnehmen</h3><div class="pk-process-detail"><span aria-hidden="true" class="pk-process-icon">☏</span><p>Sie treten direkt miteinander in Kontakt.</p></div></div>
+<div class="pk-process-item"><h3>Zusammenarbeit starten</h3><div class="pk-process-detail"><span aria-hidden="true" class="pk-process-icon">⇄</span><p>Aus dem Kontakt kann eine erfolgreiche Partnerschaft entstehen.</p></div></div>
 </div>
 </section>
 <div aria-label="Vorteile von PARTNERKONTOR" class="pk-trust-row">
