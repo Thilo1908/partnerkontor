@@ -480,6 +480,73 @@ body > footer .footer-links a:hover { color:#b99045; }
   *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
 </style>
+
+<style id="pk-industries-hamburger-mobile-css">
+@media (max-width: 760px) {
+  #pk-page-content .pk-industries-menu-toggle {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 10px;
+    padding: 11px 16px;
+    border: 1px solid #bd984f;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #ffffff, #e6f4fb);
+    color: #172b3b;
+    box-shadow: 0 3px 10px rgba(37,83,110,.09);
+    font: 700 15px Arial, sans-serif;
+    cursor: pointer;
+  }
+  #pk-page-content .pk-hamburger-icon {
+    color: #9b762f;
+    font-size: 22px;
+    line-height: 1;
+  }
+  #pk-page-content .pk-industries-mobile-menu:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 7px;
+    width: 100%;
+    margin: 0 0 14px;
+    padding: 10px;
+    border: 1px solid rgba(189,152,79,.65);
+    border-radius: 14px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 4px 12px rgba(37,83,110,.08);
+  }
+  #pk-page-content .pk-industries-mobile-menu a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid rgba(189,152,79,.28);
+    border-radius: 9px;
+    background: #f5fbfe;
+    color: #172b3b;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  #pk-page-content .pk-industries-mobile-menu a span {
+    width: 25px;
+    flex: 0 0 25px;
+    text-align: center;
+    font-size: 18px;
+  }
+  #pk-page-content .pk-industries > .pk-industry-grid {
+    display: none !important;
+  }
+}
+@media (min-width: 761px) {
+  #pk-page-content .pk-industries-menu-toggle,
+  #pk-page-content .pk-industries-mobile-menu { display: none !important; }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -563,6 +630,22 @@ body > footer .footer-links a:hover { color:#b99045; }
 </div>
 <section aria-labelledby="pk-industries-title" class="pk-industries">
 <h2 class="pk-section-title" id="pk-industries-title"><span>Unsere Geschäftsbereiche</span></h2>
+<button class="pk-industries-menu-toggle" type="button"
+        aria-expanded="false" aria-controls="pk-industries-mobile-menu">
+  <span class="pk-hamburger-icon" aria-hidden="true">☰</span>
+  <span>Geschäftsbereiche anzeigen</span>
+</button>
+<nav class="pk-industries-mobile-menu" id="pk-industries-mobile-menu"
+     aria-label="Geschäftsbereiche" hidden>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🚘</span> Automotive</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🚚</span> Transport &amp; Logistik</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">💡</span> Werbetechnik</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">▦</span> Bodenbeschichtungen</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🛒</span> Handel</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">◆</span> Edelmetalle &amp; Investment</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">◇</span> Versicherungen</a>
+  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🏗</span> Rückbau</a>
+</nav>
 <div class="pk-industry-grid">
 <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚘</span><strong>Automotive</strong></a>
 <a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚚</span><strong>Transport &amp; Logistik</strong></a>
@@ -703,5 +786,37 @@ document.addEventListener("click", function(event) {
   });
 })();
 </script>
+
+<script id="pk-industries-hamburger-mobile-script">
+(() => {
+  const button = document.querySelector(".pk-industries-menu-toggle");
+  const menu = document.getElementById("pk-industries-mobile-menu");
+  if (!button || !menu) return;
+
+  const closeMenu = () => {
+    menu.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+  };
+
+  button.addEventListener("click", () => {
+    const opening = menu.hidden;
+    menu.hidden = !opening;
+    button.setAttribute("aria-expanded", String(opening));
+  });
+
+  menu.addEventListener("click", event => {
+    if (event.target.closest("a")) closeMenu();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) closeMenu();
+  });
+})();
+</script>
+
 </body>
 </html>
