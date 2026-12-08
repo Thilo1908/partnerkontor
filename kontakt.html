@@ -1600,8 +1600,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <span class="contact-step-number">3</span>
 <div><strong>Direkte Verbindung</strong><p>Kunden und geeignete Partner werden digital zusammengeführt.</p></div>
 </div>
-<div class="contact-process-motto">Weniger Aufwand. Klare Abläufe. Automatische Vermittlung.</div>
 </div>
+<div class="contact-process-motto">Weniger Aufwand. Klare Abläufe. Automatische Vermittlung.</div>
 </div>
 </section></div>
 </main><footer>
@@ -1875,11 +1875,35 @@ body > main#pk-main-kachel .contact-process h4 .pk-inline-brand::after {
   }
 
   #pk-page-content #kontakt .contact-process-step {
-    gap:9px !important;
+    display:grid !important;
+    grid-template-columns:28px minmax(0,1fr) !important;
+    column-gap:0 !important;
+    row-gap:3px !important;
+    align-items:start !important;
     margin:9px 0 !important;
   }
 
+  #pk-page-content #kontakt .contact-process-step > div {
+    display:contents !important;
+  }
+
+  #pk-page-content #kontakt .contact-process-step strong {
+    grid-column:1 / -1 !important;
+    grid-row:1 !important;
+    text-align:left !important;
+    margin:0 0 2px !important;
+  }
+
+  #pk-page-content #kontakt .contact-process-step .contact-step-number {
+    grid-column:1 !important;
+    grid-row:2 !important;
+    justify-self:start !important;
+  }
+
   #pk-page-content #kontakt .contact-process-step p {
+    grid-column:2 !important;
+    grid-row:2 !important;
+    min-width:0 !important;
     font-size:12px !important;
     line-height:1.4 !important;
   }
@@ -2008,6 +2032,36 @@ body > main#pk-main-kachel .contact-process h4 .pk-inline-brand::after {
   }
   body > footer .footer-links {
     gap:8px !important;
+  }
+}
+</style>
+
+
+<style id="pk-kontakt-schlusssatz-seitenbreit">
+/* Schlusssatz steht direkt im Seiteninhalt und nutzt die gesamte Breite. */
+#pk-page-content #kontakt .contact-process-motto {
+  grid-column:1 / -1 !important;
+  width:100% !important;
+  margin:12px 0 2px !important;
+  padding:10px 8px 4px !important;
+  border:0 !important;
+  border-top:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#9a6d20 !important;
+  font-size:clamp(15px, 1.8vw, 18px) !important;
+  font-weight:700 !important;
+  line-height:1.35 !important;
+  text-align:center !important;
+  text-wrap:balance;
+}
+@media (max-width:700px) {
+  #pk-page-content #kontakt .contact-process-motto {
+    margin:10px 0 2px !important;
+    padding:9px 4px 3px !important;
+    font-size:16px !important;
+    line-height:1.35 !important;
   }
 }
 </style>
