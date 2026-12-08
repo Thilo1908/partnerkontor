@@ -1111,6 +1111,72 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 }
 @media (max-width:760px) { :root { --pk-header-h:112px !important; --pk-footer-h:68px !important; } }
 
+
+
+/* Abschließende Layout-Regel: feste Kopf-/Fußzeile und eigener scrollbarer Inhaltsbereich. */
+:root { --pk-header-h: 76px; --pk-footer-h: 48px; }
+html, body {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+body {
+  position: relative !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+body > main#pk-main-kachel {
+  position: fixed !important;
+  top: calc(var(--pk-header-h) + 10px) !important;
+  right: 0 !important;
+  bottom: calc(var(--pk-footer-h) + 10px) !important;
+  left: 0 !important;
+  width: calc(100% - 48px) !important;
+  max-width: 1348px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+body > main#pk-main-kachel > #pk-page-content {
+  position: relative !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+body > footer {
+  position: fixed !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  height: var(--pk-footer-h) !important;
+  min-height: var(--pk-footer-h) !important;
+}
+@media (max-width: 760px) {
+  :root { --pk-header-h: 112px; --pk-footer-h: 68px; }
+  body > main#pk-main-kachel {
+    top: calc(var(--pk-header-h) + 10px) !important;
+    bottom: calc(var(--pk-footer-h) + 10px) !important;
+    width: calc(100% - 28px) !important;
+  }
+}
+@media (max-width: 390px) {
+  :root { --pk-header-h: 126px; }
+  body > main#pk-main-kachel {
+    top: calc(var(--pk-header-h) + 8px) !important;
+    bottom: calc(var(--pk-footer-h) + 8px) !important;
+    width: calc(100% - 12px) !important;
+  }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1118,7 +1184,7 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <nav>
-<a aria-current="page" href="index.html">Start</a>
+<a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a>
 <a href="kontakt.html">Kontakt</a>
