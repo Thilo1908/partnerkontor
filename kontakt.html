@@ -1313,17 +1313,242 @@ h3.contact-heading-left .pk-inline-brand::after {
 }
 </style>
 
+
+<style id="pk-mobile-dropdown-navigation">
+/* Mobile Menüform; Desktop-Navigation bleibt unverändert. */
+.pk-mobile-menu-toggle,
+.pk-mobile-only-link { display:none !important; }
+
+@media (max-width:700px) {
+  body > header {
+    height:68px !important;
+    min-height:68px !important;
+    max-height:68px !important;
+    flex-wrap:nowrap !important;
+    justify-content:space-between !important;
+    align-content:center !important;
+    gap:10px !important;
+    padding:8px 14px !important;
+  }
+  body > header .pk-header-help,
+  body > header .pk-header-login { display:none !important; }
+
+  body > header .logo {
+    order:1 !important;
+    margin:0 auto 0 0 !important;
+    font-size:clamp(18px,5vw,22px) !important;
+  }
+
+  body > header .pk-mobile-menu-toggle {
+    order:2 !important;
+    display:flex !important;
+    flex:0 0 44px !important;
+    width:44px !important;
+    height:42px !important;
+    padding:9px 10px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:5px !important;
+    border:1px solid rgba(196,155,85,.72) !important;
+    border-radius:11px !important;
+    background:linear-gradient(110deg,#f5fbff,#dceff8,#c9e6f4) !important;
+    box-shadow:none !important;
+    cursor:pointer !important;
+  }
+  body > header .pk-mobile-menu-toggle span {
+    display:block !important;
+    width:21px !important;
+    height:2px !important;
+    border-radius:2px !important;
+    background:#263b4b !important;
+    transition:transform .18s ease,opacity .18s ease !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform:translateY(7px) rotate(45deg) !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity:0 !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform:translateY(-7px) rotate(-45deg) !important;
+  }
+
+  body > header nav#pk-mobile-navigation {
+    display:none !important;
+    position:absolute !important;
+    top:100% !important;
+    left:0 !important;
+    right:0 !important;
+    z-index:10001 !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:12px 14px 15px !important;
+    flex:0 0 auto !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    background:#fff !important;
+    border:0 !important;
+    border-top:1px solid rgba(196,155,85,.35) !important;
+    border-bottom:1px solid #bd984f !important;
+    box-shadow:0 8px 16px rgba(23,43,59,.12) !important;
+  }
+  body > header nav#pk-mobile-navigation.pk-menu-open { display:flex !important; }
+
+  body > header nav#pk-mobile-navigation a,
+  body > header nav#pk-mobile-navigation .pk-mobile-only-link {
+    display:flex !important;
+    width:100% !important;
+    min-height:42px !important;
+    box-sizing:border-box !important;
+    justify-content:flex-start !important;
+    padding:10px 14px !important;
+    border:1px solid rgba(135,190,220,.35) !important;
+    border-radius:11px !important;
+    background:#fff !important;
+    color:#263b4b !important;
+    font-size:15px !important;
+    text-align:left !important;
+    box-shadow:none !important;
+  }
+  body > header nav#pk-mobile-navigation a[aria-current="page"] {
+    background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+    border-color:#9bd2ed !important;
+  }
+}
+</style>
+<script id="pk-mobile-navigation-behavior">
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector("body > header");
+  const toggle = header && header.querySelector(".pk-mobile-menu-toggle");
+  const nav = header && header.querySelector("#pk-mobile-navigation");
+  if (!toggle || !nav) return;
+
+  function closeMenu() {
+    nav.classList.remove("pk-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Menü öffnen");
+  }
+
+  toggle.addEventListener("click", function () {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeMenu();
+    } else {
+      nav.classList.add("pk-menu-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Menü schließen");
+    }
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 700) closeMenu();
+  });
+});
+</script>
+
+
+<style id="pk-mobile-main-ohne-scrollrahmen">
+/* Auf Mobilgeräten läuft die Seite als normaler Dokument-Scroll – ohne festes Scrollfenster im Main. */
+@media (max-width:700px) {
+  html {
+    height:auto !important;
+    min-height:100% !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+  }
+  body {
+    height:auto !important;
+    min-height:100vh !important;
+    min-height:100dvh !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    background:linear-gradient(145deg,#eaf8ff 0%,#d8eef8 52%,#edf9fe 100%) !important;
+  }
+
+  /* Die kompakte Kopfzeile bleibt oben sichtbar. */
+  body > header {
+    position:fixed !important;
+    inset:0 0 auto !important;
+    height:68px !important;
+    min-height:68px !important;
+    max-height:68px !important;
+  }
+
+  /* Main ist kein eigener Scrollcontainer und besitzt keinen äußeren Rahmen. */
+  body > main#pk-main-kachel {
+    position:relative !important;
+    inset:auto !important;
+    top:auto !important;
+    right:auto !important;
+    bottom:auto !important;
+    left:auto !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:80px 0 0 !important;
+    padding:12px 8px 22px !important;
+    overflow:visible !important;
+    overflow-x:visible !important;
+    overflow-y:visible !important;
+    overscroll-behavior:auto !important;
+    scrollbar-gutter:auto !important;
+    border:0 !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:transparent !important;
+    display:block !important;
+  }
+
+  #pk-page-content {
+    width:100% !important;
+    min-height:0 !important;
+    height:auto !important;
+    overflow:visible !important;
+  }
+
+  /* Der Seitenfuß steht im normalen Seitenfluss und verdeckt keinen Inhalt. */
+  body > footer {
+    position:relative !important;
+    inset:auto !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:68px !important;
+    margin:12px 0 0 !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav>
+<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="pk-mobile-navigation">
+  <span></span><span></span><span></span>
+</button>
+<nav id="pk-mobile-navigation">
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
 <a aria-current="page" href="kontakt.html">Kontakt</a>
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
+<a class="pk-mobile-only-link" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+<a class="pk-mobile-only-link" href="login.html">Login</a>
 </nav>
 <a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
