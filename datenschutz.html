@@ -316,6 +316,87 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
 }
 </style>
 
+
+<style id="pk-legal-mobile-footer-and-back">
+@media (max-width: 760px) {
+  body > footer { display: none !important; }
+  body { padding-bottom: 0 !important; }
+}
+.pk-legal-back {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto 10px;
+}
+.pk-legal-back a,
+a.back {
+  display: inline-block;
+  color: #172b3b;
+  text-decoration: none;
+  border: 1px solid #bd984f;
+  border-radius: 24px;
+  padding: 9px 18px;
+}
+</style>
+
+<style id="pk-datenschutz-mobile-ohne-rahmen">
+/* Nur Handyansicht: Rahmen entfernen und den Datenschutztext direkt
+   auf dem Seitenhintergrund darstellen. Desktop bleibt unverändert. */
+@media (max-width: 760px) {
+  body {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding-bottom: 0 !important;
+  }
+  body > main#pk-main-kachel {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px 16px 22px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  #pk-page-content .pk-datenschutz {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+  #pk-page-content .pk-datenschutz h1 {
+    margin: 0 0 14px !important;
+    font-size: 23px !important;
+  }
+  #pk-page-content .pk-datenschutz h2 {
+    margin: 22px 0 7px !important;
+    font-size: 18px !important;
+  }
+  #pk-page-content .pk-datenschutz p {
+    margin: 10px 0 !important;
+  }
+  .pk-legal-back {
+    margin: 22px auto 8px !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i class="pk-logo-swoosh" aria-hidden="true"></i></div>
@@ -532,7 +613,7 @@ body > main#pk-main-kachel > #pk-page-content > :first-child {
     oder die rechtlichen Anforderungen ändern.
   </p></div>
   </div>
-</main><footer>
+<p class="pk-legal-back"><a class="back" href="index.html#datenschutz-oeffnen">← Zurück</a></p></main><footer>
 <div class="footer-row">
 <div class="footer-logo">PARTNER<span>KONTOR</span><i class="pk-logo-swoosh" aria-hidden="true"></i></div>
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>

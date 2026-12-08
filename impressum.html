@@ -2198,7 +2198,93 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 #pk-page-content .pk-customer-registration .login-link{text-align:center;margin-top:22px}
 #pk-page-content .pk-customer-registration .hint{font-size:12px;color:#697586;margin-top:5px}
 @media(max-width:600px){#pk-page-content .pk-customer-registration{padding:8px 0}#pk-page-content .pk-customer-registration .card{padding:22px 18px}}
-</style></head>
+</style>
+<style id="pk-legal-mobile-footer-and-back">
+@media (max-width: 760px) {
+  body > footer { display: none !important; }
+  body { padding-bottom: 0 !important; }
+}
+.pk-legal-back {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto 10px;
+}
+.pk-legal-back a,
+a.back {
+  display: inline-block;
+  color: #172b3b;
+  text-decoration: none;
+  border: 1px solid #bd984f;
+  border-radius: 24px;
+  padding: 9px 18px;
+}
+</style>
+
+<style id="pk-impressum-mobile-ohne-rahmen">
+/* Nur Handyansicht: Impressum ohne Kachel-/Goldrahmen direkt auf dem Seitenhintergrund. */
+@media (max-width: 760px) {
+  body {
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding-bottom: 0 !important;
+  }
+  body > main#pk-main-kachel {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px 16px 22px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #pk-page-content .pk-impressum,
+  #pk-page-content .impressum,
+  #pk-page-content .legal-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+  #pk-page-content h1 {
+    margin: 0 0 14px !important;
+    font-size: 23px !important;
+  }
+  #pk-page-content h2 {
+    margin: 22px 0 7px !important;
+    font-size: 18px !important;
+  }
+  #pk-page-content p {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+  .pk-legal-back {
+    margin: 22px auto 8px !important;
+  }
+}
+</style>
+
+</head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 
@@ -2379,6 +2465,7 @@ body > footer {
 </section>
 </div>
 <a class="back" href="#seitenende" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
+<p class="pk-legal-back"><a class="back" href="index.html#impressum-oeffnen">← Zurück</a></p>
 </main>
 </div><script id="pk-registration-modal-script">
 let pkRegistrierungsScrollPosition = 0;
