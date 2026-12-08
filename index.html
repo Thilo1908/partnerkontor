@@ -11,8 +11,11 @@
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
 function pkZumStartDerScrolleinheit() {
-  const scrollbereich = document.querySelector("body > main");
-  if (scrollbereich) scrollbereich.scrollTop = 0;
+  /* Mobil scrollt das Dokument, am Desktop bleibt der bisherige Main-Scroll erhalten. */
+  if (!window.matchMedia("(max-width: 760px)").matches) {
+    const scrollbereich = document.querySelector("body > main");
+    if (scrollbereich) scrollbereich.scrollTop = 0;
+  }
   window.scrollTo(0, 0);
 }
 
@@ -351,15 +354,18 @@ body > footer .footer-links a:hover { color:#b99045; }
   html, body { height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
   body { min-height:100dvh; overflow:visible; }
   body > main#pk-main-kachel {
-    position:relative; top:auto; right:auto; bottom:auto; left:auto;
-    width:calc(100% - 28px); max-width:none; min-height:0; height:auto;
-    margin:calc(var(--pk-header-h) + 14px) auto 22px; padding:14px 12px;
+    display:block; position:relative; inset:auto;
+    width:calc(100% - 28px); max-width:none; min-width:0;
+    height:auto; min-height:0; max-height:none;
+    margin:calc(var(--pk-header-h) + 14px) auto 0; padding:14px 12px;
     overflow:visible; overscroll-behavior:auto; scrollbar-gutter:auto;
     -webkit-overflow-scrolling:auto;
   }
+  /* Mobile footer: normal document flow, directly after the complete page content. */
   body > footer {
-    position:relative; inset:auto; height:auto; min-height:68px;
-    margin:0; padding:10px 12px;
+    display:block; position:static; inset:auto; float:none; clear:both;
+    width:100%; height:auto; min-height:68px;
+    margin:16px 0 0; padding:10px 12px;
   }
   body > footer .footer-row { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; text-align:center; }
 
@@ -597,8 +603,10 @@ function pkSchliesseRegistrierung(zumSeitenende = false, event) {
   if (zumSeitenende) {
     // Der Zurück-Button schließt die Kachel und führt zum Anfang der Startseite.
     requestAnimationFrame(() => {
-      const scrollbereich = document.querySelector("body > main");
-      if (scrollbereich) scrollbereich.scrollTo({ top: 0, behavior: "smooth" });
+      if (!window.matchMedia("(max-width: 760px)").matches) {
+        const scrollbereich = document.querySelector("body > main");
+        if (scrollbereich) scrollbereich.scrollTo({ top: 0, behavior: "smooth" });
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   } else {
