@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="de">
 <head>
@@ -7,14 +6,14 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="PARTNERKONTOR – Über uns. Ein branchenübergreifender Marktplatz für Menschen, Kunden, Selbstständige und Unternehmen." name="description"/>
 <title>PARTNERKONTOR – Über uns</title>
-<style id="pk-clean-styles">
+    <style id="pk-gesamtstyles">
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;min-height:100%;font-family:Arial,sans-serif;color:#172b3b}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#fff;overflow-x:hidden}
 .logo,.footer-logo{position:relative;display:inline-block;font-weight:700;letter-spacing:1.5px;padding-bottom:8px;color:#000}
 .logo{font-size:25px;white-space:nowrap}
-.logo span,.footer-logo span{color:#d5ad68}
-.logo:after,.footer-logo:after{content:"";position:absolute;left:1px;bottom:1px;width:92%;height:3px;border-radius:100% 12% 100% 12%;background:linear-gradient(90deg,#c49b55,#f5d58b 55%,transparent);transform:skewX(-28deg) rotate(-1.5deg)}
+.logo span,.footer-logo span{color:#98712d}
+.footer-logo:after{content:"";position:absolute;left:1px;bottom:1px;width:92%;height:3px;border-radius:100% 12% 100% 12%;background:linear-gradient(90deg,#c49b55,#f5d58b 55%,transparent);transform:skewX(-28deg) rotate(-1.5deg)}
 body>header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:12px 7%;background:#fff;border-bottom:1px solid #bd984f}
 body>header nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 14px}
 body>header nav a{padding:8px 12px;border:1px solid rgba(135,190,220,.3);border-radius:24px;color:#000;text-decoration:none;font-size:14px;white-space:nowrap;transition:.2s}
@@ -80,7 +79,7 @@ body>footer{flex:0 0 auto;width:100%;padding:10px 2vw;background:#fff;border-top
  .footer-tagline{font-size:10px}
  .footer-links{width:100%;justify-content:center;margin:0}
 }
-</style><style id="pk-unified-index-navigation">
+
 /* Einheitliche PARTNERKONTOR-Kopfzeile nach dem Startseiten-Layout */
 body > header {
   position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
@@ -97,7 +96,7 @@ body > header .logo {
   padding-bottom:11px !important; color:#172b3b !important; font-size:25px !important;
   font-weight:700 !important; letter-spacing:1.5px !important; white-space:nowrap !important;
 }
-body > header .logo span { color:#d5ad68 !important; }
+body > header .logo span { color:#98712d !important; }
 body > header .logo > .pk-logo-swoosh {
   position:absolute !important; left:1px !important; bottom:2px !important; display:block !important;
   width:92% !important; height:3px !important; border:0 !important;
@@ -164,8 +163,7 @@ body > header .pk-header-login { color:#80652f !important; border-color:#d9c99f 
     padding:6px 7px !important; font-size:11px !important;
   }
 }
-</style>
-<style id="pk-mainfenster-einheitlich">
+
 /* Einheitlicher Hintergrund des Hauptfensters – entspricht der Startseite */
 body > main#pk-main-kachel {
   border: 1px solid var(--pk-gold, #c49b55) !important;
@@ -175,8 +173,7 @@ body > main#pk-main-kachel {
   color: var(--pk-ink, #172b3b) !important;
   box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
 }
-</style>
-<style id="pk-main-scroll-behavior">
+
 /* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
 html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
 body { height:100vh !important; height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
@@ -194,9 +191,7 @@ body > main#pk-main-kachel {
 @media (max-width:760px) {
   body > main#pk-main-kachel { width:calc(100% - 28px) !important; max-width:none !important; }
 }
-</style>
 
-<style id="pk-schweif-unter-jedem-partnerkontor">
 /* Einheitliche Marke: PARTNER schwarz, KONTOR gold, goldener Schweif darunter. */
 .pk-inline-brand {
   position: relative !important;
@@ -208,7 +203,7 @@ body > main#pk-main-kachel {
   color: #111 !important;
 }
 .pk-inline-brand .pk-inline-kontor {
-  color: #d5ad68 !important;
+  color: #98712d !important;
 }
 .pk-inline-brand::after {
   content: "" !important;
@@ -224,9 +219,7 @@ body > main#pk-main-kachel {
   box-shadow: none !important;
   pointer-events: none !important;
 }
-</style>
 
-<style id="pk-zierliche-goldrahmen-wiederhergestellt">
 /* Feine, einheitliche Goldrahmen für die Inhaltsbereiche und Kacheln */
 .pk-milestone-hero,
 .pk-milestone-section,
@@ -248,7 +241,30 @@ body > main#pk-main-kachel {
   border-left: 3px solid #c5a15a !important;
 }
 .pk-milestone-tags span { border-radius: 30px !important; }
-</style>
+
+/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
+:root { --pk-header-h:76px; --pk-footer-h:48px; }
+html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
+body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
+body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
+body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
+body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
+body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
+@media (max-width:760px) {
+ :root { --pk-header-h:76px; --pk-footer-h:68px; }
+ body > header { padding:6px 8px !important; }
+ body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
+ body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
+}
+    </style>
+
+
+
+
+
+
+
+
 
 </head>
 <body><header>
@@ -338,21 +354,6 @@ body > main#pk-main-kachel {
 </div>
 </div>
 </footer>
-<style id="pk-recovery-layout-final">
-/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
-:root { --pk-header-h:76px; --pk-footer-h:48px; }
-html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
-body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-@media (max-width:760px) {
- :root { --pk-header-h:76px; --pk-footer-h:68px; }
- body > header { padding:6px 8px !important; }
- body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
- body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
-}
-</style>
+
 </body>
 </html>
