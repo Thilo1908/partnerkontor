@@ -2284,6 +2284,100 @@ a.back {
 }
 </style>
 
+
+<style id="pk-impressum-mobile-wie-datenschutz">
+@media (max-width: 760px) {
+  body {
+    display: block !important;
+    height: auto !important;
+    min-height: 100svh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding-top: var(--pk-header-h, 112px) !important;
+    padding-bottom: 0 !important;
+  }
+  body > main#pk-main-kachel {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 12px 16px 22px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  #pk-page-content .pk-impressum {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+  #pk-page-content .pk-impressum h1 {
+    margin: 0 0 14px !important;
+    color: #173d59 !important;
+    font-size: 23px !important;
+  }
+  #pk-page-content .pk-impressum h2 {
+    margin: 22px 0 7px !important;
+    color: #173d59 !important;
+    font-size: 18px !important;
+  }
+  #pk-page-content .pk-impressum p {
+    margin: 10px 0 !important;
+  }
+  #pk-page-content .pk-impressum a {
+    color: #285477 !important;
+    overflow-wrap: anywhere !important;
+  }
+  .pk-legal-back { margin: 22px auto 8px !important; }
+}
+</style>
+
+
+<style id="pk-impressum-desktop-rahmen-und-zurueck">
+@media (min-width: 761px) {
+  #pk-page-content .pk-impressum {
+    min-height: calc(100vh - var(--pk-header-h, 126px) - var(--pk-footer-h, 68px) - 56px);
+    display: flex;
+    flex-direction: column;
+  }
+  #pk-page-content .pk-impressum > .pk-legal-back {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  #pk-page-content .pk-impressum > .pk-legal-back a {
+    display: inline-block;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -2296,31 +2390,29 @@ a.back {
   -->
 <div class="pk-page-content" id="pk-page-content">
 <style>
+
+/* Desktop-Inhaltsfläche wie auf der Datenschutzseite */
 #pk-page-content .pk-impressum {
+  width: 100%;
   max-width: 900px;
   margin: 0 auto;
   padding: 28px 34px;
   color: #172b3b;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
   line-height: 1.7;
+  background: rgba(255,255,255,.94);
+  border: 1px solid #c49b55;
+  border-radius: 18px;
+  box-sizing: border-box;
 }
 #pk-page-content .pk-impressum h1,
-#pk-page-content .pk-impressum h2 {
-  color: #a87918;
-}
-#pk-page-content .pk-impressum h1 {
-  margin: 0 0 12px;
-}
-#pk-page-content .pk-impressum h2 {
-  margin: 26px 0 8px;
-  font-size: 1.2rem;
-}
-#pk-page-content .pk-impressum a {
-  color: #245a78;
-  text-decoration: underline;
-}
-@media (max-width: 600px) {
-  #pk-page-content .pk-impressum { padding: 20px 16px; }
-}
+#pk-page-content .pk-impressum h2 { color: #173d59; }
+#pk-page-content .pk-impressum h1 { margin: 0 0 16px; }
+#pk-page-content .pk-impressum h2 { margin: 28px 0 8px; font-size: 21px; }
+#pk-page-content .pk-impressum a { color: #285477; overflow-wrap: anywhere; }
+#pk-page-content .pk-impressum p { margin: 12px 0; }
+
 </style>
 <section class="pk-impressum">
   <h1>Impressum</h1>
@@ -2363,6 +2455,7 @@ a.back {
     Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
     und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.
   </p>
+<p class="pk-legal-back"><a class="back" href="index.html#impressum-oeffnen">← Zurück</a></p>
 </section>
 </main><footer>
 <div class="footer-row">
@@ -2465,7 +2558,7 @@ body > footer {
 </section>
 </div>
 <a class="back" href="#seitenende" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
-<p class="pk-legal-back"><a class="back" href="index.html#impressum-oeffnen">← Zurück</a></p>
+
 </main>
 </div><script id="pk-registration-modal-script">
 let pkRegistrierungsScrollPosition = 0;
