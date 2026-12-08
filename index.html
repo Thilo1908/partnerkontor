@@ -359,6 +359,7 @@ body > footer .footer-links a:hover { color:#b99045; }
     height:auto; min-height:0; max-height:none;
     margin:calc(var(--pk-header-h) + 14px) auto 0; padding:14px 12px;
     overflow:visible; overscroll-behavior:auto; scrollbar-gutter:auto;
+    border:0;
     -webkit-overflow-scrolling:auto;
   }
   /* Mobile footer: normal document flow, directly after the complete page content. */
@@ -367,7 +368,45 @@ body > footer .footer-links a:hover { color:#b99045; }
     width:100%; height:auto; min-height:68px;
     margin:16px 0 0; padding:10px 12px;
   }
-  body > footer .footer-row { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; text-align:center; }
+  /* Mobile footer: exactly two compact rows; desktop footer remains untouched. */
+  body > footer .footer-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:
+      "brand tagline"
+      "status links";
+    align-items:center;
+    justify-items:center;
+    gap:5px 8px;
+    text-align:center;
+  }
+  body > footer .footer-logo { grid-area:brand; font-size:13px; }
+  body > footer .footer-tagline { grid-area:tagline; font-size:9px; white-space:normal; line-height:1.2; }
+  body > footer .footer-status { grid-area:status; font-size:9px; white-space:nowrap; }
+  body > footer .footer-links { grid-area:links; width:auto; justify-content:center; gap:10px; margin:0; }
+  body > footer .footer-links a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:27px;
+    padding:4px 11px;
+    border:1px solid #c5a15b;
+    border-radius:7px;
+    background:rgba(222,239,248,.92);
+    color:#182b3a;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2px;
+    text-decoration:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.10);
+  }
+  body > footer .footer-links a:hover,
+  body > footer .footer-links a:focus-visible {
+    background:#f7edda;
+    color:#76551b;
+    outline:2px solid rgba(197,161,91,.28);
+    outline-offset:2px;
+  }
 
   /* The large hero tile is the first tile on mobile. */
   #pk-page-content > .hero-label-wrap { order:1; width:100%; margin:0 auto 18px; padding:0 2px; }
@@ -376,7 +415,7 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .hero-label-wrap .hero-label {
     min-height:0; display:grid; grid-template-columns:1fr; grid-template-rows:auto auto auto;
     justify-items:center; align-items:center; gap:18px; padding:38px 20px 34px;
-    border:2px solid #bd984f; border-radius:34px;
+    border:1px solid #bd984f; border-radius:34px;
     background:linear-gradient(145deg,#f1faff 0%,#e1f3fc 55%,#edf8fd 100%);
     box-shadow:0 5px 18px rgba(35,75,100,.10),inset 0 0 22px rgba(255,255,255,.72);
     text-align:center; letter-spacing:0;
