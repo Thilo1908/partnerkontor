@@ -214,6 +214,8 @@ body > main#pk-main-kachel {
   box-shadow:0 4px 12px rgba(37,83,110,.08); text-align:center;
 }
 #pk-page-content .pk-compact-closing strong { display:block; margin-top:8px; }
+  #pk-page-content .pk-compact-closing .pk-closing-dash { display:none; }
+  #pk-page-content .pk-compact-closing .pk-closing-tagline { display:block; margin-top:4px; }
 #pk-page-content .pk-brand-inline {
   position:relative; display:inline-block; margin:0; padding:0; color:inherit;
   line-height:inherit; vertical-align:baseline; white-space:nowrap;
@@ -455,7 +457,38 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-industry-art { height:85px; font-size:42px; }
   #pk-page-content .pk-industry-card strong { min-height:42px; font-size:13px; }
   #pk-page-content .pk-process-grid { grid-template-columns:1fr; gap:10px; }
-  #pk-page-content .pk-process-card { min-height:84px; }
+  /* Mobile: Prozesskacheln ohne Rahmen; Überschrift steht linksbündig über dem Symbol. */
+  #pk-page-content .pk-process-card {
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    align-items:start;
+    justify-items:start;
+    min-height:0;
+    padding:12px 2px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    gap:5px;
+  }
+  #pk-page-content .pk-process-card > div { display:contents; }
+  #pk-page-content .pk-process-card h3 {
+    grid-row:1;
+    margin:0;
+    width:100%;
+    text-align:left;
+  }
+  #pk-page-content .pk-process-card .pk-process-icon {
+    grid-row:2;
+    justify-content:flex-start;
+    width:42px;
+    height:38px;
+  }
+  #pk-page-content .pk-process-card p {
+    grid-row:3;
+    width:100%;
+  }
   #pk-page-content .pk-section-title { gap:8px; font-size:19px; }
   /* Mobile: die vier Vorteile in einer gemeinsamen Kachel zusammenfassen. */
   #pk-page-content .pk-trust-row {
@@ -716,7 +749,7 @@ body > footer .footer-links a:hover { color:#b99045; }
 </div>
 <div class="pk-compact-closing">
       Wir glauben daran, dass gute Verbindungen neue Möglichkeiten schaffen. Deshalb bringen wir Menschen zusammen, fördern Zusammenarbeit und machen Leistungen sichtbar.
-      <strong><span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> – Gemeinsam mehr erreichen.</strong>
+      <strong><span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span><span class="pk-closing-dash"> – </span><span class="pk-closing-tagline">Gemeinsam mehr erreichen.</span></strong>
 </div>
 </div>
 </div>
