@@ -977,6 +977,57 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<style id="pk-mobile-remove-outer-gold-border">
+@media (max-width: 760px) {
+  /* Nur den äußeren Goldrahmen des scrollbaren Seitenbereichs entfernen. */
+  body > main#pk-main-kachel {
+    border:0 !important;
+    outline:0 !important;
+  }
+}
+</style>
+
+
+<style id="pk-mobile-font-colors-refined">
+@media (max-width: 760px) {
+  /* Überschriften und Fließtext in abgestuften, einheitlichen Blautönen. */
+  #pk-page-content,
+  #pk-page-content h1,
+  #pk-page-content h2,
+  #pk-page-content h3,
+  #pk-page-content h4,
+  #pk-page-content strong,
+  #pk-page-content .pk-section-title {
+    color:#172b3b !important;
+  }
+  #pk-page-content p,
+  #pk-page-content li,
+  #pk-page-content small,
+  #pk-page-content .pk-process-card p,
+  #pk-page-content .pk-compact-step p,
+  #pk-page-content .pk-compact-closing {
+    color:#34495a !important;
+  }
+
+  /* Gold nur für Markenakzente, Symbole und dekorative Linien. */
+  #pk-page-content .pk-brand-inline > span,
+  #pk-page-content .pk-register-script,
+  #pk-page-content .pk-info-icon,
+  #pk-page-content .pk-process-icon,
+  #pk-page-content .pk-trust-row b {
+    color:#a87918 !important;
+  }
+  #pk-page-content .pk-steps-top .pk-compact-step strong,
+  #pk-page-content .pk-process-card h3 {
+    color:#172b3b !important;
+  }
+  #pk-page-content a:not(.pk-register-script) {
+    color:#172b3b !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
