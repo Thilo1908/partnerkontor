@@ -782,6 +782,52 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<style id="pk-mobile-three-steps-normal-line-spacing">
+@media (max-width: 760px) {
+  /* Positionen beibehalten, nur die vertikalen Abstände enger setzen. */
+  #pk-page-content > .pk-steps-top {
+    row-gap:0 !important;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step {
+    padding-top:3px;
+    padding-bottom:3px;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step p {
+    line-height:1.2;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step strong {
+    margin-bottom:0;
+    line-height:1.2;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step:nth-child(3) {
+    padding-top:3px;
+  }
+}
+</style>
+
+
+<style id="pk-mobile-process-normal-line-spacing">
+@media (max-width: 760px) {
+  /* Vier Prozessschritte: normale Zeilenhöhe und kompakter vertikaler Abstand. */
+  #pk-page-content .pk-process-grid {
+    row-gap:4px !important;
+  }
+  #pk-page-content .pk-process-card {
+    padding-top:7px;
+    padding-bottom:7px;
+    row-gap:2px;
+  }
+  #pk-page-content .pk-process-card h3 {
+    margin:0 0 1px;
+    line-height:1.3;
+  }
+  #pk-page-content .pk-process-card p {
+    line-height:1.4;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
