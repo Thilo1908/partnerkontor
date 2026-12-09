@@ -636,6 +636,69 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<style id="pk-mobile-three-steps-combined">
+@media (max-width: 760px) {
+  /* Die drei oberen Schritte bilden auf Mobilgeräten eine gemeinsame, rahmenlose Fläche. */
+  #pk-page-content > .pk-steps-top {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:repeat(3,minmax(72px,auto));
+    gap:0 !important;
+    width:100%;
+    margin:0 auto 16px;
+    padding:0;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:72px;
+    height:100%;
+    margin:0;
+    padding:12px 10px;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    text-align:center;
+  }
+}
+</style>
+
+
+<style id="pk-mobile-font-colors-unified">
+@media (max-width: 760px) {
+  /* Einheitliche gut lesbare Schriftfarbe im Inhaltsbereich der Handyansicht. */
+  #pk-page-content {
+    color:#172b3b !important;
+  }
+  #pk-page-content :is(
+    p, h1, h2, h3, h4, h5, h6, small, strong, li,
+    a:not(.pk-register-script), .pk-info-heading, .pk-section-title
+  ) {
+    color:#172b3b !important;
+  }
+
+  /* Gold bleibt ausschließlich als bewusstes Markenelement bzw. Symbol erhalten. */
+  #pk-page-content .pk-brand-inline > span {
+    color:#d5ad68 !important;
+  }
+  #pk-page-content .pk-register-script {
+    color:#a77b2d !important;
+  }
+  #pk-page-content .pk-info-icon,
+  #pk-page-content .pk-process-icon,
+  #pk-page-content .pk-hamburger-icon {
+    color:#9b762f !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
