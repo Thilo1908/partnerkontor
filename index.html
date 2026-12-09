@@ -699,6 +699,69 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<style id="pk-mobile-three-steps-two-plus-one">
+@media (max-width: 760px) {
+  #pk-page-content > .pk-steps-top {
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    grid-template-areas:
+      "vernetzen vermitteln"
+      "gemeinsam gemeinsam";
+    grid-template-rows:auto auto;
+    gap:10px 12px !important;
+    width:100%;
+    max-width:100%;
+    margin:0 auto 16px;
+    padding:0;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step {
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+    min-width:0;
+    min-height:0;
+    height:auto;
+    margin:0;
+    padding:10px 4px;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    text-align:left;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step:nth-child(1) {
+    grid-area:vernetzen;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step:nth-child(2) {
+    grid-area:vermitteln;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step:nth-child(3) {
+    grid-area:gemeinsam;
+    width:100%;
+    padding-top:8px;
+    text-align:center;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step p {
+    width:100%;
+    margin:0;
+    font-size:clamp(12px,3.5vw,14px);
+    line-height:1.4;
+    overflow-wrap:anywhere;
+  }
+  #pk-page-content > .pk-steps-top > .pk-compact-step strong {
+    display:block;
+    margin:0 0 4px;
+    font-size:clamp(14px,4vw,16px);
+    line-height:1.25;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
