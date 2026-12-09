@@ -457,8 +457,50 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-process-grid { grid-template-columns:1fr; gap:10px; }
   #pk-page-content .pk-process-card { min-height:84px; }
   #pk-page-content .pk-section-title { gap:8px; font-size:19px; }
-  #pk-page-content .pk-trust-row { gap:8px; }
-  #pk-page-content .pk-trust-row span { padding:8px 11px; font-size:11px; }
+  /* Mobile: die vier Vorteile in einer gemeinsamen Kachel zusammenfassen. */
+  #pk-page-content .pk-trust-row {
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    width:100%;
+    max-width:100%;
+    margin:18px 0 8px;
+    padding:8px 14px;
+    border:1px solid rgba(190,155,78,.58);
+    border-radius:14px;
+    background:linear-gradient(120deg,#fff,#eff9fd);
+    box-shadow:0 3px 9px rgba(37,83,110,.07);
+  }
+  #pk-page-content .pk-trust-row span {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    width:100%;
+    padding:8px 0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    font-size:13px;
+    line-height:1.35;
+  }
+  #pk-page-content .pk-trust-row span + span { border-top:1px solid rgba(190,155,78,.22); }
+  /* Mobile: letzte Abschlusskachel ohne Rahmen, Text nutzt die verfügbare Breite. */
+  #pk-page-content .pk-compact-closing {
+    width:100%;
+    max-width:100%;
+    margin:18px 0 0;
+    padding:14px 2px;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+    color:#243746;
+    font-size:clamp(14px,3.8vw,16px);
+    line-height:1.55;
+    text-align:center;
+  }
+  #pk-page-content .pk-compact-closing strong { display:block; margin-top:8px; }
   #pk-registration-modal { align-items:flex-start; padding:14px 10px; }
   #pk-registration-modal > main.registration-card { width:100%; max-width:100%; margin:auto 0; padding:24px 16px 20px; }
   #pk-registration-modal .choices { grid-template-columns:1fr; gap:12px; }
