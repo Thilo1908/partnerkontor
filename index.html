@@ -457,11 +457,11 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-industry-art { height:85px; font-size:42px; }
   #pk-page-content .pk-industry-card strong { min-height:42px; font-size:13px; }
   #pk-page-content .pk-process-grid { grid-template-columns:1fr; gap:10px; }
-  /* Mobile: Prozesskacheln ohne Rahmen; Überschrift steht linksbündig über dem Symbol. */
+  /* Mobile: Überschrift bleibt oben; Beschreibung steht rechts neben dem Symbol. */
   #pk-page-content .pk-process-card {
     display:grid;
-    grid-template-columns:1fr;
-    grid-template-rows:auto auto auto;
+    grid-template-columns:42px minmax(0,1fr);
+    grid-template-rows:auto auto;
     align-items:start;
     justify-items:start;
     min-height:0;
@@ -470,24 +470,29 @@ body > footer .footer-links a:hover { color:#b99045; }
     border-radius:0;
     background:transparent;
     box-shadow:none;
-    gap:5px;
+    column-gap:9px;
+    row-gap:5px;
   }
   #pk-page-content .pk-process-card > div { display:contents; }
   #pk-page-content .pk-process-card h3 {
+    grid-column:1 / -1;
     grid-row:1;
     margin:0;
     width:100%;
     text-align:left;
   }
   #pk-page-content .pk-process-card .pk-process-icon {
+    grid-column:1;
     grid-row:2;
     justify-content:flex-start;
     width:42px;
     height:38px;
   }
   #pk-page-content .pk-process-card p {
-    grid-row:3;
+    grid-column:2;
+    grid-row:2;
     width:100%;
+    margin:0;
   }
   #pk-page-content .pk-section-title { gap:8px; font-size:19px; }
   /* Mobile: die vier Vorteile in einer gemeinsamen Kachel zusammenfassen. */
@@ -619,6 +624,15 @@ body > footer .footer-links a:hover { color:#b99045; }
 @media (min-width: 761px) {
   #pk-page-content .pk-industries-menu-toggle,
   #pk-page-content .pk-industries-mobile-menu { display: none !important; }
+}
+</style>
+
+
+<style id="pk-hide-info-tiles-mobile">
+@media (max-width: 760px) {
+  #pk-page-content #pk-start-intro .pk-info-grid {
+    display: none !important;
+  }
 }
 </style>
 
