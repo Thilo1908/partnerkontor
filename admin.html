@@ -2820,10 +2820,7 @@ async function bearbeiteBewerbung(entscheidung) {
   if (!selectedApplication) return;
 
   const aktion = entscheidung === "approved" ? "freigeben" : "ablehnen";
-
-  if (!confirm("Möchtest du diese Partnerbewerbung wirklich " + aktion + "?")) {
-    return;
-  }
+  if (!confirm("Möchtest du diese Partnerbewerbung wirklich " + aktion + "?")) return;
 
   const approveButton = document.getElementById("approveApplication");
   const rejectButton = document.getElementById("rejectApplication");
@@ -2833,92 +2830,80 @@ async function bearbeiteBewerbung(entscheidung) {
   rejectButton.disabled = true;
   message.textContent = "Bewerbung wird bearbeitet ...";
 
-  const { error } = await supabaseClient.rpc("review_partner_application", {
-    p_application_id: selectedApplication.id,
-    p_decision: entscheidung
-  });
+  try {
+    let einladungsLink = null;
 
-  if (error) {
-    message.textContent = "Fehler: " + error.message;
+    if (entscheidung === "approved") {
+      // Einladungslink und Auth-Konto werden zuerst erstellt.
+      // Die Edge Function legt anschließend Partner, Branchen,
+      // Anfrage-Matches und Bewerbungsstatus transaktional an.
+      const { data, error } = await supabaseClient.functions.invoke(
+        "invite-partner",
+        { body: { application_id: selectedApplication.id } }
+      );
+
+      if (error || !data || data.success !== true || !data.action_link) {
+        throw new Error(
+          error?.message || data?.error ||
+          "Die Freigabe konnte nicht vollständig abgeschlossen werden."
+        );
+      }
+
+      einladungsLink = data.action_link;
+    } else {
+      // Ablehnung bleibt über die bestehende Admin-RPC-Funktion.
+      const { error } = await supabaseClient.rpc("review_partner_application", {
+        p_application_id: selectedApplication.id,
+        p_decision: "rejected"
+      });
+      if (error) throw error;
+    }
+
+    message.textContent = entscheidung === "approved"
+      ? "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden."
+      : "Bewerbung erfolgreich abgelehnt.";
+
+    if (einladungsLink) {
+      const linkBox = document.createElement("div");
+      linkBox.style.marginTop = "12px";
+      linkBox.style.display = "grid";
+      linkBox.style.gap = "8px";
+
+      const linkInput = document.createElement("input");
+      linkInput.type = "text";
+      linkInput.readOnly = true;
+      linkInput.value = einladungsLink;
+      linkInput.style.width = "100%";
+      linkInput.setAttribute("aria-label", "Persönlicher Partner-Zugangslink");
+
+      const copyButton = document.createElement("button");
+      copyButton.type = "button";
+      copyButton.className = "primary";
+      copyButton.textContent = "Zugangslink kopieren";
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(einladungsLink);
+          copyButton.textContent = "Link kopiert";
+        } catch (_) {
+          linkInput.focus();
+          linkInput.select();
+          copyButton.textContent = "Link markieren und manuell kopieren";
+        }
+      });
+
+      linkBox.append(linkInput, copyButton);
+      message.appendChild(linkBox);
+    }
+
+    document.getElementById("applicationDetails").classList.add("hidden");
+    selectedApplication = null;
+    await ladeBewerbungen();
+  } catch (error) {
+    message.textContent = "Fehler: " + (error?.message || String(error));
     approveButton.disabled = false;
     rejectButton.disabled = false;
-    return;
   }
-
-let einladungsLink = null;
-
-if (entscheidung === "approved") {
-  const { data: partner, error: partnerError } = await supabaseClient
-    .from("partners")
-    .select("id")
-    .eq("email", selectedApplication.email)
-    .maybeSingle();
-
-  if (partnerError || !partner) {
-    message.textContent =
-      "Bewerbung freigegeben, aber Partnereintrag nicht gefunden: " +
-      (partnerError?.message || "Kein Partner mit dieser E-Mail-Adresse gefunden.");
-    await ladeBewerbungen();
-    return;
-  }
-
-  const { data: inviteData, error: inviteError } = await supabaseClient.functions.invoke(
-    "invite-partner",
-    { body: { partner_id: partner.id } }
-  );
-
-  if (inviteError || !inviteData || inviteData.success !== true || !inviteData.action_link) {
-    message.textContent =
-      "Bewerbung freigegeben. Der persönliche Zugangslink konnte nicht erstellt werden: " +
-      (inviteError?.message || inviteData?.error || "Die Funktion hat keinen Link zurückgegeben.");
-    await ladeBewerbungen();
-    return;
-  }
-  einladungsLink = inviteData.action_link;
 }
-
-message.textContent = entscheidung === "approved"
-  ? "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden."
-  : "Bewerbung erfolgreich abgelehnt.";
-
-if (einladungsLink) {
-  const linkBox = document.createElement("div");
-  linkBox.style.marginTop = "12px";
-  linkBox.style.display = "grid";
-  linkBox.style.gap = "8px";
-
-  const linkInput = document.createElement("input");
-  linkInput.type = "text";
-  linkInput.readOnly = true;
-  linkInput.value = einladungsLink;
-  linkInput.style.width = "100%";
-  linkInput.setAttribute("aria-label", "Persönlicher Partner-Zugangslink");
-
-  const copyButton = document.createElement("button");
-  copyButton.type = "button";
-  copyButton.className = "primary";
-  copyButton.textContent = "Zugangslink kopieren";
-  copyButton.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(einladungsLink);
-      copyButton.textContent = "Link kopiert";
-    } catch (copyError) {
-      linkInput.focus();
-      linkInput.select();
-      copyButton.textContent = "Link markieren und manuell kopieren";
-    }
-  });
-
-  linkBox.append(linkInput, copyButton);
-  message.appendChild(linkBox);
-}
-
-  document.getElementById("applicationDetails").classList.add("hidden");
-  selectedApplication = null;
-
-  await ladeBewerbungen();
-}
-
 
   // Bewerbungsbereich öffnen
 // Liste aktualisieren
