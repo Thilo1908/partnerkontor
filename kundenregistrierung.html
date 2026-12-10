@@ -387,6 +387,94 @@ body > main#pk-main-kachel > #pk-page-content {
 }
 </style>
 
+
+<style id="pk-customer-mobile-footer-top-background-swoosh">
+@media (max-width: 760px) {
+  /* Mobile: Fußzeile ausblenden und den Inhalt direkt unter dem Kopf beginnen lassen. */
+  html, body {
+    width: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #e8f5fb !important;
+    background-color: #e8f5fb !important;
+    background-image: none !important;
+  }
+  body {
+    display: block !important;
+    min-height: 100svh !important;
+    padding-top: 62px !important;
+    padding-bottom: 0 !important;
+    background: #e8f5fb !important;
+  }
+  body > header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    padding: 7px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(196,155,85,.55) !important;
+    box-shadow: 0 2px 8px rgba(80,125,150,.08) !important;
+  }
+  body > header .logo {
+    position: relative !important;
+    display: inline-block !important;
+    padding: 0 0 9px !important;
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 1.2px !important;
+    color: #172b3b !important;
+  }
+  body > header .logo span { color: #d5ad68 !important; }
+  body > header .logo::after { content: none !important; }
+  body > header .logo .pk-logo-swoosh {
+    position: absolute !important;
+    display: block !important;
+    left: 1px !important;
+    bottom: 1px !important;
+    width: 96% !important;
+    height: 3px !important;
+    border-radius: 100% 12% 100% 12% !important;
+    background: linear-gradient(90deg,#bd984f 0%,#f2d48e 58%,rgba(242,212,142,0) 100%) !important;
+    transform: skewX(-28deg) rotate(-1.5deg) !important;
+    transform-origin: left center !important;
+    box-shadow: 0 1px 6px rgba(226,177,83,.42) !important;
+  }
+  body > main#pk-main-kachel {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    min-height: calc(100svh - 62px) !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 8px 7px 18px !important;
+    background: #e8f5fb !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 4px 3px !important;
+  }
+  body > footer { display: none !important; }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
