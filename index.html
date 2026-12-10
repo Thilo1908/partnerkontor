@@ -1060,6 +1060,99 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172b3b'/%3E%3Ccircle cx='32' cy='29' r='19' fill='none' stroke='%23d2ad63' stroke-width='3'/%3E%3Cpath d='M13 29a19 19 0 0 0 38 0' fill='%23e8f6fc'/%3E%3Cpath d='M13 29h38' stroke='%23d2ad63' stroke-width='2'/%3E%3Cpath d='M19 48h26' stroke='%23d2ad63' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e6f4fb">
+
+
+<style id="pk-start-extras-css">
+#pk-page-content .pk-start-extras {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;
+  margin:24px auto 18px; width:100%; align-items:stretch;
+}
+#pk-page-content .pk-extra-card {
+  min-width:0; padding:20px; border:1px solid rgba(189,152,79,.78);
+  border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(226,243,250,.96));
+  box-shadow:0 5px 16px rgba(37,83,110,.10),inset 0 1px 0 #fff; color:#172b3b;
+}
+#pk-page-content .pk-extra-card h2 {
+  margin:0 0 10px; color:#172b3b; font-size:clamp(18px,2vw,22px); text-align:center;
+}
+#pk-page-content .pk-extra-card p {
+  margin:7px 0 12px; color:#273b49; font-size:14px; line-height:1.55; text-align:center;
+}
+#pk-page-content .pk-qr-layout { display:flex; flex-direction:column; align-items:center; gap:10px; }
+#pk-page-content #pk-home-qr {
+  display:flex; align-items:center; justify-content:center; width:174px; height:174px;
+  padding:9px; border:1px solid #d2ad63; border-radius:12px; background:#fff;
+}
+#pk-page-content #pk-home-qr img,
+#pk-page-content #pk-home-qr canvas { max-width:100%; height:auto; }
+#pk-page-content .pk-extra-button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+  padding:10px 18px; border:1px solid #bd984f; border-radius:12px;
+  background:linear-gradient(135deg,#fff 0%,#eaf7fc 55%,#dceff8 100%);
+  color:#172b3b; font-weight:700; text-decoration:none; cursor:pointer;
+  box-shadow:0 3px 10px rgba(37,83,110,.09);
+}
+#pk-page-content .pk-extra-button:hover { box-shadow:0 0 10px rgba(189,152,79,.24); }
+#pk-page-content .pk-metal-banner {
+  position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:center;
+  min-height:174px; padding:18px 22px; text-align:center; text-decoration:none;
+  background:linear-gradient(145deg,#fffdf7 0%,#fff 48%,#f7f1e4 100%);
+  border:1px solid rgba(190,153,76,.78);
+  box-shadow:0 4px 14px rgba(87,67,30,.09),inset 0 1px 0 #fff;
+}
+#pk-page-content .pk-metal-banner:before {
+  content:""; position:absolute; inset:8px; border:1px solid rgba(190,153,76,.35);
+  border-radius:12px; pointer-events:none;
+}
+#pk-page-content .pk-metal-kicker {
+  color:#9b762d; font-size:10px; font-weight:700; letter-spacing:1.8px; text-transform:uppercase;
+}
+#pk-page-content .pk-metal-title {
+  margin:6px 0; color:#26313b; font-size:clamp(18px,2vw,23px); font-weight:800;
+}
+#pk-page-content .pk-metal-line {
+  width:54px; height:2px; margin:3px auto 6px; background:linear-gradient(90deg,#c8a75e,#92702d);
+}
+#pk-page-content .pk-metal-values {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:5px 12px;
+  color:#64532f; font-size:11px; font-weight:600;
+}
+#pk-page-content .pk-metal-banner .pk-extra-button {
+  align-self:center; min-height:32px; margin-top:9px; padding:6px 14px;
+  border-color:#c3a45f; background:linear-gradient(135deg,#fff,#f4ead2);
+  font-size:12px; box-shadow:none;
+}
+#pk-page-content .pk-help-search {
+  display:block; width:min(100%,520px); margin:10px auto 8px;
+}
+#pk-page-content .pk-help-search input {
+  display:block; width:100%; min-width:0; min-height:40px; padding:9px 14px;
+  border:1px solid rgba(189,152,79,.75); border-radius:22px;
+  background:#fff; color:#172b3b; font:14px Arial,sans-serif;
+  box-shadow:inset 0 1px 3px rgba(25,45,60,.06);
+  outline-offset:2px;
+}
+#pk-page-content .pk-help-results {
+  display:grid; gap:8px; margin-top:10px; text-align:left;
+}
+#pk-page-content .pk-help-result {
+  padding:10px 12px; border:1px solid rgba(189,152,79,.45); border-radius:10px;
+  background:rgba(255,255,255,.85); color:#172b3b; font-size:13px; line-height:1.45;
+}
+#pk-page-content .pk-help-result strong { display:block; margin-bottom:3px; }
+#pk-page-content .pk-help-result a { color:#785b25; font-weight:700; }
+#pk-page-content .pk-help-empty { padding:10px; color:#5c6670; font-size:13px; text-align:center; }
+@media (max-width:760px) {
+  #pk-page-content .pk-start-extras { grid-template-columns:1fr; gap:12px; margin-top:18px; }
+  #pk-page-content .pk-extra-card { padding:17px 14px; }
+  #pk-page-content #pk-home-qr { width:160px; height:160px; }
+  #pk-page-content .pk-metal-banner { min-height:158px; padding:16px 14px; }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -1173,6 +1266,41 @@ body > footer .footer-links a:hover { color:#b99045; }
 <span><b aria-hidden="true">▣</b> Direkter Kontakt</span>
 <span><b aria-hidden="true">↗</b> Neue Chancen &amp; Wachstum</span>
 </div>
+
+<div class="pk-start-extras" aria-label="Weitere Angebote und Hilfe">
+  <section class="pk-extra-card" aria-labelledby="pk-qr-title">
+    <h2 id="pk-qr-title">PARTNERKONTOR teilen</h2>
+    <p>Scannen Sie den QR-Code mit Ihrem Smartphone und öffnen Sie direkt diese Startseite.</p>
+    <div class="pk-qr-layout">
+      <div id="pk-home-qr" role="img" aria-label="QR-Code zur aktuellen PARTNERKONTOR-Startseite">
+        <span style="font-size:12px;color:#596875;text-align:center">QR-Code wird erstellt …</span>
+      </div>
+      <button class="pk-extra-button" id="pk-copy-home-link" type="button">Seitenadresse kopieren</button>
+      <span id="pk-qr-status" aria-live="polite" style="font-size:12px;color:#52616b;text-align:center"></span>
+    </div>
+  </section>
+
+  <a class="pk-extra-card pk-metal-banner" href="https://edelmetall-tracker.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Edelmetall-Tracker in neuem Tab öffnen">
+    <span class="pk-metal-kicker">Edelmetall-Tracker</span>
+    <span class="pk-metal-title">Edelmetalle &amp; Investment</span>
+    <span class="pk-metal-line" aria-hidden="true"></span>
+    <span class="pk-metal-values"><span>Gold</span><span>Silber</span><span>Platin</span><span>Palladium</span><span>Bitcoin</span></span>
+    <span class="pk-extra-button">Zum Tracker</span>
+  </a>
+
+  <section class="pk-extra-card" aria-labelledby="pk-help-title" style="grid-column:1 / -1">
+    <h2 id="pk-help-title">Fragen &amp; Hilfe</h2>
+    <div class="pk-help-search">
+      <input id="pk-help-query" type="search" placeholder="Frage eingeben – z. B. Registrierung oder Anfrage …" aria-label="Fragen und Hilfe durchsuchen">
+    </div>
+    <div class="pk-help-results" id="pk-help-results" aria-live="polite">
+      <div class="pk-help-result"><strong>Erste Schritte</strong>Erfahren Sie, wie Kunden und Partner PARTNERKONTOR nutzen. <a href="fragen-hilfe.html">Zur Hilfe</a></div>
+      <div class="pk-help-result"><strong>Registrierung</strong>Informationen zur Kunden- und Partnerregistrierung. <a href="fragen-hilfe.html">Anleitung öffnen</a></div>
+      <div class="pk-help-result"><strong>Geschäftsbereiche</strong>Übersicht der verfügbaren Branchen und Leistungen. <a href="geschaeftsbereiche.html">Geschäftsbereiche öffnen</a></div>
+    </div>
+  </section>
+</div>
+
 <div class="pk-compact-closing">
       Wir glauben daran, dass gute Verbindungen neue Möglichkeiten schaffen. Deshalb bringen wir Menschen zusammen, fördern Zusammenarbeit und machen Leistungen sichtbar.
       <strong><span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span><span class="pk-closing-dash"> – </span><span class="pk-closing-tagline">Gemeinsam mehr erreichen.</span></strong>
@@ -1339,6 +1467,99 @@ document.addEventListener("click", function(event) {
   }
 }
 </style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" referrerpolicy="no-referrer"></script>
+<script id="pk-start-extras-script">
+(() => {
+  const pageUrl = new URL(window.location.href);
+  pageUrl.hash = "";
+  pageUrl.search = "";
+  const cleanUrl = pageUrl.href;
+  const qrTarget = document.getElementById("pk-home-qr");
+  const qrStatus = document.getElementById("pk-qr-status");
+  if (qrTarget) {
+    qrTarget.innerHTML = "";
+    if (window.QRCode) {
+      new QRCode(qrTarget, {
+        text: cleanUrl,
+        width: 154,
+        height: 154,
+        colorDark: "#172b3b",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      const qrImage = document.createElement("img");
+      qrImage.alt = "QR-Code zur PARTNERKONTOR-Startseite";
+      qrImage.width = 154;
+      qrImage.height = 154;
+      qrImage.src = "https://api.qrserver.com/v1/create-qr-code/?size=154x154&format=png&data=" + encodeURIComponent(cleanUrl);
+      qrImage.onerror = () => {
+        qrTarget.textContent = "QR-Code derzeit nicht verfügbar.";
+        if (qrStatus) qrStatus.textContent = "Bitte Internetverbindung prüfen oder die Seitenadresse kopieren.";
+      };
+      qrTarget.appendChild(qrImage);
+      if (qrStatus) qrStatus.textContent = "QR-Code führt direkt zur aktuellen Startseite.";
+    }
+  }
+
+  const copyButton = document.getElementById("pk-copy-home-link");
+  if (copyButton) {
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(cleanUrl);
+        if (qrStatus) qrStatus.textContent = "Seitenadresse wurde kopiert.";
+      } catch (error) {
+        if (qrStatus) qrStatus.textContent = "Kopieren nicht möglich. Bitte die Browseradresse manuell kopieren.";
+      }
+    });
+  }
+
+  const helpItems = [
+    { terms:"start erste schritte plattform partnerkontor", title:"PARTNERKONTOR – erste Schritte", text:"PARTNERKONTOR verbindet Kunden, Selbstständige und Unternehmen. Kunden können Anfragen stellen; Partner können passende Anfragen bearbeiten.", url:"fragen-hilfe.html" },
+    { terms:"kunde kundenkonto registrierung anmelden konto", title:"Kundenkonto und Registrierung", text:"Hier finden Kunden Informationen zur Registrierung und zu ihrem persönlichen Kundenkonto.", url:"kundenregistrierung.html" },
+    { terms:"partner partnerkonto bewerben registrierung branche freigabe", title:"Partner werden", text:"Unternehmen können sich als Partner bewerben und ihre Geschäftsbereiche und Leistungen angeben.", url:"partnerbewerbung.html" },
+    { terms:"anfrage stellen vermittlung kunden anfragen", title:"Anfragen und Vermittlung", text:"Kunden teilen ihr Anliegen mit. Geeignete Partner können die Anfrage prüfen und Interesse bekunden.", url:"fragen-hilfe.html" },
+    { terms:"geschaeftsbereiche branchen handel edelmetalle investment", title:"Geschäftsbereiche", text:"Die Startseite zeigt die aktuell angebotenen Geschäftsbereiche. Weitere Branchen können später ergänzt werden.", url:"geschaeftsbereiche.html" },
+    { terms:"login passwort anmelden zugang", title:"Login und Zugang", text:"Über den Login gelangen Kunden und Partner in ihren jeweiligen Kontobereich.", url:"login.html" },
+    { terms:"kontakt hilfe frage support", title:"Kontakt und Hilfe", text:"Bei Fragen zur Plattform können Sie die Hilfeseite oder das Kontaktformular nutzen.", url:"fragen-hilfe.html" }
+  ];
+  const input = document.getElementById("pk-help-query");
+  const results = document.getElementById("pk-help-results");
+  const searchHelp = () => {
+    if (!input || !results) return;
+    const query = input.value.trim().toLocaleLowerCase("de");
+    results.innerHTML = "";
+    const matches = query ? helpItems.filter(item =>
+      (item.terms + " " + item.title + " " + item.text).toLocaleLowerCase("de").includes(query)
+    ) : helpItems;
+    if (!matches.length) {
+      results.innerHTML = '<div class="pk-help-empty">Keine passende Erklärung gefunden. Nutzen Sie bitte die vollständige Hilfeseite oder das Kontaktformular.</div>';
+      return;
+    }
+    matches.forEach(item => {
+      const article = document.createElement("div");
+      article.className = "pk-help-result";
+      const heading = document.createElement("strong");
+      heading.textContent = item.title;
+      const description = document.createElement("span");
+      description.textContent = item.text + " ";
+      const link = document.createElement("a");
+      link.href = item.url;
+      link.textContent = "Mehr erfahren";
+      article.append(heading, description, link);
+      results.appendChild(article);
+    });
+  };
+  if (input) {
+    input.addEventListener("input", searchHelp);
+    input.addEventListener("keydown", event => {
+      if (event.key === "Enter") searchHelp();
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
