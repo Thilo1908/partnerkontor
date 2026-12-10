@@ -524,6 +524,48 @@ body > main#pk-main-kachel > #pk-page-content {
   }
 }
 </style>
+
+<style id="pk-mobile-customer-heading-and-gold-fields">
+@media (max-width: 760px) {
+  /* Erste Kachel: Überschrift und Einführung ohne eigenen Rahmen. */
+  .pk-customer-registration .pk-registration-heading-frame {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+  /* Goldrand für sämtliche Eingabefelder und Passwort-Augenbuttons. */
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea,
+  .pk-customer-registration .password-toggle {
+    border: 1px solid #c9a45f !important;
+    box-shadow: none !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus,
+  .pk-customer-registration .password-toggle:focus {
+    border-color: #b58a43 !important;
+    box-shadow: 0 0 0 2px rgba(196,155,85,.20) !important;
+    outline: none !important;
+  }
+}
+</style>
+
+
+<style id="pk-mobile-login-link-centered-alone">
+@media (max-width: 760px) {
+  .pk-customer-registration .card .login-link {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 14px auto 0 !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -672,7 +714,6 @@ body > main#pk-main-kachel > #pk-page-content {
   <p id="message" role="status" aria-live="polite"></p>
 
   <p class="login-link">
-    Sie haben bereits ein Konto?
     <a href="login.html">Hier anmelden</a>
   </p>
 
