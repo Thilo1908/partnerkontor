@@ -464,12 +464,14 @@ applicationForm.addEventListener("submit", function(event) {
   industryError.textContent = "";
   if (selectedIndustries.length === 0) {
     event.preventDefault();
+    event.stopImmediatePropagation();
     industryError.textContent = "Bitte wählen Sie mindestens eine Branche aus.";
     showBranchModal();
     return;
   }
   if (otherIndustryToggle.checked && !otherIndustryInput.value.trim()) {
     event.preventDefault();
+    event.stopImmediatePropagation();
     industryError.textContent = "Bitte tragen Sie Ihre neue Branche ein.";
     otherIndustryInput.focus();
   }
