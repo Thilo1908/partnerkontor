@@ -93,7 +93,7 @@ input:focus, textarea:focus { outline:none; border-color:#b58a43; box-shadow:0 0
 #confirmBranchSelection:active { transform:translateY(1px); box-shadow:0 2px 6px rgba(36,83,105,.12); }
 .field-error { color:#b42318; font-size:12px; margin:5px 0; }
 .privacy-check { display:flex; align-items:flex-start; gap:9px; margin:15px 0 8px; color:#40596d; font-size:12px; line-height:1.5; font-weight:normal; }
-.privacy-check input { margin-top:3px; flex-shrink:0; }
+.privacy-check input { margin-top:3px; flex-shrink:0; accent-color:#c49b55; }
 a { color:#8b672d; }
 button.submit { width:100%; margin-top:12px; padding:12px 15px; border:0; border-radius:25px; background:linear-gradient(135deg,#c49b55,#e5c47e); color:#102943; font-size:15px; font-weight:bold; cursor:pointer; }
 button.submit:hover { filter:brightness(1.08); }
@@ -240,6 +240,11 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 
 </head>
 <body>
+<div class="pk-demo-notice" role="note">SIMULATION – Testbetrieb · Es werden keine echten Konten angelegt und keine Daten an Supabase übermittelt.</div>
+<style>
+.pk-demo-notice{position:relative;z-index:9999;width:100%;padding:8px 12px;text-align:center;background:#eaf5fb;color:#17364b;border-bottom:1px solid #c49b55;font:600 12px/1.35 Arial,sans-serif;letter-spacing:.1px}
+</style>
+
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
   <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
 </header>
@@ -344,7 +349,29 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     </div>
   </form>
   </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* PARTNERKONTOR-Demo: lokale Attrappe statt echter Supabase-Verbindung. */
+window.supabase = {
+  createClient: function () {
+    return {
+      auth: {
+        signUp: async function (payload) {
+          return { data: { user: { id: "demo-user", email: payload.email, identities: [{ identity_id: "demo" }] } }, error: null };
+        }
+      },
+      from: function () {
+        const chain = {
+          select: function () { return chain; },
+          eq: function () { return chain; },
+          order: async function () { return { data: [], error: null }; },
+          insert: async function () { return { data: [{ id: "demo-entry" }], error: null }; }
+        };
+        return chain;
+      }
+    };
+  }
+};
+</script>
 <script>
 const SUPABASE_URL =
   "https://gzcsqwnkusvbngljqxbd.supabase.co";
@@ -594,7 +621,8 @@ applicationForm.addEventListener(
     const state = {};
     Array.from(form.elements).forEach(function (el) {
       if (!el.name && !el.id) return;
-      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+      if (el.type === "file" || el.type === "submit" || el.type === "button" ||
+          el.id === "privacyAccepted") return;
       const key = el.name || el.id;
       if (el.type === "checkbox" || el.type === "radio") state[key] = { type: el.type, checked: el.checked };
       else state[key] = { type: el.type || el.tagName.toLowerCase(), value: el.value };
@@ -607,6 +635,11 @@ applicationForm.addEventListener(
     if (!state) return;
     Array.from(form.elements).forEach(function (el) {
       const key = el.name || el.id;
+      // Datenschutz-Zustimmung muss nach dem Rücksprung ausdrücklich neu gesetzt werden.
+      if (el.id === "privacyAccepted") {
+        el.checked = false;
+        return;
+      }
       const saved = key && state[key];
       if (!saved) return;
       if (saved.type === "checkbox" || saved.type === "radio") el.checked = !!saved.checked;
