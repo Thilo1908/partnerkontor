@@ -1043,6 +1043,9 @@ confirmRegistrationButton.addEventListener("click", async function() {
     }
     message.textContent = "Registrierung erfolgreich! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in Ihrem Postfach. Ihre 14-tägige Testphase beginnt mit der Freischaltung Ihres Kundenkontos. Nach Ablauf der Testphase ist eine kostenpflichtige Nutzung nur auf Grundlage eines zuvor ausdrücklich ausgewählten und bestätigten Tarifs möglich. Es wird nicht automatisch eine kostenpflichtige Verlängerung ausgelöst. Falls die Bestätigungsmail nicht ankommt, prüfen Sie bitte auch Ihren Spam-Ordner.";
     registrationForm.reset();
+    requestAnimationFrame(() => {
+      message.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     citySuggestions.innerHTML = "";
     pkCloseFinalRegistrationConfirmation();
   } catch (error) {
