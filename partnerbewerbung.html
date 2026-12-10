@@ -55,7 +55,16 @@ input:focus, textarea:focus { outline:none; border-color:#b58a43; box-shadow:0 0
 .hint { color:#647b8d; font-size:12px; line-height:1.5; margin:5px 0 8px; }
 .branch-open-button { display:inline-flex; align-items:center; gap:12px; width:auto; margin:4px 0 7px; padding:9px 14px; border:1px solid #c49b55; border-radius:20px; background:#fff; color:#243f55; font-size:13px; font-weight:bold; cursor:pointer; }
 .branch-open-button:after { content:"＋"; font-size:17px; }
-.branch-open-button:hover { background:linear-gradient(135deg,#c49b55,#e4c27f); color:#07111e; }
+@media (min-width:601px) {
+  .branch-open-button:hover, .branch-open-button:focus-visible {
+    background:#fff;
+    border-color:#79b9d5;
+    color:#17364b;
+    box-shadow:0 0 0 3px rgba(126,187,213,.22),0 0 18px rgba(126,187,213,.38);
+    transform:translateY(-1px);
+    outline:none;
+  }
+}
 .branch-modal[hidden] { display:none; }
 .branch-modal { position:fixed; inset:0; z-index:2000; display:flex; align-items:flex-start; justify-content:flex-end; padding:24px 7vw 18px 18px; background:rgba(0,0,0,.62); }
 .branch-modal-panel { width:min(100%,430px); max-height:min(82vh,560px); display:flex; flex-direction:column; overflow:hidden; border:1px solid #c49b55; border-radius:14px; background:linear-gradient(145deg,#10243a,#07111e 75%); box-shadow:0 18px 55px rgba(0,0,0,.45); }
@@ -66,7 +75,22 @@ input:focus, textarea:focus { outline:none; border-color:#b58a43; box-shadow:0 0
 .branch-option { display:flex; align-items:center; gap:10px; margin:0; padding:10px 4px; border-bottom:1px solid #e2e7ec; color:#17283a; font-weight:normal; }
 .branch-option input { width:17px; height:17px; accent-color:#c49b55; flex-shrink:0; }
 .branch-other { color:#8a6426; font-weight:bold; }
-.branch-options label { color:#17283a; }
+ .branch-options label { color:#17283a; }
+/* Ausgewählte Branchen werden nach dem Schließen als einzelne Goldrand-Kacheln gezeigt. */
+.branch-selection-display { display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; margin:4px 0 12px; padding:10px 12px; border:1px solid #c49b55; border-radius:10px; background:linear-gradient(135deg,#fff 0%,#f7fcff 100%); color:#17364b; }
+.branch-selection-title { flex-basis:100%; margin:0 0 2px; color:#17364b; font-size:12px; font-weight:700; }
+.branch-selection-chip { display:inline; padding:0; border:0; border-radius:0; background:transparent; color:#17364b; font-size:13px; font-weight:700; box-shadow:none; }
+.branch-selection-chip:not(:last-child)::after { content:","; } 
+.branch-selection-empty { color:#647b8d; font-size:12px; line-height:1.5; padding:2px 0; }
+.branch-modal-panel { background:linear-gradient(135deg,#f7fcff 0%,#eaf5fb 52%,#dceff8 100%); color:#17364b; }
+.branch-modal-header { color:#17364b; border-bottom:1px solid #c9e1ed; }
+.branch-modal-header h3 { color:#17364b; }
+.branch-close { border-color:#c49b55; color:#17364b; }
+.branch-options { background:linear-gradient(135deg,#f7fcff 0%,#eaf5fb 52%,#dceff8 100%); color:#17364b; }
+.branch-option, .branch-options label { color:#17364b; border-bottom-color:#c9e1ed; }
+#confirmBranchSelection { border:1px solid #c49b55; border-radius:9px; padding:10px 16px; background:linear-gradient(110deg,#f7fcff 0%,#dceff8 100%); color:#17364b; font-weight:700; cursor:pointer; }
+#confirmBranchSelection:hover, #confirmBranchSelection:focus-visible { background:#fff; color:#17364b; border-color:#79b9d5; box-shadow:0 0 0 3px rgba(126,187,213,.22),0 0 18px rgba(126,187,213,.38); transform:translateY(-1px); outline:none; }
+#confirmBranchSelection:active { transform:translateY(1px); box-shadow:0 2px 6px rgba(36,83,105,.12); }
 .field-error { color:#b42318; font-size:12px; margin:5px 0; }
 .privacy-check { display:flex; align-items:flex-start; gap:9px; margin:15px 0 8px; color:#40596d; font-size:12px; line-height:1.5; font-weight:normal; }
 .privacy-check input { margin-top:3px; flex-shrink:0; }
@@ -124,6 +148,35 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 
   .branch-modal { padding:16px 12px 12px; align-items:flex-start; justify-content:center; }
   .branch-modal-panel { width:100%; }
+  /* Handy: weiße Branchen-Auswahlliste. */
+  .branch-options {
+    background:#fff;
+    color:#17364b;
+    scrollbar-color:#c49b55 #fff;
+  }
+  .branch-option,
+  .branch-options label {
+    background:#fff;
+    color:#17364b;
+    border-bottom-color:#e2e7ec;
+  }
+}
+</style>
+
+<style id="pk-partner-desktop-branch-eisblau-style">
+/* PC: weiße Branchen-Auswahlliste. */
+@media (min-width:601px) {
+  .branch-options {
+    background:#fff;
+    color:#17364b;
+    scrollbar-color:#c49b55 #fff;
+  }
+  .branch-option,
+  .branch-options label {
+    background:#fff;
+    color:#17364b;
+    border-bottom-color:#e2e7ec;
+  }
 }
 </style>
 
@@ -247,7 +300,7 @@ button.submit:disabled { opacity:.7; cursor:wait; }
         <h2 class="section-title">Branchen und Leistungen</h2>
         <label>In welchen Branchen ist Ihr Unternehmen tätig? <span class="required">*</span></label>
         <p class="hint">Wählen Sie eine oder mehrere Branchen. Eine neue Branche können Sie ebenfalls vorschlagen.</p>
-        <button type="button" class="branch-open-button" id="openBranchModal">Branche auswählen</button><p class="hint" id="branchSelectionHint">Noch keine Branche ausgewählt.</p>
+        <button type="button" class="branch-open-button" id="openBranchModal">Branche auswählen</button><div class="branch-selection-display" id="branchSelectionHint" aria-live="polite"><span class="branch-selection-empty">Noch keine Branche ausgewählt.</span></div>
         <div class="branch-modal" id="branchModal" hidden>
           <div class="branch-modal-panel" role="dialog" aria-modal="true" aria-labelledby="branchModalTitle">
             <div class="branch-modal-header">
@@ -269,7 +322,7 @@ button.submit:disabled { opacity:.7; cursor:wait; }
                 <input type="text" id="otherIndustry" placeholder="Neue Branche eintragen">
               </div>
             </div>
-            <div style="padding:12px 16px 16px;border-top:1px solid rgba(196,155,85,.25)">
+            <div style="padding:12px 16px 16px;border-top:1px solid #c9e1ed;background:linear-gradient(135deg,#eaf5fb,#dceff8)">
               <button type="button" id="confirmBranchSelection">Auswahl übernehmen</button>
             </div>
           </div>
@@ -322,32 +375,58 @@ const openBranchModal = document.getElementById("openBranchModal");
 const closeBranchModal = document.getElementById("closeBranchModal");
 const confirmBranchSelection = document.getElementById("confirmBranchSelection");
 const branchSelectionHint = document.getElementById("branchSelectionHint");
+let branchSelectionBeforeEdit = null;
 
+function getCheckedBranches() {
+  return Array.from(document.querySelectorAll('input[name="industryChoice"]:checked'))
+    .map(item => item.value);
+}
 function showBranchModal() {
+  branchSelectionBeforeEdit = getCheckedBranches();
   branchModal.hidden = false;
 }
-function hideBranchModal() {
+function cancelBranchSelection() {
+  if (branchSelectionBeforeEdit !== null) {
+    document.querySelectorAll('input[name="industryChoice"]').forEach(item => {
+      item.checked = branchSelectionBeforeEdit.includes(item.value);
+    });
+    otherIndustryBox.hidden = !otherIndustryToggle.checked;
+    otherIndustryInput.required = otherIndustryToggle.checked;
+  }
+  branchSelectionBeforeEdit = null;
   branchModal.hidden = true;
+}
+function confirmSelectedBranches() {
   updateBranchSelectionHint();
+  branchSelectionBeforeEdit = null;
+  branchModal.hidden = true;
 }
 function updateBranchSelectionHint() {
-  const chosen = Array.from(document.querySelectorAll('input[name="industryChoice"]:checked'))
-    .map(item => item.value === "Sonstiges" ? "Sonstiges" : item.value);
-  branchSelectionHint.textContent = chosen.length
-    ? chosen.join(", ")
-    : "Tippen zum Öffnen · Mehrfachauswahl möglich";
+  const chosen = getCheckedBranches();
+  branchSelectionHint.replaceChildren();
+  branchSelectionHint.style.display = chosen.length ? "flex" : "none";
+  if (chosen.length) {
+    const title = document.createElement("div");
+    title.className = "branch-selection-title";
+    title.textContent = "Gewählte Branchen";
+    branchSelectionHint.appendChild(title);
+    chosen.forEach(name => {
+      const item = document.createElement("span");
+      item.className = "branch-selection-chip";
+      item.textContent = name;
+      branchSelectionHint.appendChild(item);
+    });
+  }
 }
+updateBranchSelectionHint();
 openBranchModal.addEventListener("click", showBranchModal);
-closeBranchModal.addEventListener("click", hideBranchModal);
-confirmBranchSelection.addEventListener("click", hideBranchModal);
+closeBranchModal.addEventListener("click", cancelBranchSelection);
+confirmBranchSelection.addEventListener("click", confirmSelectedBranches);
 branchModal.addEventListener("click", function(event) {
-  if (event.target === branchModal) hideBranchModal();
+  if (event.target === branchModal) cancelBranchSelection();
 });
 document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape" && !branchModal.hidden) hideBranchModal();
-});
-document.querySelectorAll('input[name="industryChoice"]').forEach(item => {
-  item.addEventListener("change", updateBranchSelectionHint);
+  if (event.key === "Escape" && !branchModal.hidden) cancelBranchSelection();
 });
 
 const branchOptions = document.querySelector(".branch-options");
