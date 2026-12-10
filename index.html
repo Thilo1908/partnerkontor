@@ -183,19 +183,25 @@ body > main#pk-main-kachel {
   content:""; flex:1; height:1px; background:linear-gradient(90deg,transparent,#c49b55);
 }
 #pk-page-content .pk-section-title::after { background:linear-gradient(90deg,#c49b55,transparent); }
-#pk-page-content .pk-industry-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+#pk-page-content .pk-industry-grid {
+  display:grid; grid-template-columns:repeat(2,minmax(0,260px)); justify-content:center; gap:16px;
+}
 #pk-page-content .pk-industry-card {
-  display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; min-width:0; overflow:hidden;
-  border:1px solid rgba(190,155,78,.65); border-radius:14px; background:#fff; color:#172b3b;
-  text-decoration:none; box-shadow:0 4px 12px rgba(37,83,110,.10); transition:transform .2s ease,box-shadow .2s ease;
+  display:flex; align-items:center; justify-content:center; min-width:0; min-height:72px; padding:14px 18px;
+  border:1px solid rgba(190,155,78,.82); border-radius:16px;
+  background:linear-gradient(135deg,#ffffff 0%,#edf9ff 48%,#dceff8 100%); color:#172b3b;
+  text-decoration:none; text-align:center;
+  box-shadow:0 4px 13px rgba(37,83,110,.11), inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
-#pk-page-content .pk-industry-card:hover { transform:translateY(-3px); box-shadow:0 7px 18px rgba(37,83,110,.17); }
-#pk-page-content .pk-industry-art {
-  display:flex; align-items:center; justify-content:center; height:74px;
-  border-bottom:1px solid rgba(190,155,78,.32); background:linear-gradient(145deg,#e9f8ff,#cceafa 55%,#f7fcff);
-  color:#a87918; font-size:40px;
+#pk-page-content .pk-industry-card:hover {
+  transform:translateY(-3px); border-color:#bd974d;
+  box-shadow:0 7px 19px rgba(37,83,110,.17),0 0 10px rgba(189,152,79,.16);
 }
-#pk-page-content .pk-industry-card strong { display:flex; align-items:center; justify-content:center; min-height:43px; padding:7px 5px; text-align:center; font-size:12px; line-height:1.25; }
+#pk-page-content .pk-industry-card strong {
+  display:flex; align-items:center; justify-content:center; min-height:40px; padding:4px 2px;
+  color:#172b3b; text-align:center; font-size:15px; line-height:1.35; font-weight:700;
+}
 #pk-page-content .pk-process-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 #pk-page-content .pk-process-card {
   display:flex; align-items:center; gap:12px; min-width:0; min-height:104px; padding:14px 15px;
@@ -454,8 +460,6 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-info-tile .pk-info-body { min-height:0; padding:15px; }
   #pk-page-content .pk-info-copy p { font-size:14px; }
   #pk-page-content .pk-industry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  #pk-page-content .pk-industry-art { height:85px; font-size:42px; }
-  #pk-page-content .pk-industry-card strong { min-height:42px; font-size:13px; }
   #pk-page-content .pk-process-grid { grid-template-columns:1fr; gap:10px; }
   /* Mobile: Überschrift bleibt oben; Beschreibung steht rechts neben dem Symbol. */
   #pk-page-content .pk-process-card {
@@ -598,24 +602,14 @@ body > footer .footer-links a:hover { color:#b99045; }
     box-shadow: 0 4px 12px rgba(37,83,110,.08);
   }
   #pk-page-content .pk-industries-mobile-menu a {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    min-height: 40px;
-    padding: 8px 10px;
-    border: 1px solid rgba(189,152,79,.28);
-    border-radius: 9px;
-    background: #f5fbfe;
-    color: #172b3b;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
+    display:flex; align-items:center; justify-content:center; min-height:48px; padding:11px 14px;
+    border:1px solid rgba(190,155,78,.82); border-radius:13px;
+    background:linear-gradient(135deg,#ffffff 0%,#edf9ff 48%,#dceff8 100%);
+    color:#172b3b; font-size:14px; font-weight:700; text-align:center; text-decoration:none;
+    box-shadow:0 3px 10px rgba(37,83,110,.09),inset 0 1px 0 rgba(255,255,255,.95);
   }
-  #pk-page-content .pk-industries-mobile-menu a span {
-    width: 25px;
-    flex: 0 0 25px;
-    text-align: center;
-    font-size: 18px;
+  #pk-page-content .pk-industries-mobile-menu a:active {
+    background:linear-gradient(135deg,#e5f5fc,#d5eaf5); border-color:#bd974d;
   }
   #pk-page-content .pk-industries > .pk-industry-grid {
     display: none !important;
@@ -1177,24 +1171,12 @@ body > footer .footer-links a:hover { color:#b99045; }
 </button>
 <nav class="pk-industries-mobile-menu" id="pk-industries-mobile-menu"
      aria-label="Geschäftsbereiche" hidden>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🚘</span> Automotive</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🚚</span> Transport &amp; Logistik</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">💡</span> Werbetechnik</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">▦</span> Bodenbeschichtungen</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🛒</span> Handel</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">◆</span> Edelmetalle &amp; Investment</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">◇</span> Versicherungen</a>
-  <a href="geschaeftsbereiche.html"><span aria-hidden="true">🏗</span> Rückbau</a>
+  <a href="handel.html">Handel</a>
+  <a href="edelmetalle.html">Edelmetalle &amp; Investment</a>
 </nav>
 <div class="pk-industry-grid">
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚘</span><strong>Automotive</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🚚</span><strong>Transport &amp; Logistik</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">💡</span><strong>Werbetechnik</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">▦</span><strong>Bodenbeschichtungen</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🛒</span><strong>Handel</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◆</span><strong>Edelmetalle &amp; Investment</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">◇</span><strong>Versicherungen</strong></a>
-<a class="pk-industry-card" href="geschaeftsbereiche.html"><span class="pk-industry-art">🏗</span><strong>Rückbau</strong></a>
+<a class="pk-industry-card" href="handel.html"><strong>Handel</strong></a>
+<a class="pk-industry-card" href="edelmetalle.html"><strong>Edelmetalle &amp; Investment</strong></a>
 </div>
 </section>
 <section aria-labelledby="pk-process-title" class="pk-process">
