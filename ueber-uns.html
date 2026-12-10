@@ -358,17 +358,334 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 @media (max-width:760px) { :root { --pk-header-h:112px !important; --pk-footer-h:68px !important; } }
 
 </style>
+<style id="pk-mobile-dropdown-navigation">
+/* Mobile Menüform; Desktop-Navigation bleibt unverändert. */
+.pk-mobile-menu-toggle,
+.pk-mobile-only-link { display:none !important; }
+
+@media (max-width:700px) {
+  body > header {
+    height:68px !important;
+    min-height:68px !important;
+    max-height:68px !important;
+    flex-wrap:nowrap !important;
+    justify-content:space-between !important;
+    align-content:center !important;
+    gap:10px !important;
+    padding:8px 14px !important;
+  }
+  body > header .pk-header-help,
+  body > header .pk-header-login { display:none !important; }
+
+  body > header .logo {
+    order:1 !important;
+    margin:0 auto 0 0 !important;
+    font-size:clamp(18px,5vw,22px) !important;
+  }
+
+  body > header .pk-mobile-menu-toggle {
+    order:2 !important;
+    display:flex !important;
+    flex:0 0 44px !important;
+    width:44px !important;
+    height:42px !important;
+    padding:9px 10px !important;
+    flex-direction:column !important;
+    justify-content:center !important;
+    align-items:center !important;
+    gap:5px !important;
+    border:1px solid rgba(196,155,85,.72) !important;
+    border-radius:11px !important;
+    background:linear-gradient(110deg,#f5fbff,#dceff8,#c9e6f4) !important;
+    box-shadow:none !important;
+    cursor:pointer !important;
+  }
+  body > header .pk-mobile-menu-toggle span {
+    display:block !important;
+    width:21px !important;
+    height:2px !important;
+    border-radius:2px !important;
+    background:#263b4b !important;
+    transition:transform .18s ease,opacity .18s ease !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform:translateY(7px) rotate(45deg) !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity:0 !important;
+  }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform:translateY(-7px) rotate(-45deg) !important;
+  }
+
+  body > header nav#pk-mobile-navigation {
+    display:none !important;
+    position:absolute !important;
+    top:100% !important;
+    left:0 !important;
+    right:0 !important;
+    z-index:10001 !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:12px 14px 15px !important;
+    flex:0 0 auto !important;
+    flex-direction:column !important;
+    flex-wrap:nowrap !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    gap:7px !important;
+    background:#fff !important;
+    border:0 !important;
+    border-top:1px solid rgba(196,155,85,.35) !important;
+    border-bottom:1px solid #bd984f !important;
+    box-shadow:0 8px 16px rgba(23,43,59,.12) !important;
+  }
+  body > header nav#pk-mobile-navigation.pk-menu-open { display:flex !important; }
+
+  body > header nav#pk-mobile-navigation a,
+  body > header nav#pk-mobile-navigation .pk-mobile-only-link {
+    display:flex !important;
+    width:100% !important;
+    min-height:42px !important;
+    box-sizing:border-box !important;
+    justify-content:flex-start !important;
+    padding:10px 14px !important;
+    border:1px solid rgba(135,190,220,.35) !important;
+    border-radius:11px !important;
+    background:#fff !important;
+    color:#263b4b !important;
+    font-size:15px !important;
+    text-align:left !important;
+    box-shadow:none !important;
+  }
+  body > header nav#pk-mobile-navigation a[aria-current="page"] {
+    background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+    border-color:#9bd2ed !important;
+  }
+}
+</style>
+<style id="pk-footer-restored-mobile">
+/* PARTNERKONTOR-Regel: Fußzeile dauerhaft am unteren Bildschirmrand anheften. */
+@media (max-width:700px) {
+  :root { --pk-header-h:76px; --pk-footer-h:64px; }
+
+  html, body {
+    height:100% !important;
+    min-height:100% !important;
+  }
+  body {
+    overflow:hidden !important;
+  }
+
+  body > main#pk-main-kachel {
+    position:fixed !important;
+    top:76px !important;
+    right:0 !important;
+    bottom:64px !important;
+    left:0 !important;
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:12px 10px 24px !important;
+    box-sizing:border-box !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+
+  body > footer {
+    position:fixed !important;
+    right:0 !important;
+    bottom:0 !important;
+    left:0 !important;
+    z-index:10001 !important;
+    display:block !important;
+    width:100% !important;
+    height:64px !important;
+    min-height:64px !important;
+    margin:0 !important;
+    padding:7px 10px 8px !important;
+    box-sizing:border-box !important;
+    border-top:1px solid rgba(196,155,85,.35) !important;
+    background:rgba(255,255,255,.94) !important;
+    box-shadow:none !important;
+    color:#68727a !important;
+    font-size:10px !important;
+  }
+
+  body > footer .footer-row {
+    display:grid !important;
+    grid-template-columns:max-content minmax(0,1fr) !important;
+    grid-template-areas:"brand tagline" "status links" !important;
+    align-items:center !important;
+    column-gap:9px !important;
+    row-gap:4px !important;
+    width:100% !important;
+    max-width:none !important;
+    margin:0 auto !important;
+  }
+
+  body > footer .footer-logo {
+    grid-area:brand !important;
+    justify-self:start !important;
+    padding:0 0 4px !important;
+    font-size:11px !important;
+    letter-spacing:.6px !important;
+    line-height:1.2 !important;
+  }
+
+  body > footer .footer-tagline {
+    grid-area:tagline !important;
+    justify-self:end !important;
+  }
+
+  body > footer .footer-status {
+    grid-area:status !important;
+    justify-self:start !important;
+  }
+
+  body > footer .footer-tagline,
+  body > footer .footer-status {
+    position:static !important;
+    transform:none !important;
+    margin:0 !important;
+    color:#778087 !important;
+    font-size:9px !important;
+    line-height:1.3 !important;
+    white-space:normal !important;
+  }
+
+  body > footer .footer-links {
+    grid-area:links !important;
+    display:flex !important;
+    justify-content:flex-end !important;
+    align-items:center !important;
+    gap:10px !important;
+    width:100% !important;
+    margin:0 !important;
+    white-space:nowrap !important;
+  }
+
+  body > footer .footer-links p { margin:0 !important; }
+  body > footer .footer-links a {
+    color:#68727a !important;
+    font-size:9px !important;
+    text-decoration:none !important;
+  }
+}
+</style>
+
+<style id="pk-ueber-uns-mobile-ohne-scrollrahmen">
+/* Nur Handy: Der Inhaltsbereich bleibt scrollbar, aber ohne äußeren Rahmen oder Kachelfläche. */
+@media (max-width:700px) {
+  body > header {
+    position:fixed !important;
+    top:0 !important;
+    right:0 !important;
+    left:0 !important;
+    z-index:10000 !important;
+    width:100% !important;
+    height:76px !important;
+    min-height:76px !important;
+    max-height:76px !important;
+  }
+  html, body {
+    width:100% !important;
+    height:100% !important;
+    min-height:100% !important;
+    overflow:hidden !important;
+  }
+  body {
+    display:block !important;
+    margin:0 !important;
+    padding:0 !important;
+    background:#edf8fc !important;
+  }
+  body > main#pk-main-kachel {
+    position:fixed !important;
+    top:76px !important;
+    right:0 !important;
+    bottom:64px !important;
+    left:0 !important;
+    display:block !important;
+    width:100% !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:14px 14px 24px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    box-sizing:border-box !important;
+    overflow-x:hidden !important;
+    overflow-y:auto !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  body > main#pk-main-kachel #pk-page-content,
+  body > main#pk-main-kachel #ueber-uns,
+  body > main#pk-main-kachel .pk-milestone-shell {
+    width:100% !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  body > main#pk-main-kachel .pk-milestone-hero,
+  body > main#pk-main-kachel .pk-milestone-section,
+  body > main#pk-main-kachel .pk-milestone-vision {
+    margin:0 0 22px !important;
+    padding:14px 4px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  body > main#pk-main-kachel .pk-milestone-directions article,
+  body > main#pk-main-kachel .pk-milestone-feature,
+  body > main#pk-main-kachel .pk-milestone-two-columns article,
+  body > main#pk-main-kachel .pk-milestone-trust-grid p,
+  body > main#pk-main-kachel .pk-milestone-steps article {
+    padding:12px 4px !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+  }
+  body > main#pk-main-kachel .pk-milestone-directions,
+  body > main#pk-main-kachel .pk-milestone-feature-grid,
+  body > main#pk-main-kachel .pk-milestone-two-columns,
+  body > main#pk-main-kachel .pk-milestone-trust-grid {
+    gap:8px !important;
+  }
+  body > main#pk-main-kachel .pk-milestone-section-heading {
+    margin-bottom:14px !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav>
+<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="pk-mobile-navigation">
+  <span></span><span></span><span></span>
+</button>
+<nav id="pk-mobile-navigation">
 <a href="index.html">Start</a>
 <a aria-current="page" href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
 <a href="kontakt.html">Kontakt</a>
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
+<a class="pk-mobile-only-link" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+<a class="pk-mobile-only-link" href="login.html">Login</a>
 </nav>
 <a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
@@ -448,5 +765,42 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 </div>
 </div>
 </footer>
+<script id="pk-mobile-navigation-behavior">
+document.addEventListener("DOMContentLoaded", function () {
+  const header = document.querySelector("body > header");
+  const toggle = header && header.querySelector(".pk-mobile-menu-toggle");
+  const nav = header && header.querySelector("#pk-mobile-navigation");
+  if (!toggle || !nav) return;
+
+  function closeMenu() {
+    nav.classList.remove("pk-menu-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Menü öffnen");
+  }
+
+  toggle.addEventListener("click", function () {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    if (isOpen) {
+      closeMenu();
+    } else {
+      nav.classList.add("pk-menu-open");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Menü schließen");
+    }
+  });
+
+  nav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") closeMenu();
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 700) closeMenu();
+  });
+});
+</script>
 </body>
 </html>
