@@ -133,7 +133,7 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 @media (max-width:600px) {
   #pk-partner-mobile-brand-header {
     display:flex; width:100%; height:62px; min-height:62px;
-    align-items:center; justify-content:flex-start;
+    align-items:center; justify-content:center;
     padding:7px 16px 5px; margin:0;
     background:#fff; border:0; border-bottom:1px solid #c49b55;
   }
@@ -150,6 +150,38 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     transform:skewX(-28deg) rotate(-1.5deg); transform-origin:left center;
     box-shadow:0 1px 7px rgba(226,177,83,.35); pointer-events:none;
   }
+}
+</style>
+
+
+<style id="pk-partner-submit-button-pc-style">
+/* PC: Absende-Button wie „Kundenkonto erstellen“ auf der Kundenregistrierung. */
+@media (min-width:601px) {
+  button.submit {
+    display:block !important;
+    width:min(100%,420px) !important;
+    margin:24px auto 12px !important;
+    padding:14px 22px !important;
+    min-height:0 !important;
+    border:1px solid #a9d1e2 !important;
+    border-radius:10px !important;
+    background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(226,243,250,.96)) !important;
+    color:#17364b !important;
+    font-size:16px !important;
+    font-weight:700 !important;
+    box-shadow:0 3px 10px rgba(36,83,105,.12) !important;
+    transition:all .2s ease !important;
+    cursor:pointer !important;
+  }
+  button.submit:hover, button.submit:focus-visible {
+    background:#fff !important;
+    border-color:#79b9d5 !important;
+    color:#17364b !important;
+    box-shadow:0 0 0 3px rgba(126,187,213,.22),0 0 18px rgba(126,187,213,.38) !important;
+    transform:translateY(-1px) !important;
+    outline:none !important;
+  }
+  button.submit:disabled { opacity:.7 !important; cursor:wait !important; }
 }
 </style>
 
