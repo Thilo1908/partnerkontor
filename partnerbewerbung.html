@@ -85,6 +85,43 @@ button.submit:disabled { opacity:.7; cursor:wait; }
   .application-columns { padding:0 5px 15px; gap:8px; }
   .field-grid { grid-template-columns:1fr; }
   .panel { padding:8px 0; border:0; border-radius:0; box-shadow:none; background:transparent; }
+
+  /* Handy: dieselbe Buttonoptik wie bei „Wie möchten Sie sich registrieren?“ */
+  .branch-open-button,
+  button.submit {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:100%;
+    min-height:52px;
+    margin:10px 0 8px;
+    padding:12px 14px;
+    border:1px solid rgba(196,155,85,.72);
+    border-radius:11px;
+    background:linear-gradient(110deg,#f7fcff 0%,#dceff8 52%,#c7e4f2 100%);
+    color:#20384b;
+    font-size:15px;
+    font-weight:700;
+    text-align:center;
+    text-decoration:none;
+    box-shadow:0 2px 7px rgba(56,112,145,.10);
+    transition:box-shadow .2s ease,filter .2s ease,border-color .2s ease,transform .2s ease;
+  }
+  .branch-open-button:after { margin-left:8px; }
+  .branch-open-button:hover,
+  button.submit:hover,
+  .branch-open-button:focus-visible,
+  button.submit:focus-visible {
+    background:linear-gradient(110deg,#f7fcff 0%,#e6f4fa 100%);
+    border-color:#c49b55;
+    color:#9a742f;
+    box-shadow:0 2px 8px rgba(56,112,145,.12);
+    filter:none;
+    transform:translateY(-1px);
+    outline:none;
+  }
+  button.submit:disabled { opacity:.7; cursor:wait; }
+
   .branch-modal { padding:16px 12px 12px; align-items:flex-start; justify-content:center; }
   .branch-modal-panel { width:100%; }
 }
