@@ -705,21 +705,22 @@ body > footer {
 (function () {
   const backButton = document.getElementById('privacyBackButton');
   if (!backButton) return;
+
+  // Die aufrufende Seite wird vom jeweiligen Datenschutz-Link übergeben.
+  // Kein pauschaler Rücksprung zur Startseite und kein history.back().
   const params = new URLSearchParams(window.location.search);
   const requestedReturn = params.get('return');
-  const allowedReturns = ['partnerbewerbung.html', 'kundenregistrierung.html'];
-  const returnTarget = allowedReturns.includes(requestedReturn) ? requestedReturn : 'index.html#datenschutz-oeffnen';
+  const allowedReturns = [
+    'index.html',
+    'kundenregistrierung.html',
+    'partnerbewerbung.html'
+  ];
+  const returnTarget = allowedReturns.includes(requestedReturn)
+    ? requestedReturn
+    : 'index.html';
+
   backButton.href = returnTarget;
-  backButton.addEventListener('click', function (event) {
-    const referrer = document.referrer;
-    let sameSite = false;
-    try { sameSite = !!referrer && new URL(referrer).origin === window.location.origin; } catch (_) {}
-    if (sameSite && window.history.length > 1) {
-      event.preventDefault();
-      window.history.back();
-    }
-    /* Ohne passenden Browserverlauf führt der Link direkt zum zugehörigen Formular zurück. */
-  });
+  backButton.removeAttribute('target');
 })();
 </script>
 </body>

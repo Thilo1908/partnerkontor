@@ -475,29 +475,6 @@ body > main#pk-main-kachel > #pk-page-content {
 }
 </style>
 
-
-<style id="pk-mobile-password-hold-symbols">
-@media (max-width: 760px) {
-  .pk-customer-registration .password-toggle {
-    font-family: Arial, sans-serif !important;
-    font-size: 21px !important;
-    line-height: 1 !important;
-    font-weight: 700 !important;
-    -webkit-tap-highlight-color: transparent;
-    user-select: none;
-  }
-}
-</style>
-
-
-<style id="pk-hide-duplicate-privacy-link-mobile">
-@media (max-width: 760px) {
-  .pk-customer-registration .privacy-link {
-    display: none !important;
-  }
-}
-</style>
-
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -627,10 +604,8 @@ body > main#pk-main-kachel > #pk-page-content {
       >👁</button>
     </div>
 
-    <a href="datenschutz.html"
-       class="privacy-link"
-       target="_blank"
-       rel="noopener">
+    <a href="datenschutz.html?return=kundenregistrierung.html"
+       class="privacy-link">
       Datenschutzerklärung ansehen
     </a>
 
@@ -638,7 +613,7 @@ body > main#pk-main-kachel > #pk-page-content {
       <input type="checkbox" id="privacyAccepted" required>
       <span>
         Ich habe die
-        <a href="datenschutz.html" target="_blank" rel="noopener">
+        <a href="datenschutz.html?return=kundenregistrierung.html">
           Datenschutzerklärung
         </a>
         gelesen und zur Kenntnis genommen.
@@ -666,7 +641,7 @@ body > main#pk-main-kachel > #pk-page-content {
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
 <p class="footer-status">Website im Aufbau</p>
 <div class="footer-links">
-<p><a href="datenschutz.html">Datenschutz</a></p>
+<p><a href="datenschutz.html?return=kundenregistrierung.html">Datenschutz</a></p>
 <p><a href="impressum.html">Impressum</a></p>
 </div>
 </div>
@@ -755,45 +730,17 @@ const supabaseClient = window.supabase.createClient(
 // Passwort anzeigen und verbergen
 
 function togglePassword(fieldId, button) {
-  // Auf Mobilgeräten wird das Passwort ausschließlich während des Drückens gezeigt.
-  if (window.matchMedia("(max-width: 760px)").matches) return;
-
   const field = document.getElementById(fieldId);
+
   if (field.type === "password") {
     field.type = "text";
     button.textContent = "◉";
     button.setAttribute("aria-label", "Passwort verbergen");
   } else {
     field.type = "password";
-    button.textContent = "○";
+    button.textContent = "👁";
     button.setAttribute("aria-label", "Passwort anzeigen");
   }
-}
-
-// Handy: Sichtbarkeit nur solange das Symbol gedrückt gehalten wird.
-if (window.matchMedia("(max-width: 760px)").matches) {
-  document.querySelectorAll(".pk-customer-registration .password-toggle").forEach((button) => {
-    const fieldId = button.getAttribute("onclick").match(/'([^']+)'/)[1];
-    const field = document.getElementById(fieldId);
-    const show = (event) => {
-      event.preventDefault();
-      field.type = "text";
-      button.textContent = "◉";
-      button.setAttribute("aria-label", "Passwort wird angezeigt");
-    };
-    const hide = () => {
-      field.type = "password";
-      button.textContent = "○";
-      button.setAttribute("aria-label", "Passwort anzeigen");
-    };
-    button.textContent = "○";
-    button.style.touchAction = "none";
-    button.addEventListener("pointerdown", show);
-    button.addEventListener("pointerup", hide);
-    button.addEventListener("pointerleave", hide);
-    button.addEventListener("pointercancel", hide);
-    button.addEventListener("lostpointercapture", hide);
-  });
 }
 
 
@@ -964,5 +911,53 @@ document.getElementById("registrationForm")
 
 });
 </script>
+
+<script id="pk-customer-privacy-return">
+(function () {
+  const form = document.querySelector('form');
+  if (!form) return;
+  const storageKey = 'pk_kundenregistrierung_form_state_v1';
+
+  function saveFormState() {
+    const state = {};
+    Array.from(form.elements).forEach(function (el) {
+      if (!el.name && !el.id) return;
+      if (el.type === 'password' || el.type === 'file' ||
+          el.type === 'submit' || el.type === 'button') return;
+      const key = el.name || el.id;
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        state[key] = { type: el.type, checked: el.checked };
+      } else {
+        state[key] = { type: el.type || el.tagName.toLowerCase(), value: el.value };
+      }
+    });
+    try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function restoreFormState() {
+    let state;
+    try { state = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); }
+    catch (_) { return; }
+    if (!state) return;
+    Array.from(form.elements).forEach(function (el) {
+      const key = el.name || el.id;
+      const saved = key && state[key];
+      if (!saved) return;
+      if (saved.type === 'checkbox' || saved.type === 'radio') {
+        el.checked = !!saved.checked;
+      } else if (typeof saved.value === 'string' && el.type !== 'password') {
+        el.value = saved.value;
+      }
+    });
+  }
+
+  document.querySelectorAll('a[href*="datenschutz.html"]').forEach(function (link) {
+    link.addEventListener('click', saveFormState);
+  });
+  window.addEventListener('pageshow', restoreFormState);
+  document.addEventListener('DOMContentLoaded', restoreFormState);
+})();
+</script>
+
 </body>
 </html>
