@@ -240,9 +240,7 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 
 </head>
 <body>
-<div class="pk-demo-notice" role="note">SIMULATION – Testbetrieb · Es werden keine echten Konten angelegt und keine Daten an Supabase übermittelt.</div>
 <style>
-.pk-demo-notice{position:relative;z-index:9999;width:100%;padding:8px 12px;text-align:center;background:#eaf5fb;color:#17364b;border-bottom:1px solid #c49b55;font:600 12px/1.35 Arial,sans-serif;letter-spacing:.1px}
 </style>
 
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
@@ -349,35 +347,17 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     </div>
   </form>
   </main>
-<script>
-/* PARTNERKONTOR-Demo: lokale Attrappe statt echter Supabase-Verbindung. */
-window.supabase = {
-  createClient: function () {
-    return {
-      auth: {
-        signUp: async function (payload) {
-          return { data: { user: { id: "demo-user", email: payload.email, identities: [{ identity_id: "demo" }] } }, error: null };
-        }
-      },
-      from: function () {
-        const chain = {
-          select: function () { return chain; },
-          eq: function () { return chain; },
-          order: async function () { return { data: [], error: null }; },
-          insert: async function () { return { data: [{ id: "demo-entry" }], error: null }; }
-        };
-        return chain;
-      }
-    };
-  }
-};
-</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL =
   "https://gzcsqwnkusvbngljqxbd.supabase.co";
 
 const SUPABASE_ANON_KEY =
   "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+  throw new Error("Die Supabase-Bibliothek konnte nicht geladen werden. Bitte prüfen Sie die Internetverbindung.");
+}
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -511,6 +491,7 @@ applicationForm.addEventListener(
       return;
     }
 
+    if (submitButton.disabled) return;
     submitButton.disabled = true;
     submitButton.textContent = "Bewerbung wird gesendet ...";
 
@@ -575,7 +556,7 @@ applicationForm.addEventListener(
 
       const { error } = await supabaseClient
         .from("partner_applications")
-        .insert([application]);
+        .insert(application);
 
       if (error) {
         throw error;
@@ -590,6 +571,9 @@ applicationForm.addEventListener(
       message.style.color = "#176b45";
 
       applicationForm.reset();
+      otherIndustryBox.hidden = true;
+      otherIndustryInput.required = false;
+      updateBranchSelectionHint();
 
     } catch (error) {
 
