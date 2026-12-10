@@ -126,8 +126,38 @@ button.submit:disabled { opacity:.7; cursor:wait; }
   .branch-modal-panel { width:100%; }
 }
 </style>
+
+<style id="pk-partner-mobile-brand-header-style">
+/* PARTNERKONTOR-Kopf ausschließlich in der Handyansicht; PC bleibt unverändert. */
+#pk-partner-mobile-brand-header { display:none; }
+@media (max-width:600px) {
+  #pk-partner-mobile-brand-header {
+    display:flex; width:100%; height:62px; min-height:62px;
+    align-items:center; justify-content:flex-start;
+    padding:7px 16px 5px; margin:0;
+    background:#fff; border:0; border-bottom:1px solid #c49b55;
+  }
+  #pk-partner-mobile-brand-header .pk-partner-mobile-logo {
+    position:relative; display:inline-block; padding-bottom:10px;
+    color:#172b3b; font-size:22px; font-weight:700; letter-spacing:1.3px;
+    line-height:1; white-space:nowrap;
+  }
+  #pk-partner-mobile-brand-header .pk-partner-mobile-logo span { color:#d5ad68; }
+  #pk-partner-mobile-brand-header .pk-partner-mobile-logo i {
+    position:absolute; left:1px; bottom:2px; display:block; width:92%; height:3px;
+    border:0; border-radius:100% 12% 100% 12%;
+    background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%);
+    transform:skewX(-28deg) rotate(-1.5deg); transform-origin:left center;
+    box-shadow:0 1px 7px rgba(226,177,83,.35); pointer-events:none;
+  }
+}
+</style>
+
 </head>
 <body>
+<header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
+  <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
+</header>
 <main>
   <section class="page-intro">
     <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
