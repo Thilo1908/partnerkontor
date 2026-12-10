@@ -313,6 +313,80 @@ body > main#pk-main-kachel > #pk-page-content {
 
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="pk-mobile-customer-registration-fit">
+@media (max-width: 760px) {
+  /* Die beiden äußeren Goldrahmen entfallen nur auf kleinen Bildschirmen. */
+  body > main#pk-main-kachel {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 8px 6px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 4px 2px !important;
+    margin: 0 auto !important;
+  }
+  #pk-page-content > .pk-customer-registration {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .pk-customer-registration .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 8px !important;
+    background: transparent !important;
+  }
+  .pk-customer-registration h1 {
+    font-size: clamp(21px, 5.8vw, 25px) !important;
+    line-height: 1.2 !important;
+  }
+  .pk-customer-registration .pk-registration-heading-frame {
+    padding: 10px 8px 7px !important;
+    margin: 0 0 14px !important;
+  }
+  .pk-customer-registration .pk-registration-heading-frame .intro {
+    padding: 7px 2px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .pk-customer-registration label {
+    font-size: 14px !important;
+    margin: 8px 0 4px !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    padding: 9px 10px !important;
+  }
+  .pk-customer-registration .privacy-check {
+    padding: 8px !important;
+    gap: 7px !important;
+    font-size: 13px !important;
+  }
+  .pk-customer-registration button[type=submit] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 14px auto 8px !important;
+    padding: 11px 12px !important;
+    font-size: 15px !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
