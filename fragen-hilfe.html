@@ -2788,6 +2788,18 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 .pk-help-hint{font-size:.92rem;color:#637386}
 @media(max-width:700px){#pk-help-page{padding:16px 10px 24px}.pk-help-grid{grid-template-columns:1fr}.pk-help-hero{padding:23px 16px}.pk-help-card,.pk-help-assistant{padding:17px 16px}}
 </style>
+
+<style id="pk-help-search-css">
+#pk-page-content .pk-help-search-wrap{width:min(100%,620px);margin:18px auto 4px;text-align:left}
+#pk-page-content .pk-help-search-label{display:block;margin:0 0 7px;color:#243746;font-size:14px;font-weight:700}
+#pk-page-content #pk-help-search{display:block;width:100%;min-height:46px;box-sizing:border-box;padding:11px 16px;border:1px solid rgba(189,152,79,.78);border-radius:24px;background:#fff;color:#172b3b;font:15px Arial,sans-serif;box-shadow:inset 0 1px 3px rgba(25,45,60,.06);outline-offset:3px}
+#pk-page-content .pk-help-search-hint{margin:6px 3px 0;color:#637386;font-size:12px;line-height:1.45}
+#pk-page-content .pk-help-no-results{display:none;margin:14px 0;padding:14px;border:1px solid rgba(189,152,79,.5);border-radius:12px;background:rgba(255,255,255,.9);color:#394b5e;text-align:center}
+#pk-page-content .pk-help-card.pk-help-hidden{display:none!important}
+#pk-page-content .pk-help-card details.pk-help-hidden{display:none!important}
+@media(max-width:700px){#pk-page-content .pk-help-search-wrap{margin-top:14px}#pk-page-content #pk-help-search{min-height:44px;font-size:14px}}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -2800,6 +2812,12 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
         <p class="pk-help-eyebrow">PARTNERKONTOR · SERVICE</p>
         <h1 id="pk-help-title">Fragen &amp; Hilfe</h1>
         <p>Hier finden Sie Antworten zur Nutzung von PARTNERKONTOR. Wenn Ihre Frage nicht beantwortet wird, können Sie uns über den Kontaktbereich erreichen.</p>
+
+        <div class="pk-help-search-wrap">
+          <label class="pk-help-search-label" for="pk-help-search">Was möchten Sie wissen?</label>
+          <input id="pk-help-search" type="search" placeholder="Frage oder Stichwort eingeben …" autocomplete="off" aria-describedby="pk-help-search-hint">
+          <p id="pk-help-search-hint" class="pk-help-search-hint">Durchsucht die Erklärungen für Kunden und Partner sowie die Plattform-Hinweise.</p>
+        </div>
         <a class="pk-help-button" href="kontakt.html">Kontakt aufnehmen</a>
       </div>
 
@@ -3794,7 +3812,49 @@ body > footer {
   box-shadow:0 1px 6px rgba(226,177,83,.4) !important;
   pointer-events:none !important;
 }
-</style></body>
+</style>
+<script id="pk-help-search-script">
+(() => {
+  const input = document.getElementById('pk-help-search');
+  const grid = document.querySelector('#pk-help-page .pk-help-grid');
+  if (!input || !grid) return;
+  const cards = Array.from(grid.querySelectorAll('.pk-help-card'));
+  const empty = document.createElement('div');
+  empty.className = 'pk-help-no-results';
+  empty.id = 'pk-help-no-results';
+  empty.textContent = 'Zu diesem Suchbegriff wurde keine passende Erklärung gefunden. Versuchen Sie ein anderes Stichwort oder nehmen Sie Kontakt mit uns auf.';
+  grid.insertAdjacentElement('afterend', empty);
+
+  const normalize = value => value.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const runSearch = () => {
+    const query = normalize(input.value.trim());
+    let visibleCards = 0;
+    cards.forEach(card => {
+      const details = Array.from(card.querySelectorAll('details'));
+      const heading = normalize(card.querySelector('h2')?.textContent || '');
+      if (!query || heading.includes(query)) {
+        card.classList.remove('pk-help-hidden');
+        details.forEach(item => item.classList.remove('pk-help-hidden'));
+        visibleCards++;
+        return;
+      }
+      let visibleDetails = 0;
+      details.forEach(item => {
+        const match = normalize(item.textContent).includes(query);
+        item.classList.toggle('pk-help-hidden', !match);
+        if (match) visibleDetails++;
+      });
+      const showCard = visibleDetails > 0;
+      card.classList.toggle('pk-help-hidden', !showCard);
+      if (showCard) visibleCards++;
+    });
+    empty.style.display = query && visibleCards === 0 ? 'block' : 'none';
+  };
+  input.addEventListener('input', runSearch);
+})();
+</script>
+
+</body>
 </html>
 <style id="pk-registration-brand-swoosh-final">
 #pk-registration-modal .pk-brand-inline {
