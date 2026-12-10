@@ -1225,7 +1225,7 @@ body > footer .footer-links a:hover { color:#b99045; }
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
 <p class="footer-status">Website im Aufbau</p>
 <div class="footer-links">
-<p><a id="datenschutz-oeffnen" href="datenschutz.html?return=index.html">Datenschutz</a></p>
+<p><a id="datenschutz-oeffnen" href="datenschutz.html">Datenschutz</a></p>
 <p><a id="impressum-oeffnen" href="impressum.html">Impressum</a></p>
 </div>
 </div>
@@ -1357,6 +1357,27 @@ document.addEventListener("click", function(event) {
   });
 })();
 </script>
+
+
+
+<style id="pk-mobile-background-full-width-square">
+@media (max-width: 760px) {
+  /* Handy: Hintergrund über die gesamte Seitenbreite, ohne Außenabstand oder Rundungen. */
+  html, body {
+    background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
+  }
+  body > main#pk-main-kachel {
+    width:100% !important;
+    max-width:none !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+    border:0 !important;
+    border-radius:0 !important;
+    background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
+    box-shadow:none !important;
+  }
+}
+</style>
 
 </body>
 </html>
