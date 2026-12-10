@@ -566,6 +566,21 @@ body > main#pk-main-kachel > #pk-page-content {
 }
 </style>
 
+
+<style id="pk-final-registration-confirmation-styles">
+.pk-confirm-overlay[hidden]{display:none!important}
+.pk-confirm-overlay{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,42,58,.48)}
+.pk-confirm-dialog{width:min(100%,520px);padding:26px 24px;background:#e8f5fb;border:1px solid #c9a45f;border-radius:18px;box-shadow:0 16px 48px rgba(15,42,58,.28);color:#172b3b;text-align:center}
+.pk-confirm-dialog h2{margin:0 0 14px;color:#17364b;font-size:clamp(20px,3vw,25px);line-height:1.25}
+.pk-confirm-dialog p{margin:0 0 22px;line-height:1.55}
+.pk-confirm-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.pk-confirm-actions button{min-height:44px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.pk-confirm-cancel{background:#fff;color:#294253;border:1px solid #b9cbd5}
+.pk-confirm-yes{background:linear-gradient(135deg,#fff,#dff1f9);color:#17364b;border:1px solid #a9d1e2;box-shadow:0 3px 10px rgba(36,83,105,.12)}
+.pk-confirm-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.pk-confirm-dialog{padding:22px 16px}.pk-confirm-actions{flex-direction:column}.pk-confirm-actions button{width:100%}}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -712,6 +727,17 @@ body > main#pk-main-kachel > #pk-page-content {
   </form>
 
   <p id="message" role="status" aria-live="polite"></p>
+
+  <div id="pk-final-registration-confirmation" class="pk-confirm-overlay" hidden aria-hidden="true">
+    <section class="pk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="pk-confirm-title" aria-describedby="pk-confirm-description">
+      <h2 id="pk-confirm-title">Registrierung verbindlich abschließen?</h2>
+      <p id="pk-confirm-description">Möchten Sie Ihre Registrierung jetzt verbindlich abschließen?</p>
+      <div class="pk-confirm-actions">
+        <button type="button" id="pk-confirm-cancel" class="pk-confirm-cancel">Abbrechen</button>
+        <button type="button" id="pk-confirm-yes" class="pk-confirm-yes">Ja, verbindlich registrieren</button>
+      </div>
+    </section>
+  </div>
 
   <p class="login-link">
     <a href="login.html">Hier anmelden</a>
@@ -915,15 +941,53 @@ privacyAccepted.addEventListener("invalid", function () {
 
 // Kundenregistrierung
 
-document.getElementById("registrationForm")
-.addEventListener("submit", async function(event) {
+const registrationForm = document.getElementById("registrationForm");
+const confirmationModal = document.getElementById("pk-final-registration-confirmation");
+const confirmRegistrationButton = document.getElementById("pk-confirm-yes");
+const cancelRegistrationButton = document.getElementById("pk-confirm-cancel");
+let registrationInProgress = false;
 
+function pkOpenFinalRegistrationConfirmation() {
+  confirmationModal.hidden = false;
+  confirmationModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  confirmRegistrationButton.focus();
+}
+function pkCloseFinalRegistrationConfirmation() {
+  confirmationModal.hidden = true;
+  confirmationModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  document.getElementById("submitButton").focus();
+}
+cancelRegistrationButton.addEventListener("click", pkCloseFinalRegistrationConfirmation);
+confirmationModal.addEventListener("click", function(event) {
+  if (event.target === confirmationModal) pkCloseFinalRegistrationConfirmation();
+});
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && !confirmationModal.hidden) pkCloseFinalRegistrationConfirmation();
+});
+
+registrationForm.addEventListener("submit", function(event) {
   event.preventDefault();
+  const message = document.getElementById("message");
+  const password = document.getElementById("password").value;
+  const passwordRepeat = document.getElementById("passwordRepeat").value;
+  if (password !== passwordRepeat) {
+    message.textContent = "Die Passwörter stimmen nicht überein.";
+    return;
+  }
+  if (password.length < 8) {
+    message.textContent = "Das Passwort muss mindestens 8 Zeichen enthalten.";
+    return;
+  }
+  message.textContent = "";
+  pkOpenFinalRegistrationConfirmation();
+});
 
-  const form = document.getElementById("registrationForm");
+confirmRegistrationButton.addEventListener("click", async function() {
+  if (registrationInProgress) return;
   const message = document.getElementById("message");
   const submitButton = document.getElementById("submitButton");
-
   const firstName = document.getElementById("firstName").value.trim();
   const lastName = document.getElementById("lastName").value.trim();
   const email = document.getElementById("email").value.trim().toLowerCase();
@@ -934,24 +998,16 @@ document.getElementById("registrationForm")
   const birthDate = document.getElementById("birthDate").value;
   const customerRequest = document.getElementById("customerRequest").value.trim();
   const password = document.getElementById("password").value;
-  const passwordRepeat = document.getElementById("passwordRepeat").value;
 
-  if (password !== passwordRepeat) {
-    message.textContent = "Die Passwörter stimmen nicht überein.";
-    return;
-  }
-
-  if (password.length < 8) {
-    message.textContent = "Das Passwort muss mindestens 8 Zeichen enthalten.";
-    return;
-  }
-
-  message.textContent = "Registrierung wird durchgeführt ...";
+  registrationInProgress = true;
+  confirmRegistrationButton.disabled = true;
+  cancelRegistrationButton.disabled = true;
+  confirmRegistrationButton.textContent = "Registrierung wird gesendet ...";
   submitButton.disabled = true;
   submitButton.textContent = "Bitte warten ...";
+  message.textContent = "Registrierung wird durchgeführt ...";
 
   try {
-
     const { data, error } = await supabaseClient.auth.signUp({
       email: email,
       password: password,
@@ -970,52 +1026,39 @@ document.getElementById("registrationForm")
         }
       }
     });
-
     if (error) {
-      message.textContent =
-        "Registrierung fehlgeschlagen: " + error.message;
+      message.textContent = "Registrierung fehlgeschlagen: " + error.message;
+      pkCloseFinalRegistrationConfirmation();
       return;
     }
-
     if (!data.user) {
-      message.textContent =
-        "Es konnte kein Benutzerkonto erstellt werden.";
+      message.textContent = "Es konnte kein Benutzerkonto erstellt werden.";
+      pkCloseFinalRegistrationConfirmation();
       return;
     }
-
-    // Bereits vorhandene E-Mail-Adresse erkennen
-
-    if (
-      Array.isArray(data.user.identities) &&
-      data.user.identities.length === 0
-    ) {
-      message.textContent =
-        "Für diese E-Mail-Adresse besteht bereits ein Kundenkonto. Bitte melden Sie sich an oder nutzen Sie die Funktion „Passwort vergessen“. Eine neue Bestätigungsmail wurde nicht versendet.";
+    if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      message.textContent = "Für diese E-Mail-Adresse besteht bereits ein Kundenkonto. Bitte melden Sie sich an oder nutzen Sie die Funktion „Passwort vergessen“. Eine neue Bestätigungsmail wurde nicht versendet.";
+      pkCloseFinalRegistrationConfirmation();
       return;
     }
-
-    message.textContent =
-      "Registrierung erfolgreich! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in Ihrem Postfach. Falls die Nachricht nicht ankommt, prüfen Sie bitte auch Ihren Spam-Ordner.";
-
-    form.reset();
-
+    message.textContent = "Registrierung erfolgreich! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in Ihrem Postfach. Ihre 14-tägige Testphase beginnt mit der Freischaltung Ihres Kundenkontos. Nach Ablauf der Testphase ist eine kostenpflichtige Nutzung nur auf Grundlage eines zuvor ausdrücklich ausgewählten und bestätigten Tarifs möglich. Es wird nicht automatisch eine kostenpflichtige Verlängerung ausgelöst. Falls die Bestätigungsmail nicht ankommt, prüfen Sie bitte auch Ihren Spam-Ordner.";
+    registrationForm.reset();
     citySuggestions.innerHTML = "";
-
+    pkCloseFinalRegistrationConfirmation();
   } catch (error) {
-
     console.error("Registrierungsfehler:", error);
-
-    message.textContent =
-      "Die Registrierung konnte wegen eines Verbindungsfehlers nicht abgeschlossen werden. Bitte versuchen Sie es später erneut.";
-
+    message.textContent = "Die Registrierung konnte wegen eines Verbindungsfehlers nicht abgeschlossen werden. Bitte versuchen Sie es später erneut.";
+    pkCloseFinalRegistrationConfirmation();
   } finally {
-
+    registrationInProgress = false;
+    confirmRegistrationButton.disabled = false;
+    cancelRegistrationButton.disabled = false;
+    confirmRegistrationButton.textContent = "Ja, verbindlich registrieren";
     submitButton.disabled = false;
     submitButton.textContent = "Kundenkonto erstellen";
-
   }
-
 });
+
 </script>
 
 <script id="pk-customer-privacy-return">
