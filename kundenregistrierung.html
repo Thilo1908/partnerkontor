@@ -475,6 +475,29 @@ body > main#pk-main-kachel > #pk-page-content {
 }
 </style>
 
+
+<style id="pk-mobile-password-hold-symbols">
+@media (max-width: 760px) {
+  .pk-customer-registration .password-toggle {
+    font-family: Arial, sans-serif !important;
+    font-size: 21px !important;
+    line-height: 1 !important;
+    font-weight: 700 !important;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+</style>
+
+
+<style id="pk-hide-duplicate-privacy-link-mobile">
+@media (max-width: 760px) {
+  .pk-customer-registration .privacy-link {
+    display: none !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -732,17 +755,45 @@ const supabaseClient = window.supabase.createClient(
 // Passwort anzeigen und verbergen
 
 function togglePassword(fieldId, button) {
-  const field = document.getElementById(fieldId);
+  // Auf Mobilgeräten wird das Passwort ausschließlich während des Drückens gezeigt.
+  if (window.matchMedia("(max-width: 760px)").matches) return;
 
+  const field = document.getElementById(fieldId);
   if (field.type === "password") {
     field.type = "text";
     button.textContent = "◉";
     button.setAttribute("aria-label", "Passwort verbergen");
   } else {
     field.type = "password";
-    button.textContent = "👁";
+    button.textContent = "○";
     button.setAttribute("aria-label", "Passwort anzeigen");
   }
+}
+
+// Handy: Sichtbarkeit nur solange das Symbol gedrückt gehalten wird.
+if (window.matchMedia("(max-width: 760px)").matches) {
+  document.querySelectorAll(".pk-customer-registration .password-toggle").forEach((button) => {
+    const fieldId = button.getAttribute("onclick").match(/'([^']+)'/)[1];
+    const field = document.getElementById(fieldId);
+    const show = (event) => {
+      event.preventDefault();
+      field.type = "text";
+      button.textContent = "◉";
+      button.setAttribute("aria-label", "Passwort wird angezeigt");
+    };
+    const hide = () => {
+      field.type = "password";
+      button.textContent = "○";
+      button.setAttribute("aria-label", "Passwort anzeigen");
+    };
+    button.textContent = "○";
+    button.style.touchAction = "none";
+    button.addEventListener("pointerdown", show);
+    button.addEventListener("pointerup", hide);
+    button.addEventListener("pointerleave", hide);
+    button.addEventListener("pointercancel", hide);
+    button.addEventListener("lostpointercapture", hide);
+  });
 }
 
 
