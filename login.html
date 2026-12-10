@@ -2869,6 +2869,13 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 });
 
+// Passwortfeld nach dem Anmeldeversuch wieder verbergen.
+function hidePassword() {
+  passwordInput.type = "password";
+  togglePassword.setAttribute("aria-pressed", "false");
+  togglePassword.setAttribute("aria-label", "Passwort anzeigen");
+}
+
 // Anmeldung
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
