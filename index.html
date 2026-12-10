@@ -1287,18 +1287,6 @@ body > footer .footer-links a:hover { color:#b99045; }
     <span class="pk-metal-values"><span>Gold</span><span>Silber</span><span>Platin</span><span>Palladium</span><span>Bitcoin</span></span>
     <span class="pk-extra-button">Zum Tracker</span>
   </a>
-
-  <section class="pk-extra-card" aria-labelledby="pk-help-title" style="grid-column:1 / -1">
-    <h2 id="pk-help-title">Fragen &amp; Hilfe</h2>
-    <div class="pk-help-search">
-      <input id="pk-help-query" type="search" placeholder="Frage eingeben – z. B. Registrierung oder Anfrage …" aria-label="Fragen und Hilfe durchsuchen">
-    </div>
-    <div class="pk-help-results" id="pk-help-results" aria-live="polite">
-      <div class="pk-help-result"><strong>Erste Schritte</strong>Erfahren Sie, wie Kunden und Partner PARTNERKONTOR nutzen. <a href="fragen-hilfe.html">Zur Hilfe</a></div>
-      <div class="pk-help-result"><strong>Registrierung</strong>Informationen zur Kunden- und Partnerregistrierung. <a href="fragen-hilfe.html">Anleitung öffnen</a></div>
-      <div class="pk-help-result"><strong>Geschäftsbereiche</strong>Übersicht der verfügbaren Branchen und Leistungen. <a href="geschaeftsbereiche.html">Geschäftsbereiche öffnen</a></div>
-    </div>
-  </section>
 </div>
 
 <div class="pk-compact-closing">
@@ -1516,48 +1504,6 @@ document.addEventListener("click", function(event) {
     });
   }
 
-  const helpItems = [
-    { terms:"start erste schritte plattform partnerkontor", title:"PARTNERKONTOR – erste Schritte", text:"PARTNERKONTOR verbindet Kunden, Selbstständige und Unternehmen. Kunden können Anfragen stellen; Partner können passende Anfragen bearbeiten.", url:"fragen-hilfe.html" },
-    { terms:"kunde kundenkonto registrierung anmelden konto", title:"Kundenkonto und Registrierung", text:"Hier finden Kunden Informationen zur Registrierung und zu ihrem persönlichen Kundenkonto.", url:"kundenregistrierung.html" },
-    { terms:"partner partnerkonto bewerben registrierung branche freigabe", title:"Partner werden", text:"Unternehmen können sich als Partner bewerben und ihre Geschäftsbereiche und Leistungen angeben.", url:"partnerbewerbung.html" },
-    { terms:"anfrage stellen vermittlung kunden anfragen", title:"Anfragen und Vermittlung", text:"Kunden teilen ihr Anliegen mit. Geeignete Partner können die Anfrage prüfen und Interesse bekunden.", url:"fragen-hilfe.html" },
-    { terms:"geschaeftsbereiche branchen handel edelmetalle investment", title:"Geschäftsbereiche", text:"Die Startseite zeigt die aktuell angebotenen Geschäftsbereiche. Weitere Branchen können später ergänzt werden.", url:"geschaeftsbereiche.html" },
-    { terms:"login passwort anmelden zugang", title:"Login und Zugang", text:"Über den Login gelangen Kunden und Partner in ihren jeweiligen Kontobereich.", url:"login.html" },
-    { terms:"kontakt hilfe frage support", title:"Kontakt und Hilfe", text:"Bei Fragen zur Plattform können Sie die Hilfeseite oder das Kontaktformular nutzen.", url:"fragen-hilfe.html" }
-  ];
-  const input = document.getElementById("pk-help-query");
-  const results = document.getElementById("pk-help-results");
-  const searchHelp = () => {
-    if (!input || !results) return;
-    const query = input.value.trim().toLocaleLowerCase("de");
-    results.innerHTML = "";
-    const matches = query ? helpItems.filter(item =>
-      (item.terms + " " + item.title + " " + item.text).toLocaleLowerCase("de").includes(query)
-    ) : helpItems;
-    if (!matches.length) {
-      results.innerHTML = '<div class="pk-help-empty">Keine passende Erklärung gefunden. Nutzen Sie bitte die vollständige Hilfeseite oder das Kontaktformular.</div>';
-      return;
-    }
-    matches.forEach(item => {
-      const article = document.createElement("div");
-      article.className = "pk-help-result";
-      const heading = document.createElement("strong");
-      heading.textContent = item.title;
-      const description = document.createElement("span");
-      description.textContent = item.text + " ";
-      const link = document.createElement("a");
-      link.href = item.url;
-      link.textContent = "Mehr erfahren";
-      article.append(heading, description, link);
-      results.appendChild(article);
-    });
-  };
-  if (input) {
-    input.addEventListener("input", searchHelp);
-    input.addEventListener("keydown", event => {
-      if (event.key === "Enter") searchHelp();
-    });
-  }
 })();
 </script>
 
