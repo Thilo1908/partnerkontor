@@ -377,13 +377,19 @@ const closeBranchModal = document.getElementById("closeBranchModal");
 const confirmBranchSelection = document.getElementById("confirmBranchSelection");
 const branchSelectionHint = document.getElementById("branchSelectionHint");
 let branchSelectionBeforeEdit = null;
+let confirmedIndustryValues = getCheckedBranches();
 
 function getCheckedBranches() {
   return Array.from(document.querySelectorAll('input[name="industryChoice"]:checked'))
     .map(item => item.value);
 }
 function showBranchModal() {
-  branchSelectionBeforeEdit = getCheckedBranches();
+  branchSelectionBeforeEdit = confirmedIndustryValues.slice();
+  document.querySelectorAll('input[name="industryChoice"]').forEach(item => {
+    item.checked = confirmedIndustryValues.includes(item.value);
+  });
+  otherIndustryBox.hidden = !otherIndustryToggle.checked;
+  otherIndustryInput.required = otherIndustryToggle.checked;
   branchModal.hidden = false;
 }
 function cancelBranchSelection() {
@@ -394,10 +400,13 @@ function cancelBranchSelection() {
     otherIndustryBox.hidden = !otherIndustryToggle.checked;
     otherIndustryInput.required = otherIndustryToggle.checked;
   }
+  confirmedIndustryValues = branchSelectionBeforeEdit.slice();
+  updateBranchSelectionHint();
   branchSelectionBeforeEdit = null;
   branchModal.hidden = true;
 }
 function confirmSelectedBranches() {
+  confirmedIndustryValues = getCheckedBranches();
   updateBranchSelectionHint();
   branchSelectionBeforeEdit = null;
   branchModal.hidden = true;
@@ -464,9 +473,7 @@ applicationForm.addEventListener(
     event.preventDefault();
     industryError.textContent = "";
 
-    const selectedIndustries = document.querySelectorAll(
-      'input[name="industryChoice"]:checked'
-    );
+    const selectedIndustries = confirmedIndustryValues.slice();
     if (selectedIndustries.length === 0) {
       industryError.textContent = "Bitte wählen Sie mindestens eine Branche aus.";
       showBranchModal();
@@ -517,11 +524,11 @@ applicationForm.addEventListener(
         document.getElementById("website").value.trim() || null,
 
       industry:
-        Array.from(document.querySelectorAll('input[name="industryChoice"]:checked'))
-          .map(function(item) {
-            return item.value === "Sonstiges"
+        selectedIndustries
+          .map(function(value) {
+            return value === "Sonstiges"
               ? "Sonstiges: " + otherIndustryInput.value.trim()
-              : item.value;
+              : value;
           })
           .join(", "),
 
@@ -562,6 +569,8 @@ applicationForm.addEventListener(
       message.style.color = "#176b45";
 
       applicationForm.reset();
+      confirmedIndustryValues = [];
+      updateBranchSelectionHint();
 
     } catch (error) {
 
