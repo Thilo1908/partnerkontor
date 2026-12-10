@@ -88,6 +88,12 @@ body>main#pk-main-kachel{background:rgba(226,243,250,.82)!important;border:1px s
 .pk-customer-registration input:not([type=checkbox]):not([type=submit]),.pk-customer-registration select,.pk-customer-registration textarea{display:block!important;width:100%!important;min-height:44px!important;background:#fff!important;color:#172b3b!important;border:1px solid #b9cbd5!important;border-radius:9px!important;padding:11px 13px!important;font:16px Arial,sans-serif!important;box-shadow:inset 0 1px 2px rgba(20,50,70,.04)!important;}
 .pk-customer-registration textarea{min-height:110px!important;resize:vertical!important;}
 .pk-customer-registration input:focus,.pk-customer-registration textarea:focus,.pk-customer-registration select:focus{outline:none!important;border-color:#7ebbd5!important;box-shadow:0 0 0 3px rgba(126,187,213,.22)!important;}
+.pk-customer-registration #citySuggestions{width:100%;margin-top:5px;border:1px solid #b9cbd5;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(20,50,70,.10);}
+.pk-customer-registration #citySuggestions[hidden]{display:none!important;}
+.pk-customer-registration #citySuggestions button{display:block;width:100%;min-height:44px;padding:10px 13px;border:0;border-bottom:1px solid #e5edf1;background:#fff;color:#172b3b;text-align:left;font:16px Arial,sans-serif;cursor:pointer;touch-action:manipulation;}
+.pk-customer-registration #citySuggestions button:last-child{border-bottom:0;}
+.pk-customer-registration #citySuggestions button:active,.pk-customer-registration #citySuggestions button:focus{background:#e6f4fb;outline:2px solid #7ebbd5;outline-offset:-2px;}
+
 .pk-customer-registration input[type=checkbox]{accent-color:#b99450!important;width:18px!important;height:18px!important;vertical-align:middle!important;}
 .pk-customer-registration .required{color:#b07828!important;font-weight:700!important;}
 .pk-customer-registration button[type=submit],.pk-customer-registration .password-toggle{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(226,243,250,.96))!important;color:#17364b!important;border:1px solid #a9d1e2!important;border-radius:10px!important;font-weight:700!important;box-shadow:0 3px 10px rgba(36,83,105,.12)!important;transition:all .2s ease!important;cursor:pointer!important;}
@@ -651,7 +657,7 @@ body > main#pk-main-kachel > #pk-page-content {
       autocomplete="off"
       required
     >
-    <datalist id="citySuggestions"></datalist>
+    <div id="citySuggestions" role="listbox" aria-label="Ortsvorschläge" hidden></div>
 
     <label for="birthDate">Geburtsdatum</label>
     <input id="birthDate" type="date" autocomplete="bday">
@@ -877,16 +883,17 @@ document.querySelectorAll(".pk-customer-registration .password-toggle").forEach(
 
 
 // Automatische Ortssuche anhand der Postleitzahl
+// Eigene Schaltflächen statt datalist: zuverlässige Auswahl auch auf Mobilgeräten.
 
 const postalCodeInput = document.getElementById("postalCode");
 const cityInput = document.getElementById("city");
 const citySuggestions = document.getElementById("citySuggestions");
 
 postalCodeInput.addEventListener("input", async function() {
-
   const postalCode = postalCodeInput.value.trim();
 
-  citySuggestions.innerHTML = "";
+  citySuggestions.replaceChildren();
+  citySuggestions.hidden = true;
   cityInput.value = "";
 
   if (!/^[0-9]{5}$/.test(postalCode)) return;
@@ -897,21 +904,40 @@ postalCodeInput.addEventListener("input", async function() {
     .eq("postal_code", postalCode)
     .order("place_name");
 
+  // Veraltete Suchergebnisse nicht anzeigen, wenn inzwischen eine andere PLZ eingegeben wurde.
+  if (postalCodeInput.value.trim() !== postalCode) return;
+
   if (error) {
     console.error("Fehler bei der Ortssuche:", error);
     return;
   }
 
   const uniquePlaces = [...new Set(
-    data.map(item => item.place_name)
+    (data || []).map(item => item.place_name).filter(Boolean)
   )];
 
   uniquePlaces.forEach(place => {
-    const option = document.createElement("option");
-    option.value = place;
+    const option = document.createElement("button");
+    option.type = "button";
+    option.textContent = place;
+    option.setAttribute("role", "option");
+    option.addEventListener("click", function() {
+      cityInput.value = place;
+      citySuggestions.hidden = true;
+      citySuggestions.replaceChildren();
+      cityInput.dispatchEvent(new Event("input", { bubbles: true }));
+      cityInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
     citySuggestions.appendChild(option);
   });
 
+  citySuggestions.hidden = uniquePlaces.length === 0;
+});
+
+cityInput.addEventListener("input", function() {
+  if (cityInput.value.trim()) {
+    citySuggestions.hidden = true;
+  }
 });
 
 
@@ -1075,7 +1101,8 @@ confirmRegistrationButton.addEventListener("click", async function() {
     Array.from(form.elements).forEach(function (el) {
       if (!el.name && !el.id) return;
       if (el.type === 'password' || el.type === 'file' ||
-          el.type === 'submit' || el.type === 'button') return;
+          el.type === 'submit' || el.type === 'button' ||
+          el.id === 'privacyAccepted') return;
       const key = el.name || el.id;
       if (el.type === 'checkbox' || el.type === 'radio') {
         state[key] = { type: el.type, checked: el.checked };
@@ -1093,6 +1120,11 @@ confirmRegistrationButton.addEventListener("click", async function() {
     if (!state) return;
     Array.from(form.elements).forEach(function (el) {
       const key = el.name || el.id;
+      // Die Datenschutz-Zustimmung wird niemals über den Seitenwechsel hinweg gespeichert.
+      if (el.id === 'privacyAccepted') {
+        el.checked = false;
+        return;
+      }
       const saved = key && state[key];
       if (!saved) return;
       if (saved.type === 'checkbox' || saved.type === 'radio') {
@@ -1106,10 +1138,9 @@ confirmRegistrationButton.addEventListener("click", async function() {
     // an den tatsächlich wiederhergestellten Haken anpassen.
     const privacyCheckbox = document.getElementById('privacyAccepted');
     if (privacyCheckbox) {
+      privacyCheckbox.checked = false;
       privacyCheckbox.setCustomValidity(
-        privacyCheckbox.checked
-          ? ''
-          : 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.'
+        'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.'
       );
     }
   }
