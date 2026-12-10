@@ -457,31 +457,27 @@ otherIndustryToggle.addEventListener("change", function() {
   }
 });
 
-applicationForm.addEventListener("submit", function(event) {
-  const selectedIndustries = Array.from(
-    document.querySelectorAll('input[name="industryChoice"]:checked')
-  );
-  industryError.textContent = "";
-  if (selectedIndustries.length === 0) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    industryError.textContent = "Bitte wählen Sie mindestens eine Branche aus.";
-    showBranchModal();
-    return;
-  }
-  if (otherIndustryToggle.checked && !otherIndustryInput.value.trim()) {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    industryError.textContent = "Bitte tragen Sie Ihre neue Branche ein.";
-    otherIndustryInput.focus();
-  }
-}, true);
-
 applicationForm.addEventListener(
   "submit",
   async function(event) {
 
     event.preventDefault();
+    industryError.textContent = "";
+
+    const selectedIndustries = document.querySelectorAll(
+      'input[name="industryChoice"]:checked'
+    );
+    if (selectedIndustries.length === 0) {
+      industryError.textContent = "Bitte wählen Sie mindestens eine Branche aus.";
+      showBranchModal();
+      return;
+    }
+
+    if (otherIndustryToggle.checked && !otherIndustryInput.value.trim()) {
+      industryError.textContent = "Bitte tragen Sie Ihre neue Branche ein.";
+      otherIndustryInput.focus();
+      return;
+    }
 
     if (!applicationForm.reportValidity()) {
       return;
