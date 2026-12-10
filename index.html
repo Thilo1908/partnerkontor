@@ -1028,6 +1028,65 @@ body > footer .footer-links a:hover { color:#b99045; }
 }
 </style>
 
+
+<style id="pk-mobile-registration-selection-refine">
+@media (max-width: 760px) {
+  /* Auswahlfenster ohne äußeren Goldrahmen und ohne eigene Kartenfläche */
+  #pk-registration-modal {
+    padding: 18px 16px;
+    background: rgba(226,242,250,.97);
+  }
+  #pk-registration-modal > main.registration-card {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0;
+    padding: 12px 2px 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #pk-registration-modal h1 {
+    margin: 0 0 9px;
+    font-size: clamp(22px, 6vw, 27px);
+    line-height: 1.2;
+  }
+  #pk-registration-modal .intro {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  #pk-registration-modal .choices {
+    gap: 12px;
+  }
+  #pk-registration-modal .choice {
+    min-height: 0;
+    padding: 16px 14px 14px;
+    border-radius: 14px;
+  }
+  #pk-registration-modal .choice h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+  #pk-registration-modal .choice p {
+    margin: 0 0 13px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  #pk-registration-modal .gold-button {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  #pk-registration-modal .back {
+    margin-top: 16px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
