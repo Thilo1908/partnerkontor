@@ -567,10 +567,23 @@ applicationForm.addEventListener(
         "Eine Freischaltung erfolgt erst nach unserer Zustimmung.";
 
       message.style.color = "#176b45";
+      message.style.display = "block";
+      message.style.padding = "14px 12px";
+      message.style.marginTop = "14px";
+      message.style.border = "1px solid #c49b55";
+      message.style.borderRadius = "12px";
+      message.style.background = "#eaf5fb";
+      message.style.fontSize = "15px";
+      message.style.fontWeight = "600";
 
       applicationForm.reset();
       confirmedIndustryValues = [];
       updateBranchSelectionHint();
+
+      // Auf Mobilgeräten die Erfolgsbestätigung vollständig ins Sichtfeld holen.
+      requestAnimationFrame(function () {
+        message.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
 
     } catch (error) {
 
