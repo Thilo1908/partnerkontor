@@ -482,19 +482,28 @@ body > main#pk-main-kachel > #pk-page-content {
 </style>
 
 
-<style id="pk-mobile-customer-fields-gold-border">
+<style id="pk-mobile-customer-fields-and-text-adjustment">
 @media (max-width: 760px) {
   .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
   .pk-customer-registration select,
   .pk-customer-registration textarea {
-    border: 1px solid #c9a765 !important;
+    border: 1px solid #b9cbd5 !important;
   }
   .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
   .pk-customer-registration select:focus,
   .pk-customer-registration textarea:focus {
-    border-color: #b58a43 !important;
-    box-shadow: 0 0 0 2px rgba(196,155,85,.2) !important;
+    border-color: #7ebbd5 !important;
+    box-shadow: 0 0 0 3px rgba(126,187,213,.22) !important;
     outline: none !important;
+  }
+  .pk-customer-registration .card,
+  .pk-customer-registration .card h1,
+  .pk-customer-registration .card .intro,
+  .pk-customer-registration .card label,
+  .pk-customer-registration .card .privacy-check,
+  .pk-customer-registration .card #message,
+  .pk-customer-registration .card .login-link {
+    text-align: left !important;
   }
 }
 </style>
