@@ -240,9 +240,6 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 
 </head>
 <body>
-<style>
-</style>
-
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
   <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
 </header>
@@ -347,19 +344,16 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     </div>
   </form>
   </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
 const SUPABASE_URL =
   "https://gzcsqwnkusvbngljqxbd.supabase.co";
 
 const SUPABASE_ANON_KEY =
   "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
-if (!window.supabase || typeof window.supabase.createClient !== "function") {
-  throw new Error("Die Supabase-Bibliothek konnte nicht geladen werden. Bitte prüfen Sie die Internetverbindung.");
-}
-
-const supabaseClient = window.supabase.createClient(
+const supabaseClient = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
@@ -491,7 +485,6 @@ applicationForm.addEventListener(
       return;
     }
 
-    if (submitButton.disabled) return;
     submitButton.disabled = true;
     submitButton.textContent = "Bewerbung wird gesendet ...";
 
@@ -556,7 +549,7 @@ applicationForm.addEventListener(
 
       const { error } = await supabaseClient
         .from("partner_applications")
-        .insert(application);
+        .insert([application]);
 
       if (error) {
         throw error;
@@ -571,9 +564,6 @@ applicationForm.addEventListener(
       message.style.color = "#176b45";
 
       applicationForm.reset();
-      otherIndustryBox.hidden = true;
-      otherIndustryInput.required = false;
-      updateBranchSelectionHint();
 
     } catch (error) {
 
@@ -581,7 +571,7 @@ applicationForm.addEventListener(
 
       message.textContent =
         "Die Bewerbung konnte nicht übermittelt werden: " +
-        error.message;
+        (error && error.message ? error.message : "Unbekannter Fehler.");
 
       message.style.color = "#b33a32";
 
