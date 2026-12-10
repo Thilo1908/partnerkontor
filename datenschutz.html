@@ -613,7 +613,7 @@ a.back {
     oder die rechtlichen Anforderungen ändern.
   </p></div>
   </div>
-<p class="pk-legal-back"><a class="back" href="index.html#datenschutz-oeffnen">← Zurück</a></p></main><footer>
+<p class="pk-legal-back"><a class="back" href="index.html#datenschutz-oeffnen" id="privacyBackButton">← Zurück</a></p></main><footer>
 <div class="footer-row">
 <div class="footer-logo">PARTNER<span>KONTOR</span><i class="pk-logo-swoosh" aria-hidden="true"></i></div>
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
@@ -700,5 +700,27 @@ body > footer {
 }
 </style>
 
+
+<script id="pk-privacy-return-handler">
+(function () {
+  const backButton = document.getElementById('privacyBackButton');
+  if (!backButton) return;
+  const params = new URLSearchParams(window.location.search);
+  const requestedReturn = params.get('return');
+  const allowedReturns = ['partnerbewerbung.html', 'kundenregistrierung.html'];
+  const returnTarget = allowedReturns.includes(requestedReturn) ? requestedReturn : 'index.html#datenschutz-oeffnen';
+  backButton.href = returnTarget;
+  backButton.addEventListener('click', function (event) {
+    const referrer = document.referrer;
+    let sameSite = false;
+    try { sameSite = !!referrer && new URL(referrer).origin === window.location.origin; } catch (_) {}
+    if (sameSite && window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+    /* Ohne passenden Browserverlauf führt der Link direkt zum zugehörigen Formular zurück. */
+  });
+})();
+</script>
 </body>
 </html>

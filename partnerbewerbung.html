@@ -221,7 +221,7 @@ button.submit:disabled { opacity:.7; cursor:wait; }
         <textarea id="motivation" placeholder="Was erwarten Sie von einer Zusammenarbeit? Welche Ziele verfolgen Sie?"></textarea>
         <label class="privacy-check" id="datenschutz">
           <input type="checkbox" id="privacyAccepted" required>
-          <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Prüfung meiner Partnerbewerbung einverstanden. <span class="required">*</span></span>
+          <span>Ich habe die <a href="datenschutz.html?return=partnerbewerbung.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Prüfung meiner Partnerbewerbung einverstanden. <span class="required">*</span></span>
         </label>
         <button type="submit" class="submit" id="submitButton">Partnerbewerbung absenden</button>
         <p id="message" role="status" aria-live="polite"></p>
@@ -442,6 +442,41 @@ applicationForm.addEventListener(
 
   }
 );
+</script>
+
+<script id="pk-partner-privacy-return">
+(function () {
+  const form = document.getElementById("applicationForm");
+  if (!form) return;
+  const storageKey = "pk_partnerbewerbung_form_state_v1";
+  function saveFormState() {
+    const state = {};
+    Array.from(form.elements).forEach(function (el) {
+      if (!el.name && !el.id) return;
+      if (el.type === "file" || el.type === "submit" || el.type === "button") return;
+      const key = el.name || el.id;
+      if (el.type === "checkbox" || el.type === "radio") state[key] = { type: el.type, checked: el.checked };
+      else state[key] = { type: el.type || el.tagName.toLowerCase(), value: el.value };
+    });
+    try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
+  }
+  function restoreFormState() {
+    let state;
+    try { state = JSON.parse(sessionStorage.getItem(storageKey) || "null"); } catch (_) { return; }
+    if (!state) return;
+    Array.from(form.elements).forEach(function (el) {
+      const key = el.name || el.id;
+      const saved = key && state[key];
+      if (!saved) return;
+      if (saved.type === "checkbox" || saved.type === "radio") el.checked = !!saved.checked;
+      else if (typeof saved.value === "string") el.value = saved.value;
+    });
+  }
+  const privacyLink = form.querySelector('a[href*="datenschutz.html"]');
+  if (privacyLink) privacyLink.addEventListener("click", saveFormState);
+  window.addEventListener("pageshow", restoreFormState);
+  document.addEventListener("DOMContentLoaded", restoreFormState);
+})();
 </script>
 </body>
 </html>
