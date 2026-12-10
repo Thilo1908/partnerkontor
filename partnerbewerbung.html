@@ -1,694 +1,199 @@
 <!DOCTYPE html>
-
 <html lang="de">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="PARTNERKONTOR – Die Plattform der offenen Möglichkeiten. Verbindungen schaffen. Chancen nutzen." name="description"/>
-<title>PARTNERKONTOR – Die Plattform der offenen Möglichkeiten</title>
-<script>
-/* Beim Öffnen immer am Seitenanfang starten – nicht die alte Scrollposition wiederherstellen. */
-if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
-}
-function pkZumStartDerScrolleinheit() {
-  /* Die Kopfzeile bleibt außerhalb; nur der Inhaltsbereich darunter wird zurückgesetzt. */
-  const scrollbereich = document.querySelector("body > main");
-  if (scrollbereich) {
-    scrollbereich.scrollTop = 0;
-  }
-  window.scrollTo(0, 0);
-}
-window.addEventListener("load", pkZumStartDerScrolleinheit);
-window.addEventListener("pageshow", pkZumStartDerScrolleinheit);
-document.addEventListener("DOMContentLoaded", pkZumStartDerScrolleinheit);
-</script>
-<style id="pk-cleaned-styles">*{box-sizing: border-box; scroll-behavior: smooth;}html, body{width: 100%; max-width: 100%; overflow-x: clip;}body{margin: 0; font-family: Arial, sans-serif; color: #26364a;}.logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}.logo span{color: #d5ad68;}.logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}@media (max-width: 700px) {footer{padding: 9px 5px; font-size: 9px;}.footer-row{grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 6px;}footer .footer-logo{font-size: 11px; letter-spacing: 0;}.footer-links{gap: 8px;}.footer-tagline, .footer-status, .footer-links a{white-space: normal;}}@media (max-width: 650px) {header{justify-content: center; text-align: center;}nav{width: 100%; justify-content: center; gap: 12px;}nav a{font-size: 13px;}}*{box-sizing: border-box;}body{margin: 0; font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column;}header{padding: 12px 7%; color: white; border-bottom: 3px solid #c49b55; font-size: 23px; font-weight: bold;}header span{color: #d5ad68;}header .logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}header .logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}main{flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 35px 20px;}footer{text-align: center; padding: 22px; color: #c49b55; font-size: 12px;}html, body{width:100%; height:100%; min-height:100%;}body{min-height:100vh; height:100vh; overflow:hidden;}main{flex:1 1 auto; min-height:0; padding:12px 16px; gap:12px;}@media (max-height:760px) {header{padding-top:12px; padding-bottom:12px;}main{padding-top:8px; padding-bottom:8px; gap:8px;}}@media (max-width:600px) {body{overflow:hidden;}main{padding:8px 12px;}}input[type="submit"]:focus-visible, input[type="button"]:focus-visible{outline: 2px solid rgba(255,240,189,.98); outline-offset: 4px; box-shadow:
-    0 0 8px 3px rgba(255,224,153,.95),
-    0 0 22px 9px rgba(255,180,67,.7),
-    0 0 40px 15px rgba(225,139,28,.35);}main{position: relative; z-index: 1;}html, body{width:100% !important; height:100% !important; min-height:100% !important;}body{margin:0 !important; min-height:100vh !important; height:100vh !important; overflow:hidden !important; position:relative !important; background-color:#dff2fb !important; background-image:linear-gradient(145deg,#eaf8ff 0%,#c8e9f8 52%,#eaf8ff 100%) !important; background-attachment:fixed !important;}body > header{position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; min-height:var(--pk-header-h) !important; padding:12px 7% !important; margin:0 !important; display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px 24px !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-bottom:3px solid #c49b55 !important; box-shadow:0 3px 12px rgba(135,190,220,.16) !important;}body > header .logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:8px !important; color:#000000 !important; font-size:25px !important; font-weight:bold !important; letter-spacing:1.5px !important;}body > header .logo span{color:#d5ad68 !important;}body > header .logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:3px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important; box-shadow:0 1px 7px rgba(226,177,83,.48) !important;}body > header nav{position:relative !important; display:flex !important; flex:0 1 auto !important; align-items:center !important; justify-content:flex-end !important; flex-wrap:wrap !important; gap:8px 25px !important; min-width:0 !important; max-width:100% !important; margin:0 !important; padding:0 !important; background:transparent !important;}body > header nav a{display:inline-block !important; color:#000000 !important; text-decoration:none !important; font-family:Arial,sans-serif !important; font-size:14px !important; font-weight:600 !important; line-height:1.25 !important; padding:9px 13px !important; border:1px solid rgba(135,190,220,.28) !important; border-radius:30px !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; white-space:nowrap !important; transition:all .2s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58) !important; transform:translateY(-1px) !important; outline:none !important;}body > footer{position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; margin:0 !important; padding:8px 7% !important; display:flex !important; align-items:center !important; justify-content:center !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-top:1px solid #b99045 !important; box-shadow:0 -3px 12px rgba(135,190,220,.12) !important;}body > footer .footer-row{width:100% !important; max-width:1500px !important; margin:0 auto !important; display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important; gap:10px 18px !important;}body > footer .footer-logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:6px !important; color:#000000 !important; font-size:16px !important; font-weight:700 !important; letter-spacing:1.5px !important;}body > footer .footer-logo span{color:#d5ad68 !important;}body > footer .footer-logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:2px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;}body > footer .footer-tagline{color:#55585e !important; font-size:12px !important; margin:0 !important;}body > footer .footer-status{color:#55585e !important; font-size:11px !important; margin:0 !important; white-space:nowrap !important;}body > footer .footer-links{display:flex !important; align-items:center !important; gap:18px !important; margin:0 0 0 auto !important; padding:0 !important;}body > footer .footer-links p{margin:0 !important; padding:0 !important;}body > footer .footer-links a{color:#b99045 !important; font-size:12px !important; text-decoration:none !important; white-space:nowrap !important;}body > footer .footer-links a:hover{color:#ffffff !important;}body > main{position:fixed !important; top:var(--pk-header-h) !important; right:0 !important; bottom:var(--pk-footer-h) !important; left:0 !important; box-sizing:border-box !important; width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:12px 16px !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important;}@media (max-width:760px) {body > header{padding:10px 16px !important; align-content:center !important; justify-content:center !important; gap:6px 12px !important;}body > header .logo{font-size:22px !important;}body > header nav{width:100% !important; justify-content:center !important; gap:5px 8px !important;}body > header nav a{font-size:12px !important; padding:7px 9px !important;}body > footer{padding:6px 10px !important;}body > footer .footer-row{flex-wrap:wrap !important; justify-content:center !important; gap:3px 12px !important; text-align:center !important;}body > footer .footer-logo{font-size:14px !important;}body > footer .footer-tagline{font-size:10px !important;}body > footer .footer-status{font-size:10px !important;}body > footer .footer-links{width:100% !important; justify-content:center !important; gap:16px !important; margin:0 !important;}body > footer .footer-links a{font-size:11px !important;}body > main{padding:10px 8px !important;}}@media (max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > header{display:flex !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px !important; background:#ffffff !important; color:#000000 !important; border-bottom:1px solid #b99045 !important;}body > header nav{position:relative !important; min-width:0 !important; max-width:100% !important; display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:flex-end !important; gap:12px !important; padding:0 !important; background:transparent !important; isolation:auto !important;}body > header nav::before, body > header nav::after{content:none !important; display:none !important;}body > header nav a{position:relative !important; z-index:auto !important; color:#d7b56d !important; text-decoration:none !important; font-size:14px !important; font-weight:400 !important; padding:9px 13px !important; border-radius:30px !important; border:1px solid rgba(135,190,220,.28) !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; text-shadow:none !important; transform:none !important; transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),
-             0 0 18px rgba(145,211,240,.85),
-             0 0 34px rgba(145,211,240,.58),
-             0 4px 14px rgba(95,157,190,.28) !important; transform:translateY(-2px) !important;}body > header nav a[aria-current="page"]{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),
-             0 0 18px rgba(145,211,240,.75),
-             0 0 30px rgba(145,211,240,.42) !important;}@media(max-width:760px) {body > header{justify-content:center !important; align-content:center !important; flex-wrap:wrap !important; gap:6px 10px !important; padding:10px 4% !important;}body > header nav{justify-content:center !important; gap:5px !important; width:100% !important;}body > header nav a{padding:8px 9px !important; font-size:12px !important;}}@media(max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > main{position: fixed !important; top: calc(var(--pk-header-h) + 10px) !important; right: 14px !important; bottom: calc(var(--pk-footer-h) + 10px) !important; left: 14px !important; width: auto !important; max-width: 1500px !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: clamp(12px, 1.8vw, 24px) !important; box-sizing: border-box !important; border: 2px solid #e1b65e !important; border-radius: 24px !important; background: #e6f4fb !important; background-color: #e6f4fb !important; color: #172b3b !important; box-shadow: 0 0 14px rgba(225,182,94,.34),
-              inset 0 0 24px rgba(255,255,255,.45) !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important; transform: none !important; transition: none !important;}@media (max-width: 760px) {body > main{top: calc(var(--pk-header-h) + 7px) !important; right: 7px !important; bottom: calc(var(--pk-footer-h) + 7px) !important; left: 7px !important; padding: 12px 10px !important; border-radius: 18px !important;}}@media (max-width: 390px) {body > main{top: calc(var(--pk-header-h) + 6px) !important; bottom: calc(var(--pk-footer-h) + 6px) !important; right: 6px !important; left: 6px !important; padding: 10px 8px !important; border-radius: 16px !important;}}html, body{width: 100% !important; height: 100% !important; min-height: 0 !important; overflow: hidden !important;}body{height: 100vh !important; height: 100dvh !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;}body > main{display: block !important; position: relative !important; flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; width: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; padding: 0 !important;}@media (max-width: 760px) {body > main{min-height: 0 !important; padding-left: 0 !important; padding-right: 0 !important;}}html, body{width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; overflow-x: hidden !important;}html, body{width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: 100% !important; overflow: hidden !important;}body{height: 100vh !important; height: 100dvh !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;}body > main{flex: 1 1 0% !important; min-height: 0 !important; height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; align-items: stretch !important; -webkit-overflow-scrolling: touch;}body{background-image: none; background-position: center top; background-size: cover; background-attachment: fixed;}@media (max-width: 760px) {html, body{height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important;}body{min-height: 100vh !important; min-height: 100dvh !important; height: auto !important; display: flex !important; flex-direction: column !important; overflow: visible !important;}body > main{flex: 1 0 auto !important; min-height: auto !important; height: auto !important; overflow: visible !important; overscroll-behavior-y: auto !important; -webkit-overflow-scrolling: auto !important;}}html, body, body *{background-image: none !important;}body *::before, body *::after{content: none !important; display: none !important; background-image: none !important;}@media (max-width: 760px) {html, body{width: 100% !important; max-width: 100% !important; overflow-x: hidden !important;}body > main{width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; padding-left: 12px !important; padding-right: 12px !important;}}@media (max-width: 760px) {body > main{position: relative !important; left: 0 !important; right: 0 !important; transform: none !important; overflow-x: clip !important;}}html, body{width:100%; min-height:100%; margin:0;}body{min-height:100svh !important; display:flex !important; flex-direction:column !important; color:#172b3b !important; font-family:Arial,sans-serif;}body > main{position:relative !important; flex:1 0 auto !important; width:min(calc(100% - 28px),1500px) !important; max-width:1500px !important; min-width:0 !important; min-height:calc(100svh - 148px) !important; box-sizing:border-box !important; margin:10px auto !important; padding:clamp(12px,1.8vw,24px) !important; border:2px solid #e1b65e !important; border-radius:24px !important; background:#e6f4fb !important; background-color:#e6f4fb !important; color:#172b3b !important; box-shadow:0 0 14px rgba(225,182,94,.34),inset 0 0 24px rgba(255,255,255,.45) !important; overflow:visible !important; transform:none !important; transition:none !important;}@media(max-width:760px) {body > main{width:calc(100% - 14px) !important; min-height:calc(100svh - 124px) !important; margin:7px auto !important; padding:10px 8px !important; border-radius:18px !important;}}html, body{width: 100% !important; min-height: 100% !important; height: auto !important; overflow-x: hidden !important; overflow-y: auto !important;}body{display: block !important; min-height: 100vh !important; min-height: 100svh !important; padding-top: 76px !important; padding-bottom: 52px !important; box-sizing: border-box !important;}body > main{position: relative !important; width: 100% !important; height: auto !important; min-height: calc(100svh - 128px) !important; margin: 0 auto !important; overflow: visible !important;}@media (max-width: 760px) {body{padding-top: 62px !important; padding-bottom: 48px !important;}body > main{min-height: calc(100svh - 110px) !important;}}html, body{background: #ffffff !important; background-color: #ffffff !important; background-image: none !important;}body::before, body::after{background: transparent !important; background-image: none !important;}body *{border-width:1px !important;}body > main{border:1px solid rgba(189,152,79,.62) !important;}body > header, body > footer{border-color:rgba(189,152,79,.48) !important;}body > main{box-shadow:none !important;}body > header{border-bottom:1px solid rgba(196,155,85,.48) !important;}body > header nav::after{border-bottom:1px solid rgba(196,155,85,.42) !important; box-shadow:none !important;}body > header nav::after{content: "" !important; height: 0 !important; border: 0 !important; border-bottom: 1px solid #bd984f !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; opacity: .55 !important; background: none !important;}html, body{width:100% !important; max-width:100% !important; min-height:100% !important; overflow-x:hidden !important;}body{min-height:100vh !important; min-height:100svh !important; padding-top:var(--pk-header-h) !important; padding-bottom:var(--pk-footer-h) !important; box-sizing:border-box !important;}body > header{position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:10000 !important; width:100% !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; margin:0 !important; box-sizing:border-box !important; padding:12px 7% !important; display:flex !important; justify-content:space-between !important; align-items:center !important; flex-wrap:nowrap !important; gap:10px !important; background:#ffffff !important; color:#000000 !important; border-bottom:3px solid #c49b55 !important; transform:none !important;}body > header .logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; font-size:25px !important; font-weight:bold !important; letter-spacing:1.5px !important; padding-bottom:8px !important; color:#000000 !important;}body > header .logo span{color:#d5ad68 !important;}body > header .logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:3px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; box-shadow:0 1px 7px rgba(226,177,83,.48) !important;}body > header nav{position:relative !important; min-width:0 !important; max-width:100% !important; display:flex !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:flex-end !important; gap:25px !important; isolation:isolate !important;}body > header nav::after{content:"" !important; position:absolute !important; z-index:-1 !important; pointer-events:none !important; right:-12px !important; top:3px !important; width:calc(100% + 24px) !important; height:24px !important; border-bottom:2px solid rgba(226,177,83,.9) !important; border-radius:0 0 55% 45% !important; transform:rotate(-3deg) !important; box-shadow:0 5px 8px -5px rgba(245,213,139,.85) !important;}body > header nav a{position:relative !important; z-index:1 !important; color:#000000 !important; text-decoration:none !important; font-size:14px !important; padding:9px 13px !important; border-radius:30px !important; border:1px solid rgba(135,190,220,.28) !important; transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58),0 4px 14px rgba(85,88,94,.22) !important; transform:translateY(-2px) !important;}body > footer{position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:10000 !important; width:100% !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; margin:0 !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; background:#ffffff !important; color:#000000 !important; border-top:1px solid #bd984f !important; padding:12px 2vw !important; text-align:center !important; font-size:13px !important; line-height:1.35 !important; transform:none !important;}body > footer .footer-row{position:relative !important; display:grid !important; grid-template-columns:max-content minmax(0,1fr) max-content !important; align-items:center !important; justify-items:start !important; column-gap:16px !important; width:100% !important;}body > footer .footer-row > *{margin:0 !important; min-width:0 !important;}body > footer .footer-logo{font-size:19px !important; font-weight:bold !important; letter-spacing:1px !important; white-space:nowrap !important; color:#000000 !important;}body > footer .footer-logo span{color:#d5ad68 !important;}body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a{white-space:nowrap !important;}body > footer .footer-status{position:absolute !important; left:50% !important; top:50% !important; transform:translate(-50%,-50%) !important; text-align:center !important;}body > footer .footer-links{display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:16px !important; white-space:nowrap !important;}body > footer .footer-links p{margin:0 !important;}body > footer .footer-links a{color:#000000 !important; text-decoration:none !important; transition:color .2s ease,text-shadow .2s ease !important;}body > footer .footer-links a:hover{color:#b99045 !important; text-shadow:0 0 8px rgba(255,218,135,.55) !important;}body > main{position:fixed !important; top:var(--pk-header-h) !important; right:0 !important; bottom:var(--pk-footer-h) !important; left:0 !important; width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:12px 16px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important;}@media(max-width:760px) {body > header{padding:10px 16px !important; flex-direction:column !important; justify-content:center !important; align-content:center !important; gap:5px !important;}body > header .logo{font-size:22px !important;}body > header nav{width:100% !important; justify-content:center !important; gap:5px 8px !important; flex-wrap:wrap !important;}body > header nav a{font-size:12px !important; padding:7px 9px !important;}body > footer{padding:6px 10px !important; font-size:10px !important;}body > footer .footer-row{display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:center !important; gap:3px 12px !important; text-align:center !important;}body > footer .footer-logo{font-size:14px !important;}body > footer .footer-tagline, body > footer .footer-status{font-size:10px !important;}body > footer .footer-status{position:static !important; transform:none !important;}body > footer .footer-links{width:100% !important; justify-content:center !important; gap:16px !important; margin:0 !important;}body > footer .footer-links a{font-size:11px !important;}body > main{padding:10px 8px !important;}}@media(max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > main{width:calc(100% - 152px) !important; max-width:1348px !important; margin-left:auto !important; margin-right:auto !important;}@media (max-width:760px) {body > main{width:calc(100% - 28px) !important; max-width:none !important; margin-left:auto !important; margin-right:auto !important;}}body > header{height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important;}body > main{top:calc(var(--pk-header-h) + 19px) !important;}body > header nav::after{border-bottom:1px solid rgba(196,155,85,.22) !important; box-shadow:none !important; opacity:.65 !important;}</style>
-<style id="pk-identical-header-footer-lines">
-/* Obere Trennlinie: dieselbe 1px-Goldlinie wie am oberen Rand der Fusszeile. */
-body > header {
-  position: fixed !important;
-  border-bottom: 0 !important;
-}
-body > header::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  width: 100% !important;
-  height: 0 !important;
-  box-sizing: border-box !important;
-  border: 0 !important;
-  border-top: 1px solid #bd984f !important;
-  border-radius: 0 !important;
-  background: none !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-  transform: none !important;
-  pointer-events: none !important;
-}
-body > header nav::after {
-  content: none !important;
-  display: none !important;
-}
-body > footer {
-  border-top: 1px solid #bd984f !important;
-}
-</style>
-<style id="pk-header-line-exact-footer-match">
-/* Kopfzeilenlinie: exakt dieselbe CSS-Linie wie die Fusszeilenlinie. */
-body > header {
-  border-bottom: 1px solid #bd984f !important;
-}
-body > header::after {
-  content: none !important;
-  display: none !important;
-}
-body > footer {
-  border-top: 1px solid #bd984f !important;
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Partnerbewerbung bei PARTNERKONTOR.">
+<title>PARTNERKONTOR – Partnerbewerbung</title>
+
 <style>
-/* PARTNERKONTOR-Schweif: identisch unter dem Schriftzug in Kopf- und Fußzeile */
-body > header .logo,
-body > footer .footer-logo {
-  position: relative !important;
-  display: inline-block !important;
-  padding-bottom: 9px !important;
-}
-body > header .logo::after,
-body > footer .footer-logo::after {
-  content: "" !important;
-  position: absolute !important;
-  left: 1px !important;
-  bottom: 1px !important;
-  width: 92% !important;
-  height: 3px !important;
-  border: 0 !important;
-  border-radius: 100% 12% 100% 12% !important;
-  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
-  transform: skewX(-28deg) rotate(-1.5deg) !important;
-  transform-origin: left center !important;
-  box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
-  pointer-events: none !important;
-}
-</style>
-<style id="pk-visible-logo-swoosh">
-/* Sichtbarer PARTNERKONTOR-Schweif als echtes Element */
-body > header .logo,
-body > footer .footer-logo {
-  position: relative !important;
-  display: inline-block !important;
-  padding-bottom: 11px !important;
-  overflow: visible !important;
-}
-body > header .logo > .pk-logo-swoosh,
-body > footer .footer-logo > .pk-logo-swoosh {
-  display: block !important;
-  visibility: visible !important;
-  position: absolute !important;
-  left: 1px !important;
-  bottom: 2px !important;
-  width: 92% !important;
-  height: 3px !important;
-  opacity: 1 !important;
-  z-index: 20 !important;
-  border: 0 !important;
-  border-radius: 100% 12% 100% 12% !important;
-  background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%) !important;
-  transform: skewX(-28deg) rotate(-1.5deg) !important;
-  transform-origin: left center !important;
-  box-shadow: 0 1px 7px rgba(226,177,83,.48) !important;
-  pointer-events: none !important;
-}
-</style>
-<style id="pk-active-nav-no-hover">
-/* Aktiver Navigationspunkt: keine Hover-Animation und keine optische Reaktion */
-body > header nav a[aria-current="page"],
-body > header nav a[aria-current="page"]:hover,
-body > header nav a[aria-current="page"]:focus,
-body > header nav a[aria-current="page"]:active {
-  color: #17384a !important;
-  background: linear-gradient(110deg, #dff3fc, #bfe5f6, #eaf8fd) !important;
-  border-color: #9bd2ed !important;
-  box-shadow: 0 0 8px rgba(190,231,250,.95), inset 0 0 24px rgba(255,255,255,.45) !important;
-  text-shadow: none !important;
-  transform: none !important;
-  transition: none !important;
-  cursor: default !important;
-  outline: none !important;
-}
-</style>
-<style id="pk-iceblue-hauptrahmen-wiederhergestellt">
-html,body{background:#fff!important;background-color:#fff!important;background-image:none!important;}
-body{display:block!important;min-height:100vh!important;min-height:100svh!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important;padding-top:var(--pk-header-h)!important;padding-bottom:var(--pk-footer-h)!important;box-sizing:border-box!important;}
-body>main{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;display:block!important;box-sizing:border-box!important;width:calc(100% - 152px)!important;max-width:1348px!important;min-width:0!important;height:auto!important;min-height:calc(100svh - 148px)!important;margin:10px auto!important;padding:clamp(12px,1.8vw,24px)!important;overflow:visible!important;border:1px solid #bd984f!important;border-radius:24px!important;background:#e6f4fb!important;background-color:#e6f4fb!important;background-image:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%)!important;color:#172b3b!important;box-shadow:none!important;transform:none!important;transition:none!important;}
-@media(max-width:760px){body>main{width:calc(100% - 28px)!important;max-width:none!important;min-height:calc(100svh - 124px)!important;margin:7px auto!important;padding:10px 8px!important;border-radius:18px!important;}}
-</style>
-<style id="pk-iceblue-frame-header-clearance-fix">
-/* Der Rahmen beginnt sicher unterhalb der fixierten Kopfzeile. */
-html, body {
-  width: 100% !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { width:100%; min-height:100%; margin:0; }
 body {
-  display: block !important;
-  height: auto !important;
-  min-height: 100vh !important;
-  min-height: 100svh !important;
-  padding-top: 76px !important;
-  padding-bottom: 52px !important;
-  box-sizing: border-box !important;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#eaf5fb;
+  color:#17283a;
+  font-family:Arial,sans-serif;
 }
-body > header {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  z-index: 10000 !important;
+main {
+  width:calc(100% - 60px);
+  max-width:1500px;
+  min-height:calc(100vh - 30px);
+  margin:30px auto;
+  padding:40px clamp(20px,4vw,64px) 36px;
+  background:#eaf5fb;
+  border:1px solid #c9a765;
+  border-radius:24px;
 }
-body > main {
-  position: relative !important;
-  z-index: 1 !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  display: block !important;
-  width: calc(100% - 152px) !important;
-  max-width: 1348px !important;
-  min-width: 0 !important;
-  height: auto !important;
-  min-height: calc(100svh - 148px) !important;
-  margin: 10px auto !important;
-  padding: clamp(12px, 1.8vw, 24px) !important;
-  box-sizing: border-box !important;
-  border: 1px solid #bd984f !important;
-  border-radius: 24px !important;
-  background: linear-gradient(145deg, #edf9fe 0%, #d8eef8 52%, #eaf7fc 100%) !important;
-  overflow: visible !important;
+.page-intro {
+  max-width:1290px;
+  margin:0 auto 14px;
+  padding:34px 40px;
+  text-align:left;
+  background:#fff;
+  border:1px solid rgba(196,155,85,.55);
+  border-radius:22px;
+  box-shadow:0 8px 24px rgba(30,65,90,.07);
 }
-body > footer {
-  position: fixed !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  z-index: 10000 !important;
+.eyebrow { margin:0 0 10px; color:#a98545; font-size:12px; font-weight:bold; letter-spacing:3px; }
+h1 { margin:0 0 8px; color:#172f43; font-size:clamp(25px,3vw,34px); }
+.intro { margin:0; max-width:900px; color:#526a7c; font-size:14px; line-height:1.7; }
+.form-heading { max-width:1290px; margin:0 auto; padding:12px 2px; color:#243f55; font-size:16px; font-weight:bold; }
+.application-columns { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:20px; max-width:1290px; margin:0 auto; padding:4px 0 20px; align-items:start; }
+.panel { min-width:0; padding:26px 28px; background:rgba(255,255,255,.24); border:1px solid rgba(196,155,85,.65); border-radius:18px; box-shadow:0 5px 18px rgba(30,65,90,.04); }
+.section-title { margin:0 0 12px; padding-bottom:12px; color:#243f55; border-bottom:1px solid rgba(196,155,85,.55); font-size:18px; }
+.field-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+.field { min-width:0; }
+label { display:block; margin:9px 0 5px; color:#29475e; font-size:13px; font-weight:bold; }
+.required { color:#b64a3b; }
+.optional { color:#718494; font-size:11px; font-weight:normal; }
+input:not([type=checkbox]), textarea { display:block; width:100%; min-width:0; padding:10px 11px; border:1px solid #c9a765; border-radius:7px; background:#fff; color:#17283a; font:14px Arial,sans-serif; }
+textarea { min-height:76px; resize:vertical; line-height:1.45; }
+input:focus, textarea:focus { outline:none; border-color:#b58a43; box-shadow:0 0 0 2px rgba(196,155,85,.2); }
+.hint { color:#647b8d; font-size:12px; line-height:1.5; margin:5px 0 8px; }
+.branch-open-button { display:inline-flex; align-items:center; gap:12px; width:auto; margin:4px 0 7px; padding:9px 14px; border:1px solid #c49b55; border-radius:20px; background:#fff; color:#243f55; font-size:13px; font-weight:bold; cursor:pointer; }
+.branch-open-button:after { content:"＋"; font-size:17px; }
+.branch-open-button:hover { background:linear-gradient(135deg,#c49b55,#e4c27f); color:#07111e; }
+.branch-modal[hidden] { display:none; }
+.branch-modal { position:fixed; inset:0; z-index:2000; display:flex; align-items:flex-start; justify-content:flex-end; padding:24px 7vw 18px 18px; background:rgba(0,0,0,.62); }
+.branch-modal-panel { width:min(100%,430px); max-height:min(82vh,560px); display:flex; flex-direction:column; overflow:hidden; border:1px solid #c49b55; border-radius:14px; background:linear-gradient(145deg,#10243a,#07111e 75%); box-shadow:0 18px 55px rgba(0,0,0,.45); }
+.branch-modal-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 17px; border-bottom:1px solid rgba(196,155,85,.3); color:#f1d49a; }
+.branch-modal-header h3 { margin:0; font-size:17px; }
+.branch-close { width:auto; margin:0; padding:3px 10px; background:transparent; border:1px solid #c49b55; color:#f1d49a; font-size:20px; cursor:pointer; }
+.branch-options { padding:5px 16px 12px; max-height:245px; overflow-y:auto; overflow-x:hidden; background:#fff; color:#17283a; scrollbar-width:thin; scrollbar-color:#c49b55 #e8edf2; }
+.branch-option { display:flex; align-items:center; gap:10px; margin:0; padding:10px 4px; border-bottom:1px solid #e2e7ec; color:#17283a; font-weight:normal; }
+.branch-option input { width:17px; height:17px; accent-color:#c49b55; flex-shrink:0; }
+.branch-other { color:#8a6426; font-weight:bold; }
+.branch-options label { color:#17283a; }
+.field-error { color:#b42318; font-size:12px; margin:5px 0; }
+.privacy-check { display:flex; align-items:flex-start; gap:9px; margin:15px 0 8px; color:#40596d; font-size:12px; line-height:1.5; font-weight:normal; }
+.privacy-check input { margin-top:3px; flex-shrink:0; }
+a { color:#8b672d; }
+button.submit { width:100%; margin-top:12px; padding:12px 15px; border:0; border-radius:25px; background:linear-gradient(135deg,#c49b55,#e5c47e); color:#102943; font-size:15px; font-weight:bold; cursor:pointer; }
+button.submit:hover { filter:brightness(1.08); }
+button.submit:disabled { opacity:.7; cursor:wait; }
+#message { margin:10px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+@media(max-width:850px) {
+  main { width:calc(100% - 24px); margin:12px auto; padding:20px 14px 24px; }
+  .application-columns { grid-template-columns:1fr; max-width:650px; gap:14px; }
 }
-@media (max-width: 760px) {
-  body { padding-top: 112px !important; padding-bottom: 82px !important; }
-  body > main {
-    width: calc(100% - 28px) !important;
-    max-width: none !important;
-    min-height: calc(100svh - 208px) !important;
-    margin: 7px auto !important;
-    padding: 10px 8px !important;
-    border-radius: 18px !important;
-  }
+@media(max-width:600px) {
+  main { width:100%; margin:0; padding:12px 10px 28px; border:0; border-radius:0; }
+  .page-intro { padding:12px 5px; margin-bottom:8px; border:0; border-radius:0; box-shadow:none; background:transparent; }
+  .application-columns { padding:0 5px 15px; gap:8px; }
+  .field-grid { grid-template-columns:1fr; }
+  .panel { padding:8px 0; border:0; border-radius:0; box-shadow:none; background:transparent; }
+  .branch-modal { padding:16px 12px 12px; align-items:flex-start; justify-content:center; }
+  .branch-modal-panel { width:100%; }
 }
-@media (max-width: 390px) {
-  body { padding-top: 126px !important; padding-bottom: 88px !important; }
-  body > main {
-    min-height: calc(100svh - 228px) !important;
-    border-radius: 16px !important;
-  }
-}
-</style>
-<style id="pk-footer-slightly-shorter">
-/* Fusszeile etwas flacher, ohne Inhalt oder Anordnung zu verändern */
-body > footer { height: 48px !important; min-height: 48px !important; max-height: 48px !important; padding-top: 4px !important; padding-bottom: 4px !important; }
-@media (max-width: 760px) { body > footer { height: 68px !important; min-height: 68px !important; max-height: 68px !important; padding-top: 4px !important; padding-bottom: 4px !important; } }
-</style>
-<style id="pk-main-equal-header-footer-spacing">
-/* Hauptkachel mit identischem Abstand zu Kopf- und Fußzeile */
-body > main {
-  position: fixed !important;
-  top: 74px !important; /* 62px Kopfzeile + 12px Abstand */
-  bottom: calc(var(--pk-footer-h, 48px) + 12px) !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: calc(100% - 152px) !important;
-  max-width: 1348px !important;
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0 auto !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 760px) {
-  body > main {
-    top: calc(var(--pk-header-h, 112px) + 10px) !important;
-    bottom: calc(var(--pk-footer-h, 68px) + 10px) !important;
-    width: calc(100% - 28px) !important;
-    max-width: none !important;
-    margin: 0 auto !important;
-  }
-}
-@media (max-width: 390px) {
-  body > main {
-    top: calc(var(--pk-header-h, 126px) + 8px) !important;
-    bottom: calc(var(--pk-footer-h, 68px) + 8px) !important;
-  }
-}
-</style>
-<style id="pk-page-content-area">
-/* Arbeitsbereich innerhalb der festen Iceblue-Grundkachel */
-body > main#pk-main-kachel > #pk-page-content {
-  display: block;
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  min-height: 100%;
-  box-sizing: border-box;
-  color: #172b3b;
-}
-/* Seiteninhalte sollen die äußere Grundkachel nicht verändern. */
-body > main#pk-main-kachel > #pk-page-content > :first-child {
-  margin-top: 0;
-}
-</style>
-
-<style id="pk-branch-list-design">
-/* Kompakte, durchsuchbare Branchen-Auswahlliste */
-.branch-open-button{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:1px solid #bd984f;border-radius:10px;background:linear-gradient(110deg,#ffffff,#e7f5fc);color:#17384a;font-weight:700;cursor:pointer;box-shadow:0 3px 10px rgba(70,120,150,.10)}
-.branch-open-button::after{content:"▾";color:#b99045;font-size:16px}
-#branchSelectionHint{margin:9px 0 0;padding:10px 12px;border:1px solid rgba(189,152,79,.35);border-radius:9px;background:rgba(255,255,255,.72);color:#26364a;line-height:1.5;min-height:42px}
-.branch-modal{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,30,46,.58)}
-.branch-modal[hidden]{display:none!important}
-.branch-modal-panel{width:min(560px,100%);max-height:min(82vh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #bd984f;border-radius:16px;background:#fff;box-shadow:0 18px 55px rgba(0,0,0,.28)}
-.branch-modal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(189,152,79,.35);background:linear-gradient(110deg,#f7fcff,#e4f4fb)}
-.branch-modal-header h3{margin:0;color:#17384a}
-.branch-close{width:34px;height:34px;border:1px solid #d7c08f;border-radius:50%;background:#fff;color:#26364a;font-size:22px;cursor:pointer}
-.branch-search{display:block;width:calc(100% - 32px);margin:14px 16px 8px;padding:11px 13px;border:1px solid #b9d6e5;border-radius:9px;background:#f8fcff;font-size:15px;outline:none}
-.branch-search:focus{border-color:#bd984f;box-shadow:0 0 0 3px rgba(189,152,79,.14)}
-.branch-options{display:flex;flex-direction:column;gap:0;margin:0 16px 12px;padding:4px;overflow-y:auto;overscroll-behavior:contain;max-height:48vh;border:1px solid #d6e6ee;border-radius:10px;background:#f8fcff}
-.branch-option{display:flex;align-items:center;gap:10px;padding:11px 10px;border-bottom:1px solid #e5eef3;color:#26364a;cursor:pointer;line-height:1.35}
-.branch-option:last-child{border-bottom:0}
-.branch-option:hover{background:#eaf6fc}
-.branch-option input{width:17px;height:17px;flex:0 0 auto;accent-color:#bd984f}
-.branch-option.branch-other{margin-top:4px;border-top:1px solid rgba(189,152,79,.4);background:#fffaf0;font-weight:600}
-.branch-modal-panel>div:last-child{padding:12px 16px 16px!important;border-top:1px solid rgba(189,152,79,.25)}
-#confirmBranchSelection{padding:10px 18px;border:1px solid #bd984f;border-radius:9px;background:#17384a;color:#fff;font-weight:700;cursor:pointer}
-@media(max-width:600px){.branch-modal{padding:10px}.branch-modal-panel{max-height:88vh}.branch-options{max-height:52vh}.branch-option{padding:12px 9px}}
-</style>
-
-<style id="pk-partnerbewerbung-premium-design">
-:root{--pk-ink:#142b3b;--pk-muted:#607485;--pk-gold:#bd984f;--pk-gold-light:#f2d99b;--pk-ice:#e8f5fb;--pk-ice-deep:#d5edf8;--pk-line:#c8dfea;--pk-white:#fff}
-body{font-family:Arial,Helvetica,sans-serif!important;color:var(--pk-ink)!important;background:radial-gradient(ellipse at 18% 8%,rgba(205,237,250,.55),transparent 38%),linear-gradient(135deg,#f8fcff 0%,#edf7fc 52%,#fff 100%)!important}
-body>main#pk-main-kachel{width:min(calc(100% - 48px),1420px)!important;max-width:1420px!important;margin:18px auto 22px!important;padding:clamp(18px,3vw,38px)!important;border:1px solid var(--pk-gold)!important;border-radius:26px!important;background:linear-gradient(145deg,#eaf7fc 0%,#dceff8 48%,#f2faff 100%)!important;box-shadow:0 14px 42px rgba(30,76,102,.10),inset 0 1px 0 rgba(255,255,255,.9)!important}
-#pk-page-content{max-width:1240px;margin:0 auto}
-.page-intro{position:relative;margin:0 0 24px;padding:clamp(22px,3vw,38px);overflow:hidden;border:1px solid rgba(189,152,79,.62);border-radius:20px;background:linear-gradient(112deg,rgba(255,255,255,.98),rgba(231,246,253,.96) 62%,rgba(214,238,249,.95));box-shadow:0 8px 24px rgba(40,91,118,.08)}
-.page-intro:after{content:"";position:absolute;right:-70px;top:-115px;width:300px;height:300px;border:1px solid rgba(189,152,79,.32);border-radius:50%;box-shadow:0 0 0 18px rgba(189,152,79,.045),0 0 0 38px rgba(189,152,79,.035);pointer-events:none}
-.page-intro .eyebrow{margin:0 0 10px;color:#9b7939;font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
-.page-intro h1{margin:0 0 10px;color:#142b3b;font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.7px}
-.page-intro .intro{max-width:760px;margin:0;color:#536b7c;font-size:16px;line-height:1.7}
-.form-heading{margin:0 0 18px;padding:0 2px;color:#526b7b;font-size:14px;font-weight:600;letter-spacing:.2px}
-.brand-word{position:relative;display:inline-flex;gap:0;margin-left:4px;padding-bottom:7px;font-weight:800;letter-spacing:1px;overflow:visible}.brand-word>.pk-logo-swoosh{display:block!important;visibility:visible!important;position:absolute!important;left:1px!important;bottom:1px!important;width:96%!important;height:3px!important;opacity:1!important;z-index:20!important;border:0!important;border-radius:100% 12% 100% 12%!important;background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%)!important;transform:skewX(-28deg) rotate(-1.5deg)!important;transform-origin:left center!important;box-shadow:0 1px 7px rgba(226,177,83,.48)!important;pointer-events:none!important}.brand-word::after{content:"";position:absolute;left:1px;bottom:1px;width:96%;height:3px;border:0;border-radius:100% 12% 100% 12%;background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%);transform:skewX(-28deg) rotate(-1.5deg);transform-origin:left center;box-shadow:0 1px 7px rgba(226,177,83,.48);pointer-events:none}.brand-partner{color:#142b3b}.brand-kontor{color:#bd984f}
-.application-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
-.panel{min-width:0;padding:clamp(18px,2.2vw,28px);border:1px solid rgba(189,152,79,.58);border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 8px 22px rgba(32,77,100,.07)}
-.section-title{display:flex;align-items:center;gap:11px;margin:0 0 20px;padding:0 0 13px;border-bottom:1px solid #e2edf3;color:#18384c;font-size:20px;font-weight:750}
-.section-title:before{content:"";width:4px;height:23px;border-radius:4px;background:linear-gradient(180deg,#e2c47e,#ad8740);box-shadow:0 0 9px rgba(189,152,79,.25)}
-.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 16px;margin-bottom:16px}
-.field{min-width:0}#applicationForm label:not(.branch-option):not(.privacy-check){display:block;margin:0 0 7px;color:#294355;font-size:13px;font-weight:700;line-height:1.45}
-.required{color:#b1812d;font-weight:800}.optional{color:#8193a0;font-size:11px;font-weight:500}
-#applicationForm input:not([type=checkbox]):not([type=file]),#applicationForm select,#applicationForm textarea{display:block;width:100%;min-width:0;min-height:44px;padding:11px 13px;border:1px solid #cbdde7;border-radius:9px;background:#fbfdff;color:#183246;font:14px Arial,sans-serif;box-shadow:inset 0 1px 2px rgba(20,55,75,.025);transition:border-color .18s,box-shadow .18s,background .18s}
-#applicationForm textarea{min-height:112px;resize:vertical;line-height:1.55}
-#applicationForm input:focus,#applicationForm select:focus,#applicationForm textarea:focus{outline:none;border-color:#b99550;background:#fff;box-shadow:0 0 0 3px rgba(189,152,79,.14),0 3px 10px rgba(32,77,100,.05)}
-#applicationForm input[type=file]{width:100%;padding:10px;border:1px dashed #b9d2df;border-radius:9px;background:#f7fbfe;color:#496274;font-size:13px}
-.hint{margin:7px 0 15px;color:#728696;font-size:12px;line-height:1.55}
-.branch-open-button{min-height:46px;padding:11px 18px;border:1px solid #b99550;border-radius:10px;background:linear-gradient(110deg,#17384a,#24566d);color:#fff;font-size:14px;font-weight:700;box-shadow:0 5px 13px rgba(23,56,74,.17);transition:transform .18s,box-shadow .18s}
-.branch-open-button:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(23,56,74,.22)}.branch-open-button::after{color:#f0d48e}
-#branchSelectionHint{min-height:44px;margin:10px 0 18px;padding:12px 14px;border:1px solid #d4e5ee;border-radius:10px;background:#f5fbfe;color:#526b7b;font-size:13px}
-#applicationForm #serviceArea{margin-bottom:15px}
-.privacy-check{display:flex;align-items:flex-start;gap:10px;margin:22px 0 18px;padding:14px;border:1px solid #d9e8ef;border-radius:10px;background:#f5fbfe;color:#405b6c;font-size:12px;line-height:1.6}
-.privacy-check input{width:17px;height:17px;flex:0 0 auto;margin:2px 0 0;accent-color:#bd984f}.privacy-check a{color:#9a7637;font-weight:700}
-.review-button,.review-actions button{min-height:46px;padding:12px 20px;border:1px solid #b99550;border-radius:10px;background:linear-gradient(110deg,#17384a,#24566d);color:#fff;font-size:14px;font-weight:750;cursor:pointer;box-shadow:0 5px 14px rgba(23,56,74,.15)}
-.review-button{width:100%;margin-top:4px}.review-button:hover,.review-actions button:hover{filter:brightness(1.08)}
-#message{margin:10px 0 0;color:#496274;font-size:13px;line-height:1.5}
-.branch-modal{background:rgba(8,26,40,.68);backdrop-filter:blur(5px)}.branch-modal-panel,.review-panel{border:1px solid #c3a15d;border-radius:18px;box-shadow:0 22px 70px rgba(0,0,0,.30)}
-.branch-modal-header{background:linear-gradient(110deg,#fff,#e5f4fb)}.branch-modal-header h3{color:#17384a;font-size:19px}.branch-search{min-height:46px}.branch-option{font-size:14px}.branch-option input{accent-color:#bd984f}
-#confirmBranchSelection{min-height:43px;background:linear-gradient(110deg,#17384a,#24566d);border-color:#bd984f}
-.review-modal{background:rgba(8,26,40,.68);backdrop-filter:blur(5px)}.review-panel{max-width:760px;padding:clamp(20px,3vw,32px);background:#fff}.review-panel h2{color:#17384a}.review-summary{color:#294355}.review-actions{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}.review-actions .review-edit{background:#edf6fa;color:#17384a;border-color:#c8dfea}.review-actions .submit{background:linear-gradient(110deg,#17384a,#24566d)}
-@media(max-width:900px){.application-columns{grid-template-columns:1fr;gap:16px}.panel{padding:22px}}
-@media(max-width:600px){body>main#pk-main-kachel{width:calc(100% - 14px)!important;margin:8px auto 12px!important;padding:10px!important;border-radius:18px!important}.page-intro{padding:22px 18px;margin-bottom:15px;border-radius:15px}.page-intro .intro{font-size:14px}.form-heading{margin-bottom:12px}.panel{padding:17px 13px;border-radius:14px}.section-title{font-size:18px;margin-bottom:16px}.field-grid{grid-template-columns:1fr;gap:13px}.application-columns{gap:13px}#applicationForm input:not([type=checkbox]):not([type=file]),#applicationForm select,#applicationForm textarea{font-size:16px;min-height:46px}.branch-open-button{width:100%;justify-content:center}.review-actions{flex-direction:column}.review-actions button{width:100%}}
-@media(prefers-reduced-motion:reduce){#applicationForm *,#pk-main-kachel *{scroll-behavior:auto!important;transition:none!important}}
-</style>
-
-
-<style id="pk-panels-iceblue-fields-white">
-/* Die beiden grossen Formularbereiche in hellem Eisblau; Eingabefelder bleiben weiss. */
-#pk-page-content .application-columns > .panel {
-  background: linear-gradient(145deg, #e4f3fa 0%, #d8edf7 52%, #eaf6fb 100%) !important;
-  border: 1px solid rgba(189, 152, 79, .68) !important;
-}
-#applicationForm input:not([type="checkbox"]):not([type="file"]),
-#applicationForm select,
-#applicationForm textarea,
-#applicationForm input[type="file"] {
-  background: #ffffff !important;
-}
-#applicationForm input:focus,
-#applicationForm select:focus,
-#applicationForm textarea:focus {
-  background: #ffffff !important;
-}
-</style>
-
-
-<style id="pk-navigation-button-style">
-/* Formular- und Aktionsbuttons im gleichen Stil wie die Navigation */
-#pk-page-content button:not(.branch-close),
-.branch-modal-panel button:not(.branch-close),
-.review-panel button {
-  appearance:none !important;
-  display:inline-flex !important;
-  align-items:center !important;
-  justify-content:center !important;
-  gap:8px !important;
-  min-height:42px !important;
-  padding:9px 16px !important;
-  border:1px solid rgba(135,190,220,.42) !important;
-  border-radius:30px !important;
-  background:rgba(255,255,255,.72) !important;
-  color:#000000 !important;
-  font-family:Arial,sans-serif !important;
-  font-size:14px !important;
-  font-weight:600 !important;
-  line-height:1.25 !important;
-  text-decoration:none !important;
-  box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important;
-  cursor:pointer !important;
-  transition:all .22s ease !important;
-}
-#pk-page-content button:not(.branch-close):hover,
-.branch-modal-panel button:not(.branch-close):hover,
-.review-panel button:hover {
-  color:#17384a !important;
-  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
-  border-color:#9bd2ed !important;
-  box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58) !important;
-  transform:translateY(-2px) !important;
-  filter:none !important;
-}
-#pk-page-content button:focus-visible,
-.branch-modal-panel button:focus-visible,
-.review-panel button:focus-visible {
-  outline:2px solid #bd984f !important;
-  outline-offset:3px !important;
-}
-#pk-page-content button:disabled,
-.branch-modal-panel button:disabled,
-.review-panel button:disabled {
-  opacity:.55 !important;
-  cursor:not-allowed !important;
-  transform:none !important;
-}
-#pk-page-content .review-button {width:100% !important;margin-top:4px !important;}
-#pk-page-content .branch-open-button {min-height:46px !important;}
-#confirmBranchSelection {background:rgba(255,255,255,.72) !important;color:#000 !important;}
-.review-actions .review-edit {background:rgba(255,255,255,.72) !important;color:#000 !important;}
-.review-actions .submit {background:rgba(255,255,255,.72) !important;color:#000 !important;}
-@media(max-width:600px){#pk-page-content button:not(.branch-close),.branch-modal-panel button:not(.branch-close),.review-panel button{width:100% !important;}}
 </style>
 </head>
-<body><header>
-<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<body>
+<main>
+  <section class="page-intro">
+    <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
+    <h1>Partnerbewerbung</h1>
+    <p class="intro">Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus. Wir prüfen jede Bewerbung persönlich.</p>
+  </section>
+  <div class="form-heading">Ihre Angaben für PARTNERKONTOR</div>
+  <form id="applicationForm">
+    <div class="application-columns">
+      <section class="panel">
+        <h2 class="section-title">Unternehmensdaten</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="companyName">Firmenname <span class="required">*</span></label>
+            <input id="companyName" type="text" required autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="website">Internetseite <span class="optional">(freiwillig)</span></label>
+            <input id="website" type="url" placeholder="https://www.beispiel.de">
+          </div>
+          <div class="field">
+            <label for="firstName">Vorname des Ansprechpartners <span class="required">*</span></label>
+            <input id="firstName" type="text" required autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="lastName">Nachname <span class="required">*</span></label>
+            <input id="lastName" type="text" required autocomplete="family-name">
+          </div>
+          <div class="field">
+            <label for="email">E-Mail-Adresse <span class="required">*</span></label>
+            <input id="email" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Telefon <span class="required">*</span></label>
+            <input id="phone" type="tel" required autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="street">Straße und Hausnummer <span class="required">*</span></label>
+            <input id="street" type="text" required autocomplete="street-address">
+          </div>
+          <div class="field">
+            <label for="postalCode">Postleitzahl <span class="required">*</span></label>
+            <input id="postalCode" type="text" maxlength="5" pattern="[0-9]{5}" inputmode="numeric" required autocomplete="postal-code">
+          </div>
+          <div class="field">
+            <label for="city">Ort <span class="required">*</span></label>
+            <input id="city" type="text" required autocomplete="address-level2">
+          </div>
+        </div>
+        <label for="companyDescription">Stellen Sie Ihr Unternehmen vor. <span class="required">*</span></label>
+        <textarea id="companyDescription" required placeholder="Wie lange besteht Ihr Unternehmen? Welche Erfahrungen und Kompetenzen bringen Sie mit?"></textarea>
+      </section>
 
-</header><main id="pk-main-kachel">
-<!--
-    FESTE PARTNERKONTOR-GRUNDKACHEL:
-    Künftig wird ausschließlich der jeweilige Seiteninhalt in
-    #pk-page-content eingefügt. Kopfzeile, Fußzeile und Kachel bleiben bestehen.
-  -->
-<div class="pk-page-content" id="pk-page-content">
-<section class="page-intro">
-<p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
-<h1>Partnerbewerbung</h1>
-<p class="intro">Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus. Wir prüfen jede Bewerbung persönlich.</p>
-</section>
-<div class="form-heading">Ihre Angaben für <span class="brand-word"><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span></div>
-<form id="applicationForm">
-<div class="application-columns">
-<section class="panel">
-<h2 class="section-title">Unternehmensdaten</h2>
-<div class="field-grid">
-<div class="field">
-<label for="companyName">Firmenname <span class="required">*</span></label>
-<input autocomplete="organization" id="companyName" required="" type="text"/>
-</div>
-<div class="field">
-<label for="website">Internetseite <span class="optional">(freiwillig)</span></label>
-<input id="website" placeholder="https://www.beispiel.de" type="url"/>
-</div>
-<div class="field">
-<label for="firstName">Vorname des Ansprechpartners <span class="required">*</span></label>
-<input autocomplete="given-name" id="firstName" required="" type="text"/>
-</div>
-<div class="field">
-<label for="lastName">Nachname <span class="required">*</span></label>
-<input autocomplete="family-name" id="lastName" required="" type="text"/>
-</div>
-<div class="field">
-<label for="email">E-Mail-Adresse <span class="required">*</span></label>
-<input autocomplete="email" id="email" required="" type="email"/>
-</div>
-<div class="field">
-<label for="phone">Telefon <span class="required">*</span></label>
-<input autocomplete="tel" id="phone" pattern="[+0-9() ./-]{6,}" required="" title="Bitte geben Sie eine gültige Telefonnummer ein." type="tel"/>
-</div>
-<div class="field">
-<label for="street">Straße und Hausnummer <span class="required">*</span></label>
-<input autocomplete="street-address" id="street" required="" type="text"/>
-</div>
-<div class="field">
-<label for="postalCode">Postleitzahl <span class="required">*</span></label>
-<input autocomplete="postal-code" id="postalCode" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required="" type="text"/>
-</div>
-<div class="field">
-<label for="city">Ort <span class="required">*</span></label>
-<input autocomplete="address-level2" id="city" required="" type="text"/>
-</div>
-</div>
-<label for="companyDescription">Stellen Sie Ihr Unternehmen vor. <span class="required">*</span></label>
-<textarea id="companyDescription" placeholder="Wie lange besteht Ihr Unternehmen? Welche Erfahrungen und Kompetenzen bringen Sie mit?" required=""></textarea>
-<h2 class="section-title" style="margin-top:22px">Weitere Unternehmensangaben</h2>
-<div class="field-grid">
-<div class="field">
-<label for="employeeCount">Wie viele Mitarbeiter hat Ihr Unternehmen? <span class="optional">(freiwillig)</span></label>
-<select id="employeeCount">
-<option value="">Bitte auswählen (optional)</option>
-<option value="Einzelunternehmen">Einzelunternehmen / allein tätig</option>
-<option value="2–5 Mitarbeiter">2–5 Mitarbeiter</option>
-<option value="6–20 Mitarbeiter">6–20 Mitarbeiter</option>
-<option value="21–50 Mitarbeiter">21–50 Mitarbeiter</option>
-<option value="Mehr als 50 Mitarbeiter">Mehr als 50 Mitarbeiter</option>
-</select>
-</div>
-<div class="field">
-<label for="foundingYear">Gründungsjahr <span class="optional">(freiwillig)</span></label>
-<input id="foundingYear" max="2100" min="1800" placeholder="z. B. 2012" type="number"/>
-</div>
-<div class="field">
-<label for="preferredOrderSize">Welche Auftragsgröße bevorzugen Sie? <span class="optional">(freiwillig)</span></label>
-<select id="preferredOrderSize">
-<option value="">Keine Einschränkung / keine Angabe</option>
-<option value="Kleinaufträge">Kleinaufträge</option>
-<option value="Mittlere Aufträge">Mittlere Aufträge</option>
-<option value="Großaufträge">Großaufträge</option>
-<option value="Projektabhängig">Abhängig vom Projekt</option>
-</select>
-</div>
-<div class="field">
-<label for="referenceLink">Referenzen oder Arbeitsproben (Link) <span class="optional">(freiwillig)</span></label>
-<input id="referenceLink" placeholder="https://..." type="url"/>
-</div>
-</div>
-<label for="qualifications">Besondere Qualifikationen und Zertifikate <span class="optional">(freiwillig)</span></label>
-<textarea id="qualifications" placeholder="z. B. Meisterbrief, Fachzulassungen, Zertifizierungen oder besondere Kenntnisse"></textarea>
-<label for="referenceFiles">Bilder oder Referenzprojekte hochladen <span class="optional">(freiwillig)</span></label>
-<input accept="image/*,.pdf" id="referenceFiles" multiple="" type="file"/>
-<p class="hint">Sie können mehrere Bilder oder PDF-Dateien auswählen. Die Speicherung der Dateien wird im nächsten Schritt mit dem sicheren Datei-Speicher verbunden.</p>
-</section>
-<section class="panel">
-<h2 class="section-title">Branchen und Leistungen</h2>
-<label>In welchen Branchen ist Ihr Unternehmen tätig? <span class="required">*</span></label>
-<p class="hint branch-instruction">Wählen Sie eine oder mehrere Branchen. Eine neue Branche können Sie ebenfalls vorschlagen.</p>
-<button class="branch-open-button" id="openBranchModal" type="button">Branche auswählen</button><p class="hint" id="branchSelectionHint">Noch keine Branche ausgewählt.</p>
-<div class="branch-modal" hidden="" id="branchModal">
-<div aria-labelledby="branchModalTitle" aria-modal="true" class="branch-modal-panel" role="dialog">
-<div class="branch-modal-header">
-<h3 id="branchModalTitle">Branchen auswählen</h3>
-<button aria-label="Schließen" class="branch-close" id="closeBranchModal" type="button">×</button>
-</div>
-<input id="branchSearch" class="branch-search" type="search" placeholder="Branche suchen …" aria-label="Branche suchen"/>
-<div class="branch-options">
-<label class="branch-option branch-other"><input id="otherIndustryToggle" name="industryChoice" type="checkbox" value="Sonstiges"/> Sonstiges – neue Branche vorschlagen</label>
-<div hidden="" id="otherIndustryBox" style="padding:10px 12px 14px;margin:4px 0 8px;border:1px solid rgba(196,155,85,.4);border-radius:8px;background:rgba(196,155,85,.08)">
-<label for="otherIndustry">Name der neuen Branche</label>
-<input id="otherIndustry" placeholder="Neue Branche eintragen" type="text"/>
-</div>
-</div>
-<div style="padding:12px 16px 16px;border-top:1px solid rgba(196,155,85,.25)">
-<button id="confirmBranchSelection" type="button">Auswahl übernehmen</button>
-</div>
-</div>
-</div>
-<p class="field-error" id="industryError" role="alert"></p>
-<label for="serviceArea">In welchem Gebiet möchten Sie tätig sein? <span class="optional">(freiwillige Angabe)</span></label>
-<select id="serviceArea">
-<option disabled="" selected="" value="">Bitte Einsatzgebiet auswählen</option>
-<option value="Nur am eigenen Standort">Nur am eigenen Standort</option>
-<option value="Bis 25 km Umkreis">Bis 25 km Umkreis</option>
-<option value="Bis 50 km Umkreis">Bis 50 km Umkreis</option>
-<option value="Bis 100 km Umkreis">Bis 100 km Umkreis</option>
-<option value="Bundesweit">Bundesweit</option>
-<option value="Individuelles Einsatzgebiet">Individuelles Einsatzgebiet</option>
-</select>
-<div hidden="" id="customServiceAreaBox">
-<label for="customServiceArea">Bitte beschreiben Sie Ihr Einsatzgebiet.</label>
-<input id="customServiceArea" placeholder="z. B. Oberfranken und südliches Thüringen" type="text"/>
-</div>
-<label for="services">Welche Produkte oder Dienstleistungen bieten Sie an? <span class="required">*</span></label>
-<textarea id="services" placeholder="Beschreiben Sie Ihre angebotenen Leistungen möglichst genau." required=""></textarea>
-<label for="addedValue">Was können Sie PARTNERKONTOR und unseren Kunden bieten? <span class="required">*</span></label>
-<textarea id="addedValue" placeholder="Beschreiben Sie den besonderen Mehrwert Ihres Unternehmens für PARTNERKONTOR und unsere Kunden." required=""></textarea>
-<label for="motivation">Warum möchten Sie Partner bei PARTNERKONTOR werden? <span class="optional">(freiwillige Angabe)</span></label>
-<textarea id="motivation" placeholder="Was erwarten Sie von einer Zusammenarbeit? Welche Ziele verfolgen Sie?"></textarea>
-<label class="privacy-check" id="datenschutz">
-<input id="privacyAccepted" required="" type="checkbox"/>
-<span>Ich habe die <a href="datenschutz.html" rel="noopener" target="_blank">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Prüfung meiner Partnerbewerbung einverstanden. <span class="required">*</span></span>
-</label>
-<button class="review-button" id="reviewButton" type="button">Angaben prüfen</button>
-<p aria-live="polite" id="message" role="status"></p>
-</section>
-</div>
-<div class="review-modal" hidden="" id="reviewModal">
-<section aria-labelledby="reviewTitle" aria-modal="true" class="review-panel" role="dialog">
-<h2 id="reviewTitle">Bitte prüfen Sie Ihre Angaben</h2>
-<p>Kontrollieren Sie Ihre Bewerbung. Über „Zurück zur Bearbeitung“ können Sie jederzeit Änderungen vornehmen.</p>
-<div class="review-summary" id="reviewSummary"></div>
-<div class="review-actions">
-<button class="review-edit" id="editApplication" type="button">Zurück zur Bearbeitung</button>
-<button class="submit" id="submitButton" type="button">Bewerbung verbindlich absenden</button>
-</div>
-</section>
-</div>
-</form>
-</div>
-</main><footer>
-<div class="footer-row">
-<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a href="datenschutz.html">Datenschutz</a></p>
-<p><a href="impressum.html">Impressum</a></p>
-</div>
-</div>
-</footer>
-<style id="pk-footer-at-document-end">
-/* Fußzeile nicht mehr fixieren: Sie folgt dem Inhalt und steht bei kurzen Seiten unten. */
-html, body {
-  height: auto !important;
-  min-height: 100% !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
-}
-body {
-  display: flex !important;
-  flex-direction: column !important;
-  min-height: 100vh !important;
-  min-height: 100svh !important;
-  height: auto !important;
-  padding-top: 76px !important;
-  padding-bottom: 0 !important;
-  box-sizing: border-box !important;
-}
-body > header {
-  position: fixed !important;
-  top: 0 !important;
-}
-body > main {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  flex: 1 0 auto !important;
-  min-height: calc(100svh - 76px - 48px - 24px) !important;
-  height: auto !important;
-  margin: 12px auto !important;
-}
-body > footer {
-  position: relative !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  left: auto !important;
-  flex: 0 0 48px !important;
-  width: 100% !important;
-  height: 48px !important;
-  min-height: 48px !important;
-  max-height: none !important;
-  margin-top: 0 !important;
-}
-@media (max-width: 760px) {
-  body {
-    padding-top: 112px !important;
-    padding-bottom: 0 !important;
-  }
-  body > main {
-    min-height: calc(100svh - 112px - 68px - 20px) !important;
-    margin: 10px auto !important;
-  }
-  body > footer {
-    flex-basis: 68px !important;
-    height: 68px !important;
-    min-height: 68px !important;
-  }
-}
-@media (max-width: 390px) {
-  body {
-    padding-top: 126px !important;
-  }
-  body > main {
-    min-height: calc(100svh - 126px - 68px - 16px) !important;
-    margin: 8px auto !important;
-  }
-}
-
-/* Gewünschte weiße Hintergrundfläche der oberen Einführungskachel */
-.page-intro{background:#fff!important;}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-/* Mobile Textfelder wachsen mit dem eingegebenen Text; die Seite bleibt dabei normal scrollbar. */
-(function () {
-  const mobileView = window.matchMedia("(max-width: 600px)");
-  function fitTextareas() {
-    if (!mobileView.matches) return;
-    document.querySelectorAll("#applicationForm textarea").forEach(function (field) {
-      field.style.height = "auto";
-      field.style.height = field.scrollHeight + "px";
-    });
-  }
-  document.addEventListener("input", function (event) {
-    if (event.target && event.target.matches("#applicationForm textarea")) {
-      fitTextareas();
-    }
-  });
-  window.addEventListener("resize", fitTextareas);
-  fitTextareas();
-})();
+      <section class="panel">
+        <h2 class="section-title">Branchen und Leistungen</h2>
+        <label>In welchen Branchen ist Ihr Unternehmen tätig? <span class="required">*</span></label>
+        <p class="hint">Wählen Sie eine oder mehrere Branchen. Eine neue Branche können Sie ebenfalls vorschlagen.</p>
+        <button type="button" class="branch-open-button" id="openBranchModal">Branche auswählen</button><p class="hint" id="branchSelectionHint">Noch keine Branche ausgewählt.</p>
+        <div class="branch-modal" id="branchModal" hidden>
+          <div class="branch-modal-panel" role="dialog" aria-modal="true" aria-labelledby="branchModalTitle">
+            <div class="branch-modal-header">
+              <h3 id="branchModalTitle">Branchen auswählen</h3>
+              <button type="button" class="branch-close" id="closeBranchModal" aria-label="Schließen">×</button>
+            </div>
+            <div class="branch-options">
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Automotive"> Automotive</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Logistik"> Logistik</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Werbetechnik"> Werbetechnik</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Bodenbeschichtungen"> Bodenbeschichtungen</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Handel"> Handel</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Sachwerte"> Sachwerte</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Versicherungen"> Versicherungen</label>
+              <label class="branch-option"><input type="checkbox" name="industryChoice" value="Rückbau"> Rückbau</label>
+              <label class="branch-option branch-other"><input type="checkbox" id="otherIndustryToggle" name="industryChoice" value="Sonstiges"> Sonstiges – neue Branche vorschlagen</label>
+              <div id="otherIndustryBox" hidden style="padding:10px 12px 14px;margin:4px 0 8px;border:1px solid rgba(196,155,85,.4);border-radius:8px;background:rgba(196,155,85,.08)">
+                <label for="otherIndustry">Name der neuen Branche</label>
+                <input type="text" id="otherIndustry" placeholder="Neue Branche eintragen">
+              </div>
+            </div>
+            <div style="padding:12px 16px 16px;border-top:1px solid rgba(196,155,85,.25)">
+              <button type="button" id="confirmBranchSelection">Auswahl übernehmen</button>
+            </div>
+          </div>
+        </div>
+        <p id="industryError" class="field-error" role="alert"></p>
+        <label for="services">Welche Produkte oder Dienstleistungen bieten Sie an? <span class="required">*</span></label>
+        <textarea id="services" required placeholder="Beschreiben Sie Ihre angebotenen Leistungen möglichst genau."></textarea>
+        <label for="addedValue">Was können Sie PARTNERKONTOR und unseren Kunden bieten? <span class="required">*</span></label>
+        <textarea id="addedValue" required placeholder="Beschreiben Sie den besonderen Mehrwert Ihres Unternehmens für PARTNERKONTOR und unsere Kunden."></textarea>
+        <label for="motivation">Warum möchten Sie Partner bei PARTNERKONTOR werden? <span class="optional">(freiwillige Angabe)</span></label>
+        <textarea id="motivation" placeholder="Was erwarten Sie von einer Zusammenarbeit? Welche Ziele verfolgen Sie?"></textarea>
+        <label class="privacy-check" id="datenschutz">
+          <input type="checkbox" id="privacyAccepted" required>
+          <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Prüfung meiner Partnerbewerbung einverstanden. <span class="required">*</span></span>
+        </label>
+        <button type="submit" class="submit" id="submitButton">Partnerbewerbung absenden</button>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </form>
+  </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
 const SUPABASE_URL =
   "https://gzcsqwnkusvbngljqxbd.supabase.co";
 
@@ -708,10 +213,6 @@ const message =
 
 const submitButton =
   document.getElementById("submitButton");
-const reviewButton = document.getElementById("reviewButton");
-const reviewModal = document.getElementById("reviewModal");
-const reviewSummary = document.getElementById("reviewSummary");
-const editApplicationButton = document.getElementById("editApplication");
 
 const otherIndustryToggle = document.getElementById("otherIndustryToggle");
 const otherIndustryInput = document.getElementById("otherIndustry");
@@ -722,21 +223,9 @@ const openBranchModal = document.getElementById("openBranchModal");
 const closeBranchModal = document.getElementById("closeBranchModal");
 const confirmBranchSelection = document.getElementById("confirmBranchSelection");
 const branchSelectionHint = document.getElementById("branchSelectionHint");
-const serviceAreaSelect = document.getElementById("serviceArea");
-const customServiceAreaBox = document.getElementById("customServiceAreaBox");
-const customServiceAreaInput = document.getElementById("customServiceArea");
-
-serviceAreaSelect.addEventListener("change", function() {
-  const isCustom = serviceAreaSelect.value === "Individuelles Einsatzgebiet";
-  customServiceAreaBox.hidden = !isCustom;
-  customServiceAreaInput.required = isCustom;
-  if (!isCustom) customServiceAreaInput.value = "";
-});
 
 function showBranchModal() {
   branchModal.hidden = false;
-  branchSearch.value = "";
-  branchOptions.querySelectorAll("label.branch-option").forEach(label => label.hidden = false);
 }
 function hideBranchModal() {
   branchModal.hidden = true;
@@ -758,64 +247,11 @@ branchModal.addEventListener("click", function(event) {
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape" && !branchModal.hidden) hideBranchModal();
 });
+document.querySelectorAll('input[name="industryChoice"]').forEach(item => {
+  item.addEventListener("change", updateBranchSelectionHint);
+});
+
 const branchOptions = document.querySelector(".branch-options");
-const branchSearch = document.getElementById("branchSearch");
-branchSearch.addEventListener("input", function() {
-  const query = branchSearch.value.trim().toLocaleLowerCase("de");
-  branchOptions.querySelectorAll("label.branch-option").forEach(label => {
-    const matches = label.textContent.toLocaleLowerCase("de").includes(query);
-    label.hidden = !matches;
-  });
-});
-
-/* Aktive Branchen direkt aus Supabase laden – keine fest eingetragene Liste mehr. */
-async function ladeAktiveBranchen() {
-  const sonstigesLabel = otherIndustryToggle.closest("label");
-  branchOptions.querySelectorAll("label.branch-option:not(.branch-other)").forEach(label => label.remove());
-
-  const { data, error } = await supabaseClient
-    .from("business_areas")
-    .select("id,name")
-    .eq("active", true)
-    .order("name", { ascending: true });
-
-  if (error) {
-    console.error("Aktive Branchen konnten nicht geladen werden:", error);
-    branchSelectionHint.textContent = "Die Branchen konnten gerade nicht geladen werden. Bitte laden Sie die Seite neu.";
-    openBranchModal.disabled = true;
-    return;
-  }
-
-  (data || []).forEach(area => {
-    const label = document.createElement("label");
-    label.className = "branch-option";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.name = "industryChoice";
-    checkbox.value = area.name;
-
-    label.append(checkbox, document.createTextNode(" " + area.name));
-    branchOptions.insertBefore(label, sonstigesLabel);
-  });
-
-  if (!data || data.length === 0) {
-    branchSelectionHint.textContent = "Aktuell sind keine Branchen freigegeben.";
-    openBranchModal.disabled = true;
-    return;
-  }
-
-  openBranchModal.disabled = false;
-  updateBranchSelectionHint();
-}
-
-branchOptions.addEventListener("change", function(event) {
-  if (event.target.matches('input[name="industryChoice"]')) {
-    updateBranchSelectionHint();
-  }
-});
-
-ladeAktiveBranchen();
 
 otherIndustryToggle.addEventListener("change", function() {
   otherIndustryBox.hidden = !otherIndustryToggle.checked;
@@ -840,79 +276,6 @@ otherIndustryToggle.addEventListener("change", function() {
   } else {
     otherIndustryInput.value = "";
   }
-});
-
-
-function showApplicationReview() {
-  if (!applicationForm.reportValidity()) return;
-  const selectedIndustries = Array.from(document.querySelectorAll('input[name="industryChoice"]:checked'));
-  industryError.textContent = "";
-  if (selectedIndustries.length === 0) {
-    industryError.textContent = "Bitte wählen Sie mindestens eine Branche aus.";
-    showBranchModal();
-    return;
-  }
-  if (otherIndustryToggle.checked && !otherIndustryInput.value.trim()) {
-    industryError.textContent = "Bitte tragen Sie Ihre neue Branche ein.";
-    showBranchModal();
-    otherIndustryInput.focus();
-    return;
-  }
-  const fields = [
-    ["Firmenname", "companyName"], ["Internetseite", "website"],
-    ["Ansprechpartner", "firstName", "lastName"], ["E-Mail", "email"],
-    ["Telefon", "phone"], ["Straße und Hausnummer", "street"],
-    ["Postleitzahl", "postalCode"], ["Ort", "city"],
-    ["Unternehmensbeschreibung", "companyDescription"],
-    ["Mitarbeiterzahl", "employeeCount"], ["Gründungsjahr", "foundingYear"],
-    ["Bevorzugte Auftragsgröße", "preferredOrderSize"],
-    ["Referenzlink", "referenceLink"], ["Qualifikationen", "qualifications"],
-    ["Einsatzgebiet", "serviceArea"], ["Individuelles Einsatzgebiet", "customServiceArea"],
-    ["Produkte und Dienstleistungen", "services"], ["Mehrwert", "addedValue"],
-    ["Motivation", "motivation"]
-  ];
-  reviewSummary.replaceChildren();
-  fields.forEach(([label, ...ids]) => {
-    const value = ids.map(id => document.getElementById(id)?.value?.trim()).filter(Boolean).join(" ");
-    if (!value) return;
-    const item = document.createElement("div");
-    item.className = "review-item";
-    const heading = document.createElement("strong");
-    heading.textContent = label;
-    const content = document.createElement("span");
-    content.textContent = value;
-    item.append(heading, content);
-    reviewSummary.append(item);
-  });
-  const industryNames = selectedIndustries.map(item => item.value === "Sonstiges" ? "Sonstiges: " + otherIndustryInput.value.trim() : item.value).join(", ");
-  const industryItem = document.createElement("div");
-  industryItem.className = "review-item";
-  const industryHeading = document.createElement("strong");
-  industryHeading.textContent = "Branchen";
-  const industryContent = document.createElement("span");
-  industryContent.textContent = industryNames;
-  industryItem.append(industryHeading, industryContent);
-  reviewSummary.append(industryItem);
-  const files = Array.from(document.getElementById("referenceFiles").files || []).map(file => file.name);
-  if (files.length) {
-    const fileItem = document.createElement("div");
-    fileItem.className = "review-item";
-    const fileHeading = document.createElement("strong");
-    fileHeading.textContent = "Ausgewählte Referenzdateien";
-    const fileContent = document.createElement("span");
-    fileContent.textContent = files.join(", ");
-    fileItem.append(fileHeading, fileContent);
-    reviewSummary.append(fileItem);
-  }
-  reviewModal.hidden = false;
-}
-reviewButton.addEventListener("click", showApplicationReview);
-editApplicationButton.addEventListener("click", () => { reviewModal.hidden = true; });
-reviewModal.addEventListener("click", event => { if (event.target === reviewModal) reviewModal.hidden = true; });
-document.addEventListener("keydown", event => { if (event.key === "Escape" && !reviewModal.hidden) reviewModal.hidden = true; });
-submitButton.addEventListener("click", () => {
-  reviewModal.hidden = true;
-  applicationForm.requestSubmit();
 });
 
 applicationForm.addEventListener("submit", function(event) {
@@ -1042,5 +405,6 @@ applicationForm.addEventListener(
 
   }
 );
-</script></body>
+</script>
+</body>
 </html>
