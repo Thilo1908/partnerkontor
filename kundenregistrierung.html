@@ -1098,6 +1098,17 @@ confirmRegistrationButton.addEventListener("click", async function() {
         el.value = saved.value;
       }
     });
+
+    // Nach dem Wiederherstellen den Validierungszustand der Datenschutz-Checkbox
+    // an den tatsächlich wiederhergestellten Haken anpassen.
+    const privacyCheckbox = document.getElementById('privacyAccepted');
+    if (privacyCheckbox) {
+      privacyCheckbox.setCustomValidity(
+        privacyCheckbox.checked
+          ? ''
+          : 'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.'
+      );
+    }
   }
 
   document.querySelectorAll('a[href*="datenschutz.html"]').forEach(function (link) {
