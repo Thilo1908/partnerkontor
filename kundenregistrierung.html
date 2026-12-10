@@ -481,6 +481,40 @@ body > main#pk-main-kachel > #pk-page-content {
 }
 </style>
 
+
+<style id="pk-mobile-customer-fields-gold-border">
+@media (max-width: 760px) {
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    border: 1px solid #c9a765 !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus {
+    border-color: #b58a43 !important;
+    box-shadow: 0 0 0 2px rgba(196,155,85,.2) !important;
+    outline: none !important;
+  }
+}
+</style>
+
+<style id="pk-pc-customer-fields-gold-border">
+@media (min-width: 761px) {
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    border: 1px solid #c9a765 !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus {
+    border-color: #b58a43 !important;
+    box-shadow: 0 0 0 2px rgba(196,155,85,.2) !important;
+    outline: none !important;
+  }
+}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -582,9 +616,8 @@ body > main#pk-main-kachel > #pk-page-content {
       <button
         type="button"
         class="password-toggle"
-        onclick="togglePassword('password', this)"
         aria-label="Passwort anzeigen"
-      >👁</button>
+      >○</button>
     </div>
 
     <p class="hint">Mindestens 8 Zeichen.</p>
@@ -605,9 +638,8 @@ body > main#pk-main-kachel > #pk-page-content {
       <button
         type="button"
         class="password-toggle"
-        onclick="togglePassword('passwordRepeat', this)"
         aria-label="Passwort anzeigen"
-      >👁</button>
+      >○</button>
     </div>
 
     <label class="privacy-check">
@@ -728,21 +760,44 @@ const supabaseClient = window.supabase.createClient(
 );
 
 
-// Passwort anzeigen und verbergen
+// Passwort nur während des Gedrückthaltens anzeigen – auf PC und Handy.
+document.querySelectorAll(".pk-customer-registration .password-toggle").forEach((button) => {
+  const wrapper = button.parentElement;
+  const field = wrapper.querySelector('input[type="password"], input[type="text"]');
+  if (!field) return;
 
-function togglePassword(fieldId, button) {
-  const field = document.getElementById(fieldId);
-
-  if (field.type === "password") {
+  const showPassword = (event) => {
+    if (event) event.preventDefault();
     field.type = "text";
     button.textContent = "◉";
-    button.setAttribute("aria-label", "Passwort verbergen");
-  } else {
+    button.setAttribute("aria-label", "Passwort wird angezeigt");
+  };
+  const hidePassword = () => {
     field.type = "password";
-    button.textContent = "👁";
+    button.textContent = "○";
     button.setAttribute("aria-label", "Passwort anzeigen");
-  }
-}
+  };
+
+  button.textContent = "○";
+  button.style.touchAction = "none";
+  button.addEventListener("pointerdown", (event) => {
+    showPassword(event);
+    if (button.setPointerCapture && event.pointerId !== undefined) {
+      try { button.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+  });
+  button.addEventListener("pointerup", hidePassword);
+  button.addEventListener("pointerleave", hidePassword);
+  button.addEventListener("pointercancel", hidePassword);
+  button.addEventListener("lostpointercapture", hidePassword);
+  button.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") showPassword(event);
+  });
+  button.addEventListener("keyup", (event) => {
+    if (event.key === " " || event.key === "Enter") hidePassword();
+  });
+  button.addEventListener("blur", hidePassword);
+});
 
 
 // Automatische Ortssuche anhand der Postleitzahl
