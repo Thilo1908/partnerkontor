@@ -613,7 +613,7 @@ a.back {
     oder die rechtlichen Anforderungen ändern.
   </p></div>
   </div>
-<p class="pk-legal-back"><a class="back" href="index.html#datenschutz-oeffnen" id="privacyBackButton">← Zurück</a></p></main><footer>
+<p class="pk-legal-back"><a class="back" href="index.html" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }">← Zurück</a></p></main><footer>
 <div class="footer-row">
 <div class="footer-logo">PARTNER<span>KONTOR</span><i class="pk-logo-swoosh" aria-hidden="true"></i></div>
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
@@ -700,28 +700,5 @@ body > footer {
 }
 </style>
 
-
-<script id="pk-privacy-return-handler">
-(function () {
-  const backButton = document.getElementById('privacyBackButton');
-  if (!backButton) return;
-
-  // Die aufrufende Seite wird vom jeweiligen Datenschutz-Link übergeben.
-  // Kein pauschaler Rücksprung zur Startseite und kein history.back().
-  const params = new URLSearchParams(window.location.search);
-  const requestedReturn = params.get('return');
-  const allowedReturns = [
-    'index.html',
-    'kundenregistrierung.html',
-    'partnerbewerbung.html'
-  ];
-  const returnTarget = allowedReturns.includes(requestedReturn)
-    ? requestedReturn
-    : 'index.html';
-
-  backButton.href = returnTarget;
-  backButton.removeAttribute('target');
-})();
-</script>
 </body>
 </html>
