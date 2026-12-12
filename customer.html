@@ -331,13 +331,13 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 #customerCard { width:100%; margin:0 0 18px; padding:22px; }
 .customer-title-row {
-  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  display:grid; grid-template-columns:minmax(0,1fr) auto;
   align-items:center; gap:16px; width:100%; margin-bottom:12px;
 }
 .customer-title-row h2 { margin:0; justify-self:start; }
-.customer-title-row #logoutButton { justify-self:end; margin:0; }
+
 .customer-account-actions {
-  display:flex; align-items:center; justify-content:center;
+  display:flex; align-items:center; justify-content:flex-end;
   flex-wrap:wrap; gap:10px; width:auto; min-height:0; margin:0; padding:0;
 }
 .customer-account-details { display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; }
@@ -362,8 +362,7 @@ button:disabled { opacity: .6; cursor: wait; }
   #customerCard { padding:17px; }
   .customer-title-row { grid-template-columns:1fr auto; row-gap:12px; }
   .customer-title-row h2 { grid-column:1; grid-row:1; }
-  .customer-title-row #logoutButton { grid-column:2; grid-row:1; }
-  .customer-account-actions { grid-column:1 / -1; grid-row:2; justify-self:center; }
+  .customer-account-actions { grid-column:1 / -1; grid-row:2; justify-content:center; }
   .customer-section-nav { gap:7px; padding:8px; }
   .customer-section-button { flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
 }
@@ -618,8 +617,8 @@ body > footer .footer-links a:hover { color:#b99045; }
       <span>Neue Nachrichten</span>
       <span id="pkUnreadCount" class="unread-count-circle">0</span>
     </button>
+    <button id="logoutButton" type="button">Abmelden</button>
   </div>
-  <button id="logoutButton" type="button">Abmelden</button>
 </div>
 <div class="customer-account-details account-data-row">
   <p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
