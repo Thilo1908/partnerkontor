@@ -864,19 +864,24 @@ body > footer .footer-links a:hover { color:#b99045; }
   body > header *,body > footer * { scroll-behavior:auto !important; transition:none !important; }
 }
 
-/* Kontobereich-Kopf: Aktionen anstelle des Logos */
+/* Kontobereich-Kopf: Schaltflächen exakt im Stil der Hauptnavigation */
 .pk-header-account-actions,.pk-header-auth { display:flex; flex:0 0 auto; align-items:center; justify-content:center; gap:9px; }
 .pk-header-auth { margin-left:auto; }
 .pk-header-account-actions button,.pk-header-auth button {
   display:inline-flex; align-items:center; justify-content:center; min-height:38px;
-  padding:8px 13px; border:1px solid #c9b47e; border-radius:10px;
-  background:linear-gradient(145deg,#f8fdff,#dceff8); color:#263b4b;
+  padding:8px 13px; border:1px solid rgba(135,190,220,.35); border-radius:24px;
+  background:#fff; color:#263b4b; text-decoration:none;
   font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
   box-shadow:0 2px 8px rgba(32,66,91,.08);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
 }
-.pk-header-auth button { color:#80652f; background:#fff; }
+.pk-header-auth button { color:#80652f; border-color:#d9c99f; }
 .pk-header-auth #logoutButton { display:none; }
-.pk-header-account-actions button:hover,.pk-header-auth button:hover { background:#eaf4fb; border-color:#c49b55; }
+.pk-header-account-actions button:hover,.pk-header-auth button:hover,
+.pk-header-account-actions button:focus-visible,.pk-header-auth button:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f;
+  box-shadow:0 0 10px rgba(145,211,240,.45); outline:none;
+}
 .pk-header-account-actions .account-unread-button { gap:7px; }
 .partner-title-row .partner-account-actions,.customer-title-row .customer-account-actions { display:none !important; }
 @media(max-width:1100px) {
