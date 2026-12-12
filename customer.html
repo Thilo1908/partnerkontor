@@ -220,7 +220,17 @@ button:disabled { opacity: .6; cursor: wait; }
       color:#17344d;
     }
     .customer-account-details p { margin:0; color:#17344d; }
+    .customer-account-details.account-data-row {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      align-items:center;
+      gap:6px 18px;
+    }
+    .customer-account-details .account-data-part { min-width:0; overflow-wrap:anywhere; }
     .customer-account-details #customerEmail { color:#17344d; }
+    @media (max-width:600px) {
+      .customer-account-details.account-data-row { gap:6px 9px; font-size:12px; }
+    }
     #customerCard .card-toggle { display:none !important; }
     /* Aufklappbare Kunden-Kacheln – gleiche Bedienung wie im Partnerbereich */
     .card-toggle {
@@ -412,9 +422,10 @@ body{min-height:100vh;display:flex;flex-direction:column;background:#eaf4fb;over
   </div>
   <button id="logoutButton" type="button">Abmelden</button>
 </div>
-<div class="customer-account-details">
-  <p id="welcome">Kundenkonto wird geladen ...</p>
-  <p id="customerNumber"></p>
+<div class="customer-account-details account-data-row">
+  <p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
+  <p class="account-data-part" id="welcomeEmail"></p>
+  <p class="account-data-part" id="customerNumber"></p>
   <p class="muted" id="customerEmail" hidden></p>
 </div>
 <section id="customerSettingsPanel" class="customer-settings-panel" hidden>
@@ -785,7 +796,8 @@ document.addEventListener("DOMContentLoaded",function(){
     }
     currentCustomer.display_name = data || value;
     message.textContent = "Anzeigename wurde gespeichert.";
-    document.getElementById("welcome").textContent = "Willkommen " + (data || value) + ". Deine E-Mail-Adresse: " + (currentUser?.email || "");
+    document.getElementById("welcome").textContent = "Willkommen " + (data || value);
+    document.getElementById("welcomeEmail").textContent = "E-Mail: " + (currentUser?.email || "");
   });
 
   let latestUnreadInquiryIds = [];
@@ -948,11 +960,10 @@ document.addEventListener("DOMContentLoaded",function(){
     await loadCustomerSettings();
 
     welcome.textContent =
-      "Willkommen " + (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" ")) +
-      ". Deine E-Mail-Adresse: " + (user.email || "");
+      "Willkommen " + (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" "));
+    document.getElementById("welcomeEmail").textContent = "E-Mail: " + (user.email || "");
 
-    customerNumberElement.textContent =
-      "Deine Kundennummer: " + customer.customer_number;
+    customerNumberElement.textContent = "Kundennummer: " + customer.customer_number;
 
     // Die E-Mail-Adresse wird ausschließlich im persönlichen Profil angezeigt.
     document.getElementById("customerEmail").textContent = "";

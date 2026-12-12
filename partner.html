@@ -668,6 +668,20 @@ textarea {
   }
   .pk-footer-tagline { font-size: 13px; }
 }
+
+.partner-account-data-row {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  gap:8px 18px;
+  color:#17344d;
+  line-height:1.45;
+}
+.partner-account-data-part { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .partner-account-data-row { gap:6px 9px; font-size:12px; }
+}
+
 </style>
   
 
@@ -710,7 +724,11 @@ textarea {
         </div>
         <button id="logoutButton" type="button">Abmelden</button>
       </div>
-      <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
+      <div id="partnerInfo" class="partner-account-data-row">
+        <span class="partner-account-data-part" id="partnerWelcome">Partnerzugang wird geprüft ...</span>
+        <span class="partner-account-data-part" id="partnerWelcomeEmail"></span>
+        <span class="partner-account-data-part" id="partnerWelcomeNumber"></span>
+      </div>
       <p id="status" aria-live="polite"></p>
     </section>
 
@@ -1065,9 +1083,9 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
         return;
       }
       message.textContent = "Anzeigename wurde gespeichert.";
-      info.textContent = "Willkommen " + (data || value) +
-        ". Deine E-Mail-Adresse: " + (document.getElementById("partnerInfo").dataset.accountEmail || "") +
-        ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
+      document.getElementById("partnerWelcome").textContent = "Willkommen " + (data || value);
+      document.getElementById("partnerWelcomeEmail").textContent = "E-Mail: " + (document.getElementById("partnerInfo").dataset.accountEmail || "");
+      document.getElementById("partnerWelcomeNumber").textContent = "Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
     });
 
     function updateUnreadCircle(rows) {
@@ -2283,9 +2301,9 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
 
       const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
-      info.textContent = "Willkommen " + initialPartnerName +
-        ". Deine E-Mail-Adresse: " + (user.email || "") +
-        ". Deine Partnernummer: " + partner.partner_number;
+      document.getElementById("partnerWelcome").textContent = "Willkommen " + initialPartnerName;
+      document.getElementById("partnerWelcomeEmail").textContent = "E-Mail: " + (user.email || "");
+      document.getElementById("partnerWelcomeNumber").textContent = "Partnernummer: " + partner.partner_number;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
