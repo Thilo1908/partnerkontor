@@ -613,7 +613,7 @@ a.back {
     oder die rechtlichen Anforderungen ändern.
   </p></div>
   </div>
-<p class="pk-legal-back"><a class="back" href="index.html" onclick="if (document.referrer && new URL(document.referrer).origin === location.origin) { history.back(); return false; }">← Zurück</a></p></main><footer>
+<p class="pk-legal-back"><a class="back" href="index.html" onclick="try { const ziel = new URL(document.referrer); if (ziel.origin === location.origin && !/(^|\/)datenschutz\.html$|(^|\/)impressum\.html$/i.test(ziel.pathname)) { location.replace(ziel.href); return false; } } catch (e) {} location.href = 'index.html'; return false;">← Zurück</a></p></main><footer>
 <div class="footer-row">
 <div class="footer-logo">PARTNER<span>KONTOR</span><i class="pk-logo-swoosh" aria-hidden="true"></i></div>
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
