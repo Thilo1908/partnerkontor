@@ -899,13 +899,38 @@ body > footer .footer-links a:hover { color:#b99045; }
 </style>
 
 <style id="pk-unified-header-button-shapes">
-/* Einheitliche Form für sämtliche Schaltflächen im Seitenkopf */
+
+/* Kopfbereich wie auf der Startseite: identische Pillen und automatisch gleiche Zwischenräume */
+@media (min-width:761px) {
+  body > header {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 10px !important;
+    padding:10px 2% !important;
+  }
+  body > header .pk-header-account-actions,
+  body > header .pk-header-auth,
+  body > header nav { display:contents !important; }
+  body > header nav a,
+  body > header .pk-header-help,
+  body > header .pk-header-account-actions button,
+  body > header .pk-header-auth button,
+  body > header .pk-header-auth a.pk-header-login {
+    flex:0 0 auto !important;
+    margin:0 !important;
+  }
+}
 body > header .pk-header-account-actions button,
 body > header .pk-header-auth button,
 body > header .pk-header-auth a.pk-header-login,
 body > header .pk-header-help,
 body > header nav a {
   box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
   min-height:38px !important;
   height:38px !important;
   padding:8px 13px !important;
@@ -913,7 +938,7 @@ body > header nav a {
   border-radius:24px !important;
   background:#fff !important;
   color:#263b4b !important;
-  font-family:inherit !important;
+  font-family:Arial,sans-serif !important;
   font-size:14px !important;
   font-weight:600 !important;
   line-height:20px !important;
@@ -927,36 +952,34 @@ body > header .pk-header-account-actions button:hover,
 body > header .pk-header-auth button:hover,
 body > header .pk-header-auth a.pk-header-login:hover,
 body > header .pk-header-help:hover,
-body > header nav a:hover,
-body > header .pk-header-account-actions button:focus-visible,
-body > header .pk-header-auth button:focus-visible,
-body > header .pk-header-auth a.pk-header-login:focus-visible,
-body > header .pk-header-help:focus-visible,
-body > header nav a:focus-visible {
+body > header nav a:hover {
   background:#eaf4fb !important;
   border-color:#c49b55 !important;
   color:#80652f !important;
   box-shadow:0 0 10px rgba(145,211,240,.45) !important;
-  outline:none;
 }
 body > header nav a[aria-current="page"] {
   background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
   border-color:#9bd2ed !important;
   color:#17384a !important;
 }
-body > header .pk-header-account-actions .account-unread-button { gap:7px; }
-body > header .pk-header-auth #logoutButton { border-color:rgba(135,190,220,.35) !important; color:#263b4b !important; }
-@media(max-width:760px) {
-  body > header .pk-header-account-actions button,
-  body > header .pk-header-auth button,
-  body > header .pk-header-auth a.pk-header-login,
-  body > header .pk-header-help,
-  body > header nav a {
-    min-height:36px !important; height:36px !important;
-    padding:6px 9px !important; font-size:12px !important;
-  }
-  body > header nav a { height:auto !important; min-height:44px !important; }
+body > header .pk-header-account-actions .account-unread-button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
 }
+@media (max-width:760px) {
+  body > header { gap:8px !important; }
+  body > header .pk-header-account-actions { gap:8px !important; }
+  body > header .pk-header-account-actions button {
+    min-height:36px !important;
+    height:36px !important;
+    padding:6px 9px !important;
+    font-size:12px !important;
+  }
+}
+
 </style>
 </head>
 <body>
