@@ -583,13 +583,41 @@ body > footer .footer-links a:hover { color:#b99045; }
 @media(prefers-reduced-motion:reduce) {
   body > header *,body > footer * { scroll-behavior:auto !important; transition:none !important; }
 }
+
+/* Kontobereich-Kopf: Aktionen anstelle des Logos */
+.pk-header-account-actions,.pk-header-auth { display:flex; flex:0 0 auto; align-items:center; justify-content:center; gap:9px; }
+.pk-header-auth { margin-left:auto; }
+.pk-header-account-actions button,.pk-header-auth button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+  padding:8px 13px; border:1px solid #c9b47e; border-radius:10px;
+  background:linear-gradient(145deg,#f8fdff,#dceff8); color:#263b4b;
+  font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+}
+.pk-header-auth button { color:#80652f; background:#fff; }
+.pk-header-auth #logoutButton { display:none; }
+.pk-header-account-actions button:hover,.pk-header-auth button:hover { background:#eaf4fb; border-color:#c49b55; }
+.pk-header-account-actions .account-unread-button { gap:7px; }
+.partner-title-row .partner-account-actions,.customer-title-row .customer-account-actions { display:none !important; }
+@media(max-width:1100px) {
+  body > header .pk-header-account-actions { order:1; }
+  body > header .pk-header-auth { order:2; margin-left:0; }
+}
+@media(max-width:760px) {
+  body > header { gap:6px; padding:7px 9px; }
+  body > header .pk-header-help { display:none; }
+  body > header .pk-header-account-actions { order:0; flex:1 1 auto; min-width:0; gap:5px; justify-content:flex-start; }
+  body > header .pk-header-account-actions button { min-height:36px; padding:6px 8px; font-size:11px; }
+  body > header .pk-header-auth { display:none; }
+  body > header .pk-mobile-menu-toggle { order:1; flex:0 0 44px; width:44px; height:42px; }
+}
 </style>
 
 </head>
 <body>
 <header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<div class="pk-header-account-actions"><button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button><button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span>Neue Nachrichten</span><span id="pkUnreadCount" class="unread-count-circle">0</span></button></div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
@@ -604,21 +632,14 @@ body > footer .footer-links a:hover { color:#b99045; }
 <a class="pk-mobile-menu-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <a class="pk-mobile-menu-extra" href="login.html">Login</a>
 </nav>
-<a class="pk-header-login" href="login.html">Login</a>
+<div class="pk-header-auth"><a class="pk-header-login" id="headerLoginLink" href="login.html">Login</a><button id="logoutButton" type="button">Abmelden</button></div>
 </header>
 <main class="customer-shell">
   <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
 <div class="customer-title-row">
   <h2>Mein Kundenkonto</h2>
-  <div class="customer-account-actions">
-    <button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button>
-    <button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen">
-      <span>Neue Nachrichten</span>
-      <span id="pkUnreadCount" class="unread-count-circle">0</span>
-    </button>
-    <button id="logoutButton" type="button">Abmelden</button>
-  </div>
+  
 </div>
 <div class="customer-account-details account-data-row">
   <p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
@@ -1125,7 +1146,13 @@ document.addEventListener("DOMContentLoaded",function(){
       return;
     }
 
-    const user = session.user;
+    
+    const headerLoginLink = document.getElementById("headerLoginLink");
+    const headerLogoutButton = document.getElementById("logoutButton");
+    if (headerLoginLink) headerLoginLink.style.display = "none";
+    if (headerLogoutButton) headerLogoutButton.style.display = "inline-flex";
+
+const user = session.user;
 
     const { data: customer, error } = await supabaseClient
       .from("customers")
