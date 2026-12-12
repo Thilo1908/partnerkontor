@@ -1177,6 +1177,27 @@ body > footer {
     width: calc(100% - 12px) !important;
   }
 }
+
+/* Hamburger-Menü und Branchenvorschlag – PC und Handy */
+#pk-page-content #bereiche .branch-tools-row{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(300px,1.2fr);gap:18px;align-items:start;margin:18px 0 22px;}
+#pk-page-content #bereiche .branch-menu-wrap,#pk-page-content #bereiche .branch-suggestion{min-width:0;}
+#pk-page-content #bereiche .branch-menu-toggle{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:11px 15px;border:1px solid rgba(189,152,79,.7);border-radius:12px;background:#fff;color:#173b5b;font:600 15px Arial,sans-serif;text-align:left;cursor:pointer;}
+#pk-page-content #bereiche .branch-menu-icon{display:flex;flex-direction:column;gap:4px;width:20px;}
+#pk-page-content #bereiche .branch-menu-icon i{display:block;width:20px;height:2px;border-radius:2px;background:#98712d;}
+#pk-page-content #bereiche .branch-menu-list{margin-top:7px;padding:7px;border:1px solid rgba(189,152,79,.55);border-radius:12px;background:#fff;box-shadow:0 5px 16px rgba(28,65,91,.1);}
+#pk-page-content #bereiche .branch-menu-list[hidden]{display:none;}
+#pk-page-content #bereiche .branch-menu-list button{display:block;width:100%;padding:10px 11px;border:0;border-radius:7px;background:transparent;color:#173b5b;text-align:left;font:14px Arial,sans-serif;cursor:pointer;}
+#pk-page-content #bereiche .branch-menu-list button:hover{background:#eaf6fc;}
+#pk-page-content #bereiche .branch-suggestion{padding:14px 16px;border:1px solid rgba(189,152,79,.7);border-radius:12px;background:rgba(255,255,255,.92);}
+#pk-page-content #bereiche .branch-suggestion h3{margin:0 0 6px;color:#98712d;font-size:17px;}
+#pk-page-content #bereiche .branch-suggestion p{margin:0 0 10px;color:#35475a;font-size:13px;line-height:1.45;}
+#pk-page-content #bereiche .branch-suggestion label{display:block;margin:8px 0 4px;color:#26364a;font-size:12px;font-weight:700;}
+#pk-page-content #bereiche .branch-suggestion input,#pk-page-content #bereiche .branch-suggestion textarea{display:block;width:100%;min-width:0;padding:9px 10px;border:1px solid rgba(189,152,79,.55);border-radius:8px;background:#fff;color:#172b3b;font:13px Arial,sans-serif;}
+#pk-page-content #bereiche .branch-suggestion textarea{resize:vertical;}
+#pk-page-content #bereiche .branch-suggestion button{margin-top:10px;padding:9px 15px;border:1px solid #bd984f;border-radius:20px;background:#fff;color:#173b5b;font-weight:700;cursor:pointer;}
+#pk-page-content #bereiche .branch-suggestion button:disabled{opacity:.55;cursor:wait;}
+#pk-page-content #bereiche .branch-suggestion-message{margin-top:8px;color:#35475a;font-size:12px;line-height:1.4;}
+@media(max-width:760px){#pk-page-content #bereiche .branch-tools-row{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 18px;}#pk-page-content #bereiche .branch-suggestion{padding:12px;}#pk-page-content #bereiche .branch-menu-toggle{min-height:44px;}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -1203,6 +1224,25 @@ body > footer {
       </p>
 </div>
 <div class="business-content-row">
+<div class="branch-tools-row">
+  <div class="branch-menu-wrap">
+    <button type="button" class="branch-menu-toggle" id="branchMenuToggle" aria-expanded="false" aria-controls="branchMenuList">
+      <span class="branch-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Geschäftsbereiche</span>
+    </button>
+    <div class="branch-menu-list" id="branchMenuList" hidden aria-label="Freigegebene Geschäftsbereiche"></div>
+  </div>
+  <form class="branch-suggestion" id="branchSuggestionForm">
+    <h3>Branche vorschlagen</h3>
+    <p>Sie vermissen einen Geschäftsbereich? Reichen Sie einen Vorschlag zur Prüfung ein.</p>
+    <label for="branchSuggestionName">Neue Branche</label>
+    <input id="branchSuggestionName" name="proposed_name" maxlength="100" required placeholder="Name der Branche">
+    <label for="branchSuggestionDescription">Kurze Beschreibung (optional)</label>
+    <textarea id="branchSuggestionDescription" name="description" maxlength="1000" rows="2" placeholder="Worum geht es in diesem Geschäftsbereich?"></textarea>
+    <button type="submit" id="branchSuggestionSubmit">Vorschlag einreichen</button>
+    <div id="branchSuggestionMessage" class="branch-suggestion-message" aria-live="polite"></div>
+  </form>
+</div>
 <div class="business-left-column">
 <div class="business-banner-heading">
 <div class="business-banner-title"><span class="pk-inline-brand"><span class="pk-inline-partner">PARTNER</span><span class="pk-inline-kontor">KONTOR</span><i aria-hidden="true" class="pk-brand-swoosh"></i></span></div>
@@ -1325,6 +1365,10 @@ body > footer {
     }
 
     businessAreas = areas;
+    const branchMenu = document.getElementById("branchMenuList");
+    if (branchMenu) {
+      branchMenu.innerHTML = areas.map(area => `<button type="button" data-branch-id="${escapeHTML(area.id)}" data-branch-name="${escapeHTML(area.name)}">${escapeHTML(area.name)}</button>`).join("");
+    }
     const areaSelect = document.getElementById("publicOfferArea");
     if (areaSelect) {
       areaSelect.innerHTML = '<option value="">Alle Geschäftsbereiche</option>' +
@@ -1391,6 +1435,82 @@ body > footer {
       : "";
     renderPagination();
   }
+
+  const menuToggle = document.getElementById("branchMenuToggle");
+  const menuList = document.getElementById("branchMenuList");
+  menuToggle?.addEventListener("click", () => {
+    const open = menuToggle.getAttribute("aria-expanded") !== "true";
+    menuToggle.setAttribute("aria-expanded", String(open));
+    if (menuList) menuList.hidden = !open;
+  });
+  menuList?.addEventListener("click", event => {
+    const button = event.target.closest("[data-branch-name]");
+    if (!button) return;
+    const areaSelect = document.getElementById("publicOfferArea");
+    if (areaSelect) {
+      areaSelect.value = button.dataset.branchName;
+      currentPage = 0;
+      const client = window.supabase?.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      if (client) ladeAngebotsseite(client);
+    }
+    menuToggle?.setAttribute("aria-expanded", "false");
+    if (menuList) menuList.hidden = true;
+  });
+
+  const suggestionForm = document.getElementById("branchSuggestionForm");
+  suggestionForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+    const message = document.getElementById("branchSuggestionMessage");
+    const submit = document.getElementById("branchSuggestionSubmit");
+    const proposedName = document.getElementById("branchSuggestionName")?.value.trim() || "";
+    const description = document.getElementById("branchSuggestionDescription")?.value.trim() || "";
+    if (!proposedName) { message.textContent = "Bitte geben Sie einen Branchnamen ein."; return; }
+    submit.disabled = true;
+    message.textContent = "Mitgliedschaft wird geprüft ...";
+    try {
+      const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const { data: authData, error: authError } = await client.auth.getUser();
+      const user = authData?.user;
+      if (authError || !user) {
+        message.textContent = "Bitte melden Sie sich an, um einen Branchenvorschlag einzureichen.";
+        return;
+      }
+      const now = new Date().toISOString();
+      const { data: subscriptions, error: subscriptionError } = await client
+        .from("user_subscriptions")
+        .select("id,status,expires_at")
+        .eq("user_id", user.id)
+        .eq("status", "active")
+        .gt("expires_at", now)
+        .limit(1);
+      if (subscriptionError) {
+        message.textContent = "Der Abonnementstatus konnte nicht geprüft werden. Bitte wenden Sie sich an den Support.";
+        console.error("Abo-Prüfung fehlgeschlagen:", subscriptionError);
+        return;
+      }
+      if (!subscriptions?.length) {
+        message.textContent = "Branchenvorschläge sind aktiven Abonnenten vorbehalten.";
+        return;
+      }
+      const { error: insertError } = await client.from("business_area_suggestions").insert({
+        proposed_name: proposedName,
+        description: description || null,
+        customer_id: user.id,
+        status: "pending"
+      });
+      if (insertError) {
+        message.textContent = "Der Vorschlag konnte nicht gespeichert werden: " + insertError.message;
+        return;
+      }
+      suggestionForm.reset();
+      message.textContent = "Ihr Vorschlag wurde eingereicht und wird vom Admin geprüft.";
+    } catch (error) {
+      console.error("Branchenvorschlag fehlgeschlagen:", error);
+      message.textContent = "Der Vorschlag konnte derzeit nicht eingereicht werden.";
+    } finally {
+      submit.disabled = false;
+    }
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", ladeGeschaeftsbereiche);
