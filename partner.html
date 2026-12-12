@@ -897,6 +897,67 @@ body > footer .footer-links a:hover { color:#b99045; }
   body > header .pk-mobile-menu-toggle { order:1; flex:0 0 44px; width:44px; height:42px; }
 }
 </style>
+
+<style id="pk-unified-header-button-shapes">
+/* Einheitliche Form für sämtliche Schaltflächen im Seitenkopf */
+body > header .pk-header-account-actions button,
+body > header .pk-header-auth button,
+body > header .pk-header-auth a.pk-header-login,
+body > header .pk-header-help,
+body > header nav a {
+  box-sizing:border-box !important;
+  min-height:38px !important;
+  height:38px !important;
+  padding:8px 13px !important;
+  border:1px solid rgba(135,190,220,.35) !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  color:#263b4b !important;
+  font-family:inherit !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:20px !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+  box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+}
+body > header .pk-header-account-actions button,
+body > header .pk-header-auth button { cursor:pointer; }
+body > header .pk-header-account-actions button:hover,
+body > header .pk-header-auth button:hover,
+body > header .pk-header-auth a.pk-header-login:hover,
+body > header .pk-header-help:hover,
+body > header nav a:hover,
+body > header .pk-header-account-actions button:focus-visible,
+body > header .pk-header-auth button:focus-visible,
+body > header .pk-header-auth a.pk-header-login:focus-visible,
+body > header .pk-header-help:focus-visible,
+body > header nav a:focus-visible {
+  background:#eaf4fb !important;
+  border-color:#c49b55 !important;
+  color:#80652f !important;
+  box-shadow:0 0 10px rgba(145,211,240,.45) !important;
+  outline:none;
+}
+body > header nav a[aria-current="page"] {
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+  border-color:#9bd2ed !important;
+  color:#17384a !important;
+}
+body > header .pk-header-account-actions .account-unread-button { gap:7px; }
+body > header .pk-header-auth #logoutButton { border-color:rgba(135,190,220,.35) !important; color:#263b4b !important; }
+@media(max-width:760px) {
+  body > header .pk-header-account-actions button,
+  body > header .pk-header-auth button,
+  body > header .pk-header-auth a.pk-header-login,
+  body > header .pk-header-help,
+  body > header nav a {
+    min-height:36px !important; height:36px !important;
+    padding:6px 9px !important; font-size:12px !important;
+  }
+  body > header nav a { height:auto !important; min-height:44px !important; }
+}
+</style>
 </head>
 <body>
 <header class="pk-site-header">
