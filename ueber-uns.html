@@ -571,9 +571,27 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 
   body > footer .footer-links p { margin:0 !important; }
   body > footer .footer-links a {
-    color:#68727a !important;
-    font-size:9px !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:27px !important;
+    padding:5px 12px !important;
+    border:1px solid #c49b55 !important;
+    border-radius:18px !important;
+    background:linear-gradient(110deg,#eaf7fc,#fff) !important;
+    color:#263b4b !important;
+    font-size:11px !important;
+    font-weight:700 !important;
+    letter-spacing:.2px !important;
     text-decoration:none !important;
+    box-shadow:0 1px 5px rgba(145,190,215,.22) !important;
+  }
+  body > footer .footer-links a:active,
+  body > footer .footer-links a:focus-visible {
+    background:#dff3fc !important;
+    border-color:#98712d !important;
+    color:#80652f !important;
+    outline:none !important;
   }
 }
 </style>
@@ -670,6 +688,57 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 }
 </style>
 
+
+<style id="pk-final-mobile-page-flow-correction">
+/* Handy: Fußzeile wie auf der Startseite im normalen Seitenfluss unter dem Inhalt. */
+@media (max-width:700px) {
+  html {
+    display:block !important; width:100% !important; height:auto !important;
+    min-height:100% !important; max-height:none !important; margin:0 !important;
+    overflow-x:hidden !important; overflow-y:auto !important;
+  }
+  html body {
+    display:block !important; position:relative !important; width:100% !important;
+    height:auto !important; min-height:100dvh !important; max-height:none !important;
+    margin:0 !important; padding:0 !important; overflow-x:hidden !important;
+    overflow-y:visible !important;
+  }
+  html body > header {
+    position:fixed !important; top:0 !important; right:0 !important; left:0 !important;
+    bottom:auto !important; z-index:10002 !important; width:100% !important;
+    height:76px !important; min-height:76px !important; max-height:76px !important;
+    box-sizing:border-box !important;
+  }
+  html body > main#pk-main-kachel {
+    position:relative !important; inset:auto !important; display:block !important;
+    width:100% !important; min-width:0 !important; max-width:none !important;
+    height:auto !important; min-height:calc(100dvh - 76px) !important;
+    max-height:none !important; margin:76px 0 0 !important;
+    padding:12px 10px 24px !important; box-sizing:border-box !important;
+    overflow:visible !important; overflow-x:clip !important; overflow-y:visible !important;
+    border:0 !important; border-radius:0 !important; box-shadow:none !important;
+    background:transparent !important;
+  }
+  html body > main#pk-main-kachel > #pk-page-content {
+    display:block !important; width:100% !important; min-width:0 !important;
+    max-width:none !important; height:auto !important; margin:0 auto !important;
+    box-sizing:border-box !important; overflow:visible !important;
+  }
+  html body > footer {
+    position:static !important; inset:auto !important; top:auto !important; right:auto !important;
+    bottom:auto !important; left:auto !important; z-index:auto !important;
+    display:block !important; float:none !important; clear:both !important;
+    width:100% !important; min-width:0 !important; max-width:none !important;
+    height:auto !important; min-height:64px !important; max-height:none !important;
+    margin:0 !important; padding:9px 10px 11px !important; box-sizing:border-box !important;
+    transform:none !important; visibility:visible !important; opacity:1 !important;
+    border-top:1px solid rgba(196,155,85,.35) !important;
+    background:rgba(255,255,255,.92) !important; box-shadow:none !important;
+  }
+  /* Der Schweif wird nur einmal über das vorhandene i-Element gezeichnet. */
+  html body > footer .footer-logo::after { content:none !important; display:none !important; }
+}
+</style>
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
