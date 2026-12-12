@@ -1118,24 +1118,29 @@ body > footer .footer-links a:hover { color:#b99045; }
 </style>
 
 <style id="pk-mobile-footer-tagline-two-lines">
-/* Handy: zweite Zeile direkt unter dem vollständigen ersten Satz; PC bleibt unverändert. */
+/* Handy: ursprüngliche Fußposition beibehalten; nur den Claim zweizeilig setzen. PC bleibt unverändert. */
 @media (max-width:760px) {
   body > footer .footer-row {
     grid-template-areas:
-      "brand brand"
-      "tagline tagline"
+      "brand tagline"
       "status links" !important;
+  }
+  body > footer .footer-logo {
+    grid-area:brand !important;
+    justify-self:start !important;
+    text-align:left !important;
   }
   body > footer .footer-tagline {
     grid-area:tagline !important;
-    width:100%;
-    text-align:center;
-    line-height:1.35 !important;
+    width:auto;
+    justify-self:start !important;
+    text-align:left !important;
+    line-height:1.25 !important;
   }
   body > footer .footer-tagline > span { display:block; }
   body > footer .footer-tagline .footer-tagline-second {
     margin-top:1px;
-    font-weight:700;
+    font-weight:400 !important;
   }
 }
 </style>
