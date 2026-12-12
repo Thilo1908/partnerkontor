@@ -1102,11 +1102,11 @@ document.addEventListener("DOMContentLoaded", function () {
     try {
       const {data: authData, error: authError} = await client.auth.getUser();
       const user = authData?.user;
-      if (authError || !user) { message.textContent = "Bitte melden Sie sich an, um einen Branchenvorschlag einzureichen."; return; }
+      if (authError || !user) { message.textContent = "Bitte schließen Sie ein Abo ab, um diese Funktion nutzen zu können."; return; }
       const now = new Date().toISOString();
       const {data: subscriptions, error: subError} = await client.from("user_subscriptions").select("id").eq("user_id", user.id).eq("status", "active").gt("expires_at", now).limit(1);
       if (subError) { message.textContent = "Der Abonnementstatus konnte nicht geprüft werden. Bitte wenden Sie sich an den Support."; console.error(subError); return; }
-      if (!subscriptions?.length) { message.textContent = "Branchenvorschläge sind aktiven Abonnenten vorbehalten."; return; }
+      if (!subscriptions?.length) { message.textContent = "Bitte schließen Sie ein Abo ab, um diese Funktion nutzen zu können."; return; }
       const {error} = await client.from("business_area_suggestions").insert({proposed_name:proposedName,description:description || null,customer_id:user.id,status:"pending"});
       if (error) { message.textContent = "Der Vorschlag konnte nicht gespeichert werden: " + error.message; return; }
       form.reset();
