@@ -851,7 +851,39 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
   }
 }
 </style>
-\n</head>
+\n
+<style id="pk-ueber-uns-mobile-einheitliche-absatzabstaende">
+/* Nur Handy: gleichmäßiger Abstandsrhythmus nach dem Muster der vier Verbindungsbereiche. */
+@media (max-width:700px) {
+  body > main#pk-main-kachel .pk-milestone-directions,
+  body > main#pk-main-kachel .pk-milestone-feature-grid,
+  body > main#pk-main-kachel .pk-milestone-two-columns,
+  body > main#pk-main-kachel .pk-milestone-trust-grid,
+  body > main#pk-main-kachel .pk-milestone-steps {
+    row-gap:18px !important;
+  }
+
+  body > main#pk-main-kachel .pk-milestone-directions article,
+  body > main#pk-main-kachel .pk-milestone-feature,
+  body > main#pk-main-kachel .pk-milestone-two-columns article,
+  body > main#pk-main-kachel .pk-milestone-trust-grid p,
+  body > main#pk-main-kachel .pk-milestone-steps article {
+    margin:0 !important;
+    padding:6px 4px !important;
+  }
+
+  body > main#pk-main-kachel .pk-milestone-directions article p,
+  body > main#pk-main-kachel .pk-milestone-feature p,
+  body > main#pk-main-kachel .pk-milestone-two-columns article p,
+  body > main#pk-main-kachel .pk-milestone-trust-grid p,
+  body > main#pk-main-kachel .pk-milestone-steps article p {
+    margin-top:6px !important;
+    margin-bottom:0 !important;
+  }
+}
+</style>
+
+</head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
