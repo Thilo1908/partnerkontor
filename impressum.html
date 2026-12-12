@@ -2455,7 +2455,7 @@ a.back {
     Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit
     und Aktualität der Inhalte wird jedoch keine Gewähr übernommen.
   </p>
-<p class="pk-legal-back"><a class="back" href="index.html" onclick="try { const ziel = new URL(document.referrer); if (ziel.origin === location.origin && !/(^|\/)datenschutz\.html$|(^|\/)impressum\.html$/i.test(ziel.pathname)) { location.replace(ziel.href); return false; } } catch (e) {} location.href = 'index.html'; return false;">← Zurück</a></p>
+<p class="pk-legal-back"><a class="back" href="index.html" onclick="if (window.history.length > 1) { window.history.back(); return false; }">← Zurück</a></p>
 </section>
 </main><footer>
 <div class="footer-row">
