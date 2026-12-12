@@ -1065,7 +1065,9 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
         return;
       }
       message.textContent = "Anzeigename wurde gespeichert.";
-      info.textContent = "Willkommen " + (data || value) + ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
+      info.textContent = "Willkommen " + (data || value) +
+        ". Deine E-Mail-Adresse: " + (document.getElementById("partnerInfo").dataset.accountEmail || "") +
+        ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
     });
 
     function updateUnreadCircle(rows) {
@@ -2270,6 +2272,7 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
       currentPartnerId = partner.id;
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
+      document.getElementById("partnerInfo").dataset.accountEmail = user.email || "";
       document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
@@ -2280,7 +2283,9 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
 
       const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
-      info.textContent = "Willkommen " + initialPartnerName + ". Deine Partnernummer: " + partner.partner_number;
+      info.textContent = "Willkommen " + initialPartnerName +
+        ". Deine E-Mail-Adresse: " + (user.email || "") +
+        ". Deine Partnernummer: " + partner.partner_number;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
