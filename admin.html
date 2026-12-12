@@ -796,6 +796,36 @@ Abbrechen
     <h2>Tarif- und Walletverwaltung</h2>
     <button class="secondary" id="backDashboardFromSubscriptions">Zurück zur Übersicht</button>
   </div>
+  <div class="panel" style="margin-bottom:22px">
+    <div class="toolbar">
+      <h3>Tarife verwalten</h3>
+      <button class="secondary" type="button" id="newSubscriptionPlan">Neuen Tarif anlegen</button>
+    </div>
+    <p>Tarife für Kunden und Partner können hier angelegt, bearbeitet und aktiviert oder deaktiviert werden. Bestehende Abonnements und Buchungen werden dadurch nicht verändert.</p>
+    <div id="planMessage" class="message">Tarife werden geladen ...</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Kontotyp</th><th>Tarif</th><th>Laufzeit</th><th>Preis</th><th>Status</th><th>Aktion</th></tr></thead>
+        <tbody id="subscriptionPlansTable"></tbody>
+      </table>
+    </div>
+    <div id="subscriptionPlanFormPanel" class="panel hidden" style="margin-top:18px">
+      <h3 id="subscriptionPlanFormTitle">Neuen Tarif anlegen</h3>
+      <input type="hidden" id="subscriptionPlanId">
+      <div class="form-grid">
+        <label>Tarif-Code *<input id="subscriptionPlanCode" required placeholder="z. B. CUSTOMER_BASIC_1M"></label>
+        <label>Tarifname *<input id="subscriptionPlanName" required placeholder="z. B. BASIC – 1 Monat"></label>
+        <label>Kontotyp *<select id="subscriptionPlanAccountType"><option value="customer">Kunde</option><option value="partner">Partner</option></select></label>
+        <label>Tarifstufe *<select id="subscriptionPlanTier"><option value="BASIC">BASIC</option><option value="PRO">PRO</option><option value="PREMIUM">PREMIUM</option></select></label>
+        <label>Laufzeit in Monaten *<input id="subscriptionPlanDuration" type="number" min="1" max="36" step="1" value="1" required></label>
+        <label>Preis in Euro *<input id="subscriptionPlanPrice" type="number" min="0" step="0.01" value="4.90" required></label>
+      </div>
+      <label><input id="subscriptionPlanTrial" type="checkbox" style="width:auto;margin-right:8px">Kostenloser Testtarif</label>
+      <label><input id="subscriptionPlanActive" type="checkbox" style="width:auto;margin-right:8px" checked>Tarif aktiv</label>
+      <button class="primary" type="button" id="saveSubscriptionPlan">Tarif speichern</button>
+      <button class="secondary" type="button" id="cancelSubscriptionPlan">Abbrechen</button>
+    </div>
+  </div>
   <div class="panel">
     <p>Hier werden vorhandene Abonnements und Wallet-Guthaben angezeigt. Änderungen erfolgen ausschließlich über geschützte Admin-Funktionen.</p>
     <div class="message">Kennzeichnung: KD-00002 ist als Kundentestkonto markiert. Alle anderen Konten bleiben zunächst unverändert und werden nicht automatisch als Testkonten eingestuft.</div>
@@ -1257,6 +1287,92 @@ let subscriptionPlans = [];
 function euroFromCents(value) {
   return (Number(value || 0) / 100).toLocaleString("de-DE", {style:"currency", currency:"EUR"});
 }
+function renderSubscriptionPlans() {
+  const body = document.getElementById("subscriptionPlansTable");
+  const message = document.getElementById("planMessage");
+  if (!body || !message) return;
+  const rows = [...subscriptionPlans].sort((a,b) =>
+    String(a.account_type).localeCompare(String(b.account_type)) ||
+    String(a.plan_tier).localeCompare(String(b.plan_tier)) ||
+    Number(a.duration_months) - Number(b.duration_months)
+  );
+  body.innerHTML = rows.map(plan => `<tr>
+    <td>${plan.account_type === "customer" ? "Kunde" : plan.account_type === "partner" ? "Partner" : escapeHTML(plan.account_type || "–")}</td>
+    <td><strong>${escapeHTML(plan.name || plan.plan_tier || "–")}</strong><br><small>${escapeHTML(plan.code || "")}</small></td>
+    <td>${Number(plan.duration_months) || "–"} Monat(e)</td>
+    <td>${euroFromCents(plan.price_cents)}</td>
+    <td><span class="badge">${plan.active ? "Aktiv" : "Deaktiviert"}${plan.is_trial ? " · Testtarif" : ""}</span></td>
+    <td><button type="button" class="secondary" data-edit-plan="${escapeHTML(plan.id)}">Bearbeiten</button></td>
+  </tr>`).join("") || `<tr><td colspan="6">Noch keine Tarife vorhanden.</td></tr>`;
+  message.textContent = `${rows.length} Tarif(e) geladen.`;
+}
+function resetSubscriptionPlanForm() {
+  document.getElementById("subscriptionPlanId").value = "";
+  document.getElementById("subscriptionPlanCode").value = "";
+  document.getElementById("subscriptionPlanName").value = "";
+  document.getElementById("subscriptionPlanAccountType").value = "customer";
+  document.getElementById("subscriptionPlanTier").value = "BASIC";
+  document.getElementById("subscriptionPlanDuration").value = "1";
+  document.getElementById("subscriptionPlanPrice").value = "4.90";
+  document.getElementById("subscriptionPlanTrial").checked = false;
+  document.getElementById("subscriptionPlanActive").checked = true;
+  document.getElementById("subscriptionPlanFormTitle").textContent = "Neuen Tarif anlegen";
+  document.getElementById("subscriptionPlanFormPanel").classList.remove("hidden");
+}
+function editSubscriptionPlan(id) {
+  const plan = subscriptionPlans.find(item => String(item.id) === String(id));
+  if (!plan) return;
+  document.getElementById("subscriptionPlanId").value = plan.id;
+  document.getElementById("subscriptionPlanCode").value = plan.code || "";
+  document.getElementById("subscriptionPlanName").value = plan.name || "";
+  document.getElementById("subscriptionPlanAccountType").value = plan.account_type || "customer";
+  document.getElementById("subscriptionPlanTier").value = plan.plan_tier || "BASIC";
+  document.getElementById("subscriptionPlanDuration").value = plan.duration_months || 1;
+  document.getElementById("subscriptionPlanPrice").value = (Number(plan.price_cents || 0) / 100).toFixed(2);
+  document.getElementById("subscriptionPlanTrial").checked = plan.is_trial === true;
+  document.getElementById("subscriptionPlanActive").checked = plan.active === true;
+  document.getElementById("subscriptionPlanFormTitle").textContent = "Tarif bearbeiten";
+  document.getElementById("subscriptionPlanFormPanel").classList.remove("hidden");
+}
+document.getElementById("newSubscriptionPlan").addEventListener("click", resetSubscriptionPlanForm);
+document.getElementById("cancelSubscriptionPlan").addEventListener("click", () =>
+  document.getElementById("subscriptionPlanFormPanel").classList.add("hidden")
+);
+document.getElementById("subscriptionPlansTable").addEventListener("click", event => {
+  const button = event.target.closest("[data-edit-plan]");
+  if (button) editSubscriptionPlan(button.dataset.editPlan);
+});
+document.getElementById("saveSubscriptionPlan").addEventListener("click", async () => {
+  const id = document.getElementById("subscriptionPlanId").value.trim();
+  const code = document.getElementById("subscriptionPlanCode").value.trim();
+  const name = document.getElementById("subscriptionPlanName").value.trim();
+  const accountType = document.getElementById("subscriptionPlanAccountType").value;
+  const tier = document.getElementById("subscriptionPlanTier").value;
+  const duration = Number(document.getElementById("subscriptionPlanDuration").value);
+  const price = Number(document.getElementById("subscriptionPlanPrice").value);
+  if (!code || !name || !Number.isInteger(duration) || duration < 1 || duration > 36 || !Number.isFinite(price) || price < 0) {
+    alert("Bitte Code, Tarifname, gültige Laufzeit und Preis eintragen.");
+    return;
+  }
+  const payload = {
+    code, name, account_type: accountType, plan_tier: tier,
+    duration_months: duration, price_cents: Math.round(price * 100),
+    is_trial: document.getElementById("subscriptionPlanTrial").checked,
+    active: document.getElementById("subscriptionPlanActive").checked
+  };
+  if (!confirm(id ? "Änderungen an diesem Tarif speichern?" : "Diesen Tarif neu anlegen?")) return;
+  const result = id
+    ? await supabaseClient.from("subscription_plans").update(payload).eq("id", id)
+    : await supabaseClient.from("subscription_plans").insert(payload);
+  if (result.error) {
+    alert("Tarif konnte nicht gespeichert werden: " + result.error.message);
+    return;
+  }
+  document.getElementById("subscriptionPlanFormPanel").classList.add("hidden");
+  await ladeSubscriptionAdmin();
+  alert("Tarif wurde gespeichert.");
+});
+
 function dateText(value) {
   if (!value) return "–";
   const d = new Date(value);
@@ -1281,6 +1397,7 @@ async function ladeSubscriptionAdmin() {
     return;
   }
   subscriptionPlans = plans.data || [];
+  renderSubscriptionPlans();
   const planMap = new Map(subscriptionPlans.map(p => [p.id, p]));
   const people = new Map();
   (partnerRows.data || []).forEach(p => {
