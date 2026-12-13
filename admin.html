@@ -536,6 +536,7 @@ body > header.pk-site-header nav a[aria-current="page"] {
     <a href="marktplatz.html">Marktplatz</a>
     <a href="produkte.html">Produkte</a>
     <a href="admin.html" aria-current="page">Mein Adminbereich</a>
+    <a href="#" id="pkAdminSettingsLink">Einstellungen</a>
     <a class="pk-site-mobile-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
   </nav>
   <div class="pk-header-session-actions">
@@ -567,7 +568,6 @@ body > header.pk-site-header nav a[aria-current="page"] {
 <button type="button" data-page="placements" data-badge-key="placements" disabled>Vermittlungen</button>
   <button type="button" data-page="commissions" data-badge-key="commissions">Provisionen</button>
   <button type="button" data-page="overview" data-badge-key="overview" disabled>Plattformübersicht</button>
-  <button type="button" data-page="settings" data-badge-key="settings">Einstellungen</button>
   <button type="button" id="navBack">Zurück</button>
 </nav>
 
@@ -1290,6 +1290,14 @@ const notebookSection = document.getElementById("notebookSection");
 }
 
 const adminNavigation = document.getElementById("adminNavigation");
+
+const adminSettingsHeaderLink = document.getElementById("pkAdminSettingsLink");
+if (adminSettingsHeaderLink) {
+  adminSettingsHeaderLink.addEventListener("click", event => {
+    event.preventDefault();
+    navigateAdmin("settings");
+  });
+}
 
 document.querySelectorAll("#adminNavigation button[data-page]")
   .forEach(button => {
