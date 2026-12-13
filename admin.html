@@ -523,10 +523,15 @@ body > header.pk-site-header nav {
   justify-content: space-evenly;
   gap: 0;
 }
-/* Äußerer Goldrahmen um den gesamten Adminbereich bleibt erhalten.
-   Nur der innere Rahmen direkt um die Admin-Anmeldezeile entfällt. */
+/* Rahmenkorrektur: Goldrahmen um den Admin-Informationsbereich sichtbar;
+   kein eigener Rahmen direkt um den Text der Anmeldezeile. */
 .admin-title-card.admin-account-bar {
+  border: 1.5px solid #c9a65b !important;
+  box-shadow: none !important;
+}
+.admin-account-bar .admin-access-status {
   border: 0 !important;
+  outline: 0 !important;
   box-shadow: none !important;
 }
 </style>
