@@ -471,6 +471,8 @@ body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .
 }
 .pk-header-login:hover { background:#eaf4fb; border-color:#c49b55; }
 .pk-header-login[hidden] { display:none !important; }
+/* Der alte Abmelden-Knopf im Statusfeld bleibt vollständig verborgen. */
+.admin-account-bar #logout { display:none !important; }
 .pk-site-menu-toggle, body > header.pk-site-header nav .pk-site-mobile-extra { display:none; }
 .admin-shell { margin-top:calc(var(--pk-admin-header-height) + 12px); }
 @media (max-width:1100px) {
@@ -515,7 +517,6 @@ body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .
 
 <header class="pk-site-header">
   <a class="pk-site-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-  <a class="pk-site-logo" href="index.html" aria-label="PARTNERKONTOR – Startseite">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></a>
   <button class="pk-site-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-site-navigation" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -1780,8 +1781,7 @@ async function pruefeZugang() {
   const headerAccountLink = document.getElementById("pkAccountLink");
   const headerLogoutButton = document.getElementById("pkLogoutButton");
   if (headerAccountLink) {
-    headerAccountLink.textContent = "Konto";
-    headerAccountLink.href = "login.html";
+    headerAccountLink.hidden = true;
   }
   if (headerLogoutButton) {
     headerLogoutButton.hidden = false;
