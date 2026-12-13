@@ -422,7 +422,7 @@ footer { color:#52677b; }
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PARTNERKONTOR – Administration</title>
+<title>PARTNERKONTOR – Admin</title>
 
 
 
@@ -473,7 +473,7 @@ body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .
   box-shadow:0 2px 8px rgba(32,66,91,.08); cursor:pointer;
 }
 .pk-header-login:hover { background:#eaf4fb; border-color:#c49b55; }
-.pk-header-login[hidden] { display:none !important; }
+.pk-header-login[hidden], body > header.pk-site-header nav a[hidden] { display:none !important; }
 /* Der alte Abmelden-Knopf im Statusfeld bleibt vollständig verborgen. */
 .admin-account-bar #logout { display:none !important; }
 .pk-site-menu-toggle, body > header.pk-site-header nav .pk-site-mobile-extra { display:none; }
@@ -530,6 +530,7 @@ body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .
     <a href="kontakt.html">Kontakt</a>
     <a href="marktplatz.html">Marktplatz</a>
     <a href="produkte.html">Produkte</a>
+    <a href="admin.html" id="pkAdminNavLink" aria-current="page" hidden>Admin</a>
     <a class="pk-site-mobile-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
   </nav>
   <div class="pk-header-session-actions">
@@ -1110,7 +1111,7 @@ Abbrechen
 </main>
 
 <footer>
-PARTNERKONTOR – Administration
+PARTNERKONTOR – Admin
 </footer>
 </div><!-- /.admin-shell -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1781,6 +1782,8 @@ async function pruefeZugang() {
   }
 
   const adminUser = userData.user;
+  const adminNavLink = document.getElementById("pkAdminNavLink");
+  if (adminNavLink) adminNavLink.hidden = false;
   const headerAccountLink = document.getElementById("pkAccountLink");
   const headerLogoutButton = document.getElementById("pkLogoutButton");
   if (headerAccountLink) {
