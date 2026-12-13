@@ -523,8 +523,9 @@ body > header.pk-site-header nav {
   justify-content: space-evenly;
   gap: 0;
 }
-/* Goldenen Innenrahmen um die Admin-Anmeldezeile entfernen. */
-.admin-account-bar {
+/* Äußerer Goldrahmen um den gesamten Adminbereich bleibt erhalten.
+   Nur der innere Rahmen direkt um die Admin-Anmeldezeile entfällt. */
+.admin-title-card.admin-account-bar {
   border: 0 !important;
   box-shadow: none !important;
 }
