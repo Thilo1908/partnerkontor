@@ -1793,7 +1793,7 @@ async function pruefeZugang() {
     }, { once: true });
   }
   // Angemeldeten Administrator dezent und eindeutig anzeigen.
-  status.textContent = "Admin angemeldet als: " + (adminUser.email || "");
+  status.innerHTML = "<strong>Admin angemeldet als:</strong> " + escapeHTML(adminUser.email || "");
   status.classList.add("admin-email-only");
 
   document.getElementById("dashboard").classList.remove("hidden");
