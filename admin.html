@@ -369,20 +369,34 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
   border-radius:12px; box-shadow:none;
 }
 .admin-navigation button {
-  flex:0 1 auto; min-width:0; margin:0; padding:8px 13px; white-space:nowrap;
-  background:#dceefa; color:#173b57; border:1px solid #c9b47e;
-  border-radius:9px; box-shadow:none; font-weight:600;
+  display:inline-flex; flex:0 1 auto; min-width:0; align-items:center; justify-content:center;
+  gap:7px; margin:0; padding:8px 13px; white-space:nowrap;
+  background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.45);
+  border-radius:24px; box-shadow:0 2px 8px rgba(32,66,91,.08);
+  font-weight:600; transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
 }
-.admin-navigation button.active, .admin-navigation button[aria-current="page"] { background:#c9e3f4; border-color:#ad8740; color:#705522; }
-.admin-navigation button:disabled { opacity:.6; cursor:not-allowed; }
+.admin-navigation button:hover:not(:disabled),
+.admin-navigation button:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f;
+  box-shadow:0 0 10px rgba(145,211,240,.35); outline:none;
+}
+.admin-navigation button.active, .admin-navigation button[aria-current="page"] {
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
+  border-color:#9bd2ed; color:#17384a; box-shadow:inset 0 0 12px rgba(255,255,255,.45);
+}
+.admin-navigation button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-navigation button .admin-count-badge {
   display:inline-flex; align-items:center; justify-content:center;
-  min-width:19px; height:19px; margin-left:7px; padding:0 4px;
-  border-radius:50%; background:#c9a65b; color:#17344d;
+  min-width:20px; height:20px; margin-left:2px; padding:0 5px;
+  border:1px solid rgba(189,152,79,.55); border-radius:50%;
+  background:linear-gradient(145deg,#f8e9bd,#d7b66f); color:#5f481b;
+  box-shadow:0 1px 4px rgba(32,66,91,.12);
   font-size:11px; line-height:1; font-weight:700; vertical-align:middle;
   box-sizing:border-box;
 }
-.admin-navigation button .admin-count-badge.is-zero { background:#e7eef3; color:#52677b; }
+.admin-navigation button .admin-count-badge.is-zero {
+  background:#f1f6f9; border-color:#d6e2e9; color:#718292; box-shadow:none;
+}
 .card, .panel, #status { background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px; box-shadow:none; }
 .card, .panel { border-top:1.5px solid #c9a65b; }
 .card h2, .panel h2 { color:#8a6825; }
