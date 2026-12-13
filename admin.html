@@ -3196,6 +3196,7 @@ async function bearbeiteBewerbung(entscheidung) {
 
   try {
     let einladungsLink = null;
+    let bestehendesKundenkontoVerwendet = false;
 
     if (entscheidung === "approved") {
       // Einladungslink und Auth-Konto werden zuerst erstellt.
@@ -3206,14 +3207,17 @@ async function bearbeiteBewerbung(entscheidung) {
         { body: { application_id: selectedApplication.id } }
       );
 
-      if (error || !data || data.success !== true || !data.action_link) {
+      if (error || !data || data.success !== true) {
         throw new Error(
           error?.message || data?.error ||
           "Die Freigabe konnte nicht vollständig abgeschlossen werden."
         );
       }
 
-      einladungsLink = data.action_link;
+      // Bei einem bereits bestehenden Kundenkonto wird kein neuer
+      // Einladungslink erzeugt; das bisherige Login bleibt bestehen.
+      einladungsLink = data.action_link || null;
+      bestehendesKundenkontoVerwendet = data.existing_customer_account === true;
     } else {
       // Ablehnung bleibt über die bestehende Admin-RPC-Funktion.
       const { error } = await supabaseClient.rpc("review_partner_application", {
@@ -3224,7 +3228,9 @@ async function bearbeiteBewerbung(entscheidung) {
     }
 
     message.textContent = entscheidung === "approved"
-      ? "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden."
+      ? (bestehendesKundenkontoVerwendet
+          ? "Bewerbung freigegeben. Der Partnerzugang wurde mit dem bestehenden Kundenkonto verknüpft. Die Anmeldung erfolgt mit den bisherigen Zugangsdaten."
+          : "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden.")
       : "Bewerbung erfolgreich abgelehnt.";
 
     if (einladungsLink) {
