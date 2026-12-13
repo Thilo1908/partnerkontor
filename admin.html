@@ -567,7 +567,7 @@ body > header.pk-site-header nav a[aria-current="page"] {
 <button type="button" data-page="placements" data-badge-key="placements" disabled>Vermittlungen</button>
   <button type="button" data-page="commissions" data-badge-key="commissions">Provisionen</button>
   <button type="button" data-page="overview" data-badge-key="overview" disabled>Plattformübersicht</button>
-  <button type="button" data-page="settings" data-badge-key="settings" disabled>Einstellungen</button>
+  <button type="button" data-page="settings" data-badge-key="settings">Einstellungen</button>
   <button type="button" id="navBack">Zurück</button>
 </nav>
 
@@ -983,6 +983,21 @@ Abbrechen
   </div>
 </section>
 
+<section id="adminSettingsSection" class="hidden">
+  <div class="toolbar">
+    <h2>Kontoeinstellungen</h2>
+    <button class="secondary" type="button" id="backDashboardFromAdminSettings">Zurück zur Übersicht</button>
+  </div>
+  <div class="panel">
+    <h3>Mein Profil</h3>
+    <label for="adminDisplayName">Mein Anzeigename</label>
+    <p>Mit diesem Namen wird dein Admin-Konto innerhalb von PARTNERKONTOR angezeigt. Deine E-Mail-Adresse bleibt unverändert.</p>
+    <input id="adminDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Dein gewünschter Name" style="max-width:560px;width:100%;">
+    <button class="primary" type="button" id="saveAdminDisplayName" style="margin-top:10px">Anzeigename speichern</button>
+    <p id="adminDisplayNameMessage" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
 <section id="commissionSection" class="hidden">
   <div class="toolbar">
     <h2>PARTNERKONTOR-Provisionskonto</h2>
@@ -1143,6 +1158,7 @@ const supabaseClient = window.supabase.createClient(
 let partners = [];
 let customers = [];
 let businessAreas = [];
+let currentAdminUser = null;
 
 // Explizit bestätigte Testkonten. Weitere Konten werden nicht automatisch
 // als Testkonten eingestuft.
@@ -1190,6 +1206,7 @@ async function navigateAdmin(page, remember = true) {
   const customerSection = document.getElementById("customerSection");
   const subscriptionSection = document.getElementById("subscriptionSection");
   const commissionSection = document.getElementById("commissionSection");
+  const adminSettingsSection = document.getElementById("adminSettingsSection");
 const notebookSection = document.getElementById("notebookSection");
   
   partnerSection.classList.add("hidden");
@@ -1201,6 +1218,7 @@ const notebookSection = document.getElementById("notebookSection");
   customerSection.classList.add("hidden");
   subscriptionSection.classList.add("hidden");
   commissionSection.classList.add("hidden");
+  adminSettingsSection.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
     .forEach(button => {
@@ -1263,6 +1281,10 @@ const notebookSection = document.getElementById("notebookSection");
     commissionSection.classList.remove("hidden");
     await ladeCommissionAdmin();
   }
+
+  if (page === "settings") {
+    adminSettingsSection.classList.remove("hidden");
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
   await aktualisiereAdminZaehler();
 }
@@ -1277,6 +1299,9 @@ document.querySelectorAll("#adminNavigation button[data-page]")
       }
     });
   });
+
+document.getElementById("backDashboardFromAdminSettings")
+  .addEventListener("click", () => navigateAdmin("home"));
 
 document.getElementById("navBack")
   .addEventListener("click", () => {
@@ -1742,6 +1767,37 @@ async function aktualisiereAdminZaehler() {
   });
 }
 
+document.getElementById("saveAdminDisplayName").addEventListener("click", async () => {
+  const input = document.getElementById("adminDisplayName");
+  const message = document.getElementById("adminDisplayNameMessage");
+  const button = document.getElementById("saveAdminDisplayName");
+  const value = input.value.trim();
+  if (value.length < 2 || value.length > 80) {
+    message.textContent = "Bitte gib einen Namen mit 2 bis 80 Zeichen ein.";
+    return;
+  }
+  if (!currentAdminUser) {
+    message.textContent = "Admin-Konto ist noch nicht geladen. Bitte lade die Seite neu.";
+    return;
+  }
+  button.disabled = true;
+  message.textContent = "Anzeigename wird gespeichert ...";
+  const { data, error } = await supabaseClient.auth.updateUser({
+    data: { ...(currentAdminUser.user_metadata || {}), display_name: value }
+  });
+  button.disabled = false;
+  if (error) {
+    message.textContent = "Speichern fehlgeschlagen: " + error.message;
+    return;
+  }
+  currentAdminUser = data.user || currentAdminUser;
+  const status = document.getElementById("status");
+  status.innerHTML = "<strong>Admin angemeldet als:</strong> " +
+    escapeHTML(value) + " · " + escapeHTML(currentAdminUser.email || "");
+  status.classList.add("admin-email-only");
+  message.textContent = "Anzeigename wurde gespeichert.";
+});
+
 async function pruefeZugang() {
   const status = document.getElementById("status");
 
@@ -1787,6 +1843,10 @@ async function pruefeZugang() {
   }
 
   const adminUser = userData.user;
+  currentAdminUser = adminUser;
+  const savedAdminDisplayName = String(adminUser.user_metadata?.display_name || "").trim();
+  const adminDisplayNameInput = document.getElementById("adminDisplayName");
+  if (adminDisplayNameInput) adminDisplayNameInput.value = savedAdminDisplayName;
   const headerAccountLink = document.getElementById("pkAccountLink");
   const headerLogoutButton = document.getElementById("pkLogoutButton");
   if (headerAccountLink) {
@@ -1799,7 +1859,9 @@ async function pruefeZugang() {
     }, { once: true });
   }
   // Angemeldeten Administrator dezent und eindeutig anzeigen.
-  status.innerHTML = "<strong>Admin angemeldet als:</strong> " + escapeHTML(adminUser.email || "");
+  status.innerHTML = "<strong>Admin angemeldet als:</strong> " +
+    (savedAdminDisplayName ? escapeHTML(savedAdminDisplayName) + " · " : "") +
+    escapeHTML(adminUser.email || "");
   status.classList.add("admin-email-only");
 
   document.getElementById("dashboard").classList.remove("hidden");
