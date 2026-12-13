@@ -161,6 +161,35 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     border-bottom-color:#e2e7ec;
   }
 }
+
+/* Registrierungsformular nur für Besucher ohne aktive Anmeldung anzeigen. */
+#pk-partner-auth-notice {
+  display:none;
+  width:calc(100% - 60px);
+  max-width:900px;
+  margin:30px auto;
+  padding:28px 24px;
+  border:1px solid #c9a765;
+  border-radius:18px;
+  background:#fff;
+  color:#17283a;
+  text-align:center;
+  line-height:1.6;
+}
+#pk-partner-auth-notice a {
+  display:inline-block;
+  margin-top:12px;
+  color:#8b672d;
+  font-weight:bold;
+}
+body.pk-partner-auth-check > main { visibility:hidden; }
+@media(max-width:600px) {
+  #pk-partner-auth-notice {
+    width:calc(100% - 20px);
+    margin:16px auto;
+    padding:22px 14px;
+  }
+}
 </style>
 
 <style id="pk-partner-desktop-branch-eisblau-style">
@@ -239,10 +268,11 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 </style>
 
 </head>
-<body>
+<body class="pk-partner-auth-check">
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
   <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
 </header>
+<div id="pk-partner-auth-notice" role="status" aria-live="polite">Sie sind bereits angemeldet. Eine weitere Partnerbewerbung ist über dieses Formular nicht erforderlich.<br><a href="index.html">Zur Startseite</a></div>
 <main>
   <section class="page-intro">
     <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
@@ -357,6 +387,30 @@ const supabaseClient = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
+
+// Partnerbewerbung nur anzeigen, wenn keine aktive Supabase-Sitzung besteht.
+const partnerAuthNotice = document.getElementById("pk-partner-auth-notice");
+const partnerApplicationMain = document.querySelector("body > main");
+
+function updatePartnerRegistrationVisibility(session) {
+  const isLoggedIn = !!session;
+  document.body.classList.remove("pk-partner-auth-check");
+  if (partnerApplicationMain) partnerApplicationMain.style.display = isLoggedIn ? "none" : "";
+  if (partnerAuthNotice) partnerAuthNotice.style.display = isLoggedIn ? "block" : "none";
+}
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.error("Anmeldestatus konnte nicht geprüft werden:", error);
+    updatePartnerRegistrationVisibility(null);
+    return;
+  }
+  updatePartnerRegistrationVisibility(data.session);
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updatePartnerRegistrationVisibility(session);
+});
 
 const applicationForm =
   document.getElementById("applicationForm");
