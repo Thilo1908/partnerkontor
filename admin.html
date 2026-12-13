@@ -463,6 +463,11 @@ body > header.pk-site-header nav a:hover, .pk-site-help:hover, .pk-site-login:ho
 body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .pk-site-login:focus-visible {
   background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
 }
+body > header.pk-site-header nav a[aria-current="page"] {
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
+  border-color:#9bd2ed; color:#17384a;
+  box-shadow:0 0 10px rgba(145,211,240,.42),0 2px 8px rgba(32,66,91,.08);
+}
 .pk-site-help { color:#52677b; border-color:#c9dce9; }
 .pk-site-login { color:#80652f; border-color:#d9c99f; }
 .pk-header-session-actions { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-end; gap:9px; margin-left:12px; }
@@ -530,6 +535,7 @@ body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .
     <a href="kontakt.html">Kontakt</a>
     <a href="marktplatz.html">Marktplatz</a>
     <a href="produkte.html">Produkte</a>
+    <a href="admin.html" aria-current="page">Mein Adminbereich</a>
     <a class="pk-site-mobile-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
   </nav>
   <div class="pk-header-session-actions">
