@@ -517,6 +517,17 @@ body > header.pk-site-header nav a[aria-current="page"] {
   .admin-shell { margin-top:calc(var(--pk-admin-header-height) + 10px); }
 }
 @media (max-width:390px) { body > header.pk-site-header { padding:7px 8px; gap:5px; } }
+
+/* Korrektur: Hauptnavigation gleichmaessig ueber die verfuegbare Breite verteilen. */
+body > header.pk-site-header nav {
+  justify-content: space-evenly;
+  gap: 0;
+}
+/* Goldenen Innenrahmen um die Admin-Anmeldezeile entfernen. */
+.admin-account-bar {
+  border: 0 !important;
+  box-shadow: none !important;
+}
 </style>
 
 </head>
