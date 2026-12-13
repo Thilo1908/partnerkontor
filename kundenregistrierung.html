@@ -587,6 +587,24 @@ body > main#pk-main-kachel > #pk-page-content {
 @media(max-width:520px){.pk-confirm-dialog{padding:22px 16px}.pk-confirm-actions{flex-direction:column}.pk-confirm-actions button{width:100%}}
 </style>
 
+<style id="pk-already-logged-in-notice-styles">
+#pk-already-logged-in-notice {
+  box-sizing: border-box;
+  width: min(92%, 760px);
+  margin: 32px auto;
+  padding: 28px 22px;
+  text-align: center;
+  color: #172b3b;
+  background: #e8f5fb;
+  border: 1px solid #c9a45f;
+  border-radius: 16px;
+}
+#pk-already-logged-in-notice[hidden] { display: none !important; }
+#pk-already-logged-in-notice h1 { margin: 0 0 12px; }
+#pk-already-logged-in-notice p { margin: 0 0 18px; }
+#pk-already-logged-in-notice a { color: #17364b; font-weight: 700; }
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -840,6 +858,37 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+
+// Ein bereits angemeldeter Nutzer benötigt das Registrierungsformular nicht.
+(function () {
+  const registrationArea = document.getElementById("pk-main-kachel");
+  if (!registrationArea) return;
+
+  const notice = document.createElement("section");
+  notice.id = "pk-already-logged-in-notice";
+  notice.setAttribute("role", "status");
+  notice.innerHTML = '<h1>Sie sind bereits angemeldet</h1><p>Ein neues Kundenkonto muss nicht erstellt werden.</p><a href="index.html">Zur Startseite</a>';
+  notice.hidden = true;
+  registrationArea.insertAdjacentElement("afterend", notice);
+
+  function updateRegistrationVisibility(session) {
+    const loggedIn = !!session;
+    registrationArea.style.display = loggedIn ? "none" : "";
+    notice.hidden = !loggedIn;
+  }
+
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      console.error("Anmeldestatus konnte nicht geprüft werden:", error.message);
+      return;
+    }
+    updateRegistrationVisibility(data.session);
+  });
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    updateRegistrationVisibility(session);
+  });
+})();
 
 
 // Passwort nur während des Gedrückthaltens anzeigen – auf PC und Handy.
