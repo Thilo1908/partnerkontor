@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="de">
 <head>
@@ -382,6 +381,7 @@ body > main#pk-main-kachel {
   pointer-events: none !important;
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -394,7 +394,7 @@ body > main#pk-main-kachel {
 <a href="marktplatz.html">Marktplatz</a>
 <a aria-current="page" href="produkte.html">Produkte</a>
 </nav>
-<a class="pk-header-login" href="login.html">Login</a>
+<div class="pk-header-session-actions"><a class="pk-header-login" id="pkAccountLink" href="login.html">Login</a><button class="pk-header-login" id="pkLogoutButton" type="button" hidden>Abmelden</button></div>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
 <section aria-labelledby="pk-products-title" class="pk-products-intro">
@@ -465,5 +465,61 @@ body > footer { position:fixed !important; right:0 !important; bottom:0 !importa
  body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
 }
 </style>
+
+<style>
+.pk-header-session-actions{display:flex;flex:0 0 auto;align-items:center;gap:8px;margin-left:auto}
+.pk-header-session-actions button{font:inherit;cursor:pointer}
+.pk-header-session-actions [hidden]{display:none!important}
+@media(max-width:760px){body>header .pk-header-session-actions{gap:5px}.pk-header-session-actions .pk-header-login{padding:7px 10px;font-size:12px}}
+</style>
+<script>
+(async function pkRestoreAccountNavigation(){
+  const accountLink=document.getElementById('pkAccountLink');
+  const logoutButton=document.getElementById('pkLogoutButton');
+  if(!accountLink||!logoutButton||!window.supabase)return;
+  const client=window.supabase.createClient(
+    'https://gzcsqwnkusvbngljqxbd.supabase.co',
+    'sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I',
+    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+  );
+  try{
+    const {data:sessionData,error:sessionError}=await client.auth.getSession();
+    if(sessionError||!sessionData.session)return;
+    const {data:userData,error:userError}=await client.auth.getUser();
+    if(userError||!userData.user)return;
+    const user=userData.user;
+    let destination=null;
+    const {data:partner,error:partnerError}=await client.from('partners')
+      .select('status').eq('auth_user_id',user.id).maybeSingle();
+    if(!partnerError&&partner&&partner.status==='approved'){
+      destination={href:'partner.html',label:'Mein Partnerbereich'};
+    }else{
+      const {data:customer,error:customerError}=await client.from('customers')
+        .select('status').eq('auth_user_id',user.id).maybeSingle();
+      if(!customerError&&customer&&customer.status==='active'){
+        destination={href:'customer.html',label:'Mein Kundenbereich'};
+      }
+    }
+    if(destination){
+      accountLink.href=destination.href;
+      accountLink.textContent=destination.label;
+      accountLink.setAttribute('aria-label',destination.label+' öffnen');
+    }else{
+      accountLink.textContent='Konto';
+      accountLink.href='login.html';
+    }
+    logoutButton.hidden=false;
+    accountLink.classList.add('pk-account-link');
+    logoutButton.addEventListener('click',async function(){
+      logoutButton.disabled=true;
+      logoutButton.textContent='Abmeldung ...';
+      const {error}=await client.auth.signOut();
+      if(error){logoutButton.disabled=false;logoutButton.textContent='Abmelden';return;}
+      window.location.reload();
+    });
+  }catch(error){console.error('Anmeldestatus konnte nicht geladen werden:',error);}
+})();
+</script>
+
 </body>
 </html>
