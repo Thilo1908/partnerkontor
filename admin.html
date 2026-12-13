@@ -2234,16 +2234,25 @@ async function speicherePartner(event) {
 }
 
 async function aendereStatus(id, neuerStatus) {
-  const { error } = await supabaseClient
+  const { data: aktualisierterPartner, error } = await supabaseClient
     .from("partners")
     .update({
       status: neuerStatus,
       updated_at: new Date().toISOString()
     })
-    .eq("id", id);
+    .eq("id", id)
+    .select("id, status")
+    .maybeSingle();
 
   if (error) {
+    console.error("Partnerstatus konnte nicht gespeichert werden:", error);
     alert("Status konnte nicht geändert werden: " + error.message);
+    await ladePartner();
+    return;
+  }
+
+  if (!aktualisierterPartner) {
+    alert("Status wurde nicht gespeichert: Der Partner wurde nicht gefunden oder die Datenbank hat keine Änderung bestätigt.");
     await ladePartner();
     return;
   }
