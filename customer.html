@@ -785,9 +785,58 @@ body > header.pk-site-header {
 }
 </style>
 
+<style id="pk-customer-header-final-layout">
+/* Kundenkopf wie Referenzbild: ohne Logo, einheitliche Schrift und ruhige, feste Anordnung. */
+@media (min-width:761px) {
+  body > header.pk-site-header {
+    position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
+    display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+    justify-content:space-between !important; gap:8px !important;
+    width:100% !important; min-height:76px !important; height:76px !important;
+    padding:8px 2% !important; margin:0 !important;
+    border:0 !important; border-bottom:1px solid #bd984f !important;
+    border-radius:0 !important; box-shadow:none !important; background:#fff !important;
+  }
+  body > header.pk-site-header .pk-header-account-actions,
+  body > header.pk-site-header .pk-header-auth,
+  body > header.pk-site-header nav { display:contents !important; }
+  body > header.pk-site-header .pk-mobile-menu-toggle { display:none !important; }
+  body > header.pk-site-header .pk-header-help,
+  body > header.pk-site-header nav a,
+  body > header.pk-site-header .pk-header-account-actions button,
+  body > header.pk-site-header .pk-header-auth button {
+    display:inline-flex !important; flex:0 0 auto !important;
+    align-items:center !important; justify-content:center !important;
+    box-sizing:border-box !important; height:38px !important; min-height:38px !important;
+    margin:0 !important; padding:8px 12px !important;
+    border:1px solid rgba(135,190,220,.35) !important; border-radius:24px !important;
+    background:#fff !important; color:#263b4b !important;
+    font-family:Arial,sans-serif !important; font-size:14px !important;
+    font-weight:600 !important; line-height:20px !important;
+    text-decoration:none !important; white-space:nowrap !important;
+    box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+    transition:none !important; transform:none !important;
+  }
+  body > header.pk-site-header .pk-header-auth button { color:#80652f !important; border-color:#d9c99f !important; }
+  body > header.pk-site-header nav a[aria-current="page"] {
+    background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+    border-color:#9bd2ed !important; color:#17384a !important;
+  }
+  body > header.pk-site-header .pk-header-help:hover,
+  body > header.pk-site-header nav a:hover,
+  body > header.pk-site-header .pk-header-account-actions button:hover,
+  body > header.pk-site-header .pk-header-auth button:hover {
+    background:#eaf4fb !important; border-color:#c49b55 !important;
+    color:#80652f !important; box-shadow:0 0 8px rgba(145,211,240,.3) !important;
+  }
+}
+@media (max-width:760px) {
+  body > header.pk-site-header nav.pk-mobile-menu-open { display:flex !important; }
+}
+</style>
 </head>
 <body>
-<header>
+<header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="pk-header-account-actions"><button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button><button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span>Neue Nachrichten</span><span id="pkUnreadCount" class="unread-count-circle">0</span></button></div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
@@ -1083,8 +1132,8 @@ document.addEventListener("DOMContentLoaded",function(){
  const toggle=header&&header.querySelector(".pk-mobile-menu-toggle");
  const nav=header&&header.querySelector("#pk-main-navigation");
  if(!toggle||!nav)return;
- function closeMenu(){nav.classList.remove("pk-menu-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Menü öffnen");}
- toggle.addEventListener("click",function(){const open=toggle.getAttribute("aria-expanded")==="true";if(open){closeMenu();}else{nav.classList.add("pk-menu-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Menü schließen");}});
+ function closeMenu(){nav.classList.remove("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Menü öffnen");}
+ toggle.addEventListener("click",function(){const open=toggle.getAttribute("aria-expanded")==="true";if(open){closeMenu();}else{nav.classList.add("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Menü schließen");}});
  nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
  window.addEventListener("resize",function(){if(window.innerWidth>700)closeMenu();});
