@@ -3135,8 +3135,21 @@ async function erstellePartnerZugangslink() {
       body: { partner_id: partner.id }
     });
 
-    if (error || !data || data.success !== true || !data.action_link) {
-      throw new Error(error?.message || data?.error || "Die Funktion hat keinen Zugangslink zurückgegeben.");
+    if (error || !data || data.success !== true) {
+      throw new Error(error?.message || data?.error || "Die Funktion hat die Verknüpfung nicht bestätigt.");
+    }
+
+    if (data.existing_customer_account === true && !data.action_link) {
+      const info = document.createElement("p");
+      info.style.marginTop = "14px";
+      info.textContent = "Der Partner wurde mit dem bestehenden Kundenkonto verknüpft. Das bisherige Passwort bleibt gültig; ein neuer Zugangslink ist nicht erforderlich.";
+      content.appendChild(info);
+      button.textContent = "Mit Kundenkonto verknüpft";
+      return;
+    }
+
+    if (!data.action_link) {
+      throw new Error(data.error || "Die Funktion hat keinen Zugangslink zurückgegeben.");
     }
 
     const box = document.createElement("div");
@@ -3196,30 +3209,28 @@ async function bearbeiteBewerbung(entscheidung) {
 
   try {
     let einladungsLink = null;
-    let bestehendesKundenkontoVerwendet = false;
+    let bestehendesKundenkonto = false;
 
     if (entscheidung === "approved") {
-      // Einladungslink und Auth-Konto werden zuerst erstellt.
-      // Die Edge Function legt anschließend Partner, Branchen,
-      // Anfrage-Matches und Bewerbungsstatus transaktional an.
+      const applicationId = selectedApplication.id;
+      if (!applicationId) throw new Error("Die Bewerbungs-ID fehlt. Bitte Bewerbung erneut öffnen.");
+
       const { data, error } = await supabaseClient.functions.invoke(
         "invite-partner",
-        { body: { application_id: selectedApplication.id } }
+        { body: { application_id: applicationId } }
       );
 
-      if (error || !data || data.success !== true) {
-        throw new Error(
-          error?.message || data?.error ||
-          "Die Freigabe konnte nicht vollständig abgeschlossen werden."
-        );
+      if (error) {
+        const details = data?.error || error.message || "Unbekannter Funktionsfehler.";
+        throw new Error("Partnerfreigabe fehlgeschlagen: " + details);
+      }
+      if (!data || data.success !== true) {
+        throw new Error(data?.error || "Die Funktion hat keine erfolgreiche Freigabe bestätigt.");
       }
 
-      // Bei einem bereits bestehenden Kundenkonto wird kein neuer
-      // Einladungslink erzeugt; das bisherige Login bleibt bestehen.
+      bestehendesKundenkonto = data.existing_customer_account === true;
       einladungsLink = data.action_link || null;
-      bestehendesKundenkontoVerwendet = data.existing_customer_account === true;
     } else {
-      // Ablehnung bleibt über die bestehende Admin-RPC-Funktion.
       const { error } = await supabaseClient.rpc("review_partner_application", {
         p_application_id: selectedApplication.id,
         p_decision: "rejected"
@@ -3228,8 +3239,8 @@ async function bearbeiteBewerbung(entscheidung) {
     }
 
     message.textContent = entscheidung === "approved"
-      ? (bestehendesKundenkontoVerwendet
-          ? "Bewerbung freigegeben. Der Partnerzugang wurde mit dem bestehenden Kundenkonto verknüpft. Die Anmeldung erfolgt mit den bisherigen Zugangsdaten."
+      ? (bestehendesKundenkonto
+          ? "Bewerbung freigegeben. Das bestehende Kundenkonto wurde für den Partnerzugang verwendet. Das bisherige Passwort bleibt gültig; es ist kein neuer Zugangslink erforderlich."
           : "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden.")
       : "Bewerbung erfolgreich abgelehnt.";
 
