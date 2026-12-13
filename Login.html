@@ -2339,6 +2339,14 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
         Passwort vergessen?
       </a>
 </form>
+<section id="roleChoice" hidden style="margin-top:20px;padding:18px;border:1px solid #c49b55;border-radius:12px;background:#f7fbfd;text-align:center">
+  <h2 style="margin:0 0 8px;color:#102943;font-size:20px">Zugang auswählen</h2>
+  <p style="margin:0 0 16px;color:#555">Für dieses Konto sind beide Zugänge freigeschaltet. Welchen Bereich möchtest du öffnen?</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:10px">
+    <button id="openCustomerArea" type="button">Kundenbereich öffnen</button>
+    <button id="openPartnerArea" type="button">Partnerbereich öffnen</button>
+  </div>
+</section>
 <!-- PASSWORT FÜR EINGELADENE PARTNER FESTLEGEN -->
 <div id="passwordSetup" style="display:none; margin-top:20px;">
 <h2>Passwort festlegen</h2>
@@ -2531,6 +2539,9 @@ const passwordSetupForm = document.getElementById("passwordSetupForm");
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const forgotPasswordLink = document.getElementById("forgotPassword");
+const roleChoice = document.getElementById("roleChoice");
+const openCustomerArea = document.getElementById("openCustomerArea");
+const openPartnerArea = document.getElementById("openPartnerArea");
 let recoveryMode = false;
 let recoveryReady = false;
 
@@ -2639,20 +2650,33 @@ loginForm.addEventListener("submit", async function(event) {
   if (adminError) { showMessage("Anmeldung erfolgreich, aber die Administratorrechte konnten nicht geprüft werden: " + adminError.message); return; }
   if (admin) { window.location.href = "admin.html"; return; }
 
-  const { data: partner, error: partnerError } = await supabaseClient
-    .from("partners").select("id, partner_number, status")
-    .eq("auth_user_id", data.user.id).maybeSingle();
+  // Beide Rollen unabhängig prüfen. Eine Person kann Kunde und Partner sein.
+  const [{ data: partner, error: partnerError }, { data: customer, error: customerError }] = await Promise.all([
+    supabaseClient.from("partners").select("id, partner_number, status")
+      .eq("auth_user_id", data.user.id).maybeSingle(),
+    supabaseClient.from("customers").select("id, status")
+      .eq("auth_user_id", data.user.id).maybeSingle()
+  ]);
   if (partnerError) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerError.message); return; }
-  if (partner && partner.status === "approved") { window.location.href = "partner.html"; return; }
-
-  const { data: customer, error: customerError } = await supabaseClient
-    .from("customers").select("id, status")
-    .eq("auth_user_id", data.user.id).maybeSingle();
   if (customerError) { showMessage("Kundenprüfung fehlgeschlagen: " + customerError.message); return; }
-  if (customer && customer.status === "active") { window.location.href = "customer.html"; return; }
+
+  const hasPartnerAccess = !!partner && partner.status === "approved";
+  const hasCustomerAccess = !!customer && customer.status === "active";
+
+  if (hasCustomerAccess && hasPartnerAccess) {
+    loginForm.style.display = "none";
+    roleChoice.hidden = false;
+    showMessage("Anmeldung erfolgreich. Bitte wähle den gewünschten Bereich.");
+    return;
+  }
+  if (hasPartnerAccess) { window.location.href = "partner.html"; return; }
+  if (hasCustomerAccess) { window.location.href = "customer.html"; return; }
 
   showMessage("Du bist angemeldet, aber diesem Konto ist noch kein freigegebener Kunden- oder Partnerzugang zugeordnet.");
 });
+
+openCustomerArea.addEventListener("click", () => { window.location.href = "customer.html"; });
+openPartnerArea.addEventListener("click", () => { window.location.href = "partner.html"; });
 
 // Passwort-Reset-E-Mail anfordern
 forgotPasswordLink.addEventListener("click", async function(event) {
