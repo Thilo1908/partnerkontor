@@ -411,15 +411,103 @@ footer { color:#52677b; }
 
 
 
+
+<style id="pk-admin-main-navigation">
+:root { --pk-admin-header-height:76px; }
+body > header.pk-site-header {
+  position:fixed; inset:0 0 auto; z-index:10000; min-height:var(--pk-admin-header-height);
+  display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:12px;
+  padding:10px 4%; background:#fff; color:#172b3b; border-bottom:1px solid #bd984f;
+  box-shadow:0 2px 8px rgba(32,66,91,.06);
+}
+.pk-site-logo {
+  position:relative; display:inline-block; flex:0 0 auto; padding-bottom:11px;
+  color:#172b3b; font-size:25px; font-weight:700; letter-spacing:1.5px; white-space:nowrap;
+  text-decoration:none;
+}
+.pk-site-logo span { color:#d5ad68; }
+.pk-site-logo i {
+  position:absolute; left:1px; bottom:2px; display:block; width:92%; height:3px;
+  border-radius:100% 12% 100% 12%;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%);
+  transform:skewX(-28deg) rotate(-1.5deg); box-shadow:0 1px 7px rgba(226,177,83,.48);
+}
+body > header.pk-site-header nav {
+  display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:center;
+  flex-wrap:nowrap; gap:clamp(5px,1vw,15px);
+}
+body > header.pk-site-header nav a, .pk-site-help, .pk-site-login {
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 13px;
+  border:1px solid rgba(135,190,220,.35); border-radius:24px; background:#fff; color:#263b4b;
+  text-decoration:none; font-size:14px; font-weight:600; white-space:nowrap;
+  box-shadow:0 2px 8px rgba(32,66,91,.08); transition:background .2s,border-color .2s,color .2s;
+}
+body > header.pk-site-header nav a:hover, .pk-site-help:hover, .pk-site-login:hover,
+body > header.pk-site-header nav a:focus-visible, .pk-site-help:focus-visible, .pk-site-login:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
+}
+.pk-site-help { color:#52677b; border-color:#c9dce9; }
+.pk-site-login { color:#80652f; border-color:#d9c99f; }
+.pk-site-menu-toggle, body > header.pk-site-header nav .pk-site-mobile-extra { display:none; }
+.admin-shell { margin-top:calc(var(--pk-admin-header-height) + 12px); }
+@media (max-width:1100px) {
+  :root { --pk-admin-header-height:112px; }
+  body > header.pk-site-header { flex-wrap:wrap; justify-content:center; gap:6px 10px; padding:8px 3%; }
+  .pk-site-help { order:0; } .pk-site-logo { order:1; font-size:22px; } .pk-site-login { order:2; }
+  body > header.pk-site-header nav { order:3; flex:1 1 100%; width:100%; flex-wrap:wrap; gap:5px 8px; }
+  body > header.pk-site-header nav a { min-height:32px; padding:6px 9px; font-size:12px; }
+}
+@media (max-width:760px) {
+  :root { --pk-admin-header-height:72px; }
+  body > header.pk-site-header { height:var(--pk-admin-header-height); min-height:var(--pk-admin-header-height); max-height:var(--pk-admin-header-height);
+    flex-wrap:nowrap; justify-content:space-between; gap:10px; padding:8px 18px; }
+  .pk-site-help, .pk-site-login { display:none; }
+  .pk-site-logo { order:0; font-size:clamp(18px,5vw,25px); }
+  .pk-site-menu-toggle { order:1; display:flex; flex:0 0 52px; width:52px; height:48px; flex-direction:column;
+    align-items:center; justify-content:center; gap:6px; padding:8px; border:1px solid #c49b55;
+    border-radius:14px; background:linear-gradient(145deg,#f8fdff,#dceff8); cursor:pointer; }
+  .pk-site-menu-toggle span { display:block; width:26px; height:3px; border-radius:3px; background:#263b4b; transition:transform .2s,opacity .2s; }
+  body > header.pk-site-header nav { display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; z-index:10001;
+    order:2; width:100%; max-height:calc(100dvh - var(--pk-admin-header-height) - 18px); flex:0 1 auto;
+    flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start; gap:7px;
+    padding:12px 16px 16px; overflow-y:auto; background:rgba(255,255,255,.98);
+    border-bottom:1px solid #bd984f; box-shadow:0 8px 18px rgba(23,43,59,.16); }
+  body > header.pk-site-header.pk-menu-open nav { display:flex; }
+  body > header.pk-site-header nav a { display:flex; width:100%; min-height:44px; justify-content:flex-start;
+    padding:10px 14px; border-radius:12px; font-size:15px; }
+  body > header.pk-site-header nav .pk-site-mobile-extra { display:flex; }
+  body > header.pk-site-header .pk-site-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform:translateY(9px) rotate(45deg); }
+  body > header.pk-site-header .pk-site-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  body > header.pk-site-header .pk-site-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform:translateY(-9px) rotate(-45deg); }
+  .admin-shell { margin-top:calc(var(--pk-admin-header-height) + 10px); }
+}
+@media (max-width:390px) { body > header.pk-site-header { padding:7px 8px; gap:5px; } }
+</style>
+
 </head>
 
 <body>
 
-<div class="admin-shell">
-<header class="admin-brand">
-  <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
-  <div class="brand-swoosh" aria-hidden="true"></div>
+<header class="pk-site-header">
+  <a class="pk-site-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+  <a class="pk-site-logo" href="index.html" aria-label="PARTNERKONTOR – Startseite">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></a>
+  <button class="pk-site-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-site-navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="pk-site-navigation" aria-label="Hauptnavigation">
+    <a href="index.html">Start</a>
+    <a href="ueber-uns.html">Über uns</a>
+    <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
+    <a href="kontakt.html">Kontakt</a>
+    <a href="marktplatz.html">Marktplatz</a>
+    <a href="produkte.html">Produkte</a>
+    <a class="pk-site-mobile-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+    <a class="pk-site-mobile-extra" href="login.html">Login</a>
+  </nav>
+  <a class="pk-site-login" href="login.html">Login</a>
 </header>
+
+<div class="admin-shell">
 
 <main>
 
@@ -3668,6 +3756,26 @@ async function starteNotizbuch() {
 
 
 
+
+
+<script id="pk-admin-main-navigation-script">
+(() => {
+  const header = document.querySelector("body > .pk-site-header");
+  const toggle = document.querySelector(".pk-site-menu-toggle");
+  const navigation = document.getElementById("pk-site-navigation");
+  if (!header || !toggle || !navigation) return;
+  const setOpen = open => {
+    header.classList.toggle("pk-menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  };
+  toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", event => { if (event.target.closest("a")) setOpen(false); });
+  document.addEventListener("click", event => { if (!header.contains(event.target)) setOpen(false); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) setOpen(false); });
+})();
+</script>
 
 </body>
 </html>
