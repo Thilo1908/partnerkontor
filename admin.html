@@ -1005,7 +1005,14 @@ const SUPABASE_ANON_KEY =
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      detectSessionInUrl: true,
+      persistSession: true,
+      autoRefreshToken: true
+    }
+  }
 );
 
 let partners = [];
@@ -1613,10 +1620,33 @@ async function aktualisiereAdminZaehler() {
 async function pruefeZugang() {
   const status = document.getElementById("status");
 
-  const { data: sessionData, error: sessionError } =
+  // Gespeicherte Supabase-Sitzung laden.
+  let { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
 
-  if (sessionError || !sessionData.session) {
+  if (sessionError || !sessionData?.session) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  // Sitzung serverseitig prüfen und bei Bedarf einmal erneuern.
+  let { data: userData, error: userError } =
+    await supabaseClient.auth.getUser();
+
+  if (userError || !userData?.user) {
+    const { data: refreshedData, error: refreshError } =
+      await supabaseClient.auth.refreshSession();
+
+    if (!refreshError && refreshedData?.session) {
+      sessionData = refreshedData;
+      const verification = await supabaseClient.auth.getUser();
+      userData = verification.data;
+      userError = verification.error;
+    }
+  }
+
+  if (userError || !userData?.user) {
+    await supabaseClient.auth.signOut();
     window.location.href = "login.html";
     return;
   }
@@ -1627,11 +1657,11 @@ async function pruefeZugang() {
   if (adminError || !admin) {
     status.textContent =
       "Zugriff verweigert. Keine Administratorberechtigung.";
-    await supabaseClient.auth.signOut();
+    // Eine gültige Kunden- oder Partnersitzung bleibt bestehen.
     return;
   }
 
-  const adminUser = sessionData.session.user;
+  const adminUser = userData.user;
   const adminMetadata = adminUser.user_metadata || {};
   const adminName = String(
     adminMetadata.full_name ||
