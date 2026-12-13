@@ -450,8 +450,8 @@ body > header.pk-site-header {
   transform:skewX(-28deg) rotate(-1.5deg); box-shadow:0 1px 7px rgba(226,177,83,.48);
 }
 body > header.pk-site-header nav {
-  display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:center;
-  flex-wrap:nowrap; gap:clamp(5px,1vw,15px);
+  display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:space-evenly;
+  flex-wrap:nowrap; gap:0;
 }
 body > header.pk-site-header nav a, .pk-site-help, .pk-site-login {
   display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 13px;
@@ -518,34 +518,8 @@ body > header.pk-site-header nav a[aria-current="page"] {
 }
 @media (max-width:390px) { body > header.pk-site-header { padding:7px 8px; gap:5px; } }
 
-/* Korrektur: Hauptnavigation gleichmaessig ueber die verfuegbare Breite verteilen. */
-body > header.pk-site-header nav {
-  justify-content: space-evenly;
-  gap: 0;
-}
-/* Rahmenkorrektur: Goldrahmen um den Admin-Informationsbereich sichtbar;
-   kein eigener Rahmen direkt um den Text der Anmeldezeile. */
-.admin-title-card.admin-account-bar {
-  border: 1.5px solid #c9a65b !important;
-  box-shadow: none !important;
-}
-.admin-account-bar .admin-access-status {
-  border: 0 !important;
-  outline: 0 !important;
-  box-shadow: none !important;
-}
 </style>
 
-
-<style id="pk-admin-active-nav-match-partner">
-/* Aktiver Admin-Navigationsbutton: gleiche Optik wie „Mein Partnerbereich“. */
-body > header.pk-site-header nav a[aria-current="page"] {
-  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
-  border-color:#9bd2ed !important;
-  color:#17384a !important;
-  box-shadow:inset 0 0 18px rgba(255,255,255,.45) !important;
-}
-</style>
 </head>
 
 <body>
