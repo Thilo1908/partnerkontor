@@ -361,6 +361,9 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
   flex:1; margin:0; padding:0; background:transparent; border:0;
   color:#173b57; font-weight:600;
 }
+.admin-access-status.admin-email-only {
+  color:#718394; font-size:12px; font-weight:400; letter-spacing:.25px;
+}
 #logout { float:none; flex:0 0 auto; margin:0; padding:10px 18px; background:#dceefa; color:#173b57; border:1px solid #c9b47e; border-radius:9px; box-shadow:none; }
 .admin-navigation {
   position:static; display:flex; flex-flow:row wrap; align-items:center; justify-content:center;
@@ -1789,19 +1792,9 @@ async function pruefeZugang() {
       document.getElementById("logout")?.click();
     }, { once: true });
   }
-  const adminMetadata = adminUser.user_metadata || {};
-  const adminName = String(
-    adminMetadata.full_name ||
-    adminMetadata.name ||
-    [adminMetadata.first_name, adminMetadata.last_name].filter(Boolean).join(" ") ||
-    adminUser.email ||
-    "Unbekannter Administrator"
-  ).trim();
-  const adminEmail = adminUser.email && adminUser.email !== adminName
-    ? " (" + adminUser.email + ")"
-    : "";
-  status.textContent =
-    "Administratorzugang erfolgreich geprüft: " + adminName + adminEmail;
+  // Im Admin-Kopf wird nur die E-Mail-Adresse dezent angezeigt.
+  status.textContent = adminUser.email || "";
+  status.classList.add("admin-email-only");
 
   document.getElementById("dashboard").classList.remove("hidden");
   document.getElementById("logout").style.display = "block";
