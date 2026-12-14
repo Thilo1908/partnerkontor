@@ -136,45 +136,64 @@ label {
 
 .table-wrap { overflow-x: auto; }
 
-.admin-action-group {
+.admin-action-group,
+.inquiry-action-group {
   display: flex;
   align-items: center;
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 8px;
+  width: fit-content;
+  max-width: 100%;
   min-width: 190px;
-  padding: 3px 0;
+  padding: 7px;
+  border: 1px solid #c9d9e5;
+  border-radius: 9px;
+  background: #f5f9fc;
+  box-shadow: inset 0 1px 2px rgba(20, 50, 75, 0.04);
 }
 .admin-action-group > button,
 .admin-action-group > a,
-.admin-action-group > select {
+.admin-action-group > select,
+.inquiry-action-group > button,
+.inquiry-action-group > a,
+.inquiry-action-group > select {
   flex: 0 0 auto;
   white-space: nowrap;
   margin: 0;
 }
-.admin-action-group > button {
+.admin-action-group > button,
+.inquiry-action-group > button {
   min-height: 34px;
 }
-.admin-action-group > .danger {
-  color: #8f2d2d;
-  background: #f8e9e9;
-  border-color: #d9aaaa;
+/* Rote Verwaltungsaktionen bleiben rot – auch innerhalb der Button-Tabelle. */
+.admin-action-group > .danger,
+.inquiry-action-group > .danger {
+  background: #a83232;
+  color: #fff;
+  border: 1px solid #8f2929;
 }
-.admin-action-group > button,
-.admin-action-group > a,
-.admin-action-group > select {
-  flex: 0 0 auto;
-  white-space: nowrap;
+.admin-action-group > .danger:disabled,
+.inquiry-action-group > .danger:disabled {
+  background: #f8eaea;
+  color: #8b3030;
+  border: 1px solid #d9aaaa;
+  opacity: 1;
 }
 @media (max-width: 700px) {
-  .admin-action-group {
+  .admin-action-group,
+  .inquiry-action-group {
     align-items: stretch;
     flex-direction: column;
+    width: 100%;
     min-width: 150px;
   }
   .admin-action-group > button,
   .admin-action-group > a,
-  .admin-action-group > select {
+  .admin-action-group > select,
+  .inquiry-action-group > button,
+  .inquiry-action-group > a,
+  .inquiry-action-group > select {
     width: 100%;
   }
 }
@@ -4380,62 +4399,73 @@ async function starteNotizbuch() {
   window.addEventListener("resize", () => { if (window.innerWidth > 760) setOpen(false); });
 })();
 
-// Einheitliche Aktionsgruppen in allen Admin-Tabellen.
-// Bedienelemente werden innerhalb derselben Aktionszelle zusammengefasst.
-// Ihre Klassen (z. B. danger) und Event-Handler bleiben erhalten.
-(function vereinheitlicheVerwaltungsaktionen() {
+
+
+// Button-Tabellen: mehrere Verwaltungsaktionen in derselben Tabellenzelle
+// werden in einer gemeinsamen, sichtbar umrahmten Gruppe dargestellt.
+// Die vorhandenen DOM-Elemente werden verschoben, nicht neu erzeugt;
+// dadurch bleiben Datenattribute und delegierte Klickfunktionen erhalten.
+(function installiereButtonTabellen() {
   const CONTROL_SELECTOR = "button, a, select";
 
-  function gruppiereAktionszelle(cell) {
-    if (cell.querySelector(".admin-action-group, .inquiry-action-group")) return;
+  function gruppiereZelle(cell) {
+    if (!(cell instanceof Element) || cell.tagName !== "TD") return;
+    if (cell.querySelector(":scope > .admin-action-group, :scope > .inquiry-action-group")) return;
 
     const controls = Array.from(cell.querySelectorAll(CONTROL_SELECTOR))
-      .filter(el => !el.closest(".admin-action-group, .inquiry-action-group"));
+      .filter(el => !el.closest(".admin-action-group, .inquiry-action-group"))
+      .filter(el => !el.disabled || el.matches("button, select, a"));
 
-    // Nur Zellen mit mindestens zwei Buttons/Aktionen verändern.
     if (controls.length < 2) return;
 
     const group = document.createElement("div");
     group.className = "admin-action-group";
-
-    // Buttons/Aktionen aus vorhandenen einfachen Wrappern herausnehmen,
-    // ohne die Elemente selbst neu zu erzeugen.
-    const first = controls[0];
-    cell.insertBefore(group, first);
+    cell.insertBefore(group, controls[0]);
 
     controls.forEach(control => group.appendChild(control));
 
-    // Leere, nur für die alte Anordnung verwendete Wrapper entfernen.
+    // Leere Layout-Wrapper, die durch das Verschieben der Controls übrig bleiben,
+    // entfernen; Text und sonstiger Zelleninhalt bleiben unangetastet.
     Array.from(cell.querySelectorAll("div, span")).reverse().forEach(wrapper => {
       if (wrapper === group || wrapper.contains(group)) return;
-      if (!wrapper.textContent.trim() && !wrapper.querySelector("input, textarea")) {
-        wrapper.remove();
-      }
+      if (wrapper.querySelector(CONTROL_SELECTOR)) return;
+      if (!wrapper.textContent.trim()) wrapper.remove();
     });
   }
 
   function bearbeiteZeile(row) {
     if (!(row instanceof Element) || row.tagName !== "TR") return;
-    row.querySelectorAll(":scope > td").forEach(gruppiereAktionszelle);
+    Array.from(row.children).forEach(gruppiereZelle);
   }
 
   function bearbeiteTeilbaum(root) {
     if (!(root instanceof Element)) return;
-    if (root.matches("tr")) bearbeiteZeile(root);
+    if (root.tagName === "TR") bearbeiteZeile(root);
     root.querySelectorAll("tr").forEach(bearbeiteZeile);
   }
 
-  document.querySelectorAll("table tr").forEach(bearbeiteZeile);
+  function bearbeiteAlleTabellen() {
+    document.querySelectorAll("table tr").forEach(bearbeiteZeile);
+  }
 
+  // Initialer Lauf nach Aufbau der Seite.
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bearbeiteAlleTabellen, { once: true });
+  } else {
+    bearbeiteAlleTabellen();
+  }
+
+  // Nachladen/Neurendern von Verwaltungslisten zuverlässig erfassen.
   const observer = new MutationObserver(records => {
-    records.forEach(record => {
-      record.addedNodes.forEach(node => {
+    for (const record of records) {
+      for (const node of record.addedNodes) {
         if (node instanceof Element) bearbeiteTeilbaum(node);
-      });
-    });
+      }
+    }
   });
-  observer.observe(document.body, { childList: true, subtree: true });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
+
 </script>
 
 </body>
