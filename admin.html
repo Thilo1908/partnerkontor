@@ -136,6 +136,33 @@ label {
 
 .table-wrap { overflow-x: auto; }
 
+.inquiry-action-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 250px;
+}
+.inquiry-action-group select {
+  flex: 1 1 170px;
+  min-width: 150px;
+  margin-top: 0;
+}
+.inquiry-action-group button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .inquiry-action-group {
+    align-items: stretch;
+    flex-direction: column;
+    min-width: 170px;
+  }
+  .inquiry-action-group select,
+  .inquiry-action-group button {
+    width: 100%;
+  }
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -850,7 +877,7 @@ Abbrechen
             <th>Betreff</th>
             <th>Beschreibung</th>
             <th>Status</th>
-            <th>Partnerzuordnung</th>
+            <th>Partnerzuordnung / Aktionen</th>
           </tr>
         </thead>
         <tbody id="inquiryTable"></tbody>
@@ -3107,15 +3134,22 @@ if (bereicheError) {
   <span class="badge">${escapeHTML(status)}</span>
 </td>
 <td>
-  <select data-inquiry-id="${escapeHTML(anfrage.id)}">
-    <option value="">Partner auswählen</option>
-    ${passendePartner.map(partner => `
-      <option value="${escapeHTML(partner.id)}"
-        ${anfrage.partner_id === partner.id ? "selected" : ""}>
-        ${escapeHTML(partner.partner_number)} – ${escapeHTML(partner.company_name)}
-      </option>
-    `).join("")}
-  </select>
+  <div class="inquiry-action-group">
+    <select data-inquiry-id="${escapeHTML(anfrage.id)}">
+      <option value="">Partner auswählen</option>
+      ${passendePartner.map(partner => `
+        <option value="${escapeHTML(partner.id)}"
+          ${anfrage.partner_id === partner.id ? "selected" : ""}>
+          ${escapeHTML(partner.partner_number)} – ${escapeHTML(partner.company_name)}
+        </option>
+      `).join("")}
+    </select>
+    <button type="button" class="secondary"
+      data-inquiry-clear="${escapeHTML(anfrage.id)}"
+      ${anfrage.partner_id ? "" : "disabled"}>
+      Zuordnung aufheben
+    </button>
+  </div>
 </td>
       </tr>
     `;
@@ -3127,34 +3161,44 @@ if (bereicheError) {
 
 document.getElementById("reloadInquiries")
   .addEventListener("click", ladeAnfragen);
-  document.getElementById("inquiryTable")
-  .addEventListener("change", async event => {
-    const inquiryId = event.target.dataset.inquiryId;
+  async function speichereAnfragePartnerzuordnung(inquiryId, partnerId) {
+  const { error } = await supabaseClient
+    .from("inquiries")
+    .update({
+      partner_id: partnerId || null,
+      status: partnerId ? "assigned" : "new"
+    })
+    .eq("id", inquiryId);
 
-    if (!inquiryId) return;
-
-    const partnerId = event.target.value;
-
-    const { error } = await supabaseClient
-      .from("inquiries")
-      .update({
-        partner_id: partnerId || null,
-        status: partnerId ? "assigned" : "new"
-      })
-      .eq("id", inquiryId);
-
-    if (error) {
-      alert("Partnerzuordnung konnte nicht gespeichert werden: " + error.message);
-      await ladeAnfragen();
-      return;
-    }
-
-    alert(partnerId
-      ? "Partner wurde erfolgreich zugeordnet."
-      : "Partnerzuordnung wurde aufgehoben."
-    );
-
+  if (error) {
+    alert("Partnerzuordnung konnte nicht gespeichert werden: " + error.message);
     await ladeAnfragen();
+    return;
+  }
+
+  alert(partnerId
+    ? "Partner wurde erfolgreich zugeordnet."
+    : "Partnerzuordnung wurde aufgehoben."
+  );
+
+  await ladeAnfragen();
+}
+
+document.getElementById("inquiryTable")
+  .addEventListener("change", async event => {
+    const select = event.target.closest("[data-inquiry-id]");
+    if (!select) return;
+    await speichereAnfragePartnerzuordnung(select.dataset.inquiryId, select.value);
+  });
+
+document.getElementById("inquiryTable")
+  .addEventListener("click", async event => {
+    const clearButton = event.target.closest("[data-inquiry-clear]");
+    if (!clearButton || clearButton.disabled) return;
+
+    if (!confirm("Soll die bestehende Partnerzuordnung wirklich aufgehoben werden?")) return;
+    clearButton.disabled = true;
+    await speichereAnfragePartnerzuordnung(clearButton.dataset.inquiryClear, "");
   });
 
 async function ladeBranchenvorschlaege() {
