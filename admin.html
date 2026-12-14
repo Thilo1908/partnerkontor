@@ -316,13 +316,33 @@ th {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-weight: normal;
+  min-height: 40px;
+  padding: 9px 13px;
+  background: #ffffff;
+  color: #263b4b;
+  border: 1px solid #cfe0eb;
+  border-radius: 9px;
+  font-weight: 400;
   margin: 0;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.area-option:hover {
+  background: #f5faff;
+  border-color: #b8d4e6;
+}
+
+.area-option:has(input:checked) {
+  background: #cfe7f5;
+  border-color: #b8d4e6;
+  color: #17384a;
 }
 
 .area-option input {
   width: auto;
   margin: 0;
+  accent-color: #4b83a6;
 }
 
 footer {
