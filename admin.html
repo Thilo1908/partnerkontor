@@ -313,24 +313,30 @@ th {
 }
 
 .area-option {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 38px;
+  margin: 0;
   padding: 9px 13px;
   background: #ffffff;
   color: #263b4b;
   border: 1px solid #cfe0eb;
   border-radius: 9px;
+  box-shadow: none;
+  font-size: 13px;
   font-weight: 400;
-  margin: 0;
+  line-height: 1.25;
   cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
+  box-sizing: border-box;
 }
 
 .area-option:hover {
-  background: #f5faff;
+  background: #f7fbfe;
   border-color: #b8d4e6;
+  color: #263b4b;
 }
 
 .area-option:has(input:checked) {
@@ -343,6 +349,7 @@ th {
   width: auto;
   margin: 0;
   accent-color: #4b83a6;
+  flex: 0 0 auto;
 }
 
 footer {
