@@ -136,6 +136,33 @@ label {
 
 .table-wrap { overflow-x: auto; }
 
+.admin-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 190px;
+}
+.admin-action-group > button,
+.admin-action-group > a,
+.admin-action-group > select {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .admin-action-group {
+    align-items: stretch;
+    flex-direction: column;
+    min-width: 150px;
+  }
+  .admin-action-group > button,
+  .admin-action-group > a,
+  .admin-action-group > select {
+    width: 100%;
+  }
+}
+
 .inquiry-action-group {
   display: flex;
   align-items: center;
@@ -4334,6 +4361,44 @@ async function starteNotizbuch() {
   document.addEventListener("keydown", event => { if (event.key === "Escape") setOpen(false); });
   window.addEventListener("resize", () => { if (window.innerWidth > 760) setOpen(false); });
 })();
+
+// Einheitliche Aktionsgruppen in sämtlichen Verwaltungstabellen.
+// Es werden ausschließlich Bedienelemente optisch gruppiert; Daten und Handler bleiben unverändert.
+(function vereinheitlicheTabellenAktionen() {
+  const selector = "button, a, select";
+  const tableBodies = () => document.querySelectorAll(".table-wrap tbody");
+
+  function formatiereAktionszellen(root = document) {
+    root.querySelectorAll(".table-wrap tbody tr").forEach(row => {
+      row.querySelectorAll("td").forEach(cell => {
+        if (cell.querySelector(".admin-action-group, .inquiry-action-group")) return;
+
+        const controls = Array.from(cell.children).filter(child =>
+          child.matches(selector)
+        );
+
+        if (controls.length < 2) return;
+
+        const group = document.createElement("div");
+        group.className = "admin-action-group";
+        cell.insertBefore(group, controls[0]);
+        controls.forEach(control => group.appendChild(control));
+      });
+    });
+  }
+
+  formatiereAktionszellen();
+
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.target.closest && record.target.closest(".admin-action-group")) continue;
+      formatiereAktionszellen(record.target.nodeType === 1 ? record.target : document);
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+
 </script>
 
 </body>
