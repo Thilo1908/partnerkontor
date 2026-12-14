@@ -2548,8 +2548,9 @@ async function ladeKontoloeschantraege() {
       const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
       if (value && typeof value === "object") {
         return Object.entries(value).map(([reasonKey, reasonValue]) => {
-          const reason = labels[reasonKey] || labels[reasonValue] || reasonKey;
-          return account + ": " + reason + (typeof reasonValue === "string" && reasonKey !== "other" ? "" : (reasonKey === "other" ? ": " + String(reasonValue) : ""));
+          if (reasonKey === "other") return account + ": " + String(reasonValue || "Anderer Grund");
+          const reason = labels[reasonKey] || labels[reasonValue] || "Sonstiger Grund";
+          return account + ": " + reason;
         }).join("; ");
       }
       return account + ": " + String(value);
@@ -2566,8 +2567,9 @@ function druckeKontoloeschantrag(id) {
   const reasonLines = Object.entries(r.reasons || {}).map(([key, value]) => {
     const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
     if (value && typeof value === "object") return Object.entries(value).map(([reasonKey, reasonValue]) => {
-      const reasonLabels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt", other: "Anderer Grund" };
-      return account + ": " + (reasonLabels[reasonKey] || reasonKey) + (reasonKey === "other" ? " – " + String(reasonValue) : "");
+      const reasonLabels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt" };
+      if (reasonKey === "other") return account + ": " + String(reasonValue || "Anderer Grund");
+      return account + ": " + (reasonLabels[reasonKey] || "Sonstiger Grund");
     }).join("\n");
     return account + ": " + String(value);
   }).join("\n");
