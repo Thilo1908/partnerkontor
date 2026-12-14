@@ -2663,6 +2663,15 @@ loginForm.addEventListener("submit", async function(event) {
   const hasPartnerAccess = !!partner && partner.status === "approved";
   const hasCustomerAccess = !!customer && customer.status === "active";
 
+  // TEMPORÄRE DIAGNOSE: Partner-Weiterleitung anhalten, wenn der Kundenstatus fehlt.
+  if (hasPartnerAccess && !hasCustomerAccess) {
+    const customerResult = customer
+      ? "Kundendatensatz gefunden, Status: " + String(customer.status)
+      : "Kein Kundendatensatz für dieses angemeldete Konto zurückgeliefert";
+    showMessage("LOGIN-DIAGNOSE: Partnerzugang erkannt. " + customerResult + ". Bitte diese Meldung zurückmelden.");
+    return;
+  }
+
   if (hasCustomerAccess && hasPartnerAccess) {
     loginForm.style.display = "none";
     roleChoice.hidden = false;
