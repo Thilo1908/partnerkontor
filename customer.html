@@ -911,7 +911,7 @@ body > header.pk-site-header {
     <h4>Konto löschen lassen</h4>
     <p>Du kannst die Löschung deines Kundenkontos, deines Partnerkontos oder beider Konten beantragen. Der Antrag führt nicht zur sofortigen Löschung. Der Admin prüft ihn gesondert.</p>
     <label><input type="checkbox" id="delCustomerChoice" checked> Kundenkonto</label>
-    <label style="display:block;margin-top:6px"><input type="checkbox" id="delPartnerChoice"> Partnerkonto (falls vorhanden)</label>
+    <label id="delPartnerChoiceLabel" style="display:none;margin-top:6px"><input type="checkbox" id="delPartnerChoice"> Partnerkonto</label>
     <label for="delCustomerReason" style="display:block;margin-top:10px">Grund für die Löschung des Kundenkontos</label>
     <select id="delCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
     <textarea id="delCustomerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)" style="width:100%;margin-top:6px"></textarea>
@@ -1420,6 +1420,28 @@ const user = session.user;
 
     currentCustomer = customer;
     currentUser = user;
+
+    // Nur tatsächlich vorhandene Partnerkonten zur Auswahl anbieten.
+    const partnerChoiceLabel = document.getElementById("delPartnerChoiceLabel");
+    const partnerChoice = document.getElementById("delPartnerChoice");
+    const partnerReasonWrap = document.getElementById("delPartnerReasonWrap");
+    const { data: linkedPartner, error: linkedPartnerError } = await supabaseClient
+      .from("partners")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .maybeSingle();
+    if (linkedPartnerError) {
+      console.error("Verknüpftes Partnerkonto konnte nicht geprüft werden:", linkedPartnerError);
+      if (partnerChoiceLabel) partnerChoiceLabel.style.display = "none";
+      if (partnerChoice) partnerChoice.checked = false;
+      if (partnerReasonWrap) partnerReasonWrap.hidden = true;
+    } else if (linkedPartner) {
+      if (partnerChoiceLabel) partnerChoiceLabel.style.display = "block";
+    } else {
+      if (partnerChoiceLabel) partnerChoiceLabel.style.display = "none";
+      if (partnerChoice) partnerChoice.checked = false;
+      if (partnerReasonWrap) partnerReasonWrap.hidden = true;
+    }
 
     await loadCustomerSettings();
 

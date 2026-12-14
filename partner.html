@@ -1145,7 +1145,7 @@ body > header.pk-site-header {
       <div class="field" id="partnerDeletionPanel" style="max-width:560px;margin-top:18px;padding:14px;border:1px solid #b78b3b;border-radius:9px;background:#fff">
         <h3 style="margin-top:0;color:#80652f">Konto löschen lassen</h3>
         <p>Du kannst die Löschung deines Partnerkontos, deines Kundenkontos oder beider Konten beantragen. Es erfolgt keine sofortige Löschung.</p>
-        <label><input type="checkbox" id="pDelCustomerChoice"> Kundenkonto (falls vorhanden)</label>
+        <label id="pDelCustomerChoiceLabel" style="display:none"><input type="checkbox" id="pDelCustomerChoice"> Kundenkonto</label>
         <label style="display:block;margin-top:6px"><input type="checkbox" id="pDelPartnerChoice" checked> Partnerkonto</label>
         <div id="pDelCustomerReasonWrap" hidden><label for="pDelCustomerReason">Grund für das Kundenkonto</label><select id="pDelCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelCustomerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea></div>
         <label for="pDelPartnerReason" style="display:block;margin-top:10px">Grund für das Partnerkonto</label><select id="pDelPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelPartnerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea>
@@ -2699,6 +2699,28 @@ const user = verifiedData.user;
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+
+      // Nur tatsächlich vorhandene Kundenkonten zur Auswahl anbieten.
+      const customerChoiceLabel = document.getElementById("pDelCustomerChoiceLabel");
+      const customerChoice = document.getElementById("pDelCustomerChoice");
+      const customerReasonWrap = document.getElementById("pDelCustomerReasonWrap");
+      const { data: linkedCustomer, error: linkedCustomerError } = await supabaseClient
+        .from("customers")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      if (linkedCustomerError) {
+        console.error("Verknüpftes Kundenkonto konnte nicht geprüft werden:", linkedCustomerError);
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "none";
+        if (customerChoice) customerChoice.checked = false;
+        if (customerReasonWrap) customerReasonWrap.hidden = true;
+      } else if (linkedCustomer) {
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "block";
+      } else {
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "none";
+        if (customerChoice) customerChoice.checked = false;
+        if (customerReasonWrap) customerReasonWrap.hidden = true;
+      }
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
       document.getElementById("partnerInfo").dataset.accountEmail = user.email || "";
