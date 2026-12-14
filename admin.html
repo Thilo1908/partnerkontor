@@ -136,67 +136,45 @@ label {
 
 .table-wrap { overflow-x: auto; }
 
-.admin-action-group,
-.inquiry-action-group {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 8px;
-  width: fit-content;
-  max-width: 100%;
-  min-width: 190px;
-  padding: 7px;
+.admin-action-select {
+  width: 100%;
+  min-width: 185px;
+  max-width: 280px;
+  min-height: 38px;
+  padding: 7px 34px 7px 10px;
   border: 1px solid #c9d9e5;
-  border-radius: 9px;
-  background: #f5f9fc;
-  box-shadow: inset 0 1px 2px rgba(20, 50, 75, 0.04);
+  border-radius: 7px;
+  background: #e7f3fa;
+  color: #263746;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
-.admin-action-group > button,
-.admin-action-group > a,
-.admin-action-group > select,
-.inquiry-action-group > button,
-.inquiry-action-group > a,
-.inquiry-action-group > select {
-  flex: 0 0 auto;
-  white-space: nowrap;
-  margin: 0;
+.admin-action-select:focus {
+  outline: 2px solid #8fc5e2;
+  outline-offset: 2px;
 }
-.admin-action-group > button,
-.inquiry-action-group > button {
-  min-height: 34px;
+.admin-action-select option {
+  background: #fff;
+  color: #263746;
+  font-weight: 600;
 }
-/* Rote Verwaltungsaktionen bleiben rot – auch innerhalb der Button-Tabelle. */
-.admin-action-group > .danger,
-.inquiry-action-group > .danger {
-  background: #a83232;
-  color: #fff;
-  border: 1px solid #8f2929;
+.admin-action-select option.action-danger {
+  background: #f8e5e5;
+  color: #a52e2e;
 }
-.admin-action-group > .danger:disabled,
-.inquiry-action-group > .danger:disabled {
-  background: #f8eaea;
-  color: #8b3030;
-  border: 1px solid #d9aaaa;
-  opacity: 1;
+.admin-action-select option.action-primary {
+  background: #e3f0fa;
+  color: #24577b;
 }
-@media (max-width: 700px) {
-  .admin-action-group,
-  .inquiry-action-group {
-    align-items: stretch;
-    flex-direction: column;
-    width: 100%;
-    min-width: 150px;
-  }
-  .admin-action-group > button,
-  .admin-action-group > a,
-  .admin-action-group > select,
-  .inquiry-action-group > button,
-  .inquiry-action-group > a,
-  .inquiry-action-group > select {
-    width: 100%;
-  }
+.admin-action-select option.action-secondary {
+  background: #edf4f8;
+  color: #34495a;
 }
+.admin-action-select option:disabled {
+  color: #999;
+}
+
 
 .inquiry-action-group {
   display: flex;
@@ -4401,67 +4379,108 @@ async function starteNotizbuch() {
 
 
 
-// Button-Tabellen: mehrere Verwaltungsaktionen in derselben Tabellenzelle
-// werden in einer gemeinsamen, sichtbar umrahmten Gruppe dargestellt.
-// Die vorhandenen DOM-Elemente werden verschoben, nicht neu erzeugt;
-// dadurch bleiben Datenattribute und delegierte Klickfunktionen erhalten.
-(function installiereButtonTabellen() {
-  const CONTROL_SELECTOR = "button, a, select";
 
-  function gruppiereZelle(cell) {
+
+
+// Einheitliche aufklappbare Aktionsliste für Verwaltungszeilen.
+// Die Originalbuttons bleiben im DOM (unsichtbar), damit alle bestehenden
+// Event-Listener, data-Attribute, Berechtigungsprüfungen und Bestätigungen greifen.
+(function installiereVerwaltungsAuswahllisten() {
+  const ACTIONS = "button, a";
+  const PROTECTED = "select[data-inquiry-partner], select[data-partner-select], .admin-action-select";
+
+  function labelOf(el) {
+    return (el.getAttribute("aria-label") || el.title || el.innerText || el.textContent || "")
+      .replace(/\s+/g, " ").trim();
+  }
+
+  function colorClass(el) {
+    const classes = (el.className && typeof el.className === "string") ? el.className : "";
+    if (/\bdanger\b|\bdelete\b|\breject\b|\bdeny\b/i.test(classes)) return "action-danger";
+    if (/\bprimary\b|\bapprove\b|\baccept\b/i.test(classes)) return "action-primary";
+    return "action-secondary";
+  }
+
+  function transformCell(cell) {
     if (!(cell instanceof Element) || cell.tagName !== "TD") return;
-    if (cell.querySelector(":scope > .admin-action-group, :scope > .inquiry-action-group")) return;
+    if (cell.querySelector(":scope > .admin-action-select")) return;
+    if (cell.querySelector(PROTECTED)) return;
 
-    const controls = Array.from(cell.querySelectorAll(CONTROL_SELECTOR))
-      .filter(el => !el.closest(".admin-action-group, .inquiry-action-group"))
-      .filter(el => !el.disabled || el.matches("button, select, a"));
+    const actions = Array.from(cell.querySelectorAll(ACTIONS))
+      .filter(el => !el.closest(".admin-action-select-wrap"))
+      .filter(el => !el.hasAttribute("data-no-action-menu"));
 
-    if (controls.length < 2) return;
+    if (actions.length < 2) return;
 
-    const group = document.createElement("div");
-    group.className = "admin-action-group";
-    cell.insertBefore(group, controls[0]);
+    const wrapper = document.createElement("div");
+    wrapper.className = "admin-action-select-wrap";
+    const select = document.createElement("select");
+    select.className = "admin-action-select";
+    select.setAttribute("aria-label", "Aktion auswählen");
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Aktion auswählen";
+    placeholder.selected = true;
+    select.appendChild(placeholder);
 
-    controls.forEach(control => group.appendChild(control));
-
-    // Leere Layout-Wrapper, die durch das Verschieben der Controls übrig bleiben,
-    // entfernen; Text und sonstiger Zelleninhalt bleiben unangetastet.
-    Array.from(cell.querySelectorAll("div, span")).reverse().forEach(wrapper => {
-      if (wrapper === group || wrapper.contains(group)) return;
-      if (wrapper.querySelector(CONTROL_SELECTOR)) return;
-      if (!wrapper.textContent.trim()) wrapper.remove();
+    const validActions = [];
+    actions.forEach((action, index) => {
+      const label = labelOf(action);
+      if (!label) return;
+      const option = document.createElement("option");
+      option.value = String(validActions.length);
+      option.textContent = label;
+      option.className = colorClass(action);
+      option.disabled = action.disabled === true || action.getAttribute("aria-disabled") === "true";
+      select.appendChild(option);
+      validActions.push(action);
+      action.hidden = true;
+      action.setAttribute("aria-hidden", "true");
+      action.dataset.adminActionMenuHidden = "true";
     });
-  }
 
-  function bearbeiteZeile(row) {
-    if (!(row instanceof Element) || row.tagName !== "TR") return;
-    Array.from(row.children).forEach(gruppiereZelle);
-  }
-
-  function bearbeiteTeilbaum(root) {
-    if (!(root instanceof Element)) return;
-    if (root.tagName === "TR") bearbeiteZeile(root);
-    root.querySelectorAll("tr").forEach(bearbeiteZeile);
-  }
-
-  function bearbeiteAlleTabellen() {
-    document.querySelectorAll("table tr").forEach(bearbeiteZeile);
-  }
-
-  // Initialer Lauf nach Aufbau der Seite.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", bearbeiteAlleTabellen, { once: true });
-  } else {
-    bearbeiteAlleTabellen();
-  }
-
-  // Nachladen/Neurendern von Verwaltungslisten zuverlässig erfassen.
-  const observer = new MutationObserver(records => {
-    for (const record of records) {
-      for (const node of record.addedNodes) {
-        if (node instanceof Element) bearbeiteTeilbaum(node);
-      }
+    if (validActions.length < 2) {
+      validActions.forEach(action => {
+        action.hidden = false;
+        action.removeAttribute("aria-hidden");
+        delete action.dataset.adminActionMenuHidden;
+      });
+      return;
     }
+
+    select.addEventListener("change", () => {
+      const index = Number(select.value);
+      const action = Number.isInteger(index) ? validActions[index] : null;
+      select.value = "";
+      if (action && !action.disabled) action.click();
+    });
+
+    wrapper.appendChild(select);
+    cell.insertBefore(wrapper, actions[0]);
+  }
+
+  function scan(root) {
+    if (!(root instanceof Element)) return;
+    if (root.tagName === "TD") transformCell(root);
+    root.querySelectorAll("td").forEach(transformCell);
+  }
+
+  function scanAll() {
+    document.querySelectorAll("table td").forEach(transformCell);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", scanAll, { once: true });
+  } else {
+    scanAll();
+  }
+
+  const observer = new MutationObserver(records => {
+    records.forEach(record => {
+      record.addedNodes.forEach(node => {
+        if (node instanceof Element) scan(node);
+      });
+    });
   });
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
