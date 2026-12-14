@@ -140,14 +140,15 @@ label {
   width: 100%;
   min-width: 185px;
   max-width: 280px;
-  min-height: 38px;
-  padding: 7px 34px 7px 10px;
-  border: 1px solid #c9d9e5;
-  border-radius: 7px;
-  background: #e7f3fa;
+  min-height: 34px;
+  padding: 6px 30px 6px 9px;
+  border: 1px solid #c5d5df;
+  border-radius: 4px;
+  background: #ffffff;
   color: #263746;
   font: inherit;
   font-weight: 400;
+  box-shadow: none;
   cursor: pointer;
 }
 .admin-action-select:focus {
@@ -465,17 +466,17 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
 .admin-navigation button {
   display:inline-flex; flex:0 1 auto; min-width:0; align-items:center; justify-content:center;
   gap:7px; margin:0; padding:9px 13px; white-space:nowrap;
-  background:#dceefa; color:#263b4b; border:1px solid #c9b47e;
+  background:#e6f2fa; color:#263b4b; border:1px solid #c9b47e;
   border-radius:9px; box-shadow:none;
   font-weight:600; transition:background .2s,border-color .2s,color .2s;
 }
 .admin-navigation button:hover:not(:disabled),
 .admin-navigation button:focus-visible {
-  background:#c9e3f4; border-color:#ad8740; color:#80652f;
+  background:#d7eaf6; border-color:#ad8740; color:#80652f;
   box-shadow:none; outline:none;
 }
 .admin-navigation button.active, .admin-navigation button[aria-current="page"] {
-  background:#dceefa; border-color:#c9b47e; color:#17384a; box-shadow:none;
+  background:#cfe7f5; border-color:#c9b47e; color:#17384a; box-shadow:none;
 }
 .admin-navigation button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-navigation button .admin-count-badge {
@@ -499,6 +500,12 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 .danger { background:#f8eaea; color:#8b3030; }
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
+/* Einheitliche Tabellenoptik im gesamten Adminbereich */
+table tbody tr:nth-child(even) { background:#edf6fb; }
+table tbody tr:nth-child(odd) { background:#f9fcfe; }
+table tbody td { font-weight:400; }
+table tbody td strong, table tbody td b { font-weight:400; }
+table tbody tr:hover { background:#e3f1f9; }
 footer { color:#52677b; }
 @media(max-width:900px) { .admin-shell { width:calc(100% - 32px); } }
 @media(max-width:600px) {
@@ -3302,7 +3309,11 @@ async function ladeBranchenvorschlaege() {
     const customer = item.customer_id ? String(item.customer_id).slice(0, 8) + "…" : "–";
     const statusLabel = item.status === "pending" ? "Ausstehend" : item.status === "approved" ? "Freigegeben" : "Abgelehnt";
     const actions = item.status === "pending"
-      ? `<button class="primary" data-area-approve="${escapeHTML(item.id)}">Freigeben</button><button class="danger" data-area-reject="${escapeHTML(item.id)}">Ablehnen</button>`
+      ? `<select class="admin-action-select suggestion-action-select" aria-label="Aktion für ${escapeHTML(item.proposed_name)} auswählen" data-suggestion-id="${escapeHTML(item.id)}">
+           <option value="" selected>Aktion auswählen</option>
+           <option value="approve" class="action-primary">Freigeben</option>
+           <option value="reject" class="action-danger">Ablehnen</option>
+         </select>`
       : "–";
     return `<tr><td>${escapeHTML(date)}</td><td><strong>${escapeHTML(item.proposed_name)}</strong></td><td>${escapeHTML(item.description || "–")}</td><td>${escapeHTML(customer)}</td><td>${escapeHTML(statusLabel)}</td><td>${actions}</td></tr>`;
   }).join("");
@@ -3396,11 +3407,14 @@ async function lehneBranchenvorschlagAb(id) {
   await ladeBranchenvorschlaege();
 }
 
-document.getElementById("areaSuggestionsTable").addEventListener("click", event => {
-  const approve = event.target.closest("[data-area-approve]");
-  const reject = event.target.closest("[data-area-reject]");
-  if (approve) genehmigeBranchenvorschlag(approve.dataset.areaApprove);
-  if (reject) lehneBranchenvorschlagAb(reject.dataset.areaReject);
+document.getElementById("areaSuggestionsTable").addEventListener("change", event => {
+  const menu = event.target.closest(".suggestion-action-select");
+  if (!menu || !menu.value) return;
+  const action = menu.value;
+  const id = menu.dataset.suggestionId;
+  menu.value = "";
+  if (action === "approve") genehmigeBranchenvorschlag(id);
+  if (action === "reject") lehneBranchenvorschlagAb(id);
 });
 document.getElementById("reloadAreaSuggestions").addEventListener("click", ladeBranchenvorschlaege);
 document.getElementById("backDashboardFromAreaSuggestions").addEventListener("click", () => navigateAdmin("home"));
