@@ -529,30 +529,43 @@ th { background:#e6f2fa; color:#20364a; }
 .branch-action-menu button:disabled { opacity:.65; cursor:not-allowed; }
 @media (max-width:700px) { .branch-action-wrap,.branch-action-trigger { width:100%; min-width:190px; } }
 
+/* Einheitliche Klappbutton-Optik: alle Verwaltungs-Dropdowns wie
+   der Aktionsbutton in der Partnerverwaltung. */
 .offer-action-select,
-.admin-action-select-wrap .admin-action-select {
-  min-height: 38px;
-  padding: 8px 34px 8px 12px;
-  border: 1px solid #c9b47e;
-  border-radius: 9px;
-  background-color: #e6f2fa;
-  color: #263b4b;
-  font: inherit;
-  font-weight: 400;
-  box-shadow: none;
+.admin-action-select-wrap .admin-action-select,
+select[data-status-id],
+select[data-inquiry-id] {
+  display:inline-flex;
+  min-height:38px;
+  padding:8px 36px 8px 13px;
+  border:1px solid rgba(135,190,220,.35);
+  border-radius:24px;
+  background-color:#fff;
+  color:#263b4b;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
 }
 .offer-action-select:hover,
 .offer-action-select:focus,
 .admin-action-select-wrap .admin-action-select:hover,
-.admin-action-select-wrap .admin-action-select:focus {
-  background-color: #d7eaf6;
-  border-color: #ad8740;
-  color: #17384a;
-  outline: none;
+.admin-action-select-wrap .admin-action-select:focus,
+select[data-status-id]:hover,
+select[data-status-id]:focus,
+select[data-inquiry-id]:hover,
+select[data-inquiry-id]:focus {
+  background-color:#eaf4fb;
+  border-color:#c49b55;
+  color:#80652f;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+  outline:none;
 }
 .admin-action-select-wrap { display:flex; align-items:center; min-width:190px; }
 .admin-action-select-wrap .admin-action-select { width:100%; max-width:260px; }
-
+.inquiry-action-group select[data-inquiry-id] { width:100%; max-width:300px; }
 /* Einheitliche Tabellenoptik im gesamten Adminbereich */
 table tbody tr:nth-child(even) { background:#edf6fb; }
 table tbody tr:nth-child(odd) { background:#f9fcfe; }
