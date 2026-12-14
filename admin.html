@@ -493,7 +493,7 @@ th { background:#e6f2fa; color:#20364a; }
 .branch-action-trigger {
   display:inline-flex; flex:0 1 auto; align-items:center; justify-content:space-between; gap:12px;
   width:220px; min-height:38px; margin:0; padding:8px 13px;
-  background:linear-gradient(110deg,#eaf8fd,#dff3fc,#eaf8fd); color:#263b4b; border:1px solid #b9dff0;
+  background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.35);
   border-radius:24px; box-shadow:0 2px 8px rgba(32,66,91,.08);
   font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
   transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
@@ -540,7 +540,7 @@ select[data-inquiry-id] {
   padding:8px 36px 8px 13px;
   border:1px solid rgba(135,190,220,.35);
   border-radius:24px;
-  background-color:#e4f3fb;
+  background-color:#fff;
   color:#263b4b;
   box-shadow:0 2px 8px rgba(32,66,91,.08);
   font:inherit;
@@ -1154,7 +1154,7 @@ Abbrechen
   <div class="panel" style="margin-top:22px">
     <h3>Admin-Testguthaben buchen</h3>
     <p>Nur für interne Tests. Es wird kein echtes Geld eingezahlt.</p>
-    <label for="walletUserId">Auth-Benutzer-ID</label><input id="walletUserId" placeholder="UUID des angemeldeten Benutzers">
+    <label for="walletUserId">Konto auswählen</label><select id="walletUserId"><option value="">Bitte zuerst ein Konto auswählen</option></select>
     <label for="walletAmount">Betrag in Euro</label><input id="walletAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 10,00">
     <label for="walletDescription">Beschreibung</label><input id="walletDescription" value="Admin-Testguthaben">
     <button class="primary" id="addTestCredit">Testguthaben buchen</button>
@@ -1938,6 +1938,20 @@ async function ladeSubscriptionAdmin() {
     const person = people.get(uid) || {name:"Kein Profil zugeordnet",email:"",hasCustomer:false,hasPartner:false};
     return {uid, person, wallet, subs:userSubs};
   });
+  const walletSelect = document.getElementById("walletUserId");
+  if (walletSelect) {
+    const previousUid = walletSelect.value;
+    const selectableRows = subscriptionRows.filter(row => row.person.hasCustomer || row.person.hasPartner);
+    walletSelect.innerHTML = '<option value="">Bitte Konto auswählen</option>' + selectableRows
+      .sort((a,b) => (a.person.name || "").localeCompare(b.person.name || "", "de"))
+      .map(row => {
+        const kinds = row.person.hasCustomer && row.person.hasPartner ? "Kunde + Partner" : row.person.hasPartner ? "Partner" : "Kunde";
+        const balance = row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €";
+        const label = `${row.person.name || kinds} – ${row.person.email || "ohne E-Mail"} (${kinds}; Wallet: ${balance})`;
+        return `<option value="${escapeHTML(row.uid)}">${escapeHTML(label)}</option>`;
+      }).join("");
+    if (previousUid && selectableRows.some(row => row.uid === previousUid)) walletSelect.value = previousUid;
+  }
   renderSubscriptionAdmin();
   msg.textContent = `${subscriptionRows.length} Benutzerkonten gefunden. Enthalten sind auch Konten ohne bisheriges Abonnement oder Wallet. Konten ohne Auth-Benutzer-ID können hier nicht angemeldet werden.`;
 }
@@ -1972,11 +1986,12 @@ document.getElementById("subscriptionTable").addEventListener("click", async eve
   catch { alert("Kopieren nicht möglich. Benutzer-ID bitte markieren und kopieren."); }
 });
 document.getElementById("addTestCredit").addEventListener("click", async () => {
-  const uid = document.getElementById("walletUserId").value.trim();
+  const uid = document.getElementById("walletUserId").value;
   const amount = Number(document.getElementById("walletAmount").value);
   const description = document.getElementById("walletDescription").value.trim() || "Admin-Testguthaben";
-  if (!uid || !Number.isFinite(amount) || amount <= 0) { alert("Bitte Benutzer-ID und einen gültigen Betrag eingeben."); return; }
-  if (!confirm(`${amount.toFixed(2)} EUR als internes Testguthaben buchen?`)) return;
+  if (!uid || !Number.isFinite(amount) || amount <= 0) { alert("Bitte ein Konto auswählen und einen gültigen Betrag eingeben."); return; }
+  const selectedLabel = document.getElementById("walletUserId").selectedOptions[0]?.textContent || "ausgewähltes Konto";
+  if (!confirm(`${amount.toFixed(2)} EUR internes Testguthaben für ${selectedLabel} buchen?`)) return;
   const {error} = await supabaseClient.rpc("admin_add_test_credit", {p_user_id:uid,p_amount_cents:Math.round(amount*100),p_description:description});
   if (error) { alert("Buchung fehlgeschlagen: " + error.message); return; }
   alert("Testguthaben wurde gebucht.");
