@@ -147,7 +147,7 @@ label {
   background: #e7f3fa;
   color: #263746;
   font: inherit;
-  font-weight: 600;
+  font-weight: 400;
   cursor: pointer;
 }
 .admin-action-select:focus {
@@ -157,7 +157,20 @@ label {
 .admin-action-select option {
   background: #fff;
   color: #263746;
-  font-weight: 600;
+  font-weight: 400;
+}
+.admin-action-select option:nth-child(even) {
+  background: #eaf4fa;
+}
+.admin-action-select option.action-danger {
+  background: #f8e5e5;
+  color: #a52e2e;
+  font-weight: 400;
+}
+.admin-action-select option.action-primary {
+  background: #e3f0fa;
+  color: #24577b;
+  font-weight: 400;
 }
 .admin-action-select option.action-danger {
   background: #f8e5e5;
