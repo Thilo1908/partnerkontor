@@ -2305,7 +2305,56 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   #pk-page-content { padding:8px 4px !important; }
   #pk-page-content .login-box { padding:22px 18px; }
 }
-</style></head>
+</style>
+<style id="pk-login-eisblau-normal-buttons">
+/* Login: PARTNERKONTOR-Eisblau, ruhige Buttons ohne starken Leuchteffekt.
+   Layout, Abmessungen, Kopf- und Fußbereich bleiben unverändert. */
+#pk-page-content .login-box {
+  background: #e6f4fb !important;
+  border: 1px solid #c49b55 !important;
+  box-shadow: 0 4px 14px rgba(35, 75, 100, .12) !important;
+}
+#pk-page-content .login-box button[type="submit"],
+#pk-page-content #roleChoice button {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #a9cddd !important;
+  border-radius: 8px !important;
+  background: #d9edf7 !important;
+  color: #17384a !important;
+  font: inherit;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(40, 85, 110, .10) !important;
+  text-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+  transition: background-color .18s ease, border-color .18s ease !important;
+  cursor: pointer;
+}
+#pk-page-content .login-box button[type="submit"]:hover,
+#pk-page-content #roleChoice button:hover {
+  background: #c9e5f2 !important;
+  border-color: #8dbed3 !important;
+  box-shadow: 0 2px 6px rgba(40, 85, 110, .14) !important;
+  filter: none !important;
+  transform: none !important;
+}
+#pk-page-content .login-box button[type="submit"]:focus-visible,
+#pk-page-content #roleChoice button:focus-visible {
+  outline: 2px solid #7eafc7 !important;
+  outline-offset: 2px;
+}
+#pk-page-content #roleChoice {
+  background: #eef8fc !important;
+  border-color: #c49b55 !important;
+}
+#pk-page-content .password-toggle {
+  box-shadow: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+</style>
+</head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a aria-current="page" href="login.html">Login</a><a href="admin.html">Admin</a></nav>
