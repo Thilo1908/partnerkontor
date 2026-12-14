@@ -1142,6 +1142,16 @@ body > header.pk-site-header {
         <button id="savePartnerDisplayName" type="button" style="margin-top:10px">Anzeigename speichern</button>
         <p id="partnerDisplayNameMessage" class="muted" aria-live="polite"></p>
       </div>
+      <div class="field" id="partnerDeletionPanel" style="max-width:560px;margin-top:18px;padding:14px;border:1px solid #b78b3b;border-radius:9px;background:#fff">
+        <h3 style="margin-top:0;color:#80652f">Konto löschen lassen</h3>
+        <p>Du kannst die Löschung deines Partnerkontos, deines Kundenkontos oder beider Konten beantragen. Es erfolgt keine sofortige Löschung.</p>
+        <label><input type="checkbox" id="pDelCustomerChoice"> Kundenkonto (falls vorhanden)</label>
+        <label style="display:block;margin-top:6px"><input type="checkbox" id="pDelPartnerChoice" checked> Partnerkonto</label>
+        <div id="pDelCustomerReasonWrap" hidden><label for="pDelCustomerReason">Grund für das Kundenkonto</label><select id="pDelCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelCustomerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea></div>
+        <label for="pDelPartnerReason" style="display:block;margin-top:10px">Grund für das Partnerkonto</label><select id="pDelPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelPartnerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea>
+        <label style="display:block;margin-top:10px"><input type="checkbox" id="pDelConfirm"> Ich bestätige ausdrücklich den Löschantrag für die ausgewählten Konten.</label>
+        <button type="button" id="submitPartnerDeletionRequest" style="margin-top:10px">Löschantrag absenden</button><p id="partnerDeletionMessage" class="muted" aria-live="polite"></p>
+      </div>
       <p class="muted">Weitere Kontoeinstellungen werden schrittweise ergänzt.</p>
     </section>
 
@@ -2739,6 +2749,23 @@ const user = verifiedData.user;
         return;
       }
       window.location.href = "login.html";
+    });
+
+
+    // Löschantrag: speichert nur den Antrag, keine Kontolöschung.
+    document.getElementById("pDelCustomerChoice")?.addEventListener("change", e => { document.getElementById("pDelCustomerReasonWrap").hidden = !e.target.checked; });
+    document.getElementById("submitPartnerDeletionRequest")?.addEventListener("click", async () => {
+      const msg = document.getElementById("partnerDeletionMessage"); const selected = [];
+      if (document.getElementById("pDelCustomerChoice").checked) selected.push("customer");
+      if (document.getElementById("pDelPartnerChoice").checked) selected.push("partner");
+      if (!selected.length) { msg.textContent = "Bitte mindestens ein Konto auswählen."; return; }
+      if (!document.getElementById("pDelConfirm").checked) { msg.textContent = "Bitte die ausdrückliche Bestätigung aktivieren."; return; }
+      const reasons = {};
+      if (selected.includes("customer")) { const r=document.getElementById("pDelCustomerReason").value; if(!r){msg.textContent="Bitte den Löschgrund für das Kundenkonto auswählen.";return;} reasons.customer=r+(document.getElementById("pDelCustomerReasonText").value.trim()?": "+document.getElementById("pDelCustomerReasonText").value.trim():""); }
+      if (selected.includes("partner")) { const r=document.getElementById("pDelPartnerReason").value; if(!r){msg.textContent="Bitte den Löschgrund für das Partnerkonto auswählen.";return;} reasons.partner=r+(document.getElementById("pDelPartnerReasonText").value.trim()?": "+document.getElementById("pDelPartnerReasonText").value.trim():""); }
+      const button=document.getElementById("submitPartnerDeletionRequest"); button.disabled=true; msg.textContent="Antrag wird gespeichert ...";
+      const {data,error}=await supabaseClient.rpc("submit_account_deletion_request",{p_selected_accounts:selected,p_reasons:reasons}); button.disabled=false;
+      msg.textContent=error?"Antrag konnte nicht gespeichert werden: "+error.message:"Dein Löschantrag wurde gespeichert. Es wurde kein Konto gelöscht. Antragsnummer: "+data;
     });
 
     pruefePartner();
