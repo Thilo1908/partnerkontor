@@ -1758,6 +1758,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 /* Aktive Seite: goldene Sonne mit sanftem Lichtschein */
 
 
+@media(max-width:700px){}
 
 
 /* Nur die Position des Registrieren-Buttons korrigieren: innerhalb des goldenen Banners anzeigen. */
@@ -2258,42 +2259,29 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 #pk-page-content .password-field input { border:0; flex:1; min-width:0; }
 #pk-page-content .password-field input:focus { outline:none; }
 #pk-page-content .password-toggle {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  width:44px;
-  min-width:44px;
+  width:auto;
   margin:0;
-  padding:9px 10px;
-  background:#e6f4fb;
-  color:#17384a;
+  padding:10px 13px;
+  background:none;
+  color:#102943;
+  font-size:22px;
   border:0;
-  border-radius:0 6px 6px 0;
   cursor:pointer;
 }
-#pk-page-content .password-toggle:hover { background:#cceaf7; }
-#pk-page-content .password-toggle svg { width:21px; height:21px; display:block; }
-#pk-page-content .password-toggle .eye-slash { display:none; }
-#pk-page-content .password-toggle[aria-pressed="true"] .eye-open { display:none; }
-#pk-page-content .password-toggle[aria-pressed="true"] .eye-slash { display:block; }
+#pk-page-content .password-toggle:hover { background:#f0f2f5; }
 #pk-page-content .login-box button[type="submit"] {
   width:100%;
   padding:14px;
   margin-top:25px;
-  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
-  border:1px solid #9bd2ed;
-  border-radius:8px;
-  color:#17384a;
+  background:#c49b55;
+  border:0;
+  border-radius:6px;
+  color:#102943;
   font-weight:bold;
   font-size:16px;
   cursor:pointer;
-  box-shadow:0 2px 8px rgba(120,180,215,.18);
-  transition:background .2s ease, box-shadow .2s ease;
 }
-#pk-page-content .login-box button[type="submit"]:hover {
-  background:linear-gradient(110deg,#cceaf7,#a9d9ef,#dff3fc);
-  box-shadow:0 0 10px rgba(145,211,240,.55);
-}
+#pk-page-content .login-box button[type="submit"]:hover { background:#d6ad69; }
 #pk-page-content .forgot-password-link {
   display:block;
   width:fit-content;
@@ -2317,259 +2305,10 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   #pk-page-content { padding:8px 4px !important; }
   #pk-page-content .login-box { padding:22px 18px; }
 }
-</style><style id="pk-unified-index-navigation">
-/* Einheitliche PARTNERKONTOR-Kopfzeile nach dem Startseiten-Layout */
-body > header {
-  position:fixed !important; inset:0 0 auto !important; z-index:10000 !important;
-  width:100% !important; height:76px !important; min-height:76px !important; max-height:76px !important;
-  margin:0 !important; padding:10px 4% !important; box-sizing:border-box !important;
-  display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important;
-  align-items:center !important; justify-content:space-between !important; gap:12px !important;
-  background:#fff !important; color:#172b3b !important;
-  border:0 !important; border-bottom:1px solid #bd984f !important;
-  box-shadow:none !important; transform:none !important;
-}
-body > header .logo {
-  position:relative !important; display:inline-block !important; flex:0 0 auto !important;
-  padding-bottom:11px !important; color:#172b3b !important; font-size:25px !important;
-  font-weight:700 !important; letter-spacing:1.5px !important; white-space:nowrap !important;
-}
-body > header .logo span { color:#d5ad68 !important; }
-body > header .logo > .pk-logo-swoosh {
-  position:absolute !important; left:1px !important; bottom:2px !important; display:block !important;
-  width:92% !important; height:3px !important; border:0 !important;
-  border-radius:100% 12% 100% 12% !important;
-  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important;
-  transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;
-  box-shadow:0 1px 7px rgba(226,177,83,.48) !important; pointer-events:none !important;
-}
-body > header nav {
-  position:relative !important; display:flex !important; flex:1 1 auto !important;
-  min-width:0 !important; max-width:none !important; width:auto !important;
-  align-items:center !important; justify-content:center !important; flex-wrap:nowrap !important;
-  gap:clamp(5px,1vw,15px) !important; margin:0 !important; padding:0 !important;
-  background:transparent !important; isolation:auto !important;
-}
-body > header nav::before, body > header nav::after {
-  content:none !important; display:none !important;
-}
-body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-  position:relative !important; display:inline-flex !important; flex:0 0 auto !important;
-  align-items:center !important; justify-content:center !important; min-height:38px !important;
-  padding:8px 13px !important; border:1px solid rgba(135,190,220,.35) !important;
-  border-radius:24px !important; background:#fff !important; color:#263b4b !important;
-  text-decoration:none !important; font-family:Arial,sans-serif !important;
-  font-size:14px !important; font-weight:600 !important; line-height:normal !important;
-  white-space:nowrap !important; box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
-  text-shadow:none !important; transform:none !important;
-  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease !important;
-}
-body > header nav a:hover, body > header .pk-header-help:hover, body > header .pk-header-login:hover,
-body > header nav a:focus-visible, body > header .pk-header-help:focus-visible, body > header .pk-header-login:focus-visible {
-  background:#eaf4fb !important; border-color:#c49b55 !important; color:#80652f !important;
-  box-shadow:0 0 10px rgba(145,211,240,.45) !important; outline:none !important;
-}
-body > header nav a[aria-current="page"], body > header .pk-header-login[aria-current="page"] {
-  color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
-  border-color:#9bd2ed !important; box-shadow:inset 0 0 18px rgba(255,255,255,.45) !important;
-}
-body > header nav a[aria-current="page"]:hover, body > header .pk-header-login[aria-current="page"]:hover { transform:none !important; }
-body > header .pk-header-help { color:#52677b !important; border-color:#c9dce9 !important; }
-body > header .pk-header-login { color:#80652f !important; border-color:#d9c99f !important; }
-
-@media (max-width:1100px) {
-  body > header {
-    height:auto !important; min-height:76px !important; max-height:none !important;
-    flex-wrap:wrap !important; justify-content:center !important; align-content:center !important;
-    gap:6px 10px !important; padding:8px 3% !important;
-  }
-  body > header .pk-header-help { order:0 !important; }
-  body > header .logo { order:1 !important; font-size:22px !important; }
-  body > header .pk-header-login { order:2 !important; }
-  body > header nav {
-    order:3 !important; flex:1 1 100% !important; width:100% !important;
-    flex-wrap:wrap !important; justify-content:center !important; gap:5px 8px !important;
-  }
-  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-    min-height:32px !important; padding:6px 9px !important; font-size:12px !important;
-  }
-}
-@media (max-width:390px) {
-  body > header { gap:4px 5px !important; padding:7px 8px !important; }
-  body > header nav { gap:4px 5px !important; }
-  body > header nav a, body > header .pk-header-help, body > header .pk-header-login {
-    padding:6px 7px !important; font-size:11px !important;
-  }
-}
-</style>
-<style id="pk-mainfenster-einheitlich">
-/* Einheitlicher Hintergrund des Hauptfensters – entspricht der Startseite */
-body > main#pk-main-kachel {
-  border: 1px solid var(--pk-gold, #c49b55) !important;
-  border-radius: 22px !important;
-  background: linear-gradient(145deg, #edf9fe 0%, #d8eef8 52%, #eaf7fc 100%) !important;
-  background-color: #e6f4fb !important;
-  color: var(--pk-ink, #172b3b) !important;
-  box-shadow: 0 0 14px rgba(225,182,94,.22), inset 0 0 24px rgba(255,255,255,.45) !important;
-}
-</style>
-
-<style id="pk-main-scroll-behavior">
-/* Einheitliches Scrollverhalten wie auf der Startseite: Nur das Mainfenster scrollt. */
-html, body { width:100% !important; height:100% !important; min-height:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; z-index:10000 !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; z-index:10000 !important; }
-body > main#pk-main-kachel {
-  position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important;
-  right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important;
-  width:calc(100% - 48px) !important; max-width:1348px !important;
-  height:auto !important; min-height:0 !important; max-height:none !important;
-  margin:0 auto !important; overflow-x:hidden !important; overflow-y:auto !important;
-  overscroll-behavior:contain !important; scrollbar-gutter:stable !important;
-  -webkit-overflow-scrolling:touch !important;
-}
-@media (max-width:760px) {
-  body > main#pk-main-kachel { width:calc(100% - 28px) !important; max-width:none !important; }
-}
-</style>
-
-<style id="pk-login-zentrierung-korrektur">
-/* Login-Karte samt Markenzeile horizontal und vertikal in der Hauptkachel zentrieren. */
-body > main#pk-main-kachel > #pk-page-content:has(.login-box) {
-  display:flex !important; flex:1 0 auto !important; flex-direction:column !important;
-  justify-content:center !important; align-items:center !important; gap:12px !important;
-  width:100% !important; min-height:100% !important; height:100% !important;
-  margin:0 auto !important; padding:12px 10px !important; box-sizing:border-box !important;
-}
-body > main#pk-main-kachel > #pk-page-content:has(.login-box) > .brandline,
-body > main#pk-main-kachel > #pk-page-content:has(.login-box) > .login-box {
-  flex:0 0 auto !important; margin-left:auto !important; margin-right:auto !important;
-}
-@media (max-width:600px) {
-  body > main#pk-main-kachel > #pk-page-content:has(.login-box) { padding:8px 4px !important; }
-}
-</style>
-
-
-<style id="pk-login-formfelder-rahmen">
-/* Login: vorhandene Button-Gestaltung beibehalten; nur Schrift und feine Kontur angleichen. */
-#pk-page-content .login-box button[type="submit"] {
-  font-family: inherit !important;
-  font-weight: 600 !important;
-  border: 1px solid #9bd2ed !important;
-}
-/* Eingabefelder erhalten eine sichtbare Iceblue-Umrandung. */
-#pk-page-content .login-box input:not([type="submit"]):not([type="button"]) {
-  border: 1px solid #9bd2ed !important;
-  border-radius: 6px !important;
-  box-sizing: border-box !important;
-  background: #fff !important;
-}
-#pk-page-content .login-box .password-field {
-  border: 1px solid #9bd2ed !important;
-  border-radius: 6px !important;
-  overflow: hidden !important;
-}
-#pk-page-content .login-box .password-field input {
-  border: 0 !important;
-  box-shadow: none !important;
-}
-#pk-page-content .login-box input:focus {
-  outline: 1px solid #9bd2ed !important;
-  outline-offset: 1px !important;
-}
-</style>
-
-
-<style id="pk-login-goldrahmen-kontaktstil">
-/* Dezenter Gold-Hover wie beim Menüpunkt Kontakt – ohne Leuchteffekt. */
-#pk-page-content .login-box input:not([type="submit"]):not([type="button"]),
-#pk-page-content .login-box .password-field {
-  border: 1px solid #d8c49b !important;
-  box-shadow: none !important;
-  outline: none !important;
-  transition: border-color .18s ease !important;
-}
-#pk-page-content .login-box input:not([type="submit"]):not([type="button"]):hover,
-#pk-page-content .login-box .password-field:hover {
-  border-color: #b99045 !important;
-}
-#pk-page-content .login-box input:not([type="submit"]):not([type="button"]):focus,
-#pk-page-content .login-box .password-field:focus-within {
-  border: 1px solid #b99045 !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-#pk-page-content .login-box .password-field input {
-  border: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-#pk-page-content .login-box .password-toggle {
-  border: 1px solid transparent !important;
-  border-radius: 0 6px 6px 0 !important;
-  color: #26364a !important;
-  background: #e6f4fb !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-  transition: color .18s ease, border-color .18s ease, background-color .18s ease !important;
-}
-#pk-page-content .login-box .password-toggle:hover,
-#pk-page-content .login-box .password-toggle:focus-visible {
-  color: #b99045 !important;
-  background: #e6f4fb !important;
-  border-color: #b99045 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  transform: none !important;
-}
-#pk-page-content .login-box .password-toggle svg {
-  filter: none !important;
-  stroke: currentColor !important;
-}
-/* Der vorhandene Anmeldebutton behält seine Flächen- und Hovergestaltung; nur Typografie und feine Kontur. */
-#pk-page-content .login-box button[type="submit"] {
-  font-family: inherit !important;
-  font-weight: 600 !important;
-  text-shadow: none !important;
-}
-</style>
-
-
-<style id="pk-login-button-gold-hover">
-/* Anmeldebutton: bestehende Fläche behalten, bei Hover nur Schrift und Rand gold. */
-#pk-page-content .login-box button[type="submit"] {
-  transition: color .18s ease, border-color .18s ease !important;
-}
-#pk-page-content .login-box button[type="submit"]:hover,
-#pk-page-content .login-box button[type="submit"]:focus-visible {
-  color: #b99045 !important;
-  border-color: #b99045 !important;
-  box-shadow: none !important;
-  text-shadow: none !important;
-  filter: none !important;
-  outline: none !important;
-}
-</style>
-
-</head>
+</style></head>
 <body><header>
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav>
-<a href="index.html">Start</a>
-<a href="ueber-uns.html">Über uns</a>
-<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-<a href="kontakt.html">Kontakt</a>
-<a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html">Produkte</a>
-</nav>
-<a aria-current="page" class="pk-header-login" href="login.html">Login</a>
+<nav><a href="index.html">Start</a><a href="ueber-uns.html">Über uns</a><a href="geschaeftsbereiche.html">Geschäftsbereiche</a><a href="kontakt.html">Kontakt</a><a aria-current="page" href="login.html">Login</a><a href="admin.html">Admin</a></nav>
 </header><main id="pk-main-kachel">
 <!--
     FESTE PARTNERKONTOR-GRUNDKACHEL:
@@ -2590,8 +2329,7 @@ body > main#pk-main-kachel > #pk-page-content:has(.login-box) > .login-box {
 <div class="password-field">
 <input autocomplete="current-password" id="password" name="password" placeholder="Ihr Passwort" required="" type="password"/>
 <button aria-label="Passwort anzeigen" aria-pressed="false" class="password-toggle" id="togglePassword" type="button">
-          <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
-          <svg class="eye-slash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>
+          👁
         </button>
 </div>
 <button type="submit">
@@ -2601,6 +2339,14 @@ body > main#pk-main-kachel > #pk-page-content:has(.login-box) > .login-box {
         Passwort vergessen?
       </a>
 </form>
+<section id="roleChoice" hidden style="margin-top:20px;padding:18px;border:1px solid #c49b55;border-radius:12px;background:#f7fbfd;text-align:center">
+  <h2 style="margin:0 0 8px;color:#102943;font-size:20px">Zugang auswählen</h2>
+  <p style="margin:0 0 16px;color:#555">Für dieses Konto sind beide Zugänge freigeschaltet. Welchen Bereich möchtest du öffnen?</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:10px">
+    <button id="openCustomerArea" type="button">Kundenbereich öffnen</button>
+    <button id="openPartnerArea" type="button">Partnerbereich öffnen</button>
+  </div>
+</section>
 <!-- PASSWORT FÜR EINGELADENE PARTNER FESTLEGEN -->
 <div id="passwordSetup" style="display:none; margin-top:20px;">
 <h2>Passwort festlegen</h2>
@@ -2793,6 +2539,9 @@ const passwordSetupForm = document.getElementById("passwordSetupForm");
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const forgotPasswordLink = document.getElementById("forgotPassword");
+const roleChoice = document.getElementById("roleChoice");
+const openCustomerArea = document.getElementById("openCustomerArea");
+const openPartnerArea = document.getElementById("openPartnerArea");
 let recoveryMode = false;
 let recoveryReady = false;
 
@@ -2805,12 +2554,26 @@ function toggleSetupPassword(id, button) {
   button.setAttribute("aria-label", visible ? "Passwort verbergen" : "Passwort anzeigen");
 }
 
-// Passwortanzeige per Klick umschalten.
-togglePassword.addEventListener("click", () => {
-  const visible = passwordInput.type === "text";
-  passwordInput.type = visible ? "password" : "text";
-  togglePassword.setAttribute("aria-pressed", String(!visible));
-  togglePassword.setAttribute("aria-label", visible ? "Passwort anzeigen" : "Passwort verbergen");
+// Passwort im normalen Login nur während des Gedrückthaltens anzeigen.
+function showPassword() {
+  passwordInput.type = "text";
+  togglePassword.setAttribute("aria-pressed", "true");
+  togglePassword.setAttribute("aria-label", "Passwort verbergen");
+}
+function hidePassword() {
+  passwordInput.type = "password";
+  togglePassword.setAttribute("aria-pressed", "false");
+  togglePassword.setAttribute("aria-label", "Passwort anzeigen");
+}
+togglePassword.addEventListener("pointerdown", event => { event.preventDefault(); showPassword(); });
+document.addEventListener("pointerup", hidePassword);
+document.addEventListener("pointercancel", hidePassword);
+window.addEventListener("blur", hidePassword);
+togglePassword.addEventListener("keydown", event => {
+  if (event.key === " " || event.key === "Enter") { event.preventDefault(); showPassword(); }
+});
+togglePassword.addEventListener("keyup", event => {
+  if (event.key === " " || event.key === "Enter") hidePassword();
 });
 
 function showPasswordSetup() {
@@ -2841,7 +2604,7 @@ async function initializeAuthReturn() {
     // Den einmaligen Code aus der Adresszeile entfernen.
     url.searchParams.delete("code");
     url.searchParams.delete("type");
-window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+    window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
   }
 
   // Supabase kann den Hash-Token asynchron verarbeiten. Sitzung kurz danach abfragen.
@@ -2869,13 +2632,6 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 });
 
-// Passwortfeld nach dem Anmeldeversuch wieder verbergen.
-function hidePassword() {
-  passwordInput.type = "password";
-  togglePassword.setAttribute("aria-pressed", "false");
-  togglePassword.setAttribute("aria-label", "Passwort anzeigen");
-}
-
 // Anmeldung
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -2894,20 +2650,42 @@ loginForm.addEventListener("submit", async function(event) {
   if (adminError) { showMessage("Anmeldung erfolgreich, aber die Administratorrechte konnten nicht geprüft werden: " + adminError.message); return; }
   if (admin) { window.location.href = "admin.html"; return; }
 
-  const { data: partner, error: partnerError } = await supabaseClient
-    .from("partners").select("id, partner_number, status")
-    .eq("auth_user_id", data.user.id).maybeSingle();
+  // Beide Rollen unabhängig prüfen. Eine Person kann Kunde und Partner sein.
+  const [{ data: partner, error: partnerError }, { data: customer, error: customerError }] = await Promise.all([
+    supabaseClient.from("partners").select("id, partner_number, status")
+      .eq("auth_user_id", data.user.id).maybeSingle(),
+    supabaseClient.from("customers").select("id, status")
+      .eq("auth_user_id", data.user.id).maybeSingle()
+  ]);
   if (partnerError) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerError.message); return; }
-  if (partner && partner.status === "approved") { window.location.href = "partner.html"; return; }
-
-  const { data: customer, error: customerError } = await supabaseClient
-    .from("customers").select("id, status")
-    .eq("auth_user_id", data.user.id).maybeSingle();
   if (customerError) { showMessage("Kundenprüfung fehlgeschlagen: " + customerError.message); return; }
-  if (customer && customer.status === "active") { window.location.href = "customer.html"; return; }
+
+  const hasPartnerAccess = !!partner && partner.status === "approved";
+  const hasCustomerAccess = !!customer && customer.status === "active";
+
+  // TEMPORÄRE DIAGNOSE: Partner-Weiterleitung anhalten, wenn der Kundenstatus fehlt.
+  if (hasPartnerAccess && !hasCustomerAccess) {
+    const customerResult = customer
+      ? "Kundendatensatz gefunden, Status: " + String(customer.status)
+      : "Kein Kundendatensatz für dieses angemeldete Konto zurückgeliefert";
+    showMessage("LOGIN-DIAGNOSE: Partnerzugang erkannt. " + customerResult + ". Bitte diese Meldung zurückmelden.");
+    return;
+  }
+
+  if (hasCustomerAccess && hasPartnerAccess) {
+    loginForm.style.display = "none";
+    roleChoice.hidden = false;
+    showMessage("Anmeldung erfolgreich. Bitte wähle den gewünschten Bereich.");
+    return;
+  }
+  if (hasPartnerAccess) { window.location.href = "partner.html"; return; }
+  if (hasCustomerAccess) { window.location.href = "customer.html"; return; }
 
   showMessage("Du bist angemeldet, aber diesem Konto ist noch kein freigegebener Kunden- oder Partnerzugang zugeordnet.");
 });
+
+openCustomerArea.addEventListener("click", () => { window.location.href = "customer.html"; });
+openPartnerArea.addEventListener("click", () => { window.location.href = "partner.html"; });
 
 // Passwort-Reset-E-Mail anfordern
 forgotPasswordLink.addEventListener("click", async function(event) {
@@ -2969,22 +2747,5 @@ initializeAuthReturn().catch(error => {
   showMessage("Der Passwort-Link konnte nicht verarbeitet werden. Bitte fordere einen neuen Link an.");
 });
 
-</script>
-<style id="pk-recovery-layout-final">
-/* Wiederhergestellter Seitenaufbau nach dem verbindlichen Muster aus index.html. */
-:root { --pk-header-h:76px; --pk-footer-h:48px; }
-html, body { width:100% !important; height:100% !important; min-height:0 !important; margin:0 !important; overflow:hidden !important; }
-body { height:100vh !important; height:100dvh !important; min-height:0 !important; display:block !important; overflow:hidden !important; }
-body > header { position:fixed !important; top:0 !important; right:0 !important; left:0 !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-body > main#pk-main-kachel { position:fixed !important; top:calc(var(--pk-header-h) + 10px) !important; right:0 !important; bottom:calc(var(--pk-footer-h) + 10px) !important; left:0 !important; width:calc(100% - 48px) !important; max-width:1348px !important; height:auto !important; min-height:0 !important; max-height:none !important; margin:0 auto !important; padding:18px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important; -webkit-overflow-scrolling:touch !important; border:1px solid #bd984f !important; border-radius:22px !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; color:#172b3b !important; }
-body > main#pk-main-kachel > #pk-page-content { display:block !important; position:relative !important; width:100% !important; min-width:0 !important; min-height:0 !important; height:auto !important; overflow:visible !important; box-sizing:border-box !important; }
-body > footer { position:fixed !important; right:0 !important; bottom:0 !important; left:0 !important; top:auto !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; z-index:10000 !important; box-sizing:border-box !important; background:#fff !important; }
-@media (max-width:760px) {
- :root { --pk-header-h:76px; --pk-footer-h:68px; }
- body > header { padding:6px 8px !important; }
- body > main#pk-main-kachel { width:calc(100% - 14px) !important; top:calc(var(--pk-header-h) + 7px) !important; bottom:calc(var(--pk-footer-h) + 7px) !important; padding:10px 8px !important; border-radius:18px !important; }
- body > footer { height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; }
-}
-</style>
-</body>
+</script></body>
 </html>
