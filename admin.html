@@ -4410,7 +4410,8 @@ async function starteNotizbuch() {
       .filter(el => !el.closest(".admin-action-select-wrap"))
       .filter(el => !el.hasAttribute("data-no-action-menu"));
 
-    if (actions.length < 2) return;
+    // Nur Zellen mit mindestens drei echten Aktionen als Auswahlliste darstellen.
+    if (actions.length < 3) return;
 
     const wrapper = document.createElement("div");
     wrapper.className = "admin-action-select-wrap";
@@ -4439,7 +4440,7 @@ async function starteNotizbuch() {
       action.dataset.adminActionMenuHidden = "true";
     });
 
-    if (validActions.length < 2) {
+    if (validActions.length < 3) {
       validActions.forEach(action => {
         action.hidden = false;
         action.removeAttribute("aria-hidden");
