@@ -486,17 +486,45 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
 
-/* Branchenverwaltung: Aktionsmenüs im Stil der Admin-Hauptnavigation. */
+/* Branchenverwaltung: Aktionsauswahl optisch an die echte Hauptnavigation angeglichen. */
 .branch-action-wrap { position:relative; display:inline-block; min-width:220px; }
-.branch-action-trigger { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; width:220px; min-height:38px; margin:0; padding:9px 13px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.65); border-radius:9px; box-shadow:0 2px 8px rgba(32,66,91,.08); font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s,border-color .2s,color .2s; }
-.branch-action-trigger:hover { background:#eaf4fb; border-color:#adcadc; }
-.branch-action-wrap.is-open .branch-action-trigger, .branch-action-trigger[aria-expanded="true"] { background:#cfe7f5; border-color:#9bd2ed; color:#17384a; }
-.branch-action-menu { position:absolute; z-index:30; top:calc(100% + 5px); left:0; width:100%; display:none; flex-direction:column; gap:5px; padding:7px; background:#fff; border:1px solid rgba(135,190,220,.7); border-radius:10px; box-shadow:0 7px 18px rgba(32,66,91,.15); }
+.branch-action-trigger {
+  display:inline-flex; flex:0 1 auto; align-items:center; justify-content:space-between; gap:12px;
+  width:220px; min-height:38px; margin:0; padding:8px 13px;
+  background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.35);
+  border-radius:24px; box-shadow:0 2px 8px rgba(32,66,91,.08);
+  font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+}
+.branch-action-trigger:hover, .branch-action-trigger:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
+}
+.branch-action-wrap.is-open .branch-action-trigger,
+.branch-action-trigger[aria-expanded="true"] {
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
+  border-color:#9bd2ed; color:#17384a;
+  box-shadow:0 0 10px rgba(145,211,240,.42),0 2px 8px rgba(32,66,91,.08);
+}
+.branch-action-menu {
+  position:absolute; z-index:30; top:calc(100% + 7px); left:0; width:100%;
+  display:none; flex-direction:column; gap:6px; padding:8px;
+  background:rgba(255,255,255,.98); border:1px solid rgba(135,190,220,.55);
+  border-radius:14px; box-shadow:0 7px 18px rgba(32,66,91,.15);
+}
 .branch-action-wrap.is-open .branch-action-menu { display:flex; }
-.branch-action-menu button { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:35px; margin:0; padding:8px 11px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.55); border-radius:8px; font:inherit; font-size:12px; font-weight:600; text-align:left; cursor:pointer; }
-.branch-action-menu button:hover, .branch-action-menu button:focus-visible { background:#eaf4fb; border-color:#adcadc; outline:none; }
+.branch-action-menu button {
+  display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:38px;
+  margin:0; padding:8px 13px; background:#fff; color:#263b4b;
+  border:1px solid rgba(135,190,220,.35); border-radius:24px;
+  box-shadow:0 2px 8px rgba(32,66,91,.06); font:inherit; font-size:13px;
+  font-weight:600; text-align:left; cursor:pointer;
+}
+.branch-action-menu button:hover, .branch-action-menu button:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
+}
 .branch-action-menu button.is-danger { background:#fff; color:#9a4141; border-color:#dfbaba; }
-.branch-action-menu button.is-danger:hover { background:#f8eaea; border-color:#cf9d9d; }
+.branch-action-menu button.is-danger:hover { background:#f8eaea; border-color:#cf9d9d; color:#8b3030; }
+.branch-action-menu button:disabled { opacity:.65; cursor:not-allowed; }
 @media (max-width:700px) { .branch-action-wrap,.branch-action-trigger { width:100%; min-width:190px; } }
 
 .offer-action-select,
