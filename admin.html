@@ -736,6 +736,24 @@ Abbrechen
     </button>
   </div>
 
+  <div id="applicationDetails" class="panel hidden"
+       style="margin:0 0 18px 0">
+    <h2>Bewerbungsdetails</h2>
+    <div id="applicationDetailsContent"></div>
+
+    <button class="primary" id="approveApplication">
+      Bewerbung annehmen
+    </button>
+
+    <button class="danger" id="rejectApplication">
+      Bewerbung ablehnen
+    </button>
+
+    <button class="primary" id="createPartnerAccessLink" type="button" style="display:none">
+      Zugangslink erstellen
+    </button>
+  </div>
+
   <div class="panel">
     <div class="toolbar">
       <h2>Eingegangene Bewerbungen</h2>
@@ -764,24 +782,6 @@ Abbrechen
         <tbody id="applicationTable"></tbody>
       </table>
     </div>
-  </div>
-
-  <div id="applicationDetails" class="panel hidden"
-       style="margin-top:25px">
-    <h2>Bewerbungsdetails</h2>
-    <div id="applicationDetailsContent"></div>
-
-    <button class="primary" id="approveApplication">
-      Bewerbung annehmen
-    </button>
-
-    <button class="danger" id="rejectApplication">
-      Bewerbung ablehnen
-    </button>
-
-    <button class="primary" id="createPartnerAccessLink" type="button" style="display:none">
-      Zugangslink erstellen
-    </button>
   </div>
 
 </section>
@@ -3342,7 +3342,9 @@ function zeigeBewerbungsdetails(id) {
     ${feld("Status", a.status)}
   `;
 
-  document.getElementById("applicationDetails").classList.remove("hidden");
+  const detailsPanel = document.getElementById("applicationDetails");
+  detailsPanel.classList.remove("hidden");
+  detailsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 
   document.getElementById("approveApplication").disabled = a.status !== "pending";
   document.getElementById("rejectApplication").disabled = a.status !== "pending";
