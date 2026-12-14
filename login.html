@@ -2791,11 +2791,11 @@ loginForm.addEventListener("submit", async function(event) {
       element.classList.add("expired");
       return;
     }
+    const isTrial = String(subscription.status || "").toLowerCase() === "trial";
     if (valid) {
-      const trial = String(subscription.status).toLowerCase() === "trial";
-      element.textContent = "Abo endet am " + formatExpiry(subscription.expires_at) + ".";
+      element.textContent = (isTrial ? "Partner-Testphase endet am " : roleLabel + " endet am ") + formatExpiry(subscription.expires_at) + ".";
     } else {
-      element.textContent = "Abo abgelaufen oder nicht aktiv (Ende: " + formatExpiry(subscription.expires_at) + "). Bitte Tarif verlängern.";
+      element.textContent = (isTrial ? "Partner-Testphase endete am " : roleLabel + " endete am ") + formatExpiry(subscription.expires_at) + ". Bitte Tarif verlängern.";
       element.classList.add("expired");
     }
   }
