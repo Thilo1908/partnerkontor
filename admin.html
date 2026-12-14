@@ -501,9 +501,31 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
 
-/* Aktionsauswahl in Branchenverwaltung im Stil der Admin-Navigation */
-.branch-action-select,
-.offer-action-select {
+/* Branchen-Aktionsliste im gleichen hellen Stil wie die Admin-Navigation */
+.branch-action-select {
+  width: 220px;
+  min-height: 38px;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid #c9b47e;
+  border-radius: 9px;
+  background: linear-gradient(145deg,#f8fcff,#e6f2fa);
+  color: #34495a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(32,66,91,.08);
+  cursor: pointer;
+}
+.branch-action-select:hover,
+.branch-action-select:focus {
+  background: #d7eaf6;
+  border-color: #ad8740;
+  color: #80652f;
+  outline: none;
+  box-shadow: none;
+}
+.offer-action-select,
+.admin-action-select-wrap .admin-action-select {
   min-height: 38px;
   padding: 8px 34px 8px 12px;
   border: 1px solid #c9b47e;
@@ -514,15 +536,17 @@ th { background:#e6f2fa; color:#20364a; }
   font-weight: 400;
   box-shadow: none;
 }
-.branch-action-select:hover,
 .offer-action-select:hover,
-.branch-action-select:focus,
-.offer-action-select:focus {
+.offer-action-select:focus,
+.admin-action-select-wrap .admin-action-select:hover,
+.admin-action-select-wrap .admin-action-select:focus {
   background-color: #d7eaf6;
   border-color: #ad8740;
   color: #17384a;
   outline: none;
 }
+.admin-action-select-wrap { display:flex; align-items:center; min-width:190px; }
+.admin-action-select-wrap .admin-action-select { width:100%; max-width:260px; }
 
 /* Einheitliche Tabellenoptik im gesamten Adminbereich */
 table tbody tr:nth-child(even) { background:#edf6fb; }
@@ -4457,7 +4481,8 @@ async function starteNotizbuch() {
 
 
 
-// Einheitliche aufklappbare Aktionsliste für Verwaltungszeilen.
+// Einheitliche aufklappbare Aktionsliste für sämtliche Verwaltungszeilen.
+// Ab zwei Aktionen pro Tabellenzelle wird ein Dropdown eingeblendet.
 // Die Originalbuttons bleiben im DOM (unsichtbar), damit alle bestehenden
 // Event-Listener, data-Attribute, Berechtigungsprüfungen und Bestätigungen greifen.
 (function installiereVerwaltungsAuswahllisten() {
@@ -4485,8 +4510,9 @@ async function starteNotizbuch() {
       .filter(el => !el.closest(".admin-action-select-wrap"))
       .filter(el => !el.hasAttribute("data-no-action-menu"));
 
-    // Nur Zellen mit mindestens drei echten Aktionen als Auswahlliste darstellen.
-    if (actions.length < 3) return;
+    // Jede Zelle mit mindestens zwei echten Aktionen wird als Auswahlliste dargestellt.
+    // Statusfelder und bereits vorhandene Aktionslisten bleiben davon getrennt.
+    if (actions.length < 2) return;
 
     const wrapper = document.createElement("div");
     wrapper.className = "admin-action-select-wrap";
@@ -4515,7 +4541,7 @@ async function starteNotizbuch() {
       action.dataset.adminActionMenuHidden = "true";
     });
 
-    if (validActions.length < 3) {
+    if (validActions.length < 2) {
       validActions.forEach(action => {
         action.hidden = false;
         action.removeAttribute("aria-hidden");
