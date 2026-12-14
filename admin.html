@@ -143,6 +143,17 @@ label {
   flex-wrap: wrap;
   gap: 8px;
   min-width: 190px;
+  padding: 3px 0;
+}
+.admin-action-group > button,
+.admin-action-group > a,
+.admin-action-group > select {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  margin: 0;
+}
+.admin-action-group > button {
+  min-height: 34px;
 }
 .admin-action-group > button,
 .admin-action-group > a,
@@ -4362,43 +4373,51 @@ async function starteNotizbuch() {
   window.addEventListener("resize", () => { if (window.innerWidth > 760) setOpen(false); });
 })();
 
-// Einheitliche Aktionsgruppen in sämtlichen Verwaltungstabellen.
-// Es werden ausschließlich Bedienelemente optisch gruppiert; Daten und Handler bleiben unverändert.
-(function vereinheitlicheTabellenAktionen() {
-  const selector = "button, a, select";
-  const tableBodies = () => document.querySelectorAll(".table-wrap tbody");
+// Einheitliche Aktionsgruppen für alle Verwaltungstabellen.
+// Funktioniert auch bei dynamisch nachgeladenen Tabellenzeilen.
+(function vereinheitlicheVerwaltungsaktionen() {
+  const CONTROL_SELECTOR = "button, a, select";
+  const GROUP_SELECTOR = ".admin-action-group, .inquiry-action-group";
 
-  function formatiereAktionszellen(root = document) {
-    root.querySelectorAll(".table-wrap tbody tr").forEach(row => {
-      row.querySelectorAll("td").forEach(cell => {
-        if (cell.querySelector(".admin-action-group, .inquiry-action-group")) return;
+  function bearbeiteZeile(row) {
+    if (!(row instanceof Element) || row.tagName !== "TR") return;
 
-        const controls = Array.from(cell.children).filter(child =>
-          child.matches(selector)
-        );
+    row.querySelectorAll(":scope > td").forEach(cell => {
+      if (cell.querySelector(GROUP_SELECTOR)) return;
 
-        if (controls.length < 2) return;
+      // Nur tatsächliche Aktionszellen mit mindestens zwei direkt enthaltenen
+      // Bedienelementen gruppieren. Normale Formularfelder bleiben unberührt.
+      const controls = Array.from(cell.children).filter(el =>
+        el.matches(CONTROL_SELECTOR)
+      );
 
-        const group = document.createElement("div");
-        group.className = "admin-action-group";
-        cell.insertBefore(group, controls[0]);
-        controls.forEach(control => group.appendChild(control));
-      });
+      if (controls.length < 2) return;
+
+      const group = document.createElement("div");
+      group.className = "admin-action-group";
+      cell.insertBefore(group, controls[0]);
+      controls.forEach(control => group.appendChild(control));
     });
   }
 
-  formatiereAktionszellen();
+  function bearbeiteTeilbaum(root) {
+    if (!(root instanceof Element)) return;
+    if (root.matches("tr")) bearbeiteZeile(root);
+    root.querySelectorAll("tr").forEach(bearbeiteZeile);
+  }
+
+  document.querySelectorAll("table tr").forEach(bearbeiteZeile);
 
   const observer = new MutationObserver(records => {
-    for (const record of records) {
-      if (record.target.closest && record.target.closest(".admin-action-group")) continue;
-      formatiereAktionszellen(record.target.nodeType === 1 ? record.target : document);
-    }
+    records.forEach(record => {
+      record.addedNodes.forEach(node => {
+        if (node instanceof Element) bearbeiteTeilbaum(node);
+      });
+    });
   });
 
   observer.observe(document.body, { childList: true, subtree: true });
 })();
-
 </script>
 
 </body>
