@@ -2354,6 +2354,20 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   transform: none !important;
 }
 </style>
+
+<style id="pk-login-final-adjustments">
+/* Goldener Schweif auch beim PARTNERKONTOR-Schriftzug im Login-Untertitel */
+#pk-page-content .subtitle-logo { position:relative !important; display:inline-block !important; padding-bottom:7px !important; overflow:visible !important; }
+#pk-page-content .subtitle-logo > .pk-logo-swoosh { display:block !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:2px !important; border:0 !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important; pointer-events:none !important; }
+/* E-Mail- und Passwortfelder immer mit weißem Hintergrund */
+#pk-page-content input[type="email"],
+#pk-page-content input[type="password"],
+#pk-page-content .password-field { background:#ffffff !important; background-color:#ffffff !important; }
+#pk-page-content .password-field input { background:#ffffff !important; background-color:#ffffff !important; }
+#pk-page-content input:-webkit-autofill,
+#pk-page-content input:-webkit-autofill:hover,
+#pk-page-content input:-webkit-autofill:focus { -webkit-box-shadow:0 0 0 1000px #ffffff inset !important; box-shadow:0 0 0 1000px #ffffff inset !important; -webkit-text-fill-color:#26364a !important; }
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -2369,7 +2383,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 <div class="login-box">
 <h1>Willkommen</h1>
 <p class="subtitle">
-      Ihr persönlicher Zugang zum <span class="subtitle-logo">PARTNER<span>KONTOR</span></span>
+      Ihr persönlicher Zugang zum <span class="subtitle-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>
 </p>
 <form autocomplete="on" id="loginForm">
 <label for="email">E-Mail-Adresse</label>
