@@ -2541,38 +2541,53 @@ async function ladeKontoloeschantraege() {
   if (error) { message.textContent = "Löschanträge konnten nicht geladen werden: " + error.message; table.innerHTML = ""; return; }
   accountDeletionRequests = data || [];
   message.textContent = accountDeletionRequests.length + " Löschantrag/-anträge.";
-  const grundText = (reasons) => {
-    const labels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt", other: "Anderer Grund" };
-    if (!reasons || typeof reasons !== "object") return "Keine Angabe";
-    return Object.entries(reasons).map(([key, value]) => {
-      const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
-      if (value && typeof value === "object") {
-        return Object.entries(value).map(([reasonKey, reasonValue]) => {
-          if (reasonKey === "other") return account + ": " + String(reasonValue || "Anderer Grund");
-          const reason = labels[reasonKey] || labels[reasonValue] || "Sonstiger Grund";
-          return account + ": " + reason;
-        }).join("; ");
-      }
-      return account + ": " + String(value);
-    }).join("; ");
-  };
+  const grundText = (reasons) => formatDeletionReasons(reasons);
   table.innerHTML = accountDeletionRequests.map(r => `<tr><td>${new Date(r.requested_at).toLocaleString("de-DE")}</td><td>${escapeHtml(r.requested_by_email || "")}</td><td>${escapeHtml((r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : "Partnerkonto").join(" + "))}</td><td>${escapeHtml(grundText(r.reasons))}</td><td>${escapeHtml(r.status || "pending")}</td><td><button type="button" class="secondary" data-deletion-print="${r.id}">PDF / Drucken</button></td></tr>`).join("");
   await aktualisiereAdminZaehler();
 }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function formatDeletionReasons(reasons) {
+  const labels = {
+    no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt",
+    created_by_mistake: "Konto versehentlich erstellt",
+    no_longer_needed: "Konto wird nicht mehr benötigt",
+    other: "Anderer Grund"
+  };
+  const accountLabels = { customer: "Kundenkonto", partner: "Partnerkonto" };
+  if (!reasons || typeof reasons !== "object") return "Keine Angabe";
+
+  const formatValue = (account, value) => {
+    if (value && typeof value === "object" && !Array.isArray(value)) {
+      return Object.entries(value).map(([reasonKey, reasonValue]) => {
+        const detail = String(reasonValue ?? "").trim();
+        if (reasonKey === "other") return account + ": " + (detail || "Anderer Grund");
+        const label = labels[reasonKey] || labels[detail] || "Sonstiger Grund";
+        return account + ": " + label;
+      }).join("; ");
+    }
+
+    const raw = String(value ?? "").trim();
+    if (!raw) return account + ": Keine Angabe";
+    const colon = raw.indexOf(":");
+    if (colon >= 0) {
+      const code = raw.slice(0, colon).trim();
+      const detail = raw.slice(colon + 1).trim();
+      if (code === "other") return account + ": " + (detail || "Anderer Grund");
+      if (labels[code]) return account + ": " + labels[code] + (detail ? " – " + detail : "");
+    }
+    return account + ": " + (labels[raw] || raw);
+  };
+
+  return Object.entries(reasons).map(([key, value]) =>
+    formatValue(accountLabels[key] || key, value)
+  ).join("\n");
+}
+
 function druckeKontoloeschantrag(id) {
   const r = accountDeletionRequests.find(x => x.id === id); if (!r) return;
   const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups für diese Seite erlauben."); return; }
   const accountLabels = (r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : x === "partner" ? "Partnerkonto" : x).join(" + ");
-  const reasonLines = Object.entries(r.reasons || {}).map(([key, value]) => {
-    const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
-    if (value && typeof value === "object") return Object.entries(value).map(([reasonKey, reasonValue]) => {
-      const reasonLabels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt" };
-      if (reasonKey === "other") return account + ": " + String(reasonValue || "Anderer Grund");
-      return account + ": " + (reasonLabels[reasonKey] || "Sonstiger Grund");
-    }).join("\n");
-    return account + ": " + String(value);
-  }).join("\n");
+  const reasonLines = formatDeletionReasons(r.reasons);
   const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml(accountLabels)}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(reasonLines || "Keine Angabe")}</pre><p><b>Status:</b> ${escapeHtml(r.status === "pending" ? "Eingegangen – Prüfung ausstehend" : r.status)}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
   w.document.open(); w.document.write(html); w.document.close();
 }
