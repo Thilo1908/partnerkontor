@@ -500,6 +500,30 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 .danger { background:#f8eaea; color:#8b3030; }
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
+
+/* Aktionsauswahl in Branchenverwaltung im Stil der Admin-Navigation */
+.branch-action-select,
+.offer-action-select {
+  min-height: 38px;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid #c9b47e;
+  border-radius: 9px;
+  background-color: #e6f2fa;
+  color: #263b4b;
+  font: inherit;
+  font-weight: 400;
+  box-shadow: none;
+}
+.branch-action-select:hover,
+.offer-action-select:hover,
+.branch-action-select:focus,
+.offer-action-select:focus {
+  background-color: #d7eaf6;
+  border-color: #ad8740;
+  color: #17384a;
+  outline: none;
+}
+
 /* Einheitliche Tabellenoptik im gesamten Adminbereich */
 table tbody tr:nth-child(even) { background:#edf6fb; }
 table tbody tr:nth-child(odd) { background:#f9fcfe; }
@@ -3038,8 +3062,13 @@ async function ladePartnerangebote() {
       : "–";
     const status = offerStatusNames[offer.status] || offer.status || "–";
     const actions = offer.status === "pending"
-      ? `<button class="primary" type="button" data-offer-approve="${escapeHTML(offer.id)}">Freigeben</button>
-         <button class="danger" type="button" data-offer-reject="${escapeHTML(offer.id)}">Ablehnen</button>`
+      ? `<select class="admin-action-select offer-action-select"
+            aria-label="Aktion für Angebot ${escapeHTML(offer.offer_title || "")} auswählen"
+            data-offer-action="${escapeHTML(offer.id)}">
+            <option value="" selected>Aktion auswählen</option>
+            <option value="approve" class="action-primary">Freigeben</option>
+            <option value="reject" class="action-danger">Ablehnen</option>
+         </select>`
       : "–";
 
     return `<tr>
@@ -3115,14 +3144,14 @@ document.getElementById("backDashboardFromOffers")
 document.getElementById("reloadOffers")
   .addEventListener("click", ladePartnerangebote);
 document.getElementById("offerTable")
-  .addEventListener("click", event => {
-    const approveButton = event.target.closest("[data-offer-approve]");
-    const rejectButton = event.target.closest("[data-offer-reject]");
-    if (approveButton) {
-      setzePartnerangebotStatus(approveButton.dataset.offerApprove, "approved");
-    } else if (rejectButton) {
-      setzePartnerangebotStatus(rejectButton.dataset.offerReject, "rejected");
-    }
+  .addEventListener("change", event => {
+    const menu = event.target.closest("[data-offer-action]");
+    if (!menu || !menu.value) return;
+    const offerId = menu.dataset.offerAction;
+    const action = menu.value;
+    menu.value = "";
+    if (action === "approve") setzePartnerangebotStatus(offerId, "approved");
+    if (action === "reject") setzePartnerangebotStatus(offerId, "rejected");
   });
 
 const inquiryStatusNames = {
