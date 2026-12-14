@@ -252,49 +252,7 @@ th {
 }
 
 .hidden { display: none !important; }
-  /* ZENTRALE ADMIN-NAVIGATION */
-.admin-navigation {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  background: #102943;
-  padding: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  border-bottom: 3px solid #c49b55;
-}
-
-.admin-navigation button {
-  background: #203e59;
-  color: white;
-  border: 1px solid #52677b;
-  padding: 10px 13px;
-  border-radius: 5px;
-  font-weight: bold;
-}
-
-.admin-navigation button.active {
-  background: #c49b55;
-  color: #102943;
-}
-
-.admin-navigation button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-@media(max-width:600px) {
-  .admin-navigation {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-  }
-
-  .admin-navigation button {
-    white-space: nowrap;
-  }
-}
-
+/* Admin-Navigation wird zentral im nachfolgenden Designblock definiert. */
 .message {
   padding: 12px;
   border-radius: 6px;
@@ -528,29 +486,49 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
 
-/* Branchen-Aktionsliste im gleichen hellen Stil wie die Admin-Navigation */
+/* Branchen-Aktionen: gleiche Form und Farbwirkung wie die Hauptnavigation. */
 .branch-action-select {
+  display: inline-flex;
+  align-items: center;
   width: 220px;
   min-height: 38px;
-  padding: 8px 34px 8px 12px;
-  border: 1px solid #c9b47e;
-  border-radius: 9px;
-  background: linear-gradient(145deg,#f8fcff,#e6f2fa);
-  color: #34495a;
+  margin: 0;
+  padding: 8px 34px 8px 13px;
+  border: 1px solid rgba(135,190,220,.55);
+  border-radius: 24px;
+  background: #fff;
+  color: #263b4b;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(32,66,91,.08);
+  box-shadow: 0 2px 8px rgba(32,66,91,.08);
   cursor: pointer;
+  transition: background .2s,border-color .2s,color .2s,box-shadow .2s;
 }
 .branch-action-select:hover,
-.branch-action-select:focus {
-  background: #d7eaf6;
-  border-color: #ad8740;
+.branch-action-select:focus-visible {
+  background: #eaf4fb;
+  border-color: #c49b55;
   color: #80652f;
   outline: none;
-  box-shadow: none;
 }
+.branch-action-select:focus,
+.branch-action-select:active {
+  background: #cfe7f5;
+  border-color: #9bd2ed;
+  color: #17384a;
+  box-shadow: 0 0 10px rgba(145,211,240,.32);
+}
+.branch-action-select option {
+  background: #fff;
+  color: #263b4b;
+  font-weight: 400;
+}
+.branch-action-select option:disabled {
+  color: #a45b5b;
+  background: #f8eaea;
+}
+
 .offer-action-select,
 .admin-action-select-wrap .admin-action-select {
   min-height: 38px;
@@ -588,6 +566,7 @@ footer { color:#52677b; }
   .admin-account-bar { padding:9px 12px; }
   .admin-navigation { gap:7px; padding:8px; }
   .admin-navigation button { flex:1 1 calc(50% - 7px); white-space:normal; padding:8px; }
+  .branch-action-select { width:100%; max-width:260px; }
   .card, .panel { padding:17px; }
 }
 
@@ -1767,16 +1746,6 @@ document.getElementById("businessAreasManagementTable").addEventListener("change
   if (action === "delete") entferneBranche(id);
 });
 
-document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
-  const assign = event.target.closest("[data-area-assign]");
-  const edit = event.target.closest("[data-area-edit]");
-  const toggle = event.target.closest("[data-area-toggle]");
-  const remove = event.target.closest("[data-area-delete]");
-  if (assign) ordnePartnerZuBrancheZu(assign.dataset.areaAssign, assign.dataset.areaName);
-  if (edit) bearbeiteBranche(edit.dataset.areaEdit, edit.dataset.areaName);
-  if (toggle) schalteBranche(toggle.dataset.areaToggle, toggle.dataset.active === "true");
-  if (remove) entferneBranche(remove.dataset.areaDelete);
-});
 document.getElementById("reloadBusinessAreas").addEventListener("click", ladeBranchenverwaltung);
 document.getElementById("backDashboardFromBusinessAreas").addEventListener("click", () => navigateAdmin("home"));
 
