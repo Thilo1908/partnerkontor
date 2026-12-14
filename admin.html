@@ -155,6 +155,11 @@ label {
 .admin-action-group > button {
   min-height: 34px;
 }
+.admin-action-group > .danger {
+  color: #8f2d2d;
+  background: #f8e9e9;
+  border-color: #d9aaaa;
+}
 .admin-action-group > button,
 .admin-action-group > a,
 .admin-action-group > select {
@@ -1483,12 +1488,14 @@ async function ladeBranchenverwaltung() {
       <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
       <td>${count}</td>
       <td>
-        <button class="secondary" data-area-assign="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Partner zuordnen</button>
-        <button class="secondary" data-area-edit="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Bearbeiten</button>
-        <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
-        ${count === 0
-          ? `<button class="danger" data-area-delete="${escapeHTML(area.id)}">Endgültig löschen</button>`
-          : `<button class="danger" disabled title="Es bestehen noch Partnerzuordnungen">Löschen nicht möglich</button>`}
+        <div class="admin-action-group">
+          <button class="secondary" data-area-assign="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Partner zuordnen</button>
+          <button class="secondary" data-area-edit="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Bearbeiten</button>
+          <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
+          ${count === 0
+            ? `<button class="danger" data-area-delete="${escapeHTML(area.id)}">Endgültig löschen</button>`
+            : `<button class="danger" disabled title="Es bestehen noch Partnerzuordnungen">Löschen nicht möglich</button>`}
+        </div>
       </td>
     </tr>`;
   }).join("");
@@ -4373,31 +4380,43 @@ async function starteNotizbuch() {
   window.addEventListener("resize", () => { if (window.innerWidth > 760) setOpen(false); });
 })();
 
-// Einheitliche Aktionsgruppen für alle Verwaltungstabellen.
-// Funktioniert auch bei dynamisch nachgeladenen Tabellenzeilen.
+// Einheitliche Aktionsgruppen in allen Admin-Tabellen.
+// Bedienelemente werden innerhalb derselben Aktionszelle zusammengefasst.
+// Ihre Klassen (z. B. danger) und Event-Handler bleiben erhalten.
 (function vereinheitlicheVerwaltungsaktionen() {
   const CONTROL_SELECTOR = "button, a, select";
-  const GROUP_SELECTOR = ".admin-action-group, .inquiry-action-group";
+
+  function gruppiereAktionszelle(cell) {
+    if (cell.querySelector(".admin-action-group, .inquiry-action-group")) return;
+
+    const controls = Array.from(cell.querySelectorAll(CONTROL_SELECTOR))
+      .filter(el => !el.closest(".admin-action-group, .inquiry-action-group"));
+
+    // Nur Zellen mit mindestens zwei Buttons/Aktionen verändern.
+    if (controls.length < 2) return;
+
+    const group = document.createElement("div");
+    group.className = "admin-action-group";
+
+    // Buttons/Aktionen aus vorhandenen einfachen Wrappern herausnehmen,
+    // ohne die Elemente selbst neu zu erzeugen.
+    const first = controls[0];
+    cell.insertBefore(group, first);
+
+    controls.forEach(control => group.appendChild(control));
+
+    // Leere, nur für die alte Anordnung verwendete Wrapper entfernen.
+    Array.from(cell.querySelectorAll("div, span")).reverse().forEach(wrapper => {
+      if (wrapper === group || wrapper.contains(group)) return;
+      if (!wrapper.textContent.trim() && !wrapper.querySelector("input, textarea")) {
+        wrapper.remove();
+      }
+    });
+  }
 
   function bearbeiteZeile(row) {
     if (!(row instanceof Element) || row.tagName !== "TR") return;
-
-    row.querySelectorAll(":scope > td").forEach(cell => {
-      if (cell.querySelector(GROUP_SELECTOR)) return;
-
-      // Nur tatsächliche Aktionszellen mit mindestens zwei direkt enthaltenen
-      // Bedienelementen gruppieren. Normale Formularfelder bleiben unberührt.
-      const controls = Array.from(cell.children).filter(el =>
-        el.matches(CONTROL_SELECTOR)
-      );
-
-      if (controls.length < 2) return;
-
-      const group = document.createElement("div");
-      group.className = "admin-action-group";
-      cell.insertBefore(group, controls[0]);
-      controls.forEach(control => group.appendChild(control));
-    });
+    row.querySelectorAll(":scope > td").forEach(gruppiereAktionszelle);
   }
 
   function bearbeiteTeilbaum(root) {
@@ -4415,7 +4434,6 @@ async function starteNotizbuch() {
       });
     });
   });
-
   observer.observe(document.body, { childList: true, subtree: true });
 })();
 </script>
