@@ -926,6 +926,12 @@ Abbrechen
     </div>
   </div>
   <div class="panel" style="margin-top:22px">
+    <div class="toolbar"><h2>Kontolöschanträge</h2><button class="secondary" id="reloadDeletionRequests" type="button">Anträge aktualisieren</button></div>
+    <div id="deletionRequestsMessage" class="message">Löschanträge werden geladen ...</div>
+    <div class="table-wrap"><table><thead><tr><th>Eingang</th><th>E-Mail</th><th>Konten</th><th>Löschgründe</th><th>Status</th><th>Dokument</th></tr></thead><tbody id="deletionRequestsTable"></tbody></table></div>
+    <p class="message">Die Übersicht dient der Prüfung und Dokumentation. Ein Antrag löst keine automatische Kontolöschung aus. Für eine PDF-Dokumentation kann der jeweilige Antrag über „PDF / Drucken“ geöffnet und im Druckdialog als PDF gespeichert werden.</p>
+  </div>
+  <div class="panel" style="margin-top:22px">
     <div class="toolbar">
       <h2>Kundenarchiv</h2>
       <button class="secondary" id="reloadCustomerArchive" type="button">Archiv aktualisieren</button>
@@ -1266,7 +1272,7 @@ const notebookSection = document.getElementById("notebookSection");
 
   if (page === "customers") {
     customerSection.classList.remove("hidden");
-    await Promise.all([ladeKunden(), ladeKundenarchiv()]);
+    await Promise.all([ladeKunden(), ladeKundenarchiv(), ladeKontoloeschantraege()]);
   }
 
   if (page === "offers") {
@@ -2519,8 +2525,32 @@ async function archiviereKunde(id) {
     return;
   }
   alert("Kundendatensatz wurde im Archiv gesichert. Es wurde nichts gelöscht. Archiv-ID: " + data);
-  await Promise.all([ladeKunden(), ladeKundenarchiv()]);
+  await Promise.all([ladeKunden(), ladeKundenarchiv(), ladeKontoloeschantraege()]);
 }
+
+let accountDeletionRequests = [];
+async function ladeKontoloeschantraege() {
+  const message = document.getElementById("deletionRequestsMessage");
+  const table = document.getElementById("deletionRequestsTable");
+  if (!message || !table) return;
+  message.textContent = "Löschanträge werden geladen ...";
+  const { data, error } = await supabaseClient.from("account_deletion_requests")
+    .select("id, requested_by_email, selected_accounts, reasons, requested_at, status, review_notes")
+    .order("requested_at", { ascending: false });
+  if (error) { message.textContent = "Löschanträge konnten nicht geladen werden: " + error.message; table.innerHTML = ""; return; }
+  accountDeletionRequests = data || [];
+  message.textContent = accountDeletionRequests.length + " Löschantrag/-anträge.";
+  table.innerHTML = accountDeletionRequests.map(r => `<tr><td>${new Date(r.requested_at).toLocaleString("de-DE")}</td><td>${escapeHtml(r.requested_by_email || "")}</td><td>${escapeHtml((r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : "Partnerkonto").join(" + "))}</td><td>${escapeHtml(JSON.stringify(r.reasons || {}))}</td><td>${escapeHtml(r.status || "pending")}</td><td><button type="button" class="secondary" data-deletion-print="${r.id}">PDF / Drucken</button></td></tr>`).join("");
+}
+function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function druckeKontoloeschantrag(id) {
+  const r = accountDeletionRequests.find(x => x.id === id); if (!r) return;
+  const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups für diese Seite erlauben."); return; }
+  const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml((r.selected_accounts || []).join(" + "))}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(JSON.stringify(r.reasons || {}, null, 2))}</pre><p><b>Status:</b> ${escapeHtml(r.status || "pending")}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
+  w.document.open(); w.document.write(html); w.document.close();
+}
+document.getElementById("reloadDeletionRequests")?.addEventListener("click", ladeKontoloeschantraege);
+document.getElementById("deletionRequestsTable")?.addEventListener("click", e => { const b=e.target.closest("[data-deletion-print]"); if(b) druckeKontoloeschantrag(b.dataset.deletionPrint); });
 
 let customerArchiveEntries = [];
 
@@ -2663,7 +2693,7 @@ async function loescheArchiviertenKunden(id) {
     return;
   }
   alert("Kundendatensatz wurde endgültig gelöscht. Archiv und Login bleiben bestehen.");
-  await Promise.all([ladeKunden(), ladeKundenarchiv()]);
+  await Promise.all([ladeKunden(), ladeKundenarchiv(), ladeKontoloeschantraege()]);
 }
 
 document.getElementById("reloadCustomers").addEventListener("click", ladeKunden);
