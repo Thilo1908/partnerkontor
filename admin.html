@@ -1418,6 +1418,7 @@ async function ladeBranchenverwaltung() {
       <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
       <td>${count}</td>
       <td>
+        <button class="secondary" data-area-edit="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Bearbeiten</button>
         <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
         ${count === 0
           ? `<button class="danger" data-area-delete="${escapeHTML(area.id)}">Endgültig löschen</button>`
@@ -1425,6 +1426,47 @@ async function ladeBranchenverwaltung() {
       </td>
     </tr>`;
   }).join("");
+}
+
+async function bearbeiteBranche(id, aktuellerName) {
+  const neuerName = prompt("Bezeichnung des Geschäftsbereichs ändern:", aktuellerName);
+  if (neuerName === null) return;
+
+  const bereinigterName = neuerName.trim();
+  if (!bereinigterName) {
+    alert("Der Branchenname darf nicht leer sein.");
+    return;
+  }
+  if (bereinigterName === aktuellerName) return;
+
+  const { data: vorhandeneBranche, error: pruefFehler } = await supabaseClient
+    .from("business_areas")
+    .select("id")
+    .ilike("name", bereinigterName)
+    .neq("id", id)
+    .limit(1);
+
+  if (pruefFehler) {
+    alert("Der Branchenname konnte nicht geprüft werden: " + pruefFehler.message);
+    return;
+  }
+  if (vorhandeneBranche && vorhandeneBranche.length > 0) {
+    alert("Eine Branche mit diesem Namen existiert bereits.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("business_areas")
+    .update({ name: bereinigterName })
+    .eq("id", id);
+
+  if (error) {
+    alert("Der Branchenname konnte nicht gespeichert werden: " + error.message);
+    return;
+  }
+
+  alert("Branchenname wurde geändert.");
+  await ladeBranchenverwaltung();
 }
 
 async function schalteBranche(id, currentlyActive) {
@@ -1470,8 +1512,10 @@ async function entferneBranche(id) {
 }
 
 document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
+  const edit = event.target.closest("[data-area-edit]");
   const toggle = event.target.closest("[data-area-toggle]");
   const remove = event.target.closest("[data-area-delete]");
+  if (edit) bearbeiteBranche(edit.dataset.areaEdit, edit.dataset.areaName);
   if (toggle) schalteBranche(toggle.dataset.areaToggle, toggle.dataset.active === "true");
   if (remove) entferneBranche(remove.dataset.areaDelete);
 });
