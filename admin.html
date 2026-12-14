@@ -1485,14 +1485,19 @@ async function ladeBranchenverwaltung() {
       <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
       <td>${count}</td>
       <td>
-        <div class="admin-action-group">
-          <button class="secondary" data-area-assign="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Partner zuordnen</button>
-          <button class="secondary" data-area-edit="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Bearbeiten</button>
-          <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
+        <select class="admin-action-select branch-action-select"
+          aria-label="Aktion für ${escapeHTML(area.name)} auswählen"
+          data-area-id="${escapeHTML(area.id)}"
+          data-area-name="${escapeHTML(area.name)}"
+          data-active="${isActive ? "true" : "false"}">
+          <option value="" selected>Aktion auswählen</option>
+          <option value="assign" class="action-secondary">Partner zuordnen</option>
+          <option value="edit" class="action-secondary">Bearbeiten</option>
+          <option value="toggle" class="action-secondary">${isActive ? "Deaktivieren" : "Reaktivieren"}</option>
           ${count === 0
-            ? `<button class="danger" data-area-delete="${escapeHTML(area.id)}">Endgültig löschen</button>`
-            : `<button class="danger" disabled title="Es bestehen noch Partnerzuordnungen">Löschen nicht möglich</button>`}
-        </div>
+            ? `<option value="delete" class="action-danger">Endgültig löschen</option>`
+            : `<option value="" class="action-danger" disabled>Löschen nicht möglich</option>`}
+        </select>
       </td>
     </tr>`;
   }).join("");
@@ -1652,6 +1657,20 @@ async function entferneBranche(id) {
   alert("Geschäftsbereich wurde endgültig gelöscht.");
   await ladeBranchenverwaltung();
 }
+
+document.getElementById("businessAreasManagementTable").addEventListener("change", event => {
+  const menu = event.target.closest(".branch-action-select");
+  if (!menu || !menu.value) return;
+  const action = menu.value;
+  const id = menu.dataset.areaId;
+  const name = menu.dataset.areaName;
+  const active = menu.dataset.active === "true";
+  menu.value = "";
+  if (action === "assign") ordnePartnerZuBrancheZu(id, name);
+  if (action === "edit") bearbeiteBranche(id, name);
+  if (action === "toggle") schalteBranche(id, active);
+  if (action === "delete") entferneBranche(id);
+});
 
 document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
   const assign = event.target.closest("[data-area-assign]");
