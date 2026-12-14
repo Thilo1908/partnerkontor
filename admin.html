@@ -486,48 +486,18 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
 
-/* Branchen-Aktionen: gleiche Form und Farbwirkung wie die Hauptnavigation. */
-.branch-action-select {
-  display: inline-flex;
-  align-items: center;
-  width: 220px;
-  min-height: 38px;
-  margin: 0;
-  padding: 8px 34px 8px 13px;
-  border: 1px solid rgba(135,190,220,.55);
-  border-radius: 24px;
-  background: #fff;
-  color: #263b4b;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgba(32,66,91,.08);
-  cursor: pointer;
-  transition: background .2s,border-color .2s,color .2s,box-shadow .2s;
-}
-.branch-action-select:hover,
-.branch-action-select:focus-visible {
-  background: #eaf4fb;
-  border-color: #c49b55;
-  color: #80652f;
-  outline: none;
-}
-.branch-action-select:focus,
-.branch-action-select:active {
-  background: #cfe7f5;
-  border-color: #9bd2ed;
-  color: #17384a;
-  box-shadow: 0 0 10px rgba(145,211,240,.32);
-}
-.branch-action-select option {
-  background: #fff;
-  color: #263b4b;
-  font-weight: 400;
-}
-.branch-action-select option:disabled {
-  color: #a45b5b;
-  background: #f8eaea;
-}
+/* Branchenverwaltung: Aktionsmenüs im Stil der Admin-Hauptnavigation. */
+.branch-action-wrap { position:relative; display:inline-block; min-width:220px; }
+.branch-action-trigger { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; width:220px; min-height:38px; margin:0; padding:9px 13px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.65); border-radius:9px; box-shadow:0 2px 8px rgba(32,66,91,.08); font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s,border-color .2s,color .2s; }
+.branch-action-trigger:hover { background:#eaf4fb; border-color:#adcadc; }
+.branch-action-wrap.is-open .branch-action-trigger, .branch-action-trigger[aria-expanded="true"] { background:#cfe7f5; border-color:#9bd2ed; color:#17384a; }
+.branch-action-menu { position:absolute; z-index:30; top:calc(100% + 5px); left:0; width:100%; display:none; flex-direction:column; gap:5px; padding:7px; background:#fff; border:1px solid rgba(135,190,220,.7); border-radius:10px; box-shadow:0 7px 18px rgba(32,66,91,.15); }
+.branch-action-wrap.is-open .branch-action-menu { display:flex; }
+.branch-action-menu button { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:35px; margin:0; padding:8px 11px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.55); border-radius:8px; font:inherit; font-size:12px; font-weight:600; text-align:left; cursor:pointer; }
+.branch-action-menu button:hover, .branch-action-menu button:focus-visible { background:#eaf4fb; border-color:#adcadc; outline:none; }
+.branch-action-menu button.is-danger { background:#fff; color:#9a4141; border-color:#dfbaba; }
+.branch-action-menu button.is-danger:hover { background:#f8eaea; border-color:#cf9d9d; }
+@media (max-width:700px) { .branch-action-wrap,.branch-action-trigger { width:100%; min-width:190px; } }
 
 .offer-action-select,
 .admin-action-select-wrap .admin-action-select {
@@ -1559,19 +1529,18 @@ async function ladeBranchenverwaltung() {
       <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
       <td>${count}</td>
       <td>
-        <select class="admin-action-select branch-action-select"
-          aria-label="Aktion für ${escapeHTML(area.name)} auswählen"
-          data-area-id="${escapeHTML(area.id)}"
-          data-area-name="${escapeHTML(area.name)}"
-          data-active="${isActive ? "true" : "false"}">
-          <option value="" selected>Aktion auswählen</option>
-          <option value="assign" class="action-secondary">Partner zuordnen</option>
-          <option value="edit" class="action-secondary">Bearbeiten</option>
-          <option value="toggle" class="action-secondary">${isActive ? "Deaktivieren" : "Reaktivieren"}</option>
-          ${count === 0
-            ? `<option value="delete" class="action-danger">Endgültig löschen</option>`
-            : `<option value="" class="action-danger" disabled>Löschen nicht möglich</option>`}
-        </select>
+        <div class="branch-action-wrap">
+          <button type="button" class="branch-action-trigger" aria-expanded="false" aria-label="Aktionen für ${escapeHTML(area.name)} öffnen">
+            <span>Aktion auswählen</span><span aria-hidden="true">▾</span>
+          </button>
+          <div class="branch-action-menu" role="group" aria-label="Branchenaktionen">
+            <button type="button" data-branch-action="assign">Partner zuordnen</button>
+            <button type="button" data-branch-action="edit">Bearbeiten</button>
+            <button type="button" data-branch-action="toggle">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
+            ${count === 0 ? `<button type="button" class="is-danger" data-branch-action="delete">Endgültig löschen</button>` : `<button type="button" class="is-danger" disabled title="Es bestehen Partnerzuordnungen">Löschen nicht möglich</button>`}
+          </div>
+          <span hidden data-area-id="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}" data-active="${isActive ? "true" : "false"}"></span>
+        </div>
       </td>
     </tr>`;
   }).join("");
@@ -1732,18 +1701,39 @@ async function entferneBranche(id) {
   await ladeBranchenverwaltung();
 }
 
-document.getElementById("businessAreasManagementTable").addEventListener("change", event => {
-  const menu = event.target.closest(".branch-action-select");
-  if (!menu || !menu.value) return;
-  const action = menu.value;
-  const id = menu.dataset.areaId;
-  const name = menu.dataset.areaName;
-  const active = menu.dataset.active === "true";
-  menu.value = "";
+document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
+  const table = document.getElementById("businessAreasManagementTable");
+  const trigger = event.target.closest(".branch-action-trigger");
+  if (trigger) {
+    const wrap = trigger.closest(".branch-action-wrap");
+    const willOpen = !wrap.classList.contains("is-open");
+    table.querySelectorAll(".branch-action-wrap.is-open").forEach(item => {
+      item.classList.remove("is-open");
+      item.querySelector(".branch-action-trigger")?.setAttribute("aria-expanded", "false");
+    });
+    if (willOpen) { wrap.classList.add("is-open"); trigger.setAttribute("aria-expanded", "true"); }
+    return;
+  }
+  const actionButton = event.target.closest("[data-branch-action]");
+  if (!actionButton || actionButton.disabled) return;
+  const wrap = actionButton.closest(".branch-action-wrap");
+  const details = wrap.querySelector("[data-area-id]");
+  const id = details.dataset.areaId, name = details.dataset.areaName;
+  const active = details.dataset.active === "true";
+  const action = actionButton.dataset.branchAction;
+  wrap.classList.remove("is-open");
+  wrap.querySelector(".branch-action-trigger")?.setAttribute("aria-expanded", "false");
   if (action === "assign") ordnePartnerZuBrancheZu(id, name);
   if (action === "edit") bearbeiteBranche(id, name);
   if (action === "toggle") schalteBranche(id, active);
   if (action === "delete") entferneBranche(id);
+});
+document.addEventListener("click", event => {
+  if (event.target.closest("#businessAreasManagementTable")) return;
+  document.querySelectorAll("#businessAreasManagementTable .branch-action-wrap.is-open").forEach(item => {
+    item.classList.remove("is-open");
+    item.querySelector(".branch-action-trigger")?.setAttribute("aria-expanded", "false");
+  });
 });
 
 document.getElementById("reloadBusinessAreas").addEventListener("click", ladeBranchenverwaltung);
