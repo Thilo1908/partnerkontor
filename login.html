@@ -2315,6 +2315,15 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
   box-shadow: 0 4px 14px rgba(35, 75, 100, .12) !important;
 }
 #pk-page-content .login-box button[type="submit"],
+#pk-page-content .role-subscription-info {
+  margin: -1px 0 7px;
+  color: #42586a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#pk-page-content .role-subscription-info.expired {
+  color: #8a5a20;
+}
 #pk-page-content #roleChoice button {
   width: 100%;
   padding: 12px 16px;
@@ -2404,10 +2413,12 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
 </form>
 <section id="roleChoice" hidden style="margin-top:20px;padding:18px;border:1px solid #c49b55;border-radius:12px;background:#f7fbfd;text-align:center">
   <h2 style="margin:0 0 8px;color:#102943;font-size:20px">Zugang auswählen</h2>
-  <p style="margin:0 0 16px;color:#555">Für dieses Konto sind beide Zugänge freigeschaltet. Welchen Bereich möchtest du öffnen?</p>
-  <div style="display:grid;grid-template-columns:1fr;gap:10px">
+  <p style="margin:0 0 16px;color:#555">Wähle den Bereich, den du öffnen möchtest. Der Abo-Status wird dir direkt angezeigt.</p>
+  <div style="display:grid;grid-template-columns:1fr;gap:6px">
     <button id="openCustomerArea" type="button">Kundenbereich öffnen</button>
+    <p id="customerSubscriptionInfo" class="role-subscription-info" aria-live="polite"></p>
     <button id="openPartnerArea" type="button">Partnerbereich öffnen</button>
+    <p id="partnerSubscriptionInfo" class="role-subscription-info" aria-live="polite"></p>
   </div>
 </section>
 <!-- PASSWORT FÜR EINGELADENE PARTNER FESTLEGEN -->
@@ -2713,27 +2724,73 @@ loginForm.addEventListener("submit", async function(event) {
   if (adminError) { showMessage("Anmeldung erfolgreich, aber die Administratorrechte konnten nicht geprüft werden: " + adminError.message); return; }
   if (admin) { window.location.href = "admin.html"; return; }
 
-  // Beide Rollen unabhängig prüfen. Eine Person kann Kunde und Partner sein.
-  const [{ data: partner, error: partnerError }, { data: customer, error: customerError }] = await Promise.all([
+  // Rollen und Abos getrennt prüfen. Ein abgelaufenes Kundenabo darf
+  // den Partnerzugang nicht sperren und umgekehrt.
+  const [partnerResult, customerResult, partnerSubResult, customerSubResult] = await Promise.all([
     supabaseClient.from("partners").select("id, partner_number, status")
       .eq("auth_user_id", data.user.id).maybeSingle(),
     supabaseClient.from("customers").select("id, status")
-      .eq("auth_user_id", data.user.id).maybeSingle()
+      .eq("auth_user_id", data.user.id).maybeSingle(),
+    supabaseClient.from("user_subscriptions")
+      .select("id, account_type, status, starts_at, expires_at, created_at")
+      .eq("user_id", data.user.id).eq("account_type", "partner")
+      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    supabaseClient.from("user_subscriptions")
+      .select("id, account_type, status, starts_at, expires_at, created_at")
+      .eq("user_id", data.user.id).eq("account_type", "customer")
+      .order("created_at", { ascending: false }).limit(1).maybeSingle()
   ]);
-  if (partnerError) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerError.message); return; }
-  if (customerError) { showMessage("Kundenprüfung fehlgeschlagen: " + customerError.message); return; }
+  if (partnerResult.error) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerResult.error.message); return; }
+  if (customerResult.error) { showMessage("Kundenprüfung fehlgeschlagen: " + customerResult.error.message); return; }
+  if (partnerSubResult.error) { showMessage("Partnerabo konnte nicht geprüft werden: " + partnerSubResult.error.message); return; }
+  if (customerSubResult.error) { showMessage("Kundenabo konnte nicht geprüft werden: " + customerSubResult.error.message); return; }
 
+  const partner = partnerResult.data;
+  const customer = customerResult.data;
+  const partnerSubscription = partnerSubResult.data;
+  const customerSubscription = customerSubResult.data;
   const hasPartnerAccess = !!partner && partner.status === "approved";
   const hasCustomerAccess = !!customer && customer.status === "active";
+  const now = Date.now();
+  const subscriptionIsValid = sub => !!sub && ["active", "trial"].includes(String(sub.status || "").toLowerCase()) &&
+    (!sub.expires_at || new Date(sub.expires_at).getTime() > now);
+  const formatExpiry = value => value
+    ? new Date(value).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" })
+    : "kein Ablaufdatum hinterlegt";
+  const customerSubscriptionValid = subscriptionIsValid(customerSubscription);
+  const partnerSubscriptionValid = subscriptionIsValid(partnerSubscription);
 
-  if (hasCustomerAccess && hasPartnerAccess) {
+  function setSubscriptionInfo(elementId, subscription, valid, roleLabel) {
+    const element = document.getElementById(elementId);
+    if (!subscription) {
+      element.textContent = "Kein Abo gefunden. Bitte im Bereich einen Tarif auswählen.";
+      element.classList.add("expired");
+      return;
+    }
+    if (valid) {
+      const trial = String(subscription.status).toLowerCase() === "trial";
+      element.textContent = (trial ? "Testphase endet am " : "Abo läuft bis zum ") + formatExpiry(subscription.expires_at) + ".";
+    } else {
+      element.textContent = "Abo abgelaufen oder nicht aktiv (Ende: " + formatExpiry(subscription.expires_at) + "). Bitte Tarif verlängern.";
+      element.classList.add("expired");
+    }
+  }
+
+  setSubscriptionInfo("customerSubscriptionInfo", customerSubscription, customerSubscriptionValid, "Kundenabo");
+  setSubscriptionInfo("partnerSubscriptionInfo", partnerSubscription, partnerSubscriptionValid, "Partnerabo");
+  openCustomerArea.textContent = customerSubscriptionValid ? "Kundenbereich öffnen" : "Kundenabo verlängern";
+  openPartnerArea.textContent = partnerSubscriptionValid ? "Partnerbereich öffnen" : "Partnerabo verlängern";
+
+  if (hasCustomerAccess || hasPartnerAccess) {
+    openCustomerArea.hidden = !hasCustomerAccess;
+    document.getElementById("customerSubscriptionInfo").hidden = !hasCustomerAccess;
+    openPartnerArea.hidden = !hasPartnerAccess;
+    document.getElementById("partnerSubscriptionInfo").hidden = !hasPartnerAccess;
     loginForm.style.display = "none";
     roleChoice.hidden = false;
     showMessage("Anmeldung erfolgreich. Bitte wähle den gewünschten Bereich.");
     return;
   }
-  if (hasPartnerAccess) { window.location.href = "partner.html"; return; }
-  if (hasCustomerAccess) { window.location.href = "customer.html"; return; }
 
   showMessage("Du bist angemeldet, aber diesem Konto ist noch kein freigegebener Kunden- oder Partnerzugang zugeordnet.");
 });
