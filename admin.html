@@ -1782,7 +1782,8 @@ async function aktualisiereAdminZaehler() {
     applications: supabaseClient.from("partner_applications").select("id", { count: "exact", head: true }).eq("status", "pending"),
     inquiries: supabaseClient.from("inquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     offers: supabaseClient.from("user_offers").select("id", { count: "exact", head: true }).eq("status", "pending"),
-    areaSuggestions: supabaseClient.from("business_area_suggestions").select("id", { count: "exact", head: true }).eq("status", "pending")
+    areaSuggestions: supabaseClient.from("business_area_suggestions").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    customers: supabaseClient.from("account_deletion_requests").select("id", { count: "exact", head: true }).eq("status", "pending")
   };
   const keys = Object.keys(zaehler);
   const results = await Promise.all(keys.map(key => zaehler[key]));
@@ -2540,13 +2541,37 @@ async function ladeKontoloeschantraege() {
   if (error) { message.textContent = "Löschanträge konnten nicht geladen werden: " + error.message; table.innerHTML = ""; return; }
   accountDeletionRequests = data || [];
   message.textContent = accountDeletionRequests.length + " Löschantrag/-anträge.";
-  table.innerHTML = accountDeletionRequests.map(r => `<tr><td>${new Date(r.requested_at).toLocaleString("de-DE")}</td><td>${escapeHtml(r.requested_by_email || "")}</td><td>${escapeHtml((r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : "Partnerkonto").join(" + "))}</td><td>${escapeHtml(JSON.stringify(r.reasons || {}))}</td><td>${escapeHtml(r.status || "pending")}</td><td><button type="button" class="secondary" data-deletion-print="${r.id}">PDF / Drucken</button></td></tr>`).join("");
+  const grundText = (reasons) => {
+    const labels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt", other: "Anderer Grund" };
+    if (!reasons || typeof reasons !== "object") return "Keine Angabe";
+    return Object.entries(reasons).map(([key, value]) => {
+      const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
+      if (value && typeof value === "object") {
+        return Object.entries(value).map(([reasonKey, reasonValue]) => {
+          const reason = labels[reasonKey] || labels[reasonValue] || reasonKey;
+          return account + ": " + reason + (typeof reasonValue === "string" && reasonKey !== "other" ? "" : (reasonKey === "other" ? ": " + String(reasonValue) : ""));
+        }).join("; ");
+      }
+      return account + ": " + String(value);
+    }).join("; ");
+  };
+  table.innerHTML = accountDeletionRequests.map(r => `<tr><td>${new Date(r.requested_at).toLocaleString("de-DE")}</td><td>${escapeHtml(r.requested_by_email || "")}</td><td>${escapeHtml((r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : "Partnerkonto").join(" + "))}</td><td>${escapeHtml(grundText(r.reasons))}</td><td>${escapeHtml(r.status || "pending")}</td><td><button type="button" class="secondary" data-deletion-print="${r.id}">PDF / Drucken</button></td></tr>`).join("");
+  await aktualisiereAdminZaehler();
 }
 function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function druckeKontoloeschantrag(id) {
   const r = accountDeletionRequests.find(x => x.id === id); if (!r) return;
   const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups für diese Seite erlauben."); return; }
-  const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml((r.selected_accounts || []).join(" + "))}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(JSON.stringify(r.reasons || {}, null, 2))}</pre><p><b>Status:</b> ${escapeHtml(r.status || "pending")}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
+  const accountLabels = (r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : x === "partner" ? "Partnerkonto" : x).join(" + ");
+  const reasonLines = Object.entries(r.reasons || {}).map(([key, value]) => {
+    const account = key === "customer" ? "Kundenkonto" : key === "partner" ? "Partnerkonto" : key;
+    if (value && typeof value === "object") return Object.entries(value).map(([reasonKey, reasonValue]) => {
+      const reasonLabels = { no_longer_use: "PARTNERKONTOR wird nicht mehr genutzt", created_by_mistake: "Konto versehentlich erstellt", no_longer_needed: "Konto wird nicht mehr benötigt", other: "Anderer Grund" };
+      return account + ": " + (reasonLabels[reasonKey] || reasonKey) + (reasonKey === "other" ? " – " + String(reasonValue) : "");
+    }).join("\n");
+    return account + ": " + String(value);
+  }).join("\n");
+  const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml(accountLabels)}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(reasonLines || "Keine Angabe")}</pre><p><b>Status:</b> ${escapeHtml(r.status === "pending" ? "Eingegangen – Prüfung ausstehend" : r.status)}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script></body></html>`;
   w.document.open(); w.document.write(html); w.document.close();
 }
 document.getElementById("reloadDeletionRequests")?.addEventListener("click", ladeKontoloeschantraege);
