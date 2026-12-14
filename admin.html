@@ -1418,6 +1418,7 @@ async function ladeBranchenverwaltung() {
       <td><span class="badge">${isActive ? "Aktiv" : "Deaktiviert"}</span></td>
       <td>${count}</td>
       <td>
+        <button class="secondary" data-area-assign="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Partner zuordnen</button>
         <button class="secondary" data-area-edit="${escapeHTML(area.id)}" data-area-name="${escapeHTML(area.name)}">Bearbeiten</button>
         <button class="secondary" data-area-toggle="${escapeHTML(area.id)}" data-active="${isActive ? "true" : "false"}">${isActive ? "Deaktivieren" : "Reaktivieren"}</button>
         ${count === 0
@@ -1426,6 +1427,78 @@ async function ladeBranchenverwaltung() {
       </td>
     </tr>`;
   }).join("");
+}
+
+async function ordnePartnerZuBrancheZu(businessAreaId, businessAreaName) {
+  const partnerNumber = prompt("Partnernummer eingeben, der dieser Branche zugeordnet werden soll:");
+  if (partnerNumber === null) return;
+
+  const suchwert = partnerNumber.trim();
+  if (!suchwert) {
+    alert("Bitte eine Partnernummer eingeben.");
+    return;
+  }
+
+  const { data: partner, error: partnerError } = await supabaseClient
+    .from("partners")
+    .select("id, partner_number, company_name, email, status")
+    .ilike("partner_number", suchwert)
+    .maybeSingle();
+
+  if (partnerError) {
+    alert("Partner konnte nicht geprüft werden: " + partnerError.message);
+    return;
+  }
+  if (!partner) {
+    alert("Zu dieser Partnernummer wurde kein Partner gefunden.");
+    return;
+  }
+  if (partner.status !== "approved") {
+    alert("Nur freigegebene Partner können einer Branche zugeordnet werden. Aktueller Status: " +
+      (statusNames[partner.status] || partner.status || "unbekannt"));
+    return;
+  }
+
+  const { data: existing, error: existingError } = await supabaseClient
+    .from("partner_business_areas")
+    .select("partner_id")
+    .eq("partner_id", partner.id)
+    .eq("business_area_id", businessAreaId)
+    .maybeSingle();
+
+  if (existingError) {
+    alert("Bestehende Zuordnung konnte nicht geprüft werden: " + existingError.message);
+    return;
+  }
+  if (existing) {
+    alert("Dieser Partner ist der Branche bereits zugeordnet.");
+    return;
+  }
+
+  const partnerLabel = partner.company_name || partner.email || partner.partner_number;
+  const confirmation =
+    "Soll dieser Partner der Branche zugeordnet werden?\n\n" +
+    "Partner: " + partner.partner_number + "\n" +
+    "Unternehmen: " + partnerLabel + "\n" +
+    "Branche: " + businessAreaName;
+
+  if (!confirm(confirmation)) return;
+
+  const { error: assignError } = await supabaseClient.rpc(
+    "admin_assign_partner_business_area",
+    {
+      p_partner_id: partner.id,
+      p_business_area_id: businessAreaId
+    }
+  );
+
+  if (assignError) {
+    alert("Die Zuordnung konnte nicht gespeichert werden: " + assignError.message);
+    return;
+  }
+
+  alert("Der Partner wurde der Branche zugeordnet.");
+  await ladeBranchenverwaltung();
 }
 
 async function bearbeiteBranche(id, aktuellerName) {
@@ -1512,9 +1585,11 @@ async function entferneBranche(id) {
 }
 
 document.getElementById("businessAreasManagementTable").addEventListener("click", event => {
+  const assign = event.target.closest("[data-area-assign]");
   const edit = event.target.closest("[data-area-edit]");
   const toggle = event.target.closest("[data-area-toggle]");
   const remove = event.target.closest("[data-area-delete]");
+  if (assign) ordnePartnerZuBrancheZu(assign.dataset.areaAssign, assign.dataset.areaName);
   if (edit) bearbeiteBranche(edit.dataset.areaEdit, edit.dataset.areaName);
   if (toggle) schalteBranche(toggle.dataset.areaToggle, toggle.dataset.active === "true");
   if (remove) entferneBranche(remove.dataset.areaDelete);
