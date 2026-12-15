@@ -1072,6 +1072,45 @@ body > footer .footer-links { gap:12px !important; }
 }
 </style>
 
+
+<style id="pk-ueber-scroll-restored">
+html {
+  height:auto !important;
+  min-height:100% !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  scroll-behavior:auto !important;
+}
+body {
+  height:auto !important;
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  overflow-x:hidden !important;
+  overflow-y:visible !important;
+}
+body > main#pk-main-kachel {
+  position:relative !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  overscroll-behavior:auto !important;
+}
+@media (min-width:761px) {
+  body { min-height:calc(100dvh + 19px) !important; }
+  body > main#pk-main-kachel {
+    flex:1 0 auto !important;
+    min-height:calc(100dvh - 22px) !important;
+  }
+}
+@media (max-width:760px) {
+  body { min-height:100dvh !important; }
+  body > main#pk-main-kachel {
+    min-height:0 !important;
+    overflow:visible !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
