@@ -3381,14 +3381,14 @@ body > footer {
 </div>
 </main>
 <footer>
-  <div class="footer-row">
-    <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-    <p class="footer-status">Website im Aufbau</p>
-    <div class="footer-links">
-      <p><a href="datenschutz.html">Datenschutz</a></p>
-      <p><a href="impressum.html">Impressum</a></p>
-    </div>
-  </div>
+<div class="footer-row">
+<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+<p class="footer-status">Website im Aufbau</p>
+<div class="footer-links">
+<p><a href="datenschutz.html">Datenschutz</a></p>
+<p><a href="impressum.html">Impressum</a></p>
+</div>
+</div>
 </footer>
 
 <div aria-hidden="true" hidden="" id="pk-registration-modal">
@@ -3477,3 +3477,135 @@ document.addEventListener("DOMContentLoaded", function () {
 
 </body>
 </html>
+
+<style id="pk-footer-index-identisch">
+
+/* PARTNERKONTOR – einheitlicher Fußbereich wie auf der Startseite */
+:root { --pk-footer-height: 22px; }
+html body > footer {
+  position: fixed !important;
+  top: auto !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 268px !important;
+  width: calc(100% - 268px) !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  max-height: 22px !important;
+  margin: 0 !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+  display: block !important;
+  z-index: 10035 !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(189,152,79,.45) !important;
+  color: #55585e !important;
+  box-shadow: none !important;
+}
+html body > footer .footer-row {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 21px !important;
+  min-height: 21px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+html body > footer .footer-tagline,
+html body > footer .footer-status {
+  position: static !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #55585e !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 12px !important;
+  white-space: nowrap !important;
+  transform: none !important;
+}
+html body > footer .footer-status {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%,-50%) !important;
+}
+html body > footer .footer-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: auto !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  gap: 16px !important;
+  white-space: nowrap !important;
+}
+html body > footer .footer-links p { margin: 0 !important; padding: 0 !important; }
+html body > footer .footer-links a {
+  color: #263b4b !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 12px !important;
+  text-decoration: none !important;
+}
+html body > footer .footer-links a:hover { color: #b99045 !important; }
+
+@media (max-width: 760px) {
+  html body > footer {
+    left: 0 !important;
+    width: 100% !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 3px 8px !important;
+  }
+  html body > footer .footer-row {
+    height: 41px !important;
+    min-height: 41px !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    grid-template-areas: "tagline tagline" "status links" !important;
+    align-content: center !important;
+    justify-content: stretch !important;
+    gap: 3px 8px !important;
+    text-align: center !important;
+  }
+  html body > footer .footer-tagline {
+    grid-area: tagline !important;
+    justify-self: center !important;
+    white-space: normal !important;
+    font-size: 9px !important;
+    line-height: 11px !important;
+  }
+  html body > footer .footer-status {
+    position: static !important;
+    grid-area: status !important;
+    justify-self: end !important;
+    transform: none !important;
+    font-size: 9px !important;
+    line-height: 11px !important;
+  }
+  html body > footer .footer-links {
+    grid-area: links !important;
+    justify-self: start !important;
+    width: auto !important;
+    gap: 10px !important;
+    margin: 0 !important;
+  }
+  html body > footer .footer-links a {
+    font-size: 9px !important;
+    line-height: 11px !important;
+  }
+}
+
+</style>
