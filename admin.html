@@ -564,49 +564,6 @@ footer { color:#52677b; }
 @media(max-width:850px){.finance-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.finance-overview{gap:8px}.finance-stat{padding:12px}.finance-stat strong{font-size:1.15rem}.finance-tile-grid{grid-template-columns:1fr}}
 
-
-
-/* Finanzverwaltung: lesbare weiße Inhaltsflächen auf eisblauem Außenbereich */
-.finance-page .panel,
-.finance-page .finance-tile,
-.finance-page .finance-stat,
-.finance-page .finance-period-content,
-.finance-page .finance-month-grid details {
-  background:#ffffff !important;
-  color:#20364a;
-}
-.finance-page .panel { border:1.5px solid #c9a65b; }
-.finance-page .finance-stat { border:1px solid #d5e0e8; border-top:3px solid #c9a65b; }
-.finance-page .finance-tile { border:1px solid #d5e0e8; }
-.finance-page p, .finance-page li, .finance-page .finance-tile span,
-.finance-page .finance-stat em { color:#263746; line-height:1.55; }
-.finance-page .finance-period-list { display:grid; gap:10px; }
-.finance-page .finance-period,
-.finance-page .finance-month-grid details {
-  border:1px solid #c9b47e; border-radius:10px; background:#fff; overflow:hidden;
-}
-.finance-page .finance-period > summary,
-.finance-page .finance-month-grid details > summary {
-  cursor:pointer; padding:14px 16px; background:#fff; color:#20364a;
-  font-weight:700; list-style-position:inside;
-}
-.finance-page .finance-period[open] > summary,
-.finance-page .finance-month-grid details[open] > summary {
-  background:#f3f8fb; border-bottom:1px solid #d8e3ea;
-}
-.finance-page .finance-period-content { padding:14px; }
-.finance-page .finance-month-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
-.finance-page .finance-month-grid details p { padding:0 12px 10px; margin:0; }
-.finance-page .finance-review-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-.finance-page .finance-review-step { background:#fff; border:1px solid #d5e0e8; border-top:3px solid #c9a65b; border-radius:10px; padding:14px; }
-.finance-page .finance-review-step strong,.finance-page .finance-review-step span { display:block; }
-.finance-page .finance-review-step span { margin-top:7px; color:#263746; font-size:.9rem; line-height:1.5; }
-.finance-page .finance-simulation { border-left:4px solid #c49b55; }
-.finance-page .finance-live { border-left:4px solid #7ba995; }
-.finance-page .finance-ledger tbody tr { background:#fff !important; }
-.finance-page .finance-ledger th { background:#e6f2fa; color:#20364a; }
-@media(max-width:850px){.finance-page .finance-review-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-page .finance-month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.finance-page .finance-review-steps,.finance-page .finance-month-grid{grid-template-columns:1fr}}
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -705,6 +662,58 @@ body > header.pk-site-header nav a[aria-current="page"] {
   .admin-shell { margin-top:calc(var(--pk-admin-header-height) + 10px); }
 }
 @media (max-width:390px) { body > header.pk-site-header { padding:7px 8px; gap:5px; } }
+
+
+/* Wiederherstellung der gestern abgestimmten runden Admin-Klappbuttons */
+.branch-action-trigger,
+.admin-action-select-wrap .admin-action-select,
+.offer-action-select {
+  min-height: 38px !important;
+  padding: 9px 13px !important;
+  background: #e6f2fa !important;
+  color: #263b4b !important;
+  border: 1px solid #c9b47e !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 8px rgba(32,66,91,.08) !important;
+  font: inherit !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+.branch-action-trigger:hover,
+.branch-action-trigger:focus-visible,
+.admin-action-select-wrap .admin-action-select:hover,
+.admin-action-select-wrap .admin-action-select:focus,
+.offer-action-select:hover,
+.offer-action-select:focus {
+  background: #d7eaf6 !important;
+  border-color: #ad8740 !important;
+  color: #17384a !important;
+  outline: none;
+}
+.branch-action-wrap.is-open .branch-action-trigger,
+.branch-action-trigger[aria-expanded="true"] {
+  background: #cfe7f5 !important;
+  border-color: #ad8740 !important;
+  color: #17384a !important;
+}
+.branch-action-menu {
+  background: #fff !important;
+  border: 1px solid #c9b47e !important;
+  border-radius: 10px !important;
+}
+.branch-action-menu button {
+  border-radius: 9px !important;
+  background: #fff !important;
+  border: 1px solid #c9dce9 !important;
+}
+.branch-action-menu button:hover,
+.branch-action-menu button:focus-visible {
+  background: #e6f2fa !important;
+  border-color: #ad8740 !important;
+}
+.area-option {
+  border-radius: 9px !important;
+}
 
 </style>
 
@@ -1256,33 +1265,31 @@ Abbrechen
 </section>
 
 
-<section id="financeSection" class="hidden finance-page">
+<section id="financeSection" class="hidden">
   <div class="toolbar">
     <h2>PARTNERKONTOR – Finanzverwaltung</h2>
     <button class="secondary" id="backDashboardFromFinance" type="button">Zurück zur Übersicht</button>
   </div>
-  <div class="finance-note"><strong>Ansichtsstruktur – noch ohne technische Buchungsanbindung.</strong><br>Alle Beträge sind Platzhalter. Simulation und Echtbetrieb bleiben strikt getrennt. Steuerliche Auswertungen werden vor Verwendung fachlich geprüft.</div>
+  <div class="finance-note"><strong>Ansichtsstruktur – noch nicht mit Bank, Stripe oder ELSTER verbunden.</strong><br>Alle hier gezeigten Beispielwerte sind Platzhalter. Simulation und Echtbetrieb werden technisch und optisch getrennt geführt.</div>
 
   <div class="finance-overview">
-    <div class="finance-stat"><small>Bankbestand gesamt</small><strong>– €</strong><em>Nach Abgleich aller PARTNERKONTOR-Geschäftskonten</em></div>
-    <div class="finance-stat"><small>Einnahmen im laufenden Monat</small><strong class="finance-plus">– €</strong><em>Bankeingänge und bestätigte Stripe-Auszahlungen</em></div>
-    <div class="finance-stat"><small>Ausgaben im laufenden Monat</small><strong class="finance-minus">– €</strong><em>Rechnungen, Gebühren, Anschaffungen und Kosten</em></div>
-    <div class="finance-stat"><small>Steuerlicher Saldo</small><strong>– €</strong><em>Vorläufige Auswertung – noch nicht geprüft</em></div>
+    <div class="finance-stat"><small>Bankbestand gesamt</small><strong>– €</strong><em>Aus echten Bankkonten nach Abgleich</em></div>
+    <div class="finance-stat"><small>Einnahmen im Monat</small><strong class="finance-plus">– €</strong><em>Bankeingänge und bestätigte Stripe-Auszahlungen</em></div>
+    <div class="finance-stat"><small>Ausgaben im Monat</small><strong class="finance-minus">– €</strong><em>Überweisungen, Anschaffungen und laufende Kosten</em></div>
+    <div class="finance-stat"><small>UStVA – voraussichtlicher Saldo</small><strong>– €</strong><em>Umsatzsteuer minus abziehbare Vorsteuer</em></div>
   </div>
 
   <div class="panel">
-    <div class="toolbar"><h3>Finanzbereiche</h3><span class="finance-tag">Zentrale Verwaltung</span></div>
+    <div class="toolbar"><h3>Finanzbereiche</h3><span class="finance-tag">Zentrale Buchungsübersicht</span></div>
     <div class="finance-tile-grid">
       <div class="finance-tile"><strong>Bankkonten &amp; Kontostände</strong><span>Geschäftskonto, Rücklagenkonto, Steuerkonto und weitere Konten.</span></div>
-      <div class="finance-tile"><strong>Zahlungseingänge</strong><span>Kunden- und Partnerzahlungen, Tarifzahlungen, Stripe-Zahlungen und Spenden.</span></div>
-      <div class="finance-tile"><strong>Zahlungsausgänge</strong><span>Rechnungen, Investitionen, Gebühren, Betriebskosten und Spenden.</span></div>
-      <div class="finance-tile"><strong>PARTNERKONTOR-Kontoauszüge</strong><span>Chronologische interne Auszüge, Druck- und PDF-Ansicht sowie E-Mail-Versand.</span></div>
-      <div class="finance-tile"><strong>Rechnungen &amp; Belege</strong><span>Ausgangsrechnungen, Eingangsrechnungen, Quittungen, Gutschriften und Originaldateien.</span></div>
-      <div class="finance-tile"><strong>Bankabgleich</strong><span>Bankumsatz, interne Buchung und Beleg abgleichen; Abweichungen und Doppelbuchungen erkennen.</span></div>
-      <div class="finance-tile"><strong>Wiederkehrende Zahlungen</strong><span>Fälligkeiten, regelmäßige Kosten, Abonnements und Zahlungserinnerungen.</span></div>
-      <div class="finance-tile"><strong>Spendenverwaltung</strong><span>Spendeneingänge und -ausgänge, Empfänger, Zweck, Nachweise und steuerliche Prüfung.</span></div>
-      <div class="finance-tile"><strong>Steuerberater-Unterlagen</strong><span>Buchungsdaten, Belege und Auswertungen gesammelt exportieren; DATEV-Format vorbereiten.</span></div>
-      <div class="finance-tile"><strong>Prüf- und Änderungshistorie</strong><span>Nachvollziehbare Buchungen, Korrekturen, Stornos, Freigaben und Bearbeiter.</span></div>
+      <div class="finance-tile"><strong>Zahlungseingänge</strong><span>Kunden- und Partnerzahlungen, Tarifzahlungen, Stripe-Zahlungen und Bankeingänge.</span></div>
+      <div class="finance-tile"><strong>Zahlungsausgänge</strong><span>Anschaffungen, Investitionen, Rechnungen, Gebühren und laufende Betriebskosten.</span></div>
+      <div class="finance-tile"><strong>PARTNERKONTOR-Kontoauszüge</strong><span>Eigene chronologische Auszüge, PDF-Ausdruck und E-Mail-Versand.</span></div>
+      <div class="finance-tile"><strong>Rechnungen &amp; Belege</strong><span>Ausgangsrechnungen, Eingangsrechnungen, Gutschriften und PDF-Archiv.</span></div>
+      <div class="finance-tile"><strong>Bankabgleich</strong><span>Bankumsatz ↔ interne Buchung ↔ Rechnung; Abweichungen und Doppelbuchungen erkennen.</span></div>
+      <div class="finance-tile"><strong>Wiederkehrende Zahlungen</strong><span>Fälligkeiten, regelmäßige Kosten und Abo-Einnahmen überwachen.</span></div>
+      <div class="finance-tile"><strong>Steuerberater-Export</strong><span>Beleg- und Buchungsdaten strukturiert exportieren; DATEV später ergänzen.</span></div>
     </div>
   </div>
 
@@ -1291,91 +1298,38 @@ Abbrechen
       <div class="toolbar"><h3>Letzte Buchungen</h3><span class="finance-tag">Einnahmen &amp; Ausgaben</span></div>
       <div class="table-wrap"><table class="finance-ledger"><thead><tr><th>Datum</th><th>Buchungs-ID</th><th>KD / PK</th><th>Verwendungszweck</th><th>Beleg</th><th>Betrag</th><th>Status</th></tr></thead>
       <tbody><tr><td colspan="7">Noch keine Finanzbuchungen geladen.</td></tr></tbody></table></div>
-      <p>Jede Buchung erhält eine eindeutige ID und wird mit Konto, Gegenpartei, Beleg und Zahlungsreferenz verknüpft. Originalbelege bleiben erhalten.</p>
+      <p class="muted">Jede Buchung erhält eine eindeutige ID und wird mit Bankkonto, Gegenpartei, Beleg und Zahlungsreferenz verknüpft.</p>
     </div>
     <div class="panel">
       <h3>Stripe – Zahlungsverkehr</h3>
-      <p>Getrennte Übersicht für bestätigte Zahlungseingänge, Gebühren, Rückerstattungen, Auszahlungen und offene Abgleiche.</p>
-      <div class="finance-tile-grid"><div class="finance-tile"><strong>Plus: Zahlungseingänge</strong><span>Bruttozahlungen, Zahlungsreferenzen und Gebührenabzüge.</span></div><div class="finance-tile"><strong>Minus: Auszahlungen</strong><span>Auszahlungen, Rückerstattungen und Korrekturen.</span></div></div>
+      <p>Getrennte Übersicht für erfolgreiche Zahlungen, Gebühren, Rückerstattungen, Auszahlungen und offene Abgleiche.</p>
+      <div class="finance-tile-grid"><div class="finance-tile"><strong>Plus: Zahlungseingänge</strong><span>Bestätigte Stripe-Zahlungen und Gebührenabzüge.</span></div><div class="finance-tile"><strong>Minus: Auszahlungen</strong><span>Auszahlungen, Rückerstattungen und Korrekturen.</span></div></div>
       <p><span class="finance-tag">Stripe-Anbindung ausstehend</span></p>
     </div>
   </div>
 
-  <div class="panel">
-    <div class="toolbar"><h3>Umsatzsteuer-Voranmeldung (UStVA)</h3><span class="finance-tag">Monats- und Quartalsansicht</span></div>
-    <p>Zeitraum aufklappen, um die jeweilige Auswertung vorzubereiten. Die tatsächlich vorgeschriebene Meldeperiode wird später anhand der steuerlichen Vorgaben hinterlegt.</p>
-    <div class="finance-period-list">
-      <details class="finance-period"><summary>1. Quartal – Januar bis März</summary><div class="finance-period-content"><div class="finance-overview"><div class="finance-stat"><small>Umsätze netto</small><strong>– €</strong></div><div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Vorsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Zahllast / Erstattung</small><strong>– €</strong></div></div><p>Enthaltene Monate: Januar, Februar und März. Einzelbelege und Buchungen werden zugeordnet.</p></div></details>
-      <details class="finance-period"><summary>2. Quartal – April bis Juni</summary><div class="finance-period-content"><div class="finance-overview"><div class="finance-stat"><small>Umsätze netto</small><strong>– €</strong></div><div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Vorsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Zahllast / Erstattung</small><strong>– €</strong></div></div><p>Enthaltene Monate: April, Mai und Juni. Einzelbelege und Buchungen werden zugeordnet.</p></div></details>
-      <details class="finance-period"><summary>3. Quartal – Juli bis September</summary><div class="finance-period-content"><div class="finance-overview"><div class="finance-stat"><small>Umsätze netto</small><strong>– €</strong></div><div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Vorsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Zahllast / Erstattung</small><strong>– €</strong></div></div><p>Enthaltene Monate: Juli, August und September. Einzelbelege und Buchungen werden zugeordnet.</p></div></details>
-      <details class="finance-period"><summary>4. Quartal – Oktober bis Dezember</summary><div class="finance-period-content"><div class="finance-overview"><div class="finance-stat"><small>Umsätze netto</small><strong>– €</strong></div><div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Vorsteuer</small><strong>– €</strong></div><div class="finance-stat"><small>Zahllast / Erstattung</small><strong>– €</strong></div></div><p>Enthaltene Monate: Oktober, November und Dezember. Einzelbelege und Buchungen werden zugeordnet.</p></div></details>
-      <details class="finance-period"><summary>Monatliche Ansicht – Januar bis Dezember</summary><div class="finance-period-content"><div class="finance-month-grid">
-        <details><summary>Januar</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Februar</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>März</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>April</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Mai</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Juni</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Juli</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>August</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>September</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Oktober</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>November</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-        <details><summary>Dezember</summary><p>Umsätze netto: – € · Umsatzsteuer: – € · Vorsteuer: – € · Saldo: – €</p></details>
-      </div></div></details>
+  <div class="panel" style="margin-top:16px">
+    <div class="toolbar"><h3>Umsatzsteuer-Voranmeldung (UStVA)</h3><span class="finance-tag">Monatliche Arbeitsübersicht</span></div>
+    <div class="finance-month">
+      <div><label for="financeVatMonth">Voranmeldungsmonat</label><input id="financeVatMonth" type="month" value="2026-12"></div>
+      <div><label for="financeVatMode">Zeitraum</label><select id="financeVatMode"><option>Monatlich</option><option>Vierteljährlich</option></select></div>
+      <div><label for="financeVatStatus">Bearbeitungsstatus</label><select id="financeVatStatus"><option>Vorbereitung</option><option>In Prüfung</option><option>Freigegeben</option><option>Übermittelt</option></select></div>
     </div>
-    <div class="finance-note" style="margin-top:14px">ELSTER / ERiC ist noch nicht angebunden. Steuerstatus, Besteuerungsart, Steuernummer, USt-IdNr. und amtlicher Datensatz müssen vor einer Übermittlung fachlich geprüft werden.</div>
-  </div>
-
-  <div class="panel">
-    <div class="toolbar"><h3>Jahresübersicht, Jahressteuer &amp; Bilanz</h3><span class="finance-tag">Jahresabschluss</span></div>
-    <div class="finance-month"><div><label for="financeYear">Geschäftsjahr</label><select id="financeYear"><option>2026</option><option>2027</option><option>2028</option></select></div><div><label for="financeAnnualStatus">Bearbeitungsstatus</label><select id="financeAnnualStatus"><option>Vorbereitung</option><option>Systemprüfung</option><option>ChatGPT-Prüfung</option><option>Steuerberaterprüfung</option><option>Freigegeben</option><option>Übermittelt</option></select></div></div>
     <div class="finance-overview">
-      <div class="finance-stat"><small>Jahreseinnahmen</small><strong>– €</strong><em>Nach Konten und Steuerarten</em></div>
-      <div class="finance-stat"><small>Jahresausgaben</small><strong>– €</strong><em>Mit zugeordneten Originalbelegen</em></div>
-      <div class="finance-stat"><small>Gewinn / Verlust</small><strong>– €</strong><em>Vorläufige Auswertung</em></div>
-      <div class="finance-stat"><small>Jahressteuer-Saldo</small><strong>– €</strong><em>Nach steuerlicher Prüfung</em></div>
+      <div class="finance-stat"><small>Steuerpflichtige Umsätze netto</small><strong>– €</strong><em>Nach Steuersatz getrennt</em></div>
+      <div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong><em>Aus Ausgangsrechnungen</em></div>
+      <div class="finance-stat"><small>Abziehbare Vorsteuer</small><strong>– €</strong><em>Aus geprüften Eingangsbelegen</em></div>
+      <div class="finance-stat"><small>Zahllast / Überschuss</small><strong>– €</strong><em>Vorläufige Berechnung</em></div>
     </div>
-    <div class="finance-tile-grid">
-      <div class="finance-tile"><strong>Bilanz / Vermögensübersicht</strong><span>Bankbestände, Kasse, Forderungen, Verbindlichkeiten, Rückstellungen und Eigenkapital – abhängig von der vorgeschriebenen Buchführungsform.</span></div>
-      <div class="finance-tile"><strong>EÜR / Gewinnermittlung</strong><span>Vorbereitung einer Einnahmen-Überschuss-Rechnung, sofern diese für PARTNERKONTOR zulässig ist.</span></div>
-      <div class="finance-tile"><strong>Jahressteuer-Unterlagen</strong><span>Jahreswerte, Steuerkonten, Belegverzeichnis und offene steuerliche Fragen.</span></div>
-      <div class="finance-tile"><strong>Abschluss &amp; Überleitung</strong><span>Abstimmung der Monats- und Quartalswerte mit dem Jahresabschluss.</span></div>
-    </div>
+    <div class="finance-note">ELSTER-Übermittlung ist noch nicht aktiv. Vor einer Übermittlung müssen Steuerstatus, Besteuerungsart, Steuernummer, USt-IdNr. soweit vorhanden, Kontenlogik und amtlicher Datensatz geprüft werden. Die Voranmeldungsperiode richtet sich nach der steuerlichen Verpflichtung; monatliche Darstellung ist vorgesehen.</div>
+    <p style="margin-top:12px"><span class="finance-tag">ELSTER / ERiC-Schnittstelle ausstehend</span></p>
   </div>
 
-  <div class="finance-columns">
-    <div class="panel"><h3>Spenden – Ein- und Ausgänge</h3><p>Spendeneingänge und Spendenzahlungen werden getrennt von normalen Umsätzen und Betriebsausgaben dokumentiert.</p><div class="finance-tile-grid"><div class="finance-tile"><strong>Spendeneingänge</strong><span>Spender, Betrag, Datum, Zweck, Zahlungsnachweis und gegebenenfalls Bescheinigung.</span></div><div class="finance-tile"><strong>Spendenausgänge</strong><span>Empfänger, Betrag, Datum, Zweck, Überweisungs- und Empfangsnachweis.</span></div></div><p>Die steuerliche Abzugsfähigkeit und die Berechtigung zur Ausstellung von Spendenbescheinigungen müssen geprüft werden.</p></div>
-    <div class="panel"><h3>Digitales Belegarchiv</h3><p>Originaldateien und strukturierte E-Rechnungsdaten werden unverändert aufbewahrt.</p><ul><li>Eingangs- und Ausgangsrechnungen</li><li>Quittungen, Verträge und Kontoauszüge</li><li>Stripe-Abrechnungen und Gebührennachweise</li><li>Spenden- und Zahlungsnachweise</li><li>Zuordnung, Prüfstatus und Aufbewahrungsfrist</li></ul></div>
-  </div>
-
-  <div class="panel">
-    <div class="toolbar"><h3>Prüfung durch System und ChatGPT</h3><span class="finance-tag">Vor Übergabe an den Steuerberater</span></div>
-    <div class="finance-review-steps">
-      <div class="finance-review-step"><strong>1. Vollständigkeitsprüfung</strong><span>Fehlende Belege, nicht zugeordnete Zahlungen und offene Kontenabstimmungen.</span></div>
-      <div class="finance-review-step"><strong>2. Plausibilitätsprüfung</strong><span>Doppelbuchungen, Rechenfehler, widersprüchliche Steuerangaben und ungewöhnliche Abweichungen.</span></div>
-      <div class="finance-review-step"><strong>3. ChatGPT-Prüfung</strong><span>Prüfbericht mit Auffälligkeiten, offenen Fragen und Hinweisen für den Steuerberater.</span></div>
-      <div class="finance-review-step"><strong>4. Steuerberaterfreigabe</strong><span>Fachliche Prüfung und Freigabe vor einer tatsächlichen Übermittlung an das Finanzamt.</span></div>
-    </div>
-    <p class="finance-note" style="margin-top:14px">ChatGPT unterstützt die Prüfung, ersetzt aber keine verbindliche steuerliche Prüfung durch den Steuerberater. Eine Übermittlung erfolgt nicht automatisch ohne Freigabe.</p>
-  </div>
-
-  <div class="panel">
-    <h3>Steuerberater-Paket &amp; Finanzamt</h3>
-    <div class="finance-tile-grid">
-      <div class="finance-tile"><strong>Buchungsdaten</strong><span>Konten, Buchungssätze, Steuerkennzeichen und Abstimmungslisten.</span></div>
-      <div class="finance-tile"><strong>Belege und Anlagen</strong><span>Originalbelege, Belegverzeichnis, Kontoauszüge und Zahlungsnachweise.</span></div>
-      <div class="finance-tile"><strong>Auswertungen</strong><span>Monate, Quartale, Jahresübersicht, Bilanz oder EÜR und Steuerberichte.</span></div>
-      <div class="finance-tile"><strong>Prüfprotokolle</strong><span>Systemprüfung, ChatGPT-Prüfbericht, offene Punkte und Freigaben.</span></div>
-    </div>
-    <p>Vorgesehene Ausgaben: Druckansicht, PDF-Unterlagen und DATEV-kompatibler Export. ELSTER-Übermittlung wird separat technisch umgesetzt und nur nach fachlicher Freigabe genutzt.</p>
-  </div>
-
-  <div class="panel">
+  <div class="panel" style="margin-top:16px">
     <h3>Simulation und Echtbetrieb</h3>
     <div class="finance-tile-grid">
-      <div class="finance-tile finance-simulation"><strong>SIMULATION</strong><span>Testbuchungen, Testbelege und simulierte Bank-/Stripe-Abläufe. Keine echten Geldbewegungen. Jeder Beleg wird deutlich als „SIMULATION – NICHT STEUERLICH GÜLTIG“ markiert.</span></div>
-      <div class="finance-tile finance-live"><strong>ECHTBETRIEB</strong><span>Verifizierte Bank- und Stripe-Bewegungen, echte Rechnungen, nachvollziehbare Korrekturen und steuerliche Auswertungen.</span></div>
+      <div class="finance-tile"><strong>SIMULATION</strong><span>Testbuchungen, Testbelege und simulierte Stripe-/Bankabläufe. Keine echten Geldbewegungen und keine steuerlich gültigen Belege.</span></div>
+      <div class="finance-tile"><strong>ECHTBETRIEB</strong><span>Verifizierte Bank- und Stripe-Bewegungen, echte Rechnungen, revisionsfähige Korrekturen und steuerliche Auswertungen.</span></div>
     </div>
   </div>
 </section>
