@@ -1269,6 +1269,98 @@ body.pk-shell-active > header:not(.pk-shell-top) { display:none !important; }
   body.pk-shell-active > footer { left:auto; width:100%; }
 }
 </style>
+
+<style id="pk-brand-style-refinement">
+/* PARTNERKONTOR – Feinschliff der gemeinsamen Navigation */
+:root {
+  --pk-navy:#12364d;
+  --pk-navy-deep:#092b40;
+  --pk-ice:#e8f5fb;
+  --pk-gold:#c5a15b;
+  --pk-text:#203746;
+}
+.pk-shell-top {
+  background:linear-gradient(180deg,#fff 0%,#fbfdfe 100%);
+  border-bottom:1px solid rgba(197,161,91,.72);
+  box-shadow:0 3px 14px rgba(13,48,70,.08);
+}
+.pk-shell-brand {
+  position:relative; display:inline-block; padding-bottom:9px;
+  color:#17364b; font-weight:800; letter-spacing:1.2px;
+}
+.pk-shell-brand span { color:#c5a15b; }
+.pk-shell-brand::after {
+  content:""; position:absolute; left:1px; bottom:2px; width:92%; height:3px;
+  border-radius:100% 12% 100% 12%;
+  background:linear-gradient(90deg,#bd984f 0%,#f2d58f 58%,transparent 100%);
+  transform:skewX(-28deg) rotate(-1.5deg);
+  box-shadow:0 1px 6px rgba(226,177,83,.32);
+}
+.pk-shell-slogan { color:#536b7b; letter-spacing:.15px; }
+.pk-shell-search {
+  border:1px solid #c8dce8; background:#fff; color:#203746;
+  box-shadow:inset 0 1px 2px rgba(15,48,68,.035);
+}
+.pk-shell-search:focus { outline:2px solid rgba(197,161,91,.28); border-color:#c5a15b; }
+.pk-shell-login {
+  border:1px solid #c5a15b;
+  background:linear-gradient(135deg,#fffdf7 0%,#f7edda 100%);
+  color:#344555; box-shadow:0 2px 7px rgba(35,65,84,.08);
+}
+.pk-shell-login:hover { background:#f4e7c9; color:#765b2c; }
+.pk-shell-sidebar {
+  background:linear-gradient(180deg,#123b55 0%,#0d3047 58%,#08283d 100%);
+  border-right:1px solid rgba(197,161,91,.52);
+  box-shadow:3px 0 16px rgba(8,35,53,.16);
+}
+.pk-shell-sidebrand {
+  padding:24px 14px 20px; color:#fff; font-size:21px;
+  letter-spacing:.65px; text-shadow:0 1px 2px rgba(0,0,0,.16);
+}
+.pk-shell-sidebrand span { color:#d8b66d; }
+.pk-shell-sidebrand small {
+  width:82%; height:3px; margin-top:9px;
+  background:linear-gradient(90deg,transparent,#c5a15b 28%,#f0d38d 58%,transparent);
+  box-shadow:0 1px 6px rgba(226,177,83,.28);
+}
+.pk-shell-nav { padding:16px 11px 12px; }
+.pk-shell-nav a,.pk-shell-nav button {
+  min-height:42px; margin:4px 0; padding:10px 12px;
+  border:1px solid transparent; border-radius:11px;
+  color:#f5f9fc; font-weight:600; letter-spacing:.08px;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.pk-shell-nav a:hover,.pk-shell-nav button:hover {
+  background:rgba(224,242,250,.10); border-color:rgba(197,161,91,.72);
+  color:#f5d995; transform:translateX(2px);
+}
+.pk-shell-nav a[aria-current="page"] {
+  background:linear-gradient(110deg,rgba(219,241,251,.17),rgba(255,255,255,.07));
+  border-color:#c5a15b; color:#f4d995;
+  box-shadow:inset 3px 0 0 #c5a15b,0 2px 8px rgba(0,0,0,.08);
+}
+.pk-shell-nav .pk-shell-separator { background:linear-gradient(90deg,transparent,rgba(197,161,91,.58),transparent); }
+.pk-shell-nav-heading { color:#e4c47d; letter-spacing:.2px; }
+.pk-shell-chat-list a:hover { background:rgba(255,255,255,.10); color:#f5d995; }
+.pk-shell-chat-empty { color:#c2d2dc; }
+body.pk-shell-active > footer {
+  background:linear-gradient(180deg,#fff 0%,#fbfdfe 100%);
+  border-top:1px solid rgba(197,161,91,.72);
+  box-shadow:0 -3px 12px rgba(13,48,70,.045);
+}
+body.pk-shell-active > footer .footer-tagline {
+  display:flex; flex-wrap:wrap; align-items:center; gap:0 5px;
+  color:#53616c;
+}
+body.pk-shell-active > footer .footer-tagline-second {
+  display:inline-block; margin-left:2px;
+}
+@media (max-width:700px) {
+  .pk-shell-top { box-shadow:0 3px 12px rgba(13,48,70,.10); }
+  .pk-shell-menu-toggle { border-color:#c5a15b; background:linear-gradient(145deg,#fff,#e8f5fb); }
+}
+</style>
+
 </head>
 <body data-pk-shell data-pk-page="start"><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
