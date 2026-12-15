@@ -449,21 +449,19 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
   border-radius:12px; box-shadow:none;
 }
 .admin-navigation button {
-  display:inline-flex; flex:0 1 auto; min-width:0; min-height:38px; align-items:center; justify-content:center;
-  gap:7px; margin:0; padding:8px 13px; white-space:nowrap;
-  background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.35);
-  border-radius:24px; box-shadow:0 2px 8px rgba(32,66,91,.08);
-  font-size:14px; font-weight:600; transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+  display:inline-flex; flex:0 1 auto; min-width:0; align-items:center; justify-content:center;
+  gap:7px; margin:0; padding:9px 13px; white-space:nowrap;
+  background:#e6f2fa; color:#263b4b; border:1px solid #c9b47e;
+  border-radius:9px; box-shadow:none;
+  font-weight:600; transition:background .2s,border-color .2s,color .2s;
 }
 .admin-navigation button:hover:not(:disabled),
 .admin-navigation button:focus-visible {
-  background:#eaf4fb; border-color:#c49b55; color:#80652f;
-  box-shadow:0 2px 8px rgba(32,66,91,.08); outline:none;
+  background:#d7eaf6; border-color:#ad8740; color:#80652f;
+  box-shadow:none; outline:none;
 }
 .admin-navigation button.active, .admin-navigation button[aria-current="page"] {
-  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
-  border-color:#9bd2ed; color:#17384a;
-  box-shadow:0 0 10px rgba(145,211,240,.42),0 2px 8px rgba(32,66,91,.08);
+  background:#cfe7f5; border-color:#c9b47e; color:#17384a; box-shadow:none;
 }
 .admin-navigation button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-navigation button .admin-count-badge {
@@ -488,84 +486,43 @@ button, .primary, .secondary, .danger { border:1px solid #c9b47e; border-radius:
 input, select, textarea { border:1px solid #b9d1e2; border-radius:7px; }
 th { background:#e6f2fa; color:#20364a; }
 
-/* Branchenverwaltung: Aktionsauswahl optisch an die echte Hauptnavigation angeglichen. */
+/* Branchenverwaltung: Aktionsmenüs im Stil der Admin-Hauptnavigation. */
 .branch-action-wrap { position:relative; display:inline-block; min-width:220px; }
-.branch-action-trigger {
-  display:inline-flex; flex:0 1 auto; align-items:center; justify-content:space-between; gap:12px;
-  width:220px; min-height:38px; margin:0; padding:8px 13px;
-  background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.35);
-  border-radius:24px; box-shadow:0 2px 8px rgba(32,66,91,.08);
-  font:inherit; font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
-  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
-}
-.branch-action-trigger:hover, .branch-action-trigger:focus-visible {
-  background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
-}
-.branch-action-wrap.is-open .branch-action-trigger,
-.branch-action-trigger[aria-expanded="true"] {
-  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
-  border-color:#9bd2ed; color:#17384a;
-  box-shadow:0 0 10px rgba(145,211,240,.42),0 2px 8px rgba(32,66,91,.08);
-}
-.branch-action-menu {
-  position:absolute; z-index:30; top:calc(100% + 7px); left:0; width:100%;
-  display:none; flex-direction:column; gap:6px; padding:8px;
-  background:rgba(255,255,255,.98); border:1px solid rgba(135,190,220,.55);
-  border-radius:14px; box-shadow:0 7px 18px rgba(32,66,91,.15);
-}
+.branch-action-trigger { display:inline-flex; align-items:center; justify-content:space-between; gap:12px; width:220px; min-height:38px; margin:0; padding:9px 13px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.65); border-radius:9px; box-shadow:0 2px 8px rgba(32,66,91,.08); font:inherit; font-size:13px; font-weight:600; cursor:pointer; transition:background .2s,border-color .2s,color .2s; }
+.branch-action-trigger:hover { background:#eaf4fb; border-color:#adcadc; }
+.branch-action-wrap.is-open .branch-action-trigger, .branch-action-trigger[aria-expanded="true"] { background:#cfe7f5; border-color:#9bd2ed; color:#17384a; }
+.branch-action-menu { position:absolute; z-index:30; top:calc(100% + 5px); left:0; width:100%; display:none; flex-direction:column; gap:5px; padding:7px; background:#fff; border:1px solid rgba(135,190,220,.7); border-radius:10px; box-shadow:0 7px 18px rgba(32,66,91,.15); }
 .branch-action-wrap.is-open .branch-action-menu { display:flex; }
-.branch-action-menu button {
-  display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:38px;
-  margin:0; padding:8px 13px; background:#fff; color:#263b4b;
-  border:1px solid rgba(135,190,220,.35); border-radius:24px;
-  box-shadow:0 2px 8px rgba(32,66,91,.06); font:inherit; font-size:13px;
-  font-weight:600; text-align:left; cursor:pointer;
-}
-.branch-action-menu button:hover, .branch-action-menu button:focus-visible {
-  background:#eaf4fb; border-color:#c49b55; color:#80652f; outline:none;
-}
+.branch-action-menu button { display:flex; align-items:center; justify-content:flex-start; width:100%; min-height:35px; margin:0; padding:8px 11px; background:#fff; color:#263b4b; border:1px solid rgba(135,190,220,.55); border-radius:8px; font:inherit; font-size:12px; font-weight:600; text-align:left; cursor:pointer; }
+.branch-action-menu button:hover, .branch-action-menu button:focus-visible { background:#eaf4fb; border-color:#adcadc; outline:none; }
 .branch-action-menu button.is-danger { background:#fff; color:#9a4141; border-color:#dfbaba; }
-.branch-action-menu button.is-danger:hover { background:#f8eaea; border-color:#cf9d9d; color:#8b3030; }
-.branch-action-menu button:disabled { opacity:.65; cursor:not-allowed; }
+.branch-action-menu button.is-danger:hover { background:#f8eaea; border-color:#cf9d9d; }
 @media (max-width:700px) { .branch-action-wrap,.branch-action-trigger { width:100%; min-width:190px; } }
 
-/* Einheitliche Klappbutton-Optik: alle Verwaltungs-Dropdowns wie
-   der Aktionsbutton in der Partnerverwaltung. */
 .offer-action-select,
-.admin-action-select-wrap .admin-action-select,
-select[data-status-id],
-select[data-inquiry-id] {
-  display:inline-flex;
-  min-height:38px;
-  padding:8px 36px 8px 13px;
-  border:1px solid rgba(135,190,220,.35);
-  border-radius:24px;
-  background-color:#fff;
-  color:#263b4b;
-  box-shadow:0 2px 8px rgba(32,66,91,.08);
-  font:inherit;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
-  transition:background .2s,border-color .2s,color .2s,box-shadow .2s;
+.admin-action-select-wrap .admin-action-select {
+  min-height: 38px;
+  padding: 8px 34px 8px 12px;
+  border: 1px solid #c9b47e;
+  border-radius: 9px;
+  background-color: #e6f2fa;
+  color: #263b4b;
+  font: inherit;
+  font-weight: 400;
+  box-shadow: none;
 }
 .offer-action-select:hover,
 .offer-action-select:focus,
 .admin-action-select-wrap .admin-action-select:hover,
-.admin-action-select-wrap .admin-action-select:focus,
-select[data-status-id]:hover,
-select[data-status-id]:focus,
-select[data-inquiry-id]:hover,
-select[data-inquiry-id]:focus {
-  background-color:#eaf4fb;
-  border-color:#c49b55;
-  color:#80652f;
-  box-shadow:0 2px 8px rgba(32,66,91,.08);
-  outline:none;
+.admin-action-select-wrap .admin-action-select:focus {
+  background-color: #d7eaf6;
+  border-color: #ad8740;
+  color: #17384a;
+  outline: none;
 }
 .admin-action-select-wrap { display:flex; align-items:center; min-width:190px; }
 .admin-action-select-wrap .admin-action-select { width:100%; max-width:260px; }
-.inquiry-action-group select[data-inquiry-id] { width:100%; max-width:300px; }
+
 /* Einheitliche Tabellenoptik im gesamten Adminbereich */
 table tbody tr:nth-child(even) { background:#edf6fb; }
 table tbody tr:nth-child(odd) { background:#f9fcfe; }
@@ -582,6 +539,30 @@ footer { color:#52677b; }
   .branch-action-select { width:100%; max-width:260px; }
   .card, .panel { padding:17px; }
 }
+
+
+/* PARTNERKONTOR Finanzverwaltung – reine Ansichtsstruktur, noch ohne Buchungsanbindung */
+.finance-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.finance-stat{background:#f5faff;border:1px solid #c9ddeb;border-top:3px solid #c9a65b;border-radius:12px;padding:16px;min-width:0}
+.finance-stat small{display:block;color:#52677b;font-weight:600;margin-bottom:8px}
+.finance-stat strong{display:block;font-size:1.45rem;color:#20364a;overflow-wrap:anywhere}
+.finance-stat em{display:block;font-style:normal;color:#64798b;font-size:.82rem;margin-top:5px}
+.finance-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:16px}
+.finance-tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.finance-tile{background:#f7fbfe;border:1px solid #c9ddeb;border-radius:10px;padding:14px;text-align:left}
+.finance-tile strong{display:block;color:#24445d;margin-bottom:5px}
+.finance-tile span{font-size:.88rem;color:#607589}
+.finance-tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#e6f2fa;color:#31546d;font-size:.78rem;font-weight:700}
+.finance-ledger{width:100%;border-collapse:collapse;min-width:720px}
+.finance-ledger th,.finance-ledger td{padding:10px 9px;border-bottom:1px solid #dce6ed;text-align:left;white-space:nowrap}
+.finance-ledger th{background:#e6f2fa;color:#20364a}
+.finance-plus{color:#18734b;font-weight:700}.finance-minus{color:#a33c36;font-weight:700}
+.finance-note{padding:12px 14px;border-left:4px solid #c9a65b;background:#fffaf0;border-radius:7px;color:#5d5137}
+.finance-month{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.finance-month label{display:block;font-size:.85rem;font-weight:600;margin-bottom:5px}
+.finance-month input,.finance-month select{min-width:150px;padding:9px;border:1px solid #b9d1e2;border-radius:7px}
+@media(max-width:850px){.finance-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-columns{grid-template-columns:1fr}}
+@media(max-width:520px){.finance-overview{gap:8px}.finance-stat{padding:12px}.finance-stat strong{font-size:1.15rem}.finance-tile-grid{grid-template-columns:1fr}}
 
 </style>
 <meta charset="UTF-8">
@@ -732,6 +713,7 @@ body > header.pk-site-header nav a[aria-current="page"] {
     
 <button type="button" data-page="placements" data-badge-key="placements" disabled>Vermittlungen</button>
   <button type="button" data-page="commissions" data-badge-key="commissions">Provisionen</button>
+  <button type="button" data-page="finance" data-badge-key="finance">Finanzverwaltung</button>
   <button type="button" data-page="overview" data-badge-key="overview" disabled>Plattformübersicht</button>
   <button type="button" id="navBack">Zurück</button>
 </nav>
@@ -1154,7 +1136,7 @@ Abbrechen
   <div class="panel" style="margin-top:22px">
     <h3>Admin-Testguthaben buchen</h3>
     <p>Nur für interne Tests. Es wird kein echtes Geld eingezahlt.</p>
-    <label for="walletUserId">Konto auswählen</label><select id="walletUserId"><option value="">Bitte zuerst ein Konto auswählen</option></select>
+    <label for="walletUserId">Auth-Benutzer-ID</label><input id="walletUserId" placeholder="UUID des angemeldeten Benutzers">
     <label for="walletAmount">Betrag in Euro</label><input id="walletAmount" type="number" min="0.01" step="0.01" placeholder="z. B. 10,00">
     <label for="walletDescription">Beschreibung</label><input id="walletDescription" value="Admin-Testguthaben">
     <button class="primary" id="addTestCredit">Testguthaben buchen</button>
@@ -1227,6 +1209,76 @@ Abbrechen
   <div class="panel" style="margin-top:22px">
     <h3>Buchungsjournal</h3>
     <div class="table-wrap"><table><thead><tr><th>Buchungsnummer</th><th>Datum</th><th>Typ</th><th>Betrag</th><th>Beschreibung</th></tr></thead><tbody id="commissionLedgerTable"></tbody></table></div>
+  </div>
+</section>
+
+
+<section id="financeSection" class="hidden">
+  <div class="toolbar">
+    <h2>PARTNERKONTOR – Finanzverwaltung</h2>
+    <button class="secondary" id="backDashboardFromFinance" type="button">Zurück zur Übersicht</button>
+  </div>
+  <div class="finance-note"><strong>Ansichtsstruktur – noch nicht mit Bank, Stripe oder ELSTER verbunden.</strong><br>Alle hier gezeigten Beispielwerte sind Platzhalter. Simulation und Echtbetrieb werden technisch und optisch getrennt geführt.</div>
+
+  <div class="finance-overview">
+    <div class="finance-stat"><small>Bankbestand gesamt</small><strong>– €</strong><em>Aus echten Bankkonten nach Abgleich</em></div>
+    <div class="finance-stat"><small>Einnahmen im Monat</small><strong class="finance-plus">– €</strong><em>Bankeingänge und bestätigte Stripe-Auszahlungen</em></div>
+    <div class="finance-stat"><small>Ausgaben im Monat</small><strong class="finance-minus">– €</strong><em>Überweisungen, Anschaffungen und laufende Kosten</em></div>
+    <div class="finance-stat"><small>UStVA – voraussichtlicher Saldo</small><strong>– €</strong><em>Umsatzsteuer minus abziehbare Vorsteuer</em></div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar"><h3>Finanzbereiche</h3><span class="finance-tag">Zentrale Buchungsübersicht</span></div>
+    <div class="finance-tile-grid">
+      <div class="finance-tile"><strong>Bankkonten &amp; Kontostände</strong><span>Geschäftskonto, Rücklagenkonto, Steuerkonto und weitere Konten.</span></div>
+      <div class="finance-tile"><strong>Zahlungseingänge</strong><span>Kunden- und Partnerzahlungen, Tarifzahlungen, Stripe-Zahlungen und Bankeingänge.</span></div>
+      <div class="finance-tile"><strong>Zahlungsausgänge</strong><span>Anschaffungen, Investitionen, Rechnungen, Gebühren und laufende Betriebskosten.</span></div>
+      <div class="finance-tile"><strong>PARTNERKONTOR-Kontoauszüge</strong><span>Eigene chronologische Auszüge, PDF-Ausdruck und E-Mail-Versand.</span></div>
+      <div class="finance-tile"><strong>Rechnungen &amp; Belege</strong><span>Ausgangsrechnungen, Eingangsrechnungen, Gutschriften und PDF-Archiv.</span></div>
+      <div class="finance-tile"><strong>Bankabgleich</strong><span>Bankumsatz ↔ interne Buchung ↔ Rechnung; Abweichungen und Doppelbuchungen erkennen.</span></div>
+      <div class="finance-tile"><strong>Wiederkehrende Zahlungen</strong><span>Fälligkeiten, regelmäßige Kosten und Abo-Einnahmen überwachen.</span></div>
+      <div class="finance-tile"><strong>Steuerberater-Export</strong><span>Beleg- und Buchungsdaten strukturiert exportieren; DATEV später ergänzen.</span></div>
+    </div>
+  </div>
+
+  <div class="finance-columns">
+    <div class="panel">
+      <div class="toolbar"><h3>Letzte Buchungen</h3><span class="finance-tag">Einnahmen &amp; Ausgaben</span></div>
+      <div class="table-wrap"><table class="finance-ledger"><thead><tr><th>Datum</th><th>Buchungs-ID</th><th>KD / PK</th><th>Verwendungszweck</th><th>Beleg</th><th>Betrag</th><th>Status</th></tr></thead>
+      <tbody><tr><td colspan="7">Noch keine Finanzbuchungen geladen.</td></tr></tbody></table></div>
+      <p class="muted">Jede Buchung erhält eine eindeutige ID und wird mit Bankkonto, Gegenpartei, Beleg und Zahlungsreferenz verknüpft.</p>
+    </div>
+    <div class="panel">
+      <h3>Stripe – Zahlungsverkehr</h3>
+      <p>Getrennte Übersicht für erfolgreiche Zahlungen, Gebühren, Rückerstattungen, Auszahlungen und offene Abgleiche.</p>
+      <div class="finance-tile-grid"><div class="finance-tile"><strong>Plus: Zahlungseingänge</strong><span>Bestätigte Stripe-Zahlungen und Gebührenabzüge.</span></div><div class="finance-tile"><strong>Minus: Auszahlungen</strong><span>Auszahlungen, Rückerstattungen und Korrekturen.</span></div></div>
+      <p><span class="finance-tag">Stripe-Anbindung ausstehend</span></p>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <div class="toolbar"><h3>Umsatzsteuer-Voranmeldung (UStVA)</h3><span class="finance-tag">Monatliche Arbeitsübersicht</span></div>
+    <div class="finance-month">
+      <div><label for="financeVatMonth">Voranmeldungsmonat</label><input id="financeVatMonth" type="month" value="2026-12"></div>
+      <div><label for="financeVatMode">Zeitraum</label><select id="financeVatMode"><option>Monatlich</option><option>Vierteljährlich</option></select></div>
+      <div><label for="financeVatStatus">Bearbeitungsstatus</label><select id="financeVatStatus"><option>Vorbereitung</option><option>In Prüfung</option><option>Freigegeben</option><option>Übermittelt</option></select></div>
+    </div>
+    <div class="finance-overview">
+      <div class="finance-stat"><small>Steuerpflichtige Umsätze netto</small><strong>– €</strong><em>Nach Steuersatz getrennt</em></div>
+      <div class="finance-stat"><small>Umsatzsteuer</small><strong>– €</strong><em>Aus Ausgangsrechnungen</em></div>
+      <div class="finance-stat"><small>Abziehbare Vorsteuer</small><strong>– €</strong><em>Aus geprüften Eingangsbelegen</em></div>
+      <div class="finance-stat"><small>Zahllast / Überschuss</small><strong>– €</strong><em>Vorläufige Berechnung</em></div>
+    </div>
+    <div class="finance-note">ELSTER-Übermittlung ist noch nicht aktiv. Vor einer Übermittlung müssen Steuerstatus, Besteuerungsart, Steuernummer, USt-IdNr. soweit vorhanden, Kontenlogik und amtlicher Datensatz geprüft werden. Die Voranmeldungsperiode richtet sich nach der steuerlichen Verpflichtung; monatliche Darstellung ist vorgesehen.</div>
+    <p style="margin-top:12px"><span class="finance-tag">ELSTER / ERiC-Schnittstelle ausstehend</span></p>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h3>Simulation und Echtbetrieb</h3>
+    <div class="finance-tile-grid">
+      <div class="finance-tile"><strong>SIMULATION</strong><span>Testbuchungen, Testbelege und simulierte Stripe-/Bankabläufe. Keine echten Geldbewegungen und keine steuerlich gültigen Belege.</span></div>
+      <div class="finance-tile"><strong>ECHTBETRIEB</strong><span>Verifizierte Bank- und Stripe-Bewegungen, echte Rechnungen, revisionsfähige Korrekturen und steuerliche Auswertungen.</span></div>
+    </div>
   </div>
 </section>
 
@@ -1393,6 +1445,7 @@ async function navigateAdmin(page, remember = true) {
   const customerSection = document.getElementById("customerSection");
   const subscriptionSection = document.getElementById("subscriptionSection");
   const commissionSection = document.getElementById("commissionSection");
+  const financeSection = document.getElementById("financeSection");
   const adminSettingsSection = document.getElementById("adminSettingsSection");
 const notebookSection = document.getElementById("notebookSection");
   
@@ -1405,6 +1458,7 @@ const notebookSection = document.getElementById("notebookSection");
   customerSection.classList.add("hidden");
   subscriptionSection.classList.add("hidden");
   commissionSection.classList.add("hidden");
+  financeSection.classList.add("hidden");
   adminSettingsSection.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
@@ -1469,12 +1523,18 @@ const notebookSection = document.getElementById("notebookSection");
     await ladeCommissionAdmin();
   }
 
+  if (page === "finance") {
+    financeSection.classList.remove("hidden");
+  }
+
   if (page === "settings") {
     adminSettingsSection.classList.remove("hidden");
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
   await aktualisiereAdminZaehler();
 }
+
+document.getElementById("backDashboardFromFinance")?.addEventListener("click", () => navigateAdmin("home"));
 
 const adminNavigation = document.getElementById("adminNavigation");
 
@@ -1938,20 +1998,6 @@ async function ladeSubscriptionAdmin() {
     const person = people.get(uid) || {name:"Kein Profil zugeordnet",email:"",hasCustomer:false,hasPartner:false};
     return {uid, person, wallet, subs:userSubs};
   });
-  const walletSelect = document.getElementById("walletUserId");
-  if (walletSelect) {
-    const previousUid = walletSelect.value;
-    const selectableRows = subscriptionRows.filter(row => row.person.hasCustomer || row.person.hasPartner);
-    walletSelect.innerHTML = '<option value="">Bitte Konto auswählen</option>' + selectableRows
-      .sort((a,b) => (a.person.name || "").localeCompare(b.person.name || "", "de"))
-      .map(row => {
-        const kinds = row.person.hasCustomer && row.person.hasPartner ? "Kunde + Partner" : row.person.hasPartner ? "Partner" : "Kunde";
-        const balance = row.wallet ? euroFromCents(row.wallet.balance_cents) : "0,00 €";
-        const label = `${row.person.name || kinds} – ${row.person.email || "ohne E-Mail"} (${kinds}; Wallet: ${balance})`;
-        return `<option value="${escapeHTML(row.uid)}">${escapeHTML(label)}</option>`;
-      }).join("");
-    if (previousUid && selectableRows.some(row => row.uid === previousUid)) walletSelect.value = previousUid;
-  }
   renderSubscriptionAdmin();
   msg.textContent = `${subscriptionRows.length} Benutzerkonten gefunden. Enthalten sind auch Konten ohne bisheriges Abonnement oder Wallet. Konten ohne Auth-Benutzer-ID können hier nicht angemeldet werden.`;
 }
@@ -1986,12 +2032,11 @@ document.getElementById("subscriptionTable").addEventListener("click", async eve
   catch { alert("Kopieren nicht möglich. Benutzer-ID bitte markieren und kopieren."); }
 });
 document.getElementById("addTestCredit").addEventListener("click", async () => {
-  const uid = document.getElementById("walletUserId").value;
+  const uid = document.getElementById("walletUserId").value.trim();
   const amount = Number(document.getElementById("walletAmount").value);
   const description = document.getElementById("walletDescription").value.trim() || "Admin-Testguthaben";
-  if (!uid || !Number.isFinite(amount) || amount <= 0) { alert("Bitte ein Konto auswählen und einen gültigen Betrag eingeben."); return; }
-  const selectedLabel = document.getElementById("walletUserId").selectedOptions[0]?.textContent || "ausgewähltes Konto";
-  if (!confirm(`${amount.toFixed(2)} EUR internes Testguthaben für ${selectedLabel} buchen?`)) return;
+  if (!uid || !Number.isFinite(amount) || amount <= 0) { alert("Bitte Benutzer-ID und einen gültigen Betrag eingeben."); return; }
+  if (!confirm(`${amount.toFixed(2)} EUR als internes Testguthaben buchen?`)) return;
   const {error} = await supabaseClient.rpc("admin_add_test_credit", {p_user_id:uid,p_amount_cents:Math.round(amount*100),p_description:description});
   if (error) { alert("Buchung fehlgeschlagen: " + error.message); return; }
   alert("Testguthaben wurde gebucht.");
