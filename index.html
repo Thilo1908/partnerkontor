@@ -1232,8 +1232,45 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-metal-banner { min-height:158px; padding:16px 14px; }
 }
 </style>
+<style id="pk-shell-inline-css">
+/* PARTNERKONTOR – gemeinsames Seitensystem. Einbindung nur über pk-shell.js. */
+:root{--pk-navy:#10344d;--pk-navy-deep:#08283d;--pk-ice:#e7f4fa;--pk-gold:#c5a15b;--pk-text:#203746;--pk-sidebar:276px;--pk-topbar:78px}
+html.pk-shell-active,html.pk-shell-active body{min-height:100%;margin:0}
+body.pk-shell-active{background:var(--pk-ice);color:var(--pk-text);font-family:Arial,sans-serif;padding-top:var(--pk-topbar);padding-left:var(--pk-sidebar)}
+.pk-shell-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:22px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
+.pk-shell-brand{font-size:clamp(20px,2vw,29px);font-weight:800;letter-spacing:1px;white-space:nowrap;color:#17364b;text-decoration:none}.pk-shell-brand span{color:#bd9344}.pk-shell-slogan{font-size:14px;color:#526b7c;white-space:nowrap}.pk-shell-spacer{flex:1}.pk-shell-search{width:min(300px,26vw);padding:11px 14px;border:1px solid #c8dce8;border-radius:22px;font-size:14px}.pk-shell-login{padding:10px 20px;border:1px solid var(--pk-gold);border-radius:22px;background:#f8edcf;color:#243747;text-decoration:none;font-weight:700;white-space:nowrap}
+.pk-shell-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#fff;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease}
+.pk-shell-sidebrand{display:block;padding:24px 18px 20px;border-bottom:1px solid #ffffff2b;text-align:center;text-decoration:none;color:#fff;font-size:21px;font-weight:800;letter-spacing:.5px;white-space:nowrap}.pk-shell-sidebrand span{color:#d8b66d}.pk-shell-sidebrand small{display:block;height:3px;width:80%;margin:8px auto 0;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
+.pk-shell-nav{padding:14px 12px}.pk-shell-nav a,.pk-shell-nav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#f5f9fc;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer}.pk-shell-nav a:hover,.pk-shell-nav button:hover,.pk-shell-nav a[aria-current=page]{background:#ffffff18;border-color:#c5a15b;color:#ffe4a5}.pk-shell-nav .pk-shell-separator{height:1px;margin:12px 4px;background:#ffffff45}.pk-shell-nav-heading{display:flex;align-items:center;justify-content:space-between;padding:12px 13px 6px;color:#e5c16e;font-weight:700}.pk-shell-chat-list{padding:0 12px 18px}.pk-shell-chat-list a{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:8px;color:#eef6fa;text-decoration:none;font-size:13px}.pk-shell-chat-list a:hover{background:#ffffff18}.pk-shell-chat-empty{padding:4px 13px 12px;color:#b9cbd6;font-size:12px;line-height:1.45}.pk-shell-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#7bd66e}
+.pk-shell-content{min-height:calc(100vh - var(--pk-topbar));padding:20px;}
+.pk-shell-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}
+.pk-shell-overlay{display:none}
+@media(max-width:900px){:root{--pk-sidebar:240px}.pk-shell-slogan{display:none}}
+@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-shell-active{padding-left:0}.pk-shell-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-shell-brand{font-size:19px}.pk-shell-menu-toggle{display:inline-flex}.pk-shell-search{display:none}.pk-shell-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-shell-menu-open .pk-shell-sidebar{transform:translateX(0)}.pk-shell-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-shell-menu-open .pk-shell-overlay{display:block}.pk-shell-content{padding:12px}}
+@media(prefers-reduced-motion:reduce){.pk-shell-sidebar{transition:none}}
+
+</style>
+
+<style id="pk-shell-start-integration">
+/* Gemeinsame Navigation auf der Startseite; vorhandene Inhalte bleiben erhalten. */
+body.pk-shell-active > header:not(.pk-shell-top) { display:none !important; }
+@media (min-width:701px) {
+  body.pk-shell-active > main#pk-main-kachel {
+    left:calc(var(--pk-sidebar) + 10px); right:auto;
+    width:calc(100% - var(--pk-sidebar) - 58px);
+    max-width:1348px; margin-left:0; margin-right:0;
+  }
+  body.pk-shell-active > footer { left:var(--pk-sidebar); width:calc(100% - var(--pk-sidebar)); }
+}
+@media (max-width:700px) {
+  body.pk-shell-active > main#pk-main-kachel {
+    width:100% !important; margin-top:76px !important;
+  }
+  body.pk-shell-active > footer { left:auto; width:100%; }
+}
+</style>
 </head>
-<body><header>
+<body data-pk-shell data-pk-page="start"><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
@@ -1598,6 +1635,137 @@ document.addEventListener("click", function(event) {
   }
 
 })();
+</script>
+<script id="pk-shell-inline-js">
+/* PARTNERKONTOR – zentrale Navigation für alle Plattformseiten. */
+(function () {
+  'use strict';
+
+  function initPkShell() {
+    const body = document.body;
+    if (!body || !body.hasAttribute('data-pk-shell') || body.dataset.pkShellReady === '1') return;
+
+    const page = body.dataset.pkPage || '';
+    const links = [
+      ['start', '⌂', 'Startseite', 'index.html'],
+      ['business', '▦', 'Geschäftsbereiche', 'geschaeftsbereiche.html'],
+      ['market', '🛒', 'Marktplatz', 'marktplatz.html'],
+      ['products', '◇', 'Produkte & Angebote', 'produkte.html'],
+      ['chat', '▢', 'Öffentlicher Chat', 'chat.html'],
+      ['member-chat', '♧', 'Mitglieder-Chat', 'mitglieder-chat.html', 'member'],
+      ['office', '▤', 'Büro & Speicher', 'buero-speicher.html', 'member'],
+      ['finance', '▤', 'Finanzverwaltung', 'admin_finanzverwaltung.html', 'admin'],
+      ['simulation', '▣', 'Simulationsbank', 'simulationsbank.html', 'member'],
+      ['help', '?', 'Fragen & Hilfe', 'fragen-hilfe.html'],
+      ['contact', '✉', 'Kontakt', 'kontakt.html']
+    ];
+
+    const el = (tag, cls, value) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (value !== undefined) node.textContent = value;
+      return node;
+    };
+
+    const sidebar = el('aside', 'pk-shell-sidebar');
+    sidebar.setAttribute('aria-label', 'Hauptnavigation');
+    const sideBrand = el('a', 'pk-shell-sidebrand');
+    sideBrand.href = 'index.html';
+    sideBrand.textContent = 'PARTNERKONTOR';
+    const sideAccent = el('span', 'pk-shell-sidebrand-accent', 'KONTOR');
+    sideBrand.replaceChildren(document.createTextNode('PARTNER'), sideAccent, el('small'));
+    sidebar.append(sideBrand);
+
+    const nav = el('nav', 'pk-shell-nav');
+    links.forEach(([key, symbol, label, url, access]) => {
+      const link = el('a');
+      link.href = url;
+      link.dataset.pkNav = key;
+      const icon = el('span', '', symbol);
+      icon.setAttribute('aria-hidden', 'true');
+      link.append(icon, document.createTextNode(label));
+      if (key === page) link.setAttribute('aria-current', 'page');
+      if (access) link.dataset.pkAccess = access;
+      nav.append(link);
+      if (key === 'chat' || key === 'simulation') nav.append(el('div', 'pk-shell-separator'));
+    });
+    sidebar.append(nav);
+
+    sidebar.append(el('div', 'pk-shell-nav-heading', 'Offene Chats'));
+    const chatList = el('div', 'pk-shell-chat-list');
+    chatList.id = 'pkOpenChats';
+    chatList.append(el('div', 'pk-shell-chat-empty', 'Aktuell keine offenen Chats.'));
+    sidebar.append(chatList);
+
+    const top = el('header', 'pk-shell-top');
+    const toggle = el('button', 'pk-shell-menu-toggle', '☰');
+    toggle.type = 'button';
+    toggle.setAttribute('aria-label', 'Menü öffnen');
+    toggle.setAttribute('aria-expanded', 'false');
+    const topBrand = el('a', 'pk-shell-brand');
+    topBrand.href = 'index.html';
+    topBrand.append(document.createTextNode('PARTNER'), el('span', '', 'KONTOR'));
+    const slogan = el('div', 'pk-shell-slogan', 'Die Plattform der offenen Möglichkeiten');
+    const spacer = el('div', 'pk-shell-spacer');
+    const search = el('input', 'pk-shell-search');
+    search.type = 'search';
+    search.placeholder = 'Hilfe & Suche …';
+    search.setAttribute('aria-label', 'Hilfe und Suche');
+    const login = el('a', 'pk-shell-login', 'Login');
+    login.href = 'login.html';
+    top.append(toggle, topBrand, slogan, spacer, search, login);
+
+    const overlay = el('div', 'pk-shell-overlay');
+    function closeMenu() {
+      body.classList.remove('pk-shell-menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    overlay.addEventListener('click', closeMenu);
+    toggle.addEventListener('click', () => {
+      const open = body.classList.toggle('pk-shell-menu-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    body.prepend(sidebar, top, overlay);
+    body.classList.add('pk-shell-active');
+    body.dataset.pkShellReady = '1';
+
+    window.PKShell = window.PKShell || {};
+    window.PKShell.setOpenChats = function (items) {
+      chatList.replaceChildren();
+      if (!Array.isArray(items) || items.length === 0) {
+        chatList.append(el('div', 'pk-shell-chat-empty', 'Aktuell keine offenen Chats.'));
+        return;
+      }
+      items.forEach(item => {
+        if (!item || !item.title || !item.url) return;
+        const link = el('a');
+        link.href = item.url;
+        link.append(el('span', 'pk-shell-dot'), document.createTextNode(item.title));
+        const unread = Number(item.unread);
+        if (Number.isFinite(unread) && unread > 0) link.append(el('strong', '', ` (${unread})`));
+        chatList.append(link);
+      });
+    };
+
+    window.PKShell.setAccess = function (role) {
+      const roles = new Set(Array.isArray(role) ? role : [role]);
+      sidebar.querySelectorAll('[data-pk-access]').forEach(link => {
+        const required = link.dataset.pkAccess;
+        link.hidden = required === 'admin' ? !roles.has('admin') : !roles.has('member') && !roles.has('admin');
+      });
+    };
+
+    window.dispatchEvent(new CustomEvent('pk:shell-ready', { detail: { page } }));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPkShell, { once: true });
+  } else {
+    initPkShell();
+  }
+})();
+
 </script>
 </body>
 </html>
