@@ -759,14 +759,6 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
   body > footer .footer-row { height:41px !important; min-height:41px !important; }
 }
 </style>
-
-<style id="pk-products-footer-edge-alignment">
-@media (min-width:761px) {
-  body > header { width:268px !important; }
-  body > main#pk-main-kachel { left:268px !important; }
-  body > footer { left:268px !important; width:calc(100% - 268px) !important; right:0 !important; bottom:0 !important; }
-}
-</style>
 </head>
 <body><header>
   <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -903,7 +895,7 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 
 
 <style id="pk-products-shell-corrected">
-:root { --pk-sidebar-width:268px; --pk-footer-height:22px; }
+:root { --pk-sidebar-width:258px; --pk-footer-height:22px; }
 html, body { width:100% !important; height:100% !important; min-height:100% !important; margin:0 !important; overflow:hidden !important; }
 body { position:relative !important; display:block !important; background:#e4f4fb !important; }
 body > header {
@@ -995,6 +987,25 @@ body > footer .footer-links { gap:12px !important; }
   }
   body > footer { left:0 !important; width:100% !important; padding:3px 8px !important; }
   body > footer .footer-row { gap:3px 8px !important; }
+}
+</style>
+
+
+<style id="pk-footer-page-end-scroll-final">
+/* Fußzeile steht am tatsächlichen Seitenende und wird erst beim Scrollen erreicht. */
+html, body { min-height:100% !important; height:auto !important; max-height:none !important; overflow-x:hidden !important; overflow-y:auto !important; }
+body { display:flex !important; flex-direction:column !important; }
+body > main { flex:0 0 auto !important; min-height:0 !important; }
+body > footer { position:relative !important; inset:auto !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; flex:0 0 auto !important; width:calc(100% - 268px) !important; min-height:22px !important; height:auto !important; max-height:none !important; margin:0 0 0 268px !important; padding:0 16px !important; box-sizing:border-box !important; z-index:2 !important; background:#fff !important; border:0 !important; border-top:1px solid rgba(189,152,79,.45) !important; }
+body > footer .footer-row { position:relative !important; display:flex !important; align-items:center !important; justify-content:space-between !important; flex-wrap:nowrap !important; width:100% !important; height:auto !important; min-height:21px !important; margin:0 !important; padding:0 !important; gap:0 !important; box-sizing:border-box !important; }
+body > footer .footer-status { position:absolute !important; left:50% !important; top:50% !important; transform:translate(-50%,-50%) !important; }
+@media (max-width:760px) {
+ body > footer { width:100% !important; margin:0 !important; min-height:48px !important; padding:3px 8px !important; }
+ body > footer .footer-row { display:grid !important; grid-template-columns:1fr 1fr !important; grid-template-areas:"tagline tagline" "status links" !important; align-content:center !important; justify-content:stretch !important; gap:3px 8px !important; min-height:41px !important; text-align:center !important; }
+ body > footer .footer-tagline { grid-area:tagline !important; justify-self:center !important; white-space:normal !important; font-size:9px !important; line-height:11px !important; }
+ body > footer .footer-status { position:static !important; grid-area:status !important; justify-self:end !important; transform:none !important; font-size:9px !important; line-height:11px !important; }
+ body > footer .footer-links { grid-area:links !important; justify-self:start !important; width:auto !important; gap:10px !important; margin:0 !important; }
+ body > footer .footer-links a { font-size:9px !important; line-height:11px !important; }
 }
 </style>
 
