@@ -1232,14 +1232,75 @@ body > footer .footer-links a:hover { color:#b99045; }
   #pk-page-content .pk-metal-banner { min-height:158px; padding:16px 14px; }
 }
 </style>
+
+<style id="pk-sidebar-navigation-layout">
+:root { --pk-sidebar-width: 248px; --pk-topbar-height: 76px; --pk-footer-height: 48px; }
+html, body { overflow:hidden; }
+body > header {
+  position:fixed; inset:0 0 auto 0; height:var(--pk-topbar-height); min-height:var(--pk-topbar-height);
+  max-height:var(--pk-topbar-height); padding:8px 24px; justify-content:flex-start; gap:18px;
+  z-index:10040;
+}
+body > header .logo { margin-left:8px; }
+body > header .pk-header-help, body > header .pk-header-login { display:none !important; }
+body > header nav#pk-main-navigation {
+  position:fixed; z-index:10030; top:var(--pk-topbar-height); left:0; bottom:var(--pk-footer-height);
+  width:var(--pk-sidebar-width); min-width:var(--pk-sidebar-width); max-width:var(--pk-sidebar-width);
+  display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start;
+  gap:5px; padding:18px 13px; overflow-y:auto; overflow-x:hidden;
+  background:linear-gradient(180deg,#10344d 0%,#08283d 100%); border-right:1px solid #bd984f;
+  box-shadow:3px 0 14px rgba(16,46,68,.16);
+}
+body > header nav#pk-main-navigation a {
+  display:flex; flex:0 0 auto; justify-content:flex-start; width:100%; min-height:42px;
+  padding:10px 13px; border:1px solid transparent; border-radius:10px;
+  background:transparent; color:#f5f9fc; box-shadow:none; white-space:normal;
+  font-size:14px; text-align:left;
+}
+body > header nav#pk-main-navigation a:hover,
+body > header nav#pk-main-navigation a:focus-visible,
+body > header nav#pk-main-navigation a[aria-current="page"] {
+  background:rgba(255,255,255,.10); border-color:#c5a15b; color:#ffe4a5; box-shadow:none;
+}
+body > header nav#pk-main-navigation a.pk-member-link {
+  margin-top:8px; border-color:#c5a15b; background:linear-gradient(120deg,#f7edcf,#e8d39c);
+  color:#183448; font-weight:700;
+}
+body > header nav#pk-main-navigation a.pk-member-link:hover { background:#fff3d2; color:#102e44; }
+body > header .pk-mobile-menu-toggle { display:none; }
+body > main#pk-main-kachel {
+  top:calc(var(--pk-topbar-height) + 10px); left:calc(var(--pk-sidebar-width) + 12px);
+  right:12px; bottom:calc(var(--pk-footer-height) + 10px); width:auto; max-width:none;
+}
+body > footer { position:fixed; z-index:10035; left:var(--pk-sidebar-width); right:0; bottom:0; height:var(--pk-footer-height); }
+@media (max-width:760px) {
+  :root { --pk-sidebar-width:248px; --pk-topbar-height:64px; --pk-footer-height:48px; }
+  body > header { height:var(--pk-topbar-height); min-height:var(--pk-topbar-height); max-height:var(--pk-topbar-height); padding:7px 12px; justify-content:space-between; }
+  body > header .logo { margin-left:0; font-size:21px; }
+  body > header .pk-mobile-menu-toggle { display:flex; position:relative; z-index:10050; }
+  body > header nav#pk-main-navigation {
+    top:var(--pk-topbar-height); bottom:0; left:0; width:min(var(--pk-sidebar-width),84vw);
+    min-width:0; max-width:84vw; padding:16px 12px; transform:translateX(-105%);
+    transition:transform .22s ease; box-shadow:3px 0 14px rgba(16,46,68,.25);
+  }
+  body > header.pk-mobile-menu-open nav#pk-main-navigation { display:flex; transform:translateX(0); }
+  body > header nav#pk-main-navigation a { display:flex; }
+  body > main#pk-main-kachel {
+    top:calc(var(--pk-topbar-height) + 8px); left:6px; right:6px;
+    bottom:calc(var(--pk-footer-height) + 8px); width:auto; margin:0; padding:10px 8px;
+  }
+  body > footer { left:0; right:0; height:var(--pk-footer-height); }
+}
+@media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation { transition:none; } }
+</style>
+
 </head>
 <body><header>
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Hauptnavigation">
+<nav id="pk-main-navigation" aria-label="Seitennavigation">
 <a aria-current="page" href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -1249,12 +1310,12 @@ body > footer .footer-links a:hover { color:#b99045; }
 <a href="chat.html">Öffentlicher Chat</a>
 <a href="mitglieder-chat.html">Mitglieder-Chat</a>
 <a href="buero-speicher.html">Büro &amp; Speicher</a>
-<a href="#pk-registration-modal" aria-controls="pk-registration-modal" aria-haspopup="dialog" onclick="pkOeffneRegistrierung(event)">Mitglied werden</a>
+<a href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+<a href="login.html">Login</a>
+<a class="pk-member-link" aria-controls="pk-registration-modal" aria-haspopup="dialog" href="#pk-registration-modal" onclick="pkOeffneRegistrierung(event)">Mitglied werden</a>
 <a href="admin.html">Admin</a>
-<a class="pk-mobile-menu-extra" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<a class="pk-mobile-menu-extra" href="login.html">Login</a>
 </nav>
-<a class="pk-header-login" href="login.html">Login</a>
+
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><div class="pk-compact-steps pk-steps-top">
 <div class="pk-compact-step"><p><strong>Vernetzen</strong><br/>Menschen und Unternehmen zusammenbringen.</p></div>
