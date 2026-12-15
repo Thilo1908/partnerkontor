@@ -4612,6 +4612,11 @@ async function starteNotizbuch() {
 
 
 
+<div class="admin-quick-menu" id="adminQuickMenu">
+<button type="button" class="admin-quick-toggle" id="adminQuickToggle" aria-label="Verwaltungsmenü öffnen" aria-expanded="false" title="Verwaltungsmenü">☰</button>
+<div class="admin-quick-panel" id="adminQuickPanel" aria-label="Schnellnavigation"></div>
+</div>
+
 <script id="pk-admin-main-navigation-script">
 // Hamburger-Schnellnavigation nutzt die vorhandenen Admin-Schaltflächen.
 const adminQuickMenu = document.getElementById("adminQuickMenu");
@@ -4777,19 +4782,5 @@ document.addEventListener("keydown", event => {
 </script>
 
 
-<div class="admin-quick-menu" id="adminQuickMenu">
-<button type="button" class="admin-quick-toggle" id="adminQuickToggle" aria-label="Verwaltungsmenü öffnen" aria-expanded="false" title="Verwaltungsmenü">☰</button>
-<div class="admin-quick-panel" id="adminQuickPanel" aria-label="Schnellnavigation"></div>
-</div>
-
-const adminDashboardObserver = new MutationObserver(() => {
-  const dashboard = document.getElementById("dashboard");
-  document.body.classList.toggle("admin-dashboard-active", !!dashboard && !dashboard.classList.contains("hidden"));
-});
-const adminDashboardElement = document.getElementById("dashboard");
-if (adminDashboardElement) {
-  adminDashboardObserver.observe(adminDashboardElement, { attributes:true, attributeFilter:["class"] });
-  document.body.classList.toggle("admin-dashboard-active", !adminDashboardElement.classList.contains("hidden"));
-}
 </body>
 </html>
