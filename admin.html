@@ -476,6 +476,18 @@ main { width:100%; max-width:none; margin:0 auto; padding:0; color:#20364a; }
 .admin-navigation button .admin-count-badge.is-zero {
   background:#f1f6f9; border-color:#d6e2e9; color:#718292; box-shadow:none;
 }
+
+/* Hamburger-Schnellnavigation: auf langen Verwaltungsseiten jederzeit erreichbar. */
+.admin-quick-menu { position:fixed; right:22px; bottom:92px; z-index:9999; display:none; }
+body.admin-dashboard-active .admin-quick-menu { display:block; }
+.admin-quick-toggle { width:54px; height:54px; display:flex; align-items:center; justify-content:center; padding:0; border:1.5px solid #c9a65b; border-radius:50%; background:#e6f2fa; color:#263b4b; box-shadow:0 3px 12px rgba(25,55,75,.22); cursor:pointer; font-size:27px; line-height:1; }
+.admin-quick-toggle:hover, .admin-quick-toggle:focus-visible { background:#d7eaf6; border-color:#ad8740; outline:none; }
+.admin-quick-panel { display:none; position:absolute; right:0; bottom:64px; width:min(340px,calc(100vw - 32px)); max-height:min(70vh,560px); overflow:auto; padding:12px; background:#fff; border:1.5px solid #c9a65b; border-radius:14px; box-shadow:0 8px 28px rgba(25,55,75,.24); }
+.admin-quick-menu.open .admin-quick-panel { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.admin-quick-panel button { min-width:0; padding:10px 8px; border:1px solid #c9b47e; border-radius:22px; background:#e6f2fa; color:#263b4b; font-weight:600; cursor:pointer; }
+.admin-quick-panel button:hover, .admin-quick-panel button.active { background:#cfe7f5; border-color:#ad8740; color:#17384a; }
+.admin-quick-panel button:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:600px) { .admin-quick-menu { right:14px; bottom:82px; } }
 .card, .panel, #status { background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px; box-shadow:none; }
 .card, .panel { border-top:1.5px solid #c9a65b; }
 .card h2, .panel h2 { color:#8a6825; }
@@ -1481,6 +1493,7 @@ function escapeHTML(value) {
 let currentAdminPage = "home";
 
 async function navigateAdmin(page, remember = true) {
+  document.body.classList.toggle("admin-dashboard-active", page !== "home");
 
   if (remember && currentAdminPage !== page) {
     adminPageHistory.push(currentAdminPage);
@@ -4600,6 +4613,39 @@ async function starteNotizbuch() {
 
 
 <script id="pk-admin-main-navigation-script">
+// Hamburger-Schnellnavigation nutzt die vorhandenen Admin-Schaltflächen.
+const adminQuickMenu = document.getElementById("adminQuickMenu");
+const adminQuickToggle = document.getElementById("adminQuickToggle");
+const adminQuickPanel = document.getElementById("adminQuickPanel");
+const adminQuickSource = document.getElementById("adminNavigation");
+function aktualisiereAdminQuickMenu() {
+  if (!adminQuickPanel || !adminQuickSource) return;
+  adminQuickPanel.innerHTML = "";
+  adminQuickSource.querySelectorAll("button").forEach(sourceButton => {
+    const quickButton = sourceButton.cloneNode(true);
+    quickButton.removeAttribute("id");
+    quickButton.addEventListener("click", () => {
+      if (sourceButton.disabled) return;
+      sourceButton.click();
+      adminQuickMenu.classList.remove("open");
+      adminQuickToggle.setAttribute("aria-expanded", "false");
+    });
+    adminQuickPanel.appendChild(quickButton);
+  });
+}
+adminQuickToggle?.addEventListener("click", () => {
+  const isOpen = adminQuickMenu.classList.toggle("open");
+  adminQuickToggle.setAttribute("aria-expanded", String(isOpen));
+  adminQuickToggle.setAttribute("aria-label", isOpen ? "Verwaltungsmenü schließen" : "Verwaltungsmenü öffnen");
+  if (isOpen) aktualisiereAdminQuickMenu();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && adminQuickMenu?.classList.contains("open")) {
+    adminQuickMenu.classList.remove("open");
+    adminQuickToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
 (() => {
   const header = document.querySelector("body > .pk-site-header");
   const toggle = document.querySelector(".pk-site-menu-toggle");
@@ -4730,5 +4776,20 @@ async function starteNotizbuch() {
 
 </script>
 
+
+<div class="admin-quick-menu" id="adminQuickMenu">
+<button type="button" class="admin-quick-toggle" id="adminQuickToggle" aria-label="Verwaltungsmenü öffnen" aria-expanded="false" title="Verwaltungsmenü">☰</button>
+<div class="admin-quick-panel" id="adminQuickPanel" aria-label="Schnellnavigation"></div>
+</div>
+
+const adminDashboardObserver = new MutationObserver(() => {
+  const dashboard = document.getElementById("dashboard");
+  document.body.classList.toggle("admin-dashboard-active", !!dashboard && !dashboard.classList.contains("hidden"));
+});
+const adminDashboardElement = document.getElementById("dashboard");
+if (adminDashboardElement) {
+  adminDashboardObserver.observe(adminDashboardElement, { attributes:true, attributeFilter:["class"] });
+  document.body.classList.toggle("admin-dashboard-active", !adminDashboardElement.classList.contains("hidden"));
+}
 </body>
 </html>
