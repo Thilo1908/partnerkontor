@@ -1200,20 +1200,128 @@ body > footer {
 @media(max-width:760px){#pk-page-content #bereiche .branch-tools-row{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 18px;}#pk-page-content #bereiche .branch-suggestion{padding:12px;}#pk-page-content #bereiche .branch-menu-toggle{min-height:44px;}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="pk-navigation-from-approved-startseite">
+:root{--pk-header-h:76px;--pk-footer-h:44px}
+html,body{width:100%!important;min-height:100%!important;margin:0!important}
+body{min-height:100vh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;background:#fff!important;overflow-x:hidden!important;overflow-y:auto!important}
+body>header{position:sticky!important;top:0!important;left:auto!important;right:auto!important;z-index:10000!important;width:100%!important;height:76px!important;min-height:76px!important;max-height:none!important;margin:0!important;padding:10px 4%!important;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;background:#fff!important;border-bottom:1px solid #bd984f!important;box-shadow:none!important}
+body>header .logo{position:relative!important;display:inline-block!important;flex:0 0 auto!important;padding-bottom:11px!important;color:#172b3b!important;font-size:25px!important;font-weight:700!important;letter-spacing:1.5px!important;white-space:nowrap!important}
+body>header .logo span{color:#d5ad68!important}
+body>header .logo>.pk-logo-swoosh{position:absolute!important;left:1px!important;bottom:2px!important;display:block!important;width:92%!important;height:3px!important;border:0!important;border-radius:100% 12% 100% 12%!important;background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%)!important;transform:skewX(-28deg) rotate(-1.5deg)!important;box-shadow:0 1px 7px rgba(226,177,83,.48)!important;pointer-events:none!important}
+body>header nav#pk-mobile-navigation{position:relative!important;display:flex!important;flex:1 1 auto!important;min-width:0!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;gap:clamp(5px,1vw,15px)!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+body>header nav#pk-mobile-navigation a,body>header .pk-header-login{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;min-height:38px!important;padding:8px 13px!important;border:1px solid rgba(135,190,220,.35)!important;border-radius:24px!important;background:#fff!important;color:#263b4b!important;text-decoration:none!important;font-family:Arial,sans-serif!important;font-size:14px!important;font-weight:600!important;line-height:normal!important;white-space:nowrap!important;box-shadow:0 2px 8px rgba(32,66,91,.08)!important}
+body>header nav#pk-mobile-navigation a:hover,body>header .pk-header-login:hover{background:#eaf4fb!important;border-color:#c49b55!important;color:#80652f!important;box-shadow:0 0 10px rgba(145,211,240,.45)!important}
+body>header nav#pk-mobile-navigation a[aria-current=page]{color:#17384a!important;background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd)!important;border-color:#9bd2ed!important}
+body>header .pk-header-login{background:linear-gradient(120deg,#eaf7fc,#cceaf7)!important;border-color:#a9d8ed!important;color:#17384a!important;font-weight:700!important}
+.pk-mobile-menu-toggle{display:none!important}
+body>main#pk-main-kachel{position:relative!important;inset:auto!important;flex:1 0 auto!important;width:calc(100% - 48px)!important;max-width:1348px!important;min-height:0!important;height:auto!important;max-height:none!important;margin:18px auto!important;padding:18px!important;overflow:visible!important;border:0!important;outline:0!important;border-radius:0!important;background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%)!important;box-shadow:none!important}
+#pk-page-content{border:0!important;outline:0!important}
+body>footer{position:static!important;inset:auto!important;z-index:auto!important;flex:0 0 auto!important;width:100%!important;height:auto!important;min-height:44px!important;margin-top:auto!important;padding:8px 2vw!important;background:#fff!important;border-top:1px solid #bd984f!important}
+body>footer .footer-row{max-width:1500px!important;margin:0 auto!important}
+@media(max-width:1100px){body>header{height:auto!important;min-height:76px!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px 10px!important;padding:8px 3%!important}body>header .logo{order:1!important;font-size:22px!important}body>header .pk-header-login{order:2!important}body>header nav#pk-mobile-navigation{order:3!important;flex:1 1 100%!important;width:100%!important;flex-wrap:wrap!important;gap:5px 8px!important}body>header nav#pk-mobile-navigation a{min-height:32px!important;padding:6px 9px!important;font-size:12px!important}}
+@media(max-width:760px){body>header{position:sticky!important;height:68px!important;min-height:68px!important;max-height:68px!important;flex-wrap:nowrap!important;justify-content:space-between!important;padding:8px 14px!important;gap:10px!important}body>header .logo{order:1!important;margin:0 auto 0 0!important;font-size:clamp(18px,5vw,22px)!important}body>header .pk-header-login{display:inline-flex!important;position:absolute!important;right:68px!important;top:14px!important;min-height:36px!important;padding:7px 12px!important;font-size:12px!important}body>header .pk-mobile-menu-toggle{order:3!important;display:flex!important;flex:0 0 44px!important;width:44px!important;height:42px!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;padding:9px 10px!important;border:1px solid rgba(196,155,85,.72)!important;border-radius:11px!important;background:linear-gradient(110deg,#f5fbff,#dceff8,#c9e6f4)!important;cursor:pointer!important}body>header .pk-mobile-menu-toggle span{display:block!important;width:21px!important;height:2px!important;border-radius:2px!important;background:#263b4b!important}body>header nav#pk-mobile-navigation{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:10001!important;width:100%!important;max-height:calc(100dvh - 68px)!important;overflow-y:auto!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:7px!important;padding:12px 14px 15px!important;background:#fff!important;border-top:1px solid rgba(196,155,85,.35)!important;border-bottom:1px solid #bd984f!important;box-shadow:0 8px 16px rgba(23,43,59,.12)!important}body>header nav#pk-mobile-navigation.pk-menu-open{display:flex!important}body>header nav#pk-mobile-navigation a{display:flex!important;width:100%!important;min-height:42px!important;justify-content:flex-start!important;padding:10px 14px!important;border:1px solid rgba(135,190,220,.35)!important;border-radius:11px!important;font-size:15px!important}body>main#pk-main-kachel{width:calc(100% - 14px)!important;margin:7px auto!important;padding:10px 8px!important}body>footer .footer-row{flex-wrap:wrap!important;justify-content:center!important;text-align:center!important;gap:5px 12px!important}body>footer .footer-links{width:100%!important;justify-content:center!important;margin:0!important}}
+</style>
+<style id="pk-navigation-layout-identical-to-index">
+:root { --pk-sidebar-width:258px; }
+@media (min-width:761px) {
+ body > header { position:fixed !important; inset:0 auto 0 0 !important; width:var(--pk-sidebar-width) !important; height:100vh !important; height:100dvh !important; min-height:100vh !important; max-height:none !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; justify-content:flex-start !important; padding:22px 14px 14px !important; background:linear-gradient(180deg,#10344d 0%,#08283d 100%) !important; border:0 !important; border-right:1px solid #bd984f !important; }
+ body > header .logo { display:block !important; width:max-content !important; max-width:100% !important; margin:0 0 22px 7px !important; padding-bottom:11px !important; color:#fff !important; font-size:21px !important; letter-spacing:1px !important; }
+ body > header .logo span { color:#d5ad68 !important; }
+ body > header .pk-header-login { display:none !important; }
+ body > header nav#pk-main-navigation { position:absolute !important; top:91px !important; left:0 !important; right:0 !important; bottom:0 !important; width:100% !important; min-width:0 !important; max-width:none !important; height:auto !important; max-height:none !important; padding:8px 13px 18px !important; display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important; align-items:stretch !important; justify-content:flex-start !important; gap:5px !important; overflow-y:auto !important; overflow-x:hidden !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+ body > header nav#pk-main-navigation a { display:flex !important; width:100% !important; min-height:42px !important; justify-content:flex-start !important; padding:10px 13px !important; border:1px solid transparent !important; border-radius:10px !important; background:transparent !important; color:#f5f9fc !important; box-shadow:none !important; white-space:normal !important; font-size:14px !important; text-align:left !important; }
+ body > header nav#pk-main-navigation a:hover, body > header nav#pk-main-navigation a[aria-current="page"] { background:rgba(255,255,255,.10) !important; border-color:#c5a15b !important; color:#ffe4a5 !important; }
+ body > header nav#pk-main-navigation a.pk-member-link { margin-top:8px !important; border-color:#c5a15b !important; background:linear-gradient(120deg,#f7edcf,#e8d39c) !important; color:#183448 !important; font-weight:700 !important; }
+ body > header .pk-mobile-menu-toggle { display:none !important; }
+ body > main#pk-main-kachel { width:auto !important; max-width:none !important; margin:18px 12px 0 calc(var(--pk-sidebar-width) + 12px) !important; padding:18px !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; }
+ body > footer { margin-left:var(--pk-sidebar-width) !important; width:calc(100% - var(--pk-sidebar-width)) !important; }
+}
+@media (max-width:760px) {
+ body > header { position:fixed !important; top:0 !important; left:0 !important; right:0 !important; bottom:auto !important; width:100% !important; height:64px !important; min-height:64px !important; max-height:64px !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important; padding:7px 12px !important; background:#fff !important; border-bottom:1px solid #bd984f !important; }
+ body > header .logo { display:block !important; margin:0 !important; color:#172b3b !important; font-size:21px !important; }
+ body > header .pk-header-login { display:none !important; }
+ body > header .pk-mobile-menu-toggle { display:flex !important; width:48px !important; height:44px !important; flex-direction:column !important; align-items:center !important; justify-content:center !important; gap:6px !important; border:1px solid #c49b55 !important; border-radius:12px !important; background:linear-gradient(145deg,#f8fdff,#dceff8) !important; }
+ body > header nav#pk-main-navigation { position:fixed !important; top:64px !important; left:0 !important; right:auto !important; bottom:0 !important; width:min(258px,84vw) !important; min-width:0 !important; max-width:84vw !important; height:auto !important; max-height:none !important; padding:16px 12px !important; display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important; align-items:stretch !important; gap:5px !important; overflow-y:auto !important; background:linear-gradient(180deg,#10344d 0%,#08283d 100%) !important; border-right:1px solid #bd984f !important; box-shadow:3px 0 14px rgba(16,46,68,.25) !important; transform:translateX(-105%) !important; transition:transform .22s ease !important; }
+ body > header.pk-mobile-menu-open nav#pk-main-navigation { transform:translateX(0) !important; }
+ body > header nav#pk-main-navigation a { display:flex !important; width:100% !important; min-height:42px !important; padding:10px 13px !important; border:1px solid transparent !important; border-radius:10px !important; background:transparent !important; color:#f5f9fc !important; text-align:left !important; }
+ body > header nav#pk-main-navigation a[aria-current="page"] { background:rgba(255,255,255,.10) !important; border-color:#c5a15b !important; color:#ffe4a5 !important; }
+ body > main#pk-main-kachel { width:auto !important; max-width:none !important; margin:72px 6px 0 !important; padding:10px 8px !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; }
+ body > footer { width:100% !important; margin:0 !important; }
+}
+</style>
+<style id="pk-geschaeftsbereiche-background-footer-fix">
+html, body { background:#e4f4fb !important; }
+body { min-height:100vh !important; min-height:100dvh !important; }
+@media (min-width:761px) {
+  body { background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; }
+  body > main#pk-main-kachel { margin:0 !important; width:calc(100% - var(--pk-sidebar-width)) !important; margin-left:var(--pk-sidebar-width) !important; min-height:calc(100dvh - 24px) !important; padding:18px 22px !important; background:transparent !important; }
+  body > footer { width:calc(100% - var(--pk-sidebar-width)) !important; margin:0 0 0 var(--pk-sidebar-width) !important; min-height:22px !important; padding:3px 16px !important; background:#fff !important; }
+  body > footer .footer-row { min-height:16px !important; gap:4px 12px !important; }
+  body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a { font-size:10px !important; line-height:1.2 !important; }
+  body > footer .footer-links { gap:12px !important; }
+}
+@media (max-width:760px) {
+  body { background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important; }
+  body > main#pk-main-kachel { background:transparent !important; margin:72px 0 0 !important; width:100% !important; padding:10px 8px !important; }
+  body > footer { min-height:22px !important; padding:4px 8px !important; }
+  body > footer .footer-row { min-height:16px !important; gap:3px 8px !important; }
+  body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a { font-size:10px !important; line-height:1.2 !important; }
+}
+</style>
+<style id="pk-geschaeftsbereiche-footer-bottom-final-fix">
+html, body { min-height:100% !important; }
+body {
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  display:flex !important;
+  flex-direction:column !important;
+}
+@media (min-width:761px) {
+  body > main#pk-main-kachel {
+    flex:1 0 auto !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin-top:0 !important;
+    margin-bottom:0 !important;
+  }
+  body > footer {
+    flex:0 0 22px !important;
+    height:22px !important;
+    min-height:22px !important;
+    margin-top:auto !important;
+    margin-bottom:0 !important;
+    padding:3px 16px !important;
+  }
+}
+@media (max-width:760px) {
+  body > main#pk-main-kachel {
+    flex:1 0 auto !important;
+    min-height:0 !important;
+    margin-bottom:0 !important;
+  }
+  body > footer {
+    flex:0 0 auto !important;
+    margin-top:auto !important;
+    margin-bottom:0 !important;
+  }
+}
+</style>
 </head>
 <body><header>
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav>
+<a class="pk-header-login" href="login.html">Login</a>
+<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="pk-main-navigation"><span></span><span></span><span></span></button>
+<nav id="pk-main-navigation" aria-label="Seitennavigation">
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a>
 <a href="kontakt.html">Kontakt</a>
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
-<a href="admin.html">Admin</a>
+<a href="chat.html">Öffentlicher Chat</a>
+<a class="pk-member-link" href="index.html#pk-registration-modal">Mitglied werden</a>
 </nav>
-<a class="pk-header-login" href="login.html">Login</a>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><section id="bereiche">
 <div class="intro">
@@ -1272,7 +1380,6 @@ body > footer {
 </section></div>
 </main><footer>
 <div class="footer-row">
-<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
 <p class="footer-status">Website im Aufbau</p>
 <div class="footer-links">
@@ -1518,6 +1625,24 @@ body > footer {
   } else {
     ladeGeschaeftsbereiche();
   }
+})();
+</script>
+<script id="pk-mobile-menu-script">
+(() => {
+  const header = document.querySelector("body > header");
+  const toggle = document.querySelector(".pk-mobile-menu-toggle");
+  const navigation = document.getElementById("pk-main-navigation");
+  if (!header || !toggle || !navigation) return;
+  function setMenuOpen(open) {
+    header.classList.toggle("pk-mobile-menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  }
+  toggle.addEventListener("click", () => setMenuOpen(toggle.getAttribute("aria-expanded") !== "true"));
+  navigation.addEventListener("click", event => { if (event.target.closest("a")) setMenuOpen(false); });
+  document.addEventListener("click", event => { if (!header.contains(event.target)) setMenuOpen(false); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") setMenuOpen(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 760) setMenuOpen(false); });
 })();
 </script>
 </body>
