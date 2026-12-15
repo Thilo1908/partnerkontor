@@ -1407,6 +1407,163 @@ body > footer {
 }
 </style>
 
+<style id="pk-footer-layout-exact-index-20261215">
+/* Fußzeile und Seitenfluss wie auf index.html. Bestehende Kopf-/Navigationsoptik bleibt erhalten. */
+:root { --pk-sidebar-width:268px; }
+html, body {
+  width:100% !important;
+  height:auto !important;
+  min-height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+body {
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  display:flex !important;
+  flex-direction:column !important;
+  overflow:visible !important;
+}
+@media (min-width:761px) {
+  body > header {
+    position:fixed !important;
+    top:0 !important; left:0 !important; right:auto !important; bottom:0 !important;
+    width:var(--pk-sidebar-width) !important;
+    height:100vh !important; height:100dvh !important;
+    min-height:100vh !important; max-height:none !important;
+  }
+  body > header nav#pk-main-navigation {
+    position:absolute !important;
+    top:91px !important; left:0 !important; right:0 !important; bottom:0 !important;
+    width:100% !important; min-width:0 !important; max-width:none !important;
+    height:auto !important; max-height:none !important;
+  }
+  body > main#pk-main-kachel {
+    position:relative !important;
+    inset:auto !important;
+    flex:1 0 auto !important;
+    width:calc(100% - var(--pk-sidebar-width)) !important;
+    max-width:none !important;
+    height:auto !important;
+    min-height:calc(100vh - 100px - 22px) !important;
+    min-height:calc(100dvh - 100px - 22px) !important;
+    margin:0 0 0 var(--pk-sidebar-width) !important;
+    padding:100px 18px 18px !important;
+    box-sizing:border-box !important;
+    overflow:visible !important;
+    scrollbar-gutter:auto !important;
+  }
+  body > footer {
+    position:relative !important;
+    inset:auto !important;
+    flex:0 0 22px !important;
+    width:calc(100% - var(--pk-sidebar-width)) !important;
+    height:22px !important;
+    min-height:22px !important;
+    max-height:22px !important;
+    margin:0 0 0 var(--pk-sidebar-width) !important;
+    padding:0 16px !important;
+    box-sizing:border-box !important;
+    z-index:2 !important;
+    display:block !important;
+    background:#fff !important;
+    color:#263b4b !important;
+    border:0 !important;
+    border-top:1px solid rgba(189,152,79,.45) !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+  }
+}
+body > footer .footer-row {
+  position:relative !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  width:100% !important;
+  height:21px !important;
+  min-height:21px !important;
+  margin:0 !important;
+  padding:0 !important;
+  gap:0 !important;
+  box-sizing:border-box !important;
+}
+body > footer .footer-tagline,
+body > footer .footer-status {
+  margin:0 !important;
+  padding:0 !important;
+  color:#55585e !important;
+  font-family:Arial,sans-serif !important;
+  font-size:10px !important;
+  font-weight:400 !important;
+  line-height:12px !important;
+  white-space:nowrap !important;
+}
+body > footer .footer-status {
+  position:absolute !important;
+  left:50% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+}
+body > footer .footer-links {
+  display:flex !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  width:auto !important;
+  gap:16px !important;
+  margin:0 0 0 auto !important;
+  padding:0 !important;
+}
+body > footer .footer-links p { margin:0 !important; padding:0 !important; }
+body > footer .footer-links a {
+  color:#263b4b !important;
+  font-family:Arial,sans-serif !important;
+  font-size:10px !important;
+  font-weight:400 !important;
+  line-height:12px !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+}
+body > footer .footer-links a:hover { color:#b99045 !important; }
+@media (max-width:760px) {
+  body { min-height:100vh !important; min-height:100dvh !important; }
+  body > header {
+    position:fixed !important;
+    top:0 !important; left:0 !important; right:0 !important; bottom:auto !important;
+    width:100% !important; height:64px !important;
+    min-height:64px !important; max-height:64px !important;
+  }
+  body > main#pk-main-kachel {
+    position:relative !important;
+    inset:auto !important;
+    flex:1 0 auto !important;
+    width:100% !important;
+    max-width:none !important;
+    height:auto !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:76px 10px 24px !important;
+    overflow:visible !important;
+  }
+  body > footer {
+    position:relative !important;
+    inset:auto !important;
+    flex:0 0 48px !important;
+    width:100% !important;
+    height:48px !important;
+    min-height:48px !important;
+    max-height:48px !important;
+    margin:0 !important;
+    padding:3px 8px !important;
+    box-sizing:border-box !important;
+    background:#fff !important;
+    border:0 !important;
+    border-top:1px solid rgba(189,152,79,.45) !important;
+  }
+  body > footer .footer-row { height:41px !important; min-height:41px !important; }
+}
+</style>
 </head>
 <body><header>
   <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -1445,14 +1602,14 @@ body > footer {
 </div>
 <div class="pk-notice"><strong>Der öffentliche Chat wird vorbereitet.</strong><p>Nach der technischen Umsetzung können Besucher die öffentlichen Bereiche lesen. Für das Schreiben ist voraussichtlich ein kostenloses Nutzerkonto erforderlich.</p></div>
 </div></div></main><footer>
-<div class="footer-row">
-<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a href="datenschutz.html">Datenschutz</a></p>
-<p><a href="impressum.html">Impressum</a></p>
-</div>
-</div>
+  <div class="footer-row">
+    <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+    <p class="footer-status">Website im Aufbau</p>
+    <div class="footer-links">
+      <p><a href="datenschutz.html">Datenschutz</a></p>
+      <p><a href="impressum.html">Impressum</a></p>
+    </div>
+  </div>
 </footer>
 <div aria-hidden="true" hidden="" id="pk-registration-modal">
 <main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
@@ -1655,135 +1812,3 @@ document.addEventListener("click", function(event) {
 <script id="pk-chat-mobile-navigation">document.addEventListener("DOMContentLoaded",function(){const h=document.querySelector("body > header"),b=h&&h.querySelector(".pk-mobile-menu-toggle"),n=h&&h.querySelector("#pk-main-navigation");if(!b||!n)return;function close(){h.classList.remove("pk-mobile-menu-open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Menü öffnen");}b.addEventListener("click",function(){const open=b.getAttribute("aria-expanded")==="true";if(open)close();else{h.classList.add("pk-mobile-menu-open");b.setAttribute("aria-expanded","true");b.setAttribute("aria-label","Menü schließen");}});n.querySelectorAll("a").forEach(a=>a.addEventListener("click",close));document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});window.addEventListener("resize",()=>{if(window.innerWidth>760)close();});});</script>
 </body>
 </html>
-
-<style id="pk-footer-index-identisch">
-
-/* PARTNERKONTOR – einheitlicher Fußbereich wie auf der Startseite */
-:root { --pk-footer-height: 22px; }
-html body > footer {
-  position: fixed !important;
-  top: auto !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 268px !important;
-  width: calc(100% - 268px) !important;
-  height: 22px !important;
-  min-height: 22px !important;
-  max-height: 22px !important;
-  margin: 0 !important;
-  padding: 0 16px !important;
-  box-sizing: border-box !important;
-  display: block !important;
-  z-index: 10035 !important;
-  background: #fff !important;
-  border: 0 !important;
-  border-top: 1px solid rgba(189,152,79,.45) !important;
-  color: #55585e !important;
-  box-shadow: none !important;
-}
-html body > footer .footer-row {
-  position: relative !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: nowrap !important;
-  width: 100% !important;
-  max-width: none !important;
-  height: 21px !important;
-  min-height: 21px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  gap: 0 !important;
-  text-align: left !important;
-  box-sizing: border-box !important;
-}
-html body > footer .footer-tagline,
-html body > footer .footer-status {
-  position: static !important;
-  display: block !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  color: #55585e !important;
-  font-family: Arial, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 400 !important;
-  line-height: 12px !important;
-  white-space: nowrap !important;
-  transform: none !important;
-}
-html body > footer .footer-status {
-  position: absolute !important;
-  left: 50% !important;
-  top: 50% !important;
-  transform: translate(-50%,-50%) !important;
-}
-html body > footer .footer-links {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-end !important;
-  width: auto !important;
-  margin: 0 0 0 auto !important;
-  padding: 0 !important;
-  gap: 16px !important;
-  white-space: nowrap !important;
-}
-html body > footer .footer-links p { margin: 0 !important; padding: 0 !important; }
-html body > footer .footer-links a {
-  color: #263b4b !important;
-  font-family: Arial, sans-serif !important;
-  font-size: 10px !important;
-  font-weight: 400 !important;
-  line-height: 12px !important;
-  text-decoration: none !important;
-}
-html body > footer .footer-links a:hover { color: #b99045 !important; }
-
-@media (max-width: 760px) {
-  html body > footer {
-    left: 0 !important;
-    width: 100% !important;
-    height: 48px !important;
-    min-height: 48px !important;
-    max-height: 48px !important;
-    padding: 3px 8px !important;
-  }
-  html body > footer .footer-row {
-    height: 41px !important;
-    min-height: 41px !important;
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    grid-template-areas: "tagline tagline" "status links" !important;
-    align-content: center !important;
-    justify-content: stretch !important;
-    gap: 3px 8px !important;
-    text-align: center !important;
-  }
-  html body > footer .footer-tagline {
-    grid-area: tagline !important;
-    justify-self: center !important;
-    white-space: normal !important;
-    font-size: 9px !important;
-    line-height: 11px !important;
-  }
-  html body > footer .footer-status {
-    position: static !important;
-    grid-area: status !important;
-    justify-self: end !important;
-    transform: none !important;
-    font-size: 9px !important;
-    line-height: 11px !important;
-  }
-  html body > footer .footer-links {
-    grid-area: links !important;
-    justify-self: start !important;
-    width: auto !important;
-    gap: 10px !important;
-    margin: 0 !important;
-  }
-  html body > footer .footer-links a {
-    font-size: 9px !important;
-    line-height: 11px !important;
-  }
-}
-
-</style>
