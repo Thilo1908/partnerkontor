@@ -3652,6 +3652,20 @@ body > footer .footer-status { position:absolute !important; left:50% !important
 </style>
 
 </body>
+
+<style id="pk-marktplatz-footer-flow-final">
+/* Fußzeile im Dokumentfluss: unten bei kurzen Seiten, beim Scrollen bei langen Seiten. */
+html, body { height:auto !important; min-height:100% !important; max-height:none !important; overflow-x:hidden !important; overflow-y:auto !important; }
+body { min-height:100vh !important; display:flex !important; flex-direction:column !important; }
+body > header { flex:0 0 auto !important; }
+body > main { flex:1 0 auto !important; min-height:0 !important; }
+html body > footer { position:relative !important; inset:auto !important; top:auto !important; right:auto !important; bottom:auto !important; left:auto !important; z-index:1 !important; flex:0 0 22px !important; width:calc(100% - 268px) !important; height:22px !important; min-height:22px !important; max-height:22px !important; margin: auto 0 0 268px !important; padding:0 16px !important; box-sizing:border-box !important; }
+@media (max-width:760px) {
+  body { min-height:100vh !important; display:flex !important; flex-direction:column !important; }
+  body > main { flex:1 0 auto !important; }
+  html body > footer { flex:0 0 48px !important; width:100% !important; height:48px !important; min-height:48px !important; max-height:48px !important; margin: auto 0 0 0 !important; padding:3px 8px !important; }
+}
+</style>
 </html>
 
 <style id="pk-footer-index-identisch">
