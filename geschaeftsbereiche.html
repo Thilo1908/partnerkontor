@@ -1389,6 +1389,15 @@ body > header .pk-header-login { display:inline-flex !important; position:fixed 
     gap:0 !important;
     box-sizing:border-box !important;
   }
+  /* Status exakt wie auf index.html vertikal und horizontal zentrieren. */
+  html body > footer .footer-status {
+    position:absolute !important;
+    left:50% !important;
+    top:50% !important;
+    transform:translate(-50%,-50%) !important;
+    margin:0 !important;
+    line-height:normal !important;
+  }
 }
 html body > footer .footer-links a,
 html body > footer .footer-links a[href="datenschutz.html"] {
@@ -1453,6 +1462,12 @@ html body > footer .footer-links a:focus-visible {
     height:41px !important;
     min-height:41px !important;
   }
+}
+
+/* KONTOR-Farbe im Navigationslogo exakt wie auf index.html */
+body > header .logo span {
+  color: #d5ad68 !important;
+  -webkit-text-fill-color: #d5ad68 !important;
 }
 </style>
 
