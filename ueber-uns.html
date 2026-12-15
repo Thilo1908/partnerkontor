@@ -1048,6 +1048,30 @@ body > footer .footer-links { gap:12px !important; }
 }
 </style>
 
+
+<style id="pk-ueber-footer-bottom-viewport-correction">
+@media (min-width:761px) {
+  html, body { min-height:100% !important; height:auto !important; }
+  body {
+    min-height:calc(100dvh + 19px) !important;
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  body > main#pk-main-kachel {
+    flex:1 0 auto !important;
+    min-height:0 !important;
+    margin-bottom:0 !important;
+  }
+  body > footer {
+    flex:0 0 22px !important;
+    height:22px !important;
+    min-height:22px !important;
+    margin-top:auto !important;
+    margin-bottom:0 !important;
+  }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
