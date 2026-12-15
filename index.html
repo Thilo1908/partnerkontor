@@ -1294,6 +1294,72 @@ body > footer { position:fixed; z-index:10035; left:var(--pk-sidebar-width); rig
 @media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation { transition:none; } }
 </style>
 
+
+<style id="pk-sidebar-full-height-final">
+/* Desktop: Navigation inklusive Logo durchgehend vom oberen bis zum unteren Bildschirmrand. */
+@media (min-width:761px) {
+  :root { --pk-sidebar-width:258px; --pk-footer-height:48px; }
+  body > header {
+    position:fixed !important; top:0 !important; left:0 !important; right:auto !important; bottom:0 !important;
+    width:var(--pk-sidebar-width) !important; height:100vh !important; height:100dvh !important;
+    min-height:100vh !important; max-height:none !important; padding:22px 14px 14px !important;
+    display:flex !important; flex-direction:column !important; align-items:stretch !important;
+    justify-content:flex-start !important; gap:0 !important;
+    background:linear-gradient(180deg,#10344d 0%,#08283d 100%) !important;
+    border:0 !important; border-right:1px solid #bd984f !important;
+    box-shadow:3px 0 14px rgba(16,46,68,.16) !important;
+  }
+  body > header .logo {
+    display:block !important; width:max-content !important; max-width:100% !important;
+    margin:0 0 22px 7px !important; padding-bottom:11px !important;
+    color:#fff !important; font-size:21px !important; letter-spacing:1px !important;
+  }
+  body > header .logo span { color:#d5ad68 !important; }
+  body > header nav#pk-main-navigation {
+    position:absolute !important; top:91px !important; left:0 !important; right:0 !important; bottom:0 !important;
+    width:100% !important; min-width:0 !important; max-width:none !important;
+    height:auto !important; max-height:none !important; padding:8px 13px 18px !important;
+    display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important;
+    align-items:stretch !important; justify-content:flex-start !important; gap:5px !important;
+    overflow-y:auto !important; overflow-x:hidden !important;
+    background:transparent !important; border:0 !important; box-shadow:none !important;
+  }
+  body > header nav#pk-main-navigation a { width:100% !important; min-height:42px !important; }
+  body > header .pk-mobile-menu-toggle { display:none !important; }
+  body > main#pk-main-kachel {
+    top:10px !important; left:calc(var(--pk-sidebar-width) + 12px) !important;
+    right:12px !important; bottom:calc(var(--pk-footer-height) + 10px) !important;
+    width:auto !important; max-width:none !important; margin:0 !important;
+  }
+  body > footer {
+    position:fixed !important; left:var(--pk-sidebar-width) !important; right:0 !important; bottom:0 !important;
+    height:var(--pk-footer-height) !important; min-height:var(--pk-footer-height) !important;
+  }
+}
+/* Handy: Kopfzeile bleibt kompakt; das Menü öffnet darunter als vollständige Seitenleiste. */
+@media (max-width:760px) {
+  body > header {
+    position:fixed !important; top:0 !important; left:0 !important; right:0 !important; bottom:auto !important;
+    width:100% !important; height:64px !important; min-height:64px !important; max-height:64px !important;
+    flex-direction:row !important; align-items:center !important; justify-content:space-between !important;
+    padding:7px 12px !important; background:#fff !important; border-bottom:1px solid #bd984f !important;
+  }
+  body > header .logo { display:block !important; margin:0 !important; color:#172b3b !important; font-size:21px !important; }
+  body > header nav#pk-main-navigation {
+    position:fixed !important; top:64px !important; left:0 !important; right:auto !important; bottom:0 !important;
+    width:min(258px,84vw) !important; min-width:0 !important; max-width:84vw !important;
+    height:auto !important; max-height:none !important; padding:16px 12px !important;
+    transform:translateX(-105%) !important; transition:transform .22s ease !important;
+    overflow-y:auto !important; background:linear-gradient(180deg,#10344d 0%,#08283d 100%) !important;
+    border-right:1px solid #bd984f !important; box-shadow:3px 0 14px rgba(16,46,68,.25) !important;
+  }
+  body > header.pk-mobile-menu-open nav#pk-main-navigation { transform:translateX(0) !important; }
+  body > main#pk-main-kachel { top:72px !important; left:6px !important; right:6px !important; bottom:56px !important; width:auto !important; margin:0 !important; }
+  body > footer { left:0 !important; right:0 !important; bottom:0 !important; height:48px !important; }
+}
+@media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation { transition:none !important; } }
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
