@@ -394,6 +394,7 @@ textarea {
   font-weight: 700;
 }
 
+.wallet-bank-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border:1px solid #c9a65b;border-radius:8px;background:#eaf4fb;color:#17344d;font-weight:700;text-decoration:none;min-height:42px}
 .wallet-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1187,7 +1188,7 @@ body > header.pk-site-header {
       <div id="walletBalance" class="wallet-balance" aria-live="polite">Guthaben wird geladen ...</div>
       <div class="wallet-actions">
         <button id="walletRefreshButton" type="button">Guthaben aktualisieren</button>
-        <button id="walletTopupButton" type="button">Wallet aufladen (Simulation)</button>
+        <a class="wallet-bank-link" href="simulationsbank.html">Zur Simulationsbank</a>
       </div>
       <p id="walletStatus" class="muted" aria-live="polite"></p>
       <div class="wallet-note">
@@ -2490,7 +2491,8 @@ const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
       walletCheckoutStatus.className = type;
     }
 
-    document.getElementById("walletTopupButton").addEventListener("click", () => {
+    const walletTopupButton = document.getElementById("walletTopupButton");
+    if (walletTopupButton) walletTopupButton.addEventListener("click", () => {
       walletSimulationReference = neueWalletReferenz();
       walletCheckoutReference.textContent = walletSimulationReference;
       setCheckoutMessage("");
