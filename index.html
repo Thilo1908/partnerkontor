@@ -1385,6 +1385,20 @@ body { min-height:100vh !important; background:#e6f4fb !important; }
 }
 </style>
 
+
+<style id="pk-public-navigation-footer-final">
+html, body { min-height:100% !important; }
+body { min-height:100vh !important; display:flex !important; flex-direction:column !important; border:0 !important; outline:0 !important; }
+body > main#pk-main-kachel { flex:1 0 auto !important; border:0 !important; outline:0 !important; box-shadow:none !important; }
+body > footer { flex:0 0 auto !important; margin-top:auto !important; position:relative !important; inset:auto !important; border:0 !important; border-top:1px solid rgba(189,152,79,.35) !important; }
+@media (min-width:761px) {
+  body > main#pk-main-kachel { margin-left:calc(var(--pk-sidebar-width) + 12px) !important; }
+  body > footer { margin-left:var(--pk-sidebar-width) !important; }
+}
+/* Keine äußere Goldumrandung um die Präsentationsfläche. */
+body > main#pk-main-kachel, #pk-page-content { border:0 !important; outline:0 !important; }
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -1400,8 +1414,6 @@ body { min-height:100vh !important; background:#e6f4fb !important; }
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
 <a href="chat.html">Öffentlicher Chat</a>
-<a href="buero-speicher.html">Büro &amp; Speicher</a>
-<a href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <a class="pk-member-link" aria-controls="pk-registration-modal" aria-haspopup="dialog" href="#pk-registration-modal" onclick="pkOeffneRegistrierung(event)">Mitglied werden</a>
 </nav>
 
@@ -1542,7 +1554,6 @@ body { min-height:100vh !important; background:#e6f4fb !important; }
 </section></div>
 </main><footer>
 <div class="footer-row">
-<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <div class="footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="footer-tagline-second">Starke Partner.</span></div>
 <p class="footer-status">Website im Aufbau</p>
 <div class="footer-links">
