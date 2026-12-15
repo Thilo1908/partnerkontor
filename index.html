@@ -1351,6 +1351,31 @@ body.pk-shell-active > footer .footer-tagline-second {
 }
 </style>
 
+
+<style id="pk-full-width-flow-layout">
+/* Startseite: Inhalt nutzt die gesamte verfügbare Fläche; Fußzeile folgt am Dokumentende. */
+html { height:auto !important; min-height:100%; overflow-x:hidden !important; overflow-y:auto !important; }
+body { height:auto !important; min-height:100vh; min-height:100dvh; overflow:visible !important; overflow-x:hidden !important; background:linear-gradient(145deg,#e8f5fb 0%,#dceef7 55%,#edf7fb 100%) !important; }
+body.pk-shell-active > main#pk-main-kachel {
+  position:relative !important; inset:auto !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important;
+  display:block; width:100% !important; max-width:none !important; min-width:0; height:auto !important; min-height:0; max-height:none !important;
+  margin:0 !important; padding:22px clamp(16px,2.2vw,34px) 28px !important;
+  overflow:visible !important; overscroll-behavior:auto !important; scrollbar-gutter:auto !important;
+  border:0 !important; outline:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:transparent !important;
+}
+body.pk-shell-active > footer {
+  position:static !important; inset:auto !important; left:auto !important; right:auto !important; bottom:auto !important;
+  display:block; width:100% !important; height:auto !important; min-height:58px; margin:0 !important; padding:12px 20px;
+  border-top:1px solid rgba(197,161,91,.72); background:rgba(255,255,255,.94);
+}
+body.pk-shell-active > footer .footer-row { width:100%; max-width:none; }
+@media (max-width:700px) {
+  body.pk-shell-active { padding-top:var(--pk-topbar) !important; padding-left:0 !important; }
+  body.pk-shell-active > main#pk-main-kachel { width:100% !important; margin:0 !important; padding:16px 14px 24px !important; }
+  body.pk-shell-active > footer { margin:0 !important; padding:12px 12px !important; }
+}
+</style>
 </head>
 <body data-pk-shell data-pk-page="start"><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
