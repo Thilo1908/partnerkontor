@@ -1025,6 +1025,29 @@ body {
 <style id="pk-login-button-from-index-final">
 body > header .pk-header-login { display:inline-flex !important; position:fixed !important; top:13px !important; right:62px !important; z-index:10055 !important; min-height:36px !important; padding:7px 14px !important; border:1px solid #a9d8ed !important; border-radius:22px !important; background:linear-gradient(120deg,#eaf7fc,#cceaf7) !important; color:#17384a !important; text-decoration:none !important; font-size:13px !important; font-weight:700 !important; }
 </style>
+
+<style id="pk-footer-identical-to-geschaeftsbereiche">
+html, body { min-height:100% !important; }
+body { min-height:100vh !important; min-height:100dvh !important; display:flex !important; flex-direction:column !important; }
+body > footer {
+  position:relative !important; inset:auto !important; z-index:auto !important;
+  flex:0 0 22px !important; width:calc(100% - var(--pk-sidebar-width)) !important;
+  height:22px !important; min-height:22px !important;
+  margin: auto 0 0 var(--pk-sidebar-width) !important;
+  padding:3px 16px !important; background:#fff !important;
+  border-top:1px solid #bd984f !important;
+}
+body > footer .footer-row { min-height:16px !important; gap:4px 12px !important; }
+body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a {
+  font-size:10px !important; line-height:1.2 !important;
+}
+body > footer .footer-links { gap:12px !important; }
+@media (max-width:760px) {
+  body > footer { width:100% !important; margin: auto 0 0 !important; padding:4px 8px !important; }
+  body > footer .footer-row { min-height:16px !important; gap:3px 8px !important; }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -1128,8 +1151,7 @@ body > header .pk-header-login { display:inline-flex !important; position:fixed 
 </section></div>
 </main><footer>
 <div class="footer-row">
-
-<div class="footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="footer-tagline-second">Starke Partner.</span></div>
+<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
 <p class="footer-status">Website im Aufbau</p>
 <div class="footer-links">
 <p><a href="datenschutz.html">Datenschutz</a></p>
