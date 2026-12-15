@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PARTNERKONTOR – Partnerbereich</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  
-
-
-<style>
+  <style>
 * {
   box-sizing: border-box;
 }
@@ -198,7 +195,7 @@ button:disabled {
 
 .partner-title-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
   width: 100%;
@@ -209,16 +206,11 @@ button:disabled {
   justify-self: start;
 }
 
-.partner-title-row #logoutButton {
-  position: static;
-  justify-self: end;
-  margin: 0;
-}
 
 .partner-account-actions {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
   gap: 10px;
   width: auto;
@@ -472,15 +464,10 @@ textarea {
     font-size: clamp(22px, 5vw, 30px);
   }
 
-  .partner-title-row #logoutButton {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .partner-account-actions {
     grid-column: 1 / -1;
     grid-row: 2;
-    justify-self: center;
+    justify-content: center;
   }
 
   .partner-section-nav {
@@ -508,239 +495,610 @@ textarea {
 }
 
 /* Gemeinsamer PARTNERKONTOR-Kopf- und Fußbereich */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-}
 .pk-site-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+  position: relative;
+  z-index: 20;
+  width: min(1600px, calc(100% - 48px));
+  margin: 18px auto 22px;
+  padding: 15px 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 24px;
-  width: 100%;
-  min-height: 68px;
-  padding: 10px 5%;
-  background: #fff;
-  border-bottom: 1px solid #bd984f;
+  gap: 22px;
+  color: #17344d;
+  background: rgba(247, 251, 254, .96);
+  border: 1px solid #c9a65b;
+  border-radius: 14px;
+  box-shadow: 0 3px 14px rgba(23, 52, 77, .08);
 }
 .pk-header-help {
-  flex: 0 0 auto;
-  padding: 8px 12px;
-  border: 1px solid rgba(135,190,220,.3);
-  border-radius: 24px;
-  color: #263b4b;
+  color: #17344d;
   text-decoration: none;
   font-size: 14px;
-}
-.pk-site-logo {
-  position: relative;
-  flex: 0 0 auto;
-  padding-bottom: 8px;
-  color: #000;
-  font-size: 25px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
   white-space: nowrap;
 }
-.pk-site-logo span, .pk-footer-logo span { color: #98712d; }
-.pk-logo-swoosh {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  bottom: 1px;
-  height: 2px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #c9a65b 20%, #e6ca82 50%, #c9a65b 80%, transparent);
+.pk-site-logo, .pk-footer-logo {
+  position: relative;
+  flex: 0 0 auto;
+  color: #17344d;
+  font-family: Arial, sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
 }
-.pk-site-header nav {
+.pk-site-logo span, .pk-footer-logo span { color: #b28a3e; }
+.pk-logo-swoosh {
+  display: block;
+  width: 72%;
+  height: 3px;
+  margin: 3px auto 0;
+  background: linear-gradient(90deg, transparent, #b28a3e 25%, #d7bd7b 75%, transparent);
+  border-radius: 50%;
+  transform: skewX(-25deg);
+}
+#pk-mobile-navigation {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 8px 17px;
 }
-.pk-site-header nav a {
-  padding: 8px 11px;
-  border: 1px solid rgba(135,190,220,.3);
-  border-radius: 24px;
-  color: #000;
+#pk-mobile-navigation a {
+  color: #17344d;
   text-decoration: none;
+  font-family: Arial, sans-serif;
   font-size: 14px;
-  white-space: nowrap;
-  transition: .2s;
+  padding: 7px 2px;
+  border-bottom: 2px solid transparent;
 }
-.pk-site-header nav a:hover, .pk-site-header nav a[aria-current="page"] {
-  background: #dff3fc;
-  border-color: #9bd2ed;
-  color: #17384a;
-  box-shadow: 0 0 12px rgba(145,211,240,.45);
+#pk-mobile-navigation a:hover,
+#pk-mobile-navigation a.pk-area-current {
+  color: #80652f;
+  border-bottom-color: #c9a65b;
 }
-.pk-mobile-menu-toggle, .pk-mobile-only-link { display: none; }
-.partner-shell { flex: 1 0 auto; }
-.pk-site-footer {
-  flex: 0 0 auto;
-  width: 100%;
-  padding: 10px 2vw;
+.pk-mobile-menu-toggle {
+  display: none;
+  width: 42px;
+  height: 38px;
+  padding: 8px;
+  border: 1px solid #c9a65b;
+  border-radius: 8px;
   background: #fff;
-  border-top: 1px solid #bd984f;
+  cursor: pointer;
+}
+.pk-mobile-menu-toggle span {
+  display: block;
+  height: 2px;
+  margin: 4px 0;
+  background: #17344d;
+}
+.pk-mobile-only-link { display: none; }
+.pk-site-footer {
+  width: min(1600px, calc(100% - 48px));
+  margin: 22px auto 18px;
+  padding: 14px 20px;
+  color: #17344d;
+  background: rgba(247, 251, 254, .96);
+  border: 1px solid #c9a65b;
+  border-radius: 14px;
 }
 .pk-footer-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 18px;
-  width: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
+  gap: 16px;
+  flex-wrap: wrap;
 }
-.pk-footer-logo {
-  position: relative;
-  flex: 0 0 auto;
-  display: inline-block;
-  padding-bottom: 8px;
-  color: #000;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
+.pk-footer-logo { font-size: 18px; }
+.pk-footer-tagline {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  text-align: center;
 }
-.pk-footer-tagline { color: #555; font-size: 12px; }
-.pk-footer-links { display: flex; gap: 16px; margin-left: auto; }
-.pk-footer-links a { color: #000; text-decoration: none; font-size: 12px; }
-.pk-footer-links a:hover { color: #98712d; }
-.pk-footer-status { margin: 0; color: #555; font-size: 12px; }
-@media (max-width: 1000px) {
-  .pk-site-header { gap: 10px; padding-left: 2%; padding-right: 2%; }
-  .pk-site-logo { font-size: 22px; }
-  .pk-site-header nav { gap: 5px; }
-  .pk-site-header nav a { padding: 7px 8px; font-size: 12px; }
+.pk-footer-tagline-second { color: #80652f; }
+.pk-footer-status {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  color: #66798a;
 }
-@media (max-width: 700px) {
+.pk-footer-links {
+  display: flex;
+  gap: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+.pk-footer-links a { color: #17344d; text-decoration: none; }
+.pk-footer-links a:hover { color: #80652f; text-decoration: underline; }
+
+@media (max-width: 760px) {
   .pk-site-header {
-    position: sticky;
-    height: 68px;
-    min-height: 68px;
-    max-height: 68px;
-    flex-wrap: nowrap;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 8px 14px;
+    width: calc(100% - 20px);
+    margin: 8px auto 14px;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
   }
-  .pk-header-help { display: none; }
-  .pk-site-logo { order: 1; margin: 0 auto 0 0; font-size: clamp(18px,5vw,22px); }
-  .pk-site-header .pk-mobile-menu-toggle {
-    order: 2;
-    display: flex;
-    flex: 0 0 44px;
-    width: 44px;
-    height: 42px;
-    padding: 9px 10px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-    border: 1px solid rgba(196,155,85,.72) !important;
-    border-radius: 11px !important;
-    background: linear-gradient(110deg,#f5fbff,#dceff8,#c9e6f4) !important;
-  }
-  .pk-mobile-menu-toggle span {
-    display: block;
-    width: 21px;
-    height: 2px;
-    border-radius: 2px;
-    background: #263b4b;
-    transition: transform .18s ease, opacity .18s ease;
-  }
-  .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .pk-site-header nav {
+  .pk-header-help { grid-column: 1; grid-row: 1; font-size: 13px; }
+  .pk-site-logo { grid-column: 1; grid-row: 2; justify-self: start; font-size: 20px; }
+  .pk-mobile-menu-toggle { display: block; grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+  #pk-mobile-navigation {
     display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    z-index: 1001;
+    grid-column: 1 / -1;
+    grid-row: 3;
     width: 100%;
-    margin: 0;
-    padding: 12px 14px 15px;
-    flex: 0 0 auto;
+    padding-top: 9px;
+    border-top: 1px solid #e1d3b2;
     flex-direction: column;
     align-items: stretch;
-    justify-content: flex-start;
-    gap: 7px;
-    background: #fff;
-    border-top: 1px solid rgba(196,155,85,.35);
-    border-bottom: 1px solid #bd984f;
-    box-shadow: 0 8px 16px rgba(23,43,59,.12);
+    gap: 0;
   }
-  .pk-site-header nav.pk-menu-open { display: flex; }
-  .pk-site-header nav a, .pk-site-header nav .pk-mobile-only-link {
-    display: flex;
-    width: 100%;
-    min-height: 42px;
-    box-sizing: border-box;
-    justify-content: flex-start;
-    padding: 10px 14px;
-    border: 1px solid rgba(135,190,220,.35);
-    border-radius: 11px;
-    background: #fff;
-    color: #263b4b;
+  #pk-mobile-navigation.is-open { display: flex; }
+  #pk-mobile-navigation a {
+    padding: 10px 5px;
+    border-bottom: 1px solid #e8edf1;
     font-size: 15px;
-    text-align: left;
-    box-shadow: none;
   }
-  .pk-footer-row { flex-wrap: wrap; justify-content: center; text-align: center; gap: 5px 12px; }
-  .pk-footer-logo { font-size: 14px; }
-  .pk-footer-tagline { width: 100%; }
-  .pk-footer-tagline-second { display: block; }
-  .pk-footer-status { width: 100%; }
-  .pk-footer-links { justify-content: center; width: 100%; margin-left: 0; }
+  .pk-mobile-only-link { display: block; }
+  .pk-site-footer {
+    width: calc(100% - 20px);
+    margin: 16px auto 10px;
+    padding: 12px;
+  }
+  .pk-footer-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    text-align: center;
+  }
+  .pk-footer-tagline { font-size: 13px; }
+}
+
+.partner-account-data-row {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  align-items:center;
+  gap:8px 18px;
+  color:#17344d;
+  line-height:1.45;
+}
+.partner-account-data-part { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:600px) {
+  .partner-account-data-row { gap:6px 9px; font-size:12px; }
+}
+
+</style>
+  
+
+
+
+<style id="pk-partner-startpage-shell">
+:root {
+  --pk-header-h:76px;
+  --pk-footer-h:48px;
+  --pk-iceblue:#e6f4fb;
+  --pk-ink:#172b3b;
+  --pk-gold:#bd984f;
+}
+html { overflow:hidden; }
+body {
+  height:100vh; height:100dvh; min-height:0;
+  display:block; overflow:hidden; background:#fff;
+  color:var(--pk-ink);
+}
+body > header {
+  position:fixed; inset:0 0 auto; z-index:10000;
+  height:auto; min-height:var(--pk-header-h); max-height:none; padding:10px 4%;
+  display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:12px;
+  background:#fff; color:#172b3b; border-bottom:1px solid var(--pk-gold);
+}
+.logo,.footer-logo {
+  position:relative; display:inline-block; flex:0 0 auto;
+  padding-bottom:11px; color:#172b3b; font-size:25px; font-weight:700; letter-spacing:1.5px;
+  white-space:nowrap; text-decoration:none;
+}
+.logo span,.footer-logo span { color:#d5ad68; }
+.logo > .pk-logo-swoosh,.footer-logo > .pk-logo-swoosh {
+  position:absolute; left:1px; bottom:2px; display:block; width:92%; height:3px;
+  border:0; border-radius:100% 12% 100% 12%;
+  background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%);
+  transform:skewX(-28deg) rotate(-1.5deg); transform-origin:left center;
+  box-shadow:0 1px 7px rgba(226,177,83,.48); pointer-events:none;
+}
+body > header nav {
+  display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:center;
+  flex-wrap:nowrap; gap:clamp(5px,1vw,15px);
+}
+body > header nav a,.pk-header-help,.pk-header-login {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:38px; padding:8px 13px; border:1px solid rgba(135,190,220,.35);
+  border-radius:24px; background:#fff; color:#263b4b; text-decoration:none;
+  font-size:14px; font-weight:600; white-space:nowrap;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease,transform .2s ease;
+}
+body > header nav a:hover,.pk-header-help:hover,.pk-header-login:hover,
+body > header nav a:focus-visible,.pk-header-help:focus-visible,.pk-header-login:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f;
+  box-shadow:0 0 10px rgba(145,211,240,.45); outline:none;
+}
+body > header nav a[aria-current="page"] {
+  color:#17384a; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd);
+  border-color:#9bd2ed; box-shadow:inset 0 0 18px rgba(255,255,255,.45);
+}
+body > header nav a[aria-current="page"]:hover { transform:none; }
+body > header .pk-mobile-menu-toggle,body > header nav .pk-mobile-menu-extra { display:none; }
+.pk-header-help { color:#52677b; border-color:#c9dce9; }
+.pk-header-login { color:#80652f; border-color:#d9c99f; }
+
+body > .partner-shell {
+  position:fixed; top:calc(var(--pk-header-h) + 10px); right:0;
+  bottom:calc(var(--pk-footer-h) + 10px); left:0;
+  width:calc(100% - 48px); max-width:1348px; min-width:0;
+  min-height:0; height:auto; margin:0 auto; padding:22px;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-gutter:stable; border:1px solid var(--pk-gold); border-radius:22px;
+  background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%);
+  color:var(--pk-ink);
+  box-shadow:0 0 14px rgba(225,182,94,.22),inset 0 0 24px rgba(255,255,255,.45);
+  -webkit-overflow-scrolling:touch;
+}
+body > footer {
+  position:fixed; inset:auto 0 0; z-index:10000;
+  height:var(--pk-footer-h); min-height:var(--pk-footer-h);
+  display:flex; align-items:center; justify-content:center; padding:6px 2vw;
+  border-top:1px solid var(--pk-gold); background:#fff; color:#172b3b; font-size:12px;
+}
+body > footer .footer-row {
+  display:grid; grid-template-columns:max-content minmax(0,1fr) max-content;
+  align-items:center; column-gap:16px; width:100%; max-width:1500px; margin:0 auto;
+}
+body > footer .footer-logo { font-size:16px; letter-spacing:1px; }
+body > footer .footer-tagline,body > footer .footer-status { margin:0; color:#55585e; white-space:nowrap; }
+body > footer .footer-status { position:absolute; left:50%; transform:translateX(-50%); }
+body > footer .footer-links { display:flex; align-items:center; justify-content:flex-end; gap:16px; margin-left:auto; white-space:nowrap; }
+body > footer .footer-links p { margin:0; }
+body > footer .footer-links a { color:#263b4b; font-size:12px; text-decoration:none; }
+body > footer .footer-links a:hover { color:#b99045; }
+
+@media(max-width:1100px) {
+  :root { --pk-header-h:112px; }
+  body > header { flex-wrap:wrap; justify-content:center; align-content:center; gap:6px 10px; padding:8px 3%; }
+  body > header .pk-header-help { order:0; }
+  body > header .logo { order:1; font-size:22px; }
+  body > header .pk-header-login { order:2; }
+  body > header nav { order:3; flex:1 1 100%; width:100%; flex-wrap:wrap; gap:5px 8px; }
+  body > header nav a { min-height:32px; padding:6px 9px; font-size:12px; }
+  body > footer { height:68px; min-height:68px; }
+  body > footer .footer-row { display:flex; flex-wrap:wrap; justify-content:center; gap:3px 12px; text-align:center; }
+  body > footer .footer-logo { font-size:14px; }
+  body > footer .footer-tagline,body > footer .footer-status { position:static; transform:none; font-size:10px; }
+  body > footer .footer-links { width:100%; justify-content:center; gap:16px; margin:0; }
+  body > footer .footer-links a { font-size:11px; }
+  body > .partner-shell { width:calc(100% - 28px); padding:16px 12px; border-radius:18px; }
+}
+@media(max-width:760px) {
+  :root { --pk-header-h:82px; }
+  html,body { height:auto; min-height:100%; overflow-x:hidden; overflow-y:auto; }
+  body { min-height:100dvh; overflow:visible; }
+  body > header {
+    height:var(--pk-header-h); min-height:var(--pk-header-h); max-height:var(--pk-header-h);
+    flex-wrap:nowrap; justify-content:space-between; align-content:center; gap:10px; padding:8px 18px;
+  }
+  body > header .pk-header-help,body > header .pk-header-login { display:none; }
+  body > header .logo { order:0; font-size:clamp(18px,5vw,25px); }
+  body > header .pk-mobile-menu-toggle {
+    order:1; display:flex; flex:0 0 52px; width:52px; height:48px;
+    flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    padding:8px; border:1px solid #c49b55; border-radius:14px;
+    background:linear-gradient(145deg,#f8fdff,#dceff8); color:#172b3b;
+    box-shadow:0 2px 8px rgba(32,66,91,.10); cursor:pointer;
+  }
+  body > header .pk-mobile-menu-toggle span {
+    display:block; width:26px; height:3px; border-radius:3px;
+    background:#263b4b; transition:transform .2s ease,opacity .2s ease;
+  }
+  body > header nav {
+    display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; z-index:10001;
+    order:2; width:100%; max-height:calc(100dvh - var(--pk-header-h) - 18px);
+    flex:0 1 auto; flex-direction:column; flex-wrap:nowrap; align-items:stretch;
+    justify-content:flex-start; gap:7px; padding:12px 16px 16px;
+    overflow-y:auto; overscroll-behavior:contain;
+    background:rgba(255,255,255,.98); border-bottom:1px solid #bd984f;
+    box-shadow:0 8px 18px rgba(23,43,59,.16);
+  }
+  body > header.pk-mobile-menu-open nav { display:flex; }
+  body > header nav a {
+    display:flex; width:100%; min-height:44px; justify-content:flex-start;
+    padding:10px 14px; border-radius:12px; font-size:15px;
+  }
+  body > header nav .pk-mobile-menu-extra { display:flex; }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(1) { transform:translateY(9px) rotate(45deg); }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity:0; }
+  body > header .pk-mobile-menu-toggle[aria-expanded="true"] span:nth-child(3) { transform:translateY(-9px) rotate(-45deg); }
+
+  body > .partner-shell {
+    display:block; position:relative; inset:auto; width:calc(100% - 28px);
+    max-width:none; min-width:0; height:auto; min-height:0; max-height:none;
+    margin:calc(var(--pk-header-h) + 14px) auto 0; padding:18px 12px;
+    overflow:visible; overscroll-behavior:auto; scrollbar-gutter:auto;
+    border:0; border-radius:0; box-shadow:none;
+    -webkit-overflow-scrolling:auto;
+  }
+  body > footer {
+    display:block; position:static; inset:auto; float:none; clear:both;
+    width:100%; height:auto; min-height:68px; margin:16px 0 0; padding:10px 12px;
+  }
+  body > footer .footer-row {
+    display:grid; grid-template-columns:1fr 1fr;
+    grid-template-areas:"brand tagline" "status links";
+    align-items:center; justify-items:center; gap:5px 8px; text-align:center;
+  }
+  body > footer .footer-logo { grid-area:brand; font-size:13px; }
+  body > footer .footer-tagline { grid-area:tagline; font-size:9px; white-space:normal; line-height:1.2; }
+  body > footer .footer-status { grid-area:status; font-size:9px; white-space:nowrap; }
+  body > footer .footer-links { grid-area:links; width:auto; justify-content:center; gap:10px; margin:0; }
+  body > footer .footer-links a {
+    display:inline-flex; align-items:center; justify-content:center; min-height:27px;
+    padding:4px 11px; border:1px solid #c5a15b; border-radius:7px;
+    background:rgba(222,239,248,.92); color:#182b3a; font-size:11px;
+    font-weight:700; letter-spacing:.2px; text-decoration:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.10);
+  }
+  body > footer .footer-links a:hover,body > footer .footer-links a:focus-visible {
+    background:#f7edda; color:#76551b; outline:2px solid rgba(197,161,91,.28); outline-offset:2px;
+  }
+}
+@media(max-width:390px) {
+  body > header { gap:4px 5px; padding:7px 8px; }
+  body > header nav { gap:4px 5px; }
+  body > header nav a { padding:6px 7px; font-size:11px; }
+  body > .partner-shell { width:calc(100% - 12px); padding:14px 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  body > header *,body > footer * { scroll-behavior:auto !important; transition:none !important; }
+}
+
+/* Kontobereich-Kopf: Schaltflächen exakt im Stil der Hauptnavigation */
+.pk-header-account-actions,.pk-header-auth { display:flex; flex:0 0 auto; align-items:center; justify-content:center; gap:9px; }
+.pk-header-auth { margin-left:auto; }
+.pk-header-account-actions button,.pk-header-auth button {
+  display:inline-flex; align-items:center; justify-content:center; min-height:38px;
+  padding:8px 13px; border:1px solid rgba(135,190,220,.35); border-radius:24px;
+  background:#fff; color:#263b4b; text-decoration:none;
+  font-size:14px; font-weight:600; white-space:nowrap; cursor:pointer;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease;
+}
+.pk-header-auth button { color:#80652f; border-color:#d9c99f; }
+.pk-header-auth #logoutButton { display:none; }
+.pk-header-account-actions button:hover,.pk-header-auth button:hover,
+.pk-header-account-actions button:focus-visible,.pk-header-auth button:focus-visible {
+  background:#eaf4fb; border-color:#c49b55; color:#80652f;
+  box-shadow:0 0 10px rgba(145,211,240,.45); outline:none;
+}
+.pk-header-account-actions .account-unread-button { gap:7px; }
+.partner-title-row .partner-account-actions,.customer-title-row .customer-account-actions { display:none !important; }
+@media(max-width:1100px) {
+  body > header .pk-header-account-actions { order:1; }
+  body > header .pk-header-auth { order:2; margin-left:0; }
+}
+@media(max-width:760px) {
+  body > header { gap:6px; padding:7px 9px; }
+  body > header .pk-header-help { display:none; }
+  body > header .pk-header-account-actions { order:0; flex:1 1 auto; min-width:0; gap:5px; justify-content:flex-start; }
+  body > header .pk-header-account-actions button { min-height:36px; padding:6px 8px; font-size:11px; }
+  body > header .pk-header-auth { display:none; }
+  body > header .pk-mobile-menu-toggle { order:1; flex:0 0 44px; width:44px; height:42px; }
+}
+</style>
+
+<style id="pk-unified-header-button-shapes">
+
+/* Kopfbereich wie auf der Startseite: identische Pillen und automatisch gleiche Zwischenräume */
+@media (min-width:761px) {
+  body > header {
+    display:flex !important;
+    flex-wrap:wrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:8px 10px !important;
+    padding:10px 2% !important;
+  }
+  body > header .pk-header-account-actions,
+  body > header .pk-header-auth,
+  body > header nav { display:contents !important; }
+  body > header nav a,
+  body > header .pk-header-help,
+  body > header .pk-header-account-actions button,
+  body > header .pk-header-auth button,
+  body > header .pk-header-auth a.pk-header-login {
+    flex:0 0 auto !important;
+    margin:0 !important;
+  }
+}
+body > header #headerLoginLink { display:none !important; }
+body > header .pk-header-account-actions button,
+body > header .pk-header-auth button,
+body > header .pk-header-auth a.pk-header-login,
+body > header .pk-header-help,
+body > header nav a {
+  box-sizing:border-box !important;
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  min-height:38px !important;
+  height:38px !important;
+  padding:8px 13px !important;
+  border:1px solid rgba(135,190,220,.35) !important;
+  border-radius:24px !important;
+  background:#fff !important;
+  color:#263b4b !important;
+  font-family:Arial,sans-serif !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+  line-height:20px !important;
+  text-decoration:none !important;
+  white-space:nowrap !important;
+  box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+}
+body > header .pk-header-account-actions button,
+body > header .pk-header-auth button { cursor:pointer; }
+body > header .pk-header-account-actions button:hover,
+body > header .pk-header-auth button:hover,
+body > header .pk-header-auth a.pk-header-login:hover,
+body > header .pk-header-help:hover,
+body > header nav a:hover {
+  background:#eaf4fb !important;
+  border-color:#c49b55 !important;
+  color:#80652f !important;
+  box-shadow:0 0 10px rgba(145,211,240,.45) !important;
+}
+body > header nav a[aria-current="page"] {
+  background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+  border-color:#9bd2ed !important;
+  color:#17384a !important;
+}
+body > header .pk-header-account-actions .account-unread-button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+}
+@media (max-width:760px) {
+  body > header { gap:8px !important; }
+  body > header .pk-header-account-actions { gap:8px !important; }
+  body > header .pk-header-account-actions button {
+    min-height:36px !important;
+    height:36px !important;
+    padding:6px 9px !important;
+    font-size:12px !important;
+  }
 }
 
 </style>
 
-<style id="pk-partner-sidebar-shell">
-:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#10344d;--pk-navy-deep:#08283d;--pk-gold:#c5a15b;--pk-text:#203746}
-html,body{min-height:100%;margin:0}
-body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
-body.pk-partner-shell-active>.pk-site-header{display:none!important}
-.pk-partner-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:18px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
-.pk-partner-top-brand{color:#17364b;text-decoration:none;font-size:clamp(20px,2vw,29px);font-weight:800;letter-spacing:1px;white-space:nowrap}.pk-partner-top-brand span{color:#bd9344}
-.pk-partner-top-slogan{color:#526b7c;font-size:14px;white-space:nowrap}.pk-partner-top-spacer{flex:1}
-.pk-partner-top-actions{display:flex;align-items:center;gap:8px}.pk-partner-top-actions button{padding:8px 13px!important;border-radius:22px!important;font-size:13px!important}
-.pk-partner-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#fff;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease}
-.pk-partner-sidebrand{display:block;padding:24px 18px 20px;border-bottom:1px solid #ffffff2b;text-align:center;text-decoration:none;color:#fff;font-size:21px;font-weight:800;letter-spacing:.5px;white-space:nowrap}.pk-partner-sidebrand span{color:#d8b66d}.pk-partner-sidebrand i{display:block;height:3px;width:80%;margin:8px auto 0;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
-.pk-partner-sidenav{padding:14px 12px}.pk-partner-sidenav a,.pk-partner-sidenav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#f5f9fc;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer}.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,.pk-partner-sidenav a[aria-current=page]{background:#ffffff18;border-color:#c5a15b;color:#ffe4a5}
-.pk-partner-nav-separator{height:1px;margin:12px 4px;background:#ffffff45}.pk-partner-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}.pk-partner-overlay{display:none}
-body.pk-partner-shell-active .partner-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 24px);margin:12px 18px 12px 18px;padding:28px 22px 48px}
-body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar));margin-left:var(--pk-sidebar)}
-@media(max-width:900px){:root{--pk-sidebar:240px}.pk-partner-top-slogan{display:none}}
-@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-top-brand{font-size:19px}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-top-actions{margin-left:auto}.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-partner-menu-open .pk-partner-overlay{display:block}body.pk-partner-shell-active .partner-shell{width:calc(100% - 16px);margin:8px auto;padding:22px 12px 32px}body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0}}
-@media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
+<style id="pk-header-one-row-and-continuous-rule">
+/* Kopfbereich: Startseiten-Buttonform, kompakte Einzeile und gleichmäßige automatische Abstände. */
+@media (min-width:761px) {
+  body > header {
+    width:100% !important;
+    margin:0 !important;
+    padding:8px 2% !important;
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    align-items:center !important;
+    justify-content:space-between !important;
+    gap:clamp(3px,.35vw,6px) !important;
+    border:0 !important;
+    border-bottom:1px solid #bd984f !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    background:#fff !important;
+  }
+  body > header .pk-header-account-actions,
+  body > header .pk-header-auth,
+  body > header nav { display:contents !important; }
+  body > header nav a,
+  body > header .pk-header-help,
+  body > header .pk-header-account-actions button,
+  body > header .pk-header-auth button,
+  body > header .pk-header-auth a.pk-header-login {
+    flex:0 0 auto !important;
+    min-height:32px !important;
+    height:32px !important;
+    padding:4px clamp(5px,.45vw,7px) !important;
+    margin:0 !important;
+    border:1px solid rgba(135,190,220,.35) !important;
+    border-radius:24px !important;
+    background:#fff !important;
+    color:#263b4b !important;
+    font-family:Arial,sans-serif !important;
+    font-size:12px !important;
+    font-weight:600 !important;
+    line-height:18px !important;
+    white-space:nowrap !important;
+    box-shadow:0 2px 8px rgba(32,66,91,.08) !important;
+  }
+  body > header nav a[aria-current="page"] {
+    background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important;
+    border-color:#9bd2ed !important;
+    color:#17384a !important;
+  }
+  body > header .pk-header-account-actions .account-unread-button {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    gap:5px !important;
+  }
+  body > header .unread-count-circle {
+    flex:0 0 22px !important;
+    width:22px !important;
+    height:22px !important;
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    border:1px solid #c9b47e !important;
+    border-radius:50% !important;
+    background:#fff !important;
+    color:#80652f !important;
+    font-size:10px !important;
+    font-weight:700 !important;
+    line-height:1 !important;
+  }
+}
+/* Anzahl-Kreis identisch zum Kundenbereich, auch in der mobilen Menüleiste. */
+body > header .unread-count-circle {
+  flex:0 0 22px;
+  width:22px;
+  height:22px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #c9b47e;
+  border-radius:50%;
+  background:#fff;
+  color:#80652f;
+  font-size:10px;
+  font-weight:700;
+  line-height:1;
+}
+body > header .unread-count-circle[hidden] { display:none !important; }
+/* Der Partnerkopf erhält wie der Kundenkopf nur die durchgehende goldene Trennlinie. */
+body > header.pk-site-header {
+  width:100% !important;
+  margin:0 !important;
+  border:0 !important;
+  border-bottom:1px solid #bd984f !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:#fff !important;
+}
 </style>
 
 </head>
-<body data-pk-partner-shell>
+<body>
 <header class="pk-site-header">
-  <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-  <div class="pk-site-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-  <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="pk-mobile-navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="pk-mobile-navigation" aria-label="Hauptnavigation">
-    <a href="index.html">Start</a>
-    <a href="ueber-uns.html">Über uns</a>
-    <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-    <a href="kontakt.html">Kontakt</a>
-    <a href="marktplatz.html">Marktplatz</a>
-    <a href="produkte.html">Produkte</a>
-    <a class="pk-area-current" aria-current="page" href="partner.html">Mein Partnerbereich</a>
-    <a class="pk-mobile-only-link" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-  </nav>
+<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
+<div class="pk-header-account-actions"><button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button><button id="partnerNewMessagesButton" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="unread-count-circle">0</span></button></div>
+<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<nav id="pk-main-navigation" aria-label="Hauptnavigation">
+<a href="index.html">Start</a>
+<a href="ueber-uns.html">Über uns</a>
+<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
+<a href="kontakt.html">Kontakt</a>
+<a href="marktplatz.html">Marktplatz</a>
+<a href="produkte.html">Produkte</a>
+<a aria-current="page" href="partner.html">Mein Partnerbereich</a>
+</nav>
+<div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
 </header>
 
   <div class="partner-shell">
@@ -754,13 +1112,13 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
     <section class="card">
       <div class="partner-title-row">
         <h1>Partnerbereich</h1>
-        <div class="partner-account-actions">
-          <button id="partnerSettingsButton" type="button" aria-expanded="false">Einstellungen</button>
-          <button id="partnerNewMessagesButton" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="partner-message-dot" aria-hidden="true"></span><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
-        </div>
-        <button id="logoutButton" type="button">Abmelden</button>
+        
       </div>
-      <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
+      <div id="partnerInfo" class="partner-account-data-row">
+        <span class="partner-account-data-part" id="partnerWelcome">Partnerzugang wird geprüft ...</span>
+        <span class="partner-account-data-part" id="partnerWelcomeEmail"></span>
+        <span class="partner-account-data-part" id="partnerWelcomeNumber"></span>
+      </div>
       <p id="status" aria-live="polite"></p>
     </section>
 
@@ -783,6 +1141,16 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         <input id="partnerDisplayName" type="text" maxlength="80" autocomplete="organization" placeholder="Firmenname oder angezeigter Name">
         <button id="savePartnerDisplayName" type="button" style="margin-top:10px">Anzeigename speichern</button>
         <p id="partnerDisplayNameMessage" class="muted" aria-live="polite"></p>
+      </div>
+      <div class="field" id="partnerDeletionPanel" style="max-width:560px;margin-top:18px;padding:14px;border:1px solid #b78b3b;border-radius:9px;background:#fff">
+        <h3 style="margin-top:0;color:#80652f">Konto löschen lassen</h3>
+        <p>Du kannst die Löschung deines Partnerkontos, deines Kundenkontos oder beider Konten beantragen. Es erfolgt keine sofortige Löschung.</p>
+        <label id="pDelCustomerChoiceLabel" style="display:none"><input type="checkbox" id="pDelCustomerChoice"> Kundenkonto</label>
+        <label style="display:block;margin-top:6px"><input type="checkbox" id="pDelPartnerChoice" checked> Partnerkonto</label>
+        <div id="pDelCustomerReasonWrap" hidden><label for="pDelCustomerReason">Grund für das Kundenkonto</label><select id="pDelCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelCustomerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea></div>
+        <label for="pDelPartnerReason" style="display:block;margin-top:10px">Grund für das Partnerkonto</label><select id="pDelPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select><textarea id="pDelPartnerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)"></textarea>
+        <label style="display:block;margin-top:10px"><input type="checkbox" id="pDelConfirm"> Ich bestätige ausdrücklich den Löschantrag für die ausgewählten Konten.</label>
+        <button type="button" id="submitPartnerDeletionRequest" style="margin-top:10px">Löschantrag absenden</button><p id="partnerDeletionMessage" class="muted" aria-live="polite"></p>
       </div>
       <p class="muted">Weitere Kontoeinstellungen werden schrittweise ergänzt.</p>
     </section>
@@ -980,8 +1348,42 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
   </main>
 
 
+  
+
+  
+
+
+</div>
+
+<footer>
+<div class="footer-row">
+<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<div class="footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="footer-tagline-second">Starke Partner.</span></div>
+<p class="footer-status">Website im Aufbau</p>
+<div class="footer-links">
+<p><a id="datenschutz-oeffnen" href="datenschutz.html">Datenschutz</a></p>
+<p><a id="impressum-oeffnen" href="impressum.html">Impressum</a></p>
+</div>
+</div>
+</footer>
+
+
+
+
   <script>
-    // Partnerbereiche einzeln über die kompakte Buttonleiste öffnen.
+document.addEventListener("DOMContentLoaded",function(){
+ const header=document.querySelector("body > header.pk-site-header");
+ const toggle=header&&header.querySelector(".pk-mobile-menu-toggle");
+ const nav=header&&header.querySelector("#pk-main-navigation");
+ if(!toggle||!nav)return;
+ function closeMenu(){header.classList.remove("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Menü öffnen");}
+ toggle.addEventListener("click",function(){const open=toggle.getAttribute("aria-expanded")==="true";if(open){closeMenu();}else{header.classList.add("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Menü schließen");}});
+ nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
+ window.addEventListener("resize",function(){if(window.innerWidth>760)closeMenu();});
+});
+
+// Partnerbereiche einzeln über die kompakte Buttonleiste öffnen.
     document.addEventListener("DOMContentLoaded", () => {
       const nav = document.getElementById("partnerSectionNav");
       const settingsPanel = document.getElementById("partnerSettingsPanel");
@@ -1020,10 +1422,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
       }));
       window.pkOpenPartnerSection = openPartnerSection;
     });
-  </script>
 
-  <script>
-    const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
     // Gleiche dauerhafte Sitzungseinstellungen wie auf login.html.
@@ -1087,7 +1487,9 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         return;
       }
       message.textContent = "Anzeigename wurde gespeichert.";
-      info.textContent = "Willkommen " + (data || value) + ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
+      document.getElementById("partnerWelcome").textContent = "Willkommen " + (data || value);
+      document.getElementById("partnerWelcomeEmail").textContent = "E-Mail: " + (document.getElementById("partnerInfo").dataset.accountEmail || "");
+      document.getElementById("partnerWelcomeNumber").textContent = "Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
     });
 
     function updateUnreadCircle(rows) {
@@ -1095,7 +1497,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
       const accountCount = document.getElementById("partnerNewMessagesCount");
       if (accountCount) {
         accountCount.textContent = total > 99 ? "99+" : String(total);
-        accountCount.hidden = total <= 0;
+        // Derselbe goldene Anzahl-Kreis wie im Kundenbereich bleibt auch bei 0 sichtbar.
+        accountCount.hidden = false;
       }
       const accountButton = document.getElementById("partnerNewMessagesButton");
       if (accountButton) {
@@ -2271,7 +2674,13 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         return;
       }
 
-      const user = verifiedData.user;
+      
+    const headerLoginLink = document.getElementById("headerLoginLink");
+    const headerLogoutButton = document.getElementById("logoutButton");
+    if (headerLoginLink) headerLoginLink.style.display = "none";
+    if (headerLogoutButton) headerLogoutButton.style.display = "inline-flex";
+
+const user = verifiedData.user;
       const { data: partner, error } = await supabaseClient
         .from("partners")
         .select("id, partner_number, company_name, first_name, last_name, display_name, status")
@@ -2290,8 +2699,31 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+
+      // Nur tatsächlich vorhandene Kundenkonten zur Auswahl anbieten.
+      const customerChoiceLabel = document.getElementById("pDelCustomerChoiceLabel");
+      const customerChoice = document.getElementById("pDelCustomerChoice");
+      const customerReasonWrap = document.getElementById("pDelCustomerReasonWrap");
+      const { data: linkedCustomer, error: linkedCustomerError } = await supabaseClient
+        .from("customers")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .maybeSingle();
+      if (linkedCustomerError) {
+        console.error("Verknüpftes Kundenkonto konnte nicht geprüft werden:", linkedCustomerError);
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "none";
+        if (customerChoice) customerChoice.checked = false;
+        if (customerReasonWrap) customerReasonWrap.hidden = true;
+      } else if (linkedCustomer) {
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "block";
+      } else {
+        if (customerChoiceLabel) customerChoiceLabel.style.display = "none";
+        if (customerChoice) customerChoice.checked = false;
+        if (customerReasonWrap) customerReasonWrap.hidden = true;
+      }
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
+      document.getElementById("partnerInfo").dataset.accountEmail = user.email || "";
       document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
@@ -2302,7 +2734,9 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 
       const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
-      info.textContent = "Willkommen " + initialPartnerName + ". Deine Partnernummer: " + partner.partner_number;
+      document.getElementById("partnerWelcome").textContent = "Willkommen " + initialPartnerName;
+      document.getElementById("partnerWelcomeEmail").textContent = "E-Mail: " + (user.email || "");
+      document.getElementById("partnerWelcomeNumber").textContent = "Partnernummer: " + partner.partner_number;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
@@ -2339,83 +2773,24 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
       window.location.href = "login.html";
     });
 
+
+    // Löschantrag: speichert nur den Antrag, keine Kontolöschung.
+    document.getElementById("pDelCustomerChoice")?.addEventListener("change", e => { document.getElementById("pDelCustomerReasonWrap").hidden = !e.target.checked; });
+    document.getElementById("submitPartnerDeletionRequest")?.addEventListener("click", async () => {
+      const msg = document.getElementById("partnerDeletionMessage"); const selected = [];
+      if (document.getElementById("pDelCustomerChoice").checked) selected.push("customer");
+      if (document.getElementById("pDelPartnerChoice").checked) selected.push("partner");
+      if (!selected.length) { msg.textContent = "Bitte mindestens ein Konto auswählen."; return; }
+      if (!document.getElementById("pDelConfirm").checked) { msg.textContent = "Bitte die ausdrückliche Bestätigung aktivieren."; return; }
+      const reasons = {};
+      if (selected.includes("customer")) { const r=document.getElementById("pDelCustomerReason").value; if(!r){msg.textContent="Bitte den Löschgrund für das Kundenkonto auswählen.";return;} reasons.customer=r+(document.getElementById("pDelCustomerReasonText").value.trim()?": "+document.getElementById("pDelCustomerReasonText").value.trim():""); }
+      if (selected.includes("partner")) { const r=document.getElementById("pDelPartnerReason").value; if(!r){msg.textContent="Bitte den Löschgrund für das Partnerkonto auswählen.";return;} reasons.partner=r+(document.getElementById("pDelPartnerReasonText").value.trim()?": "+document.getElementById("pDelPartnerReasonText").value.trim():""); }
+      const button=document.getElementById("submitPartnerDeletionRequest"); button.disabled=true; msg.textContent="Antrag wird gespeichert ...";
+      const {data,error}=await supabaseClient.rpc("submit_account_deletion_request",{p_selected_accounts:selected,p_reasons:reasons}); button.disabled=false;
+      msg.textContent=error?"Antrag konnte nicht gespeichert werden: "+error.message:"Dein Löschantrag wurde gespeichert. Es wurde kein Konto gelöscht. Antragsnummer: "+data;
+    });
+
     pruefePartner();
-  </script>
-
-
-</div>
-
-<footer class="pk-site-footer">
-  <div class="pk-footer-row">
-    <div class="pk-footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-    <div class="pk-footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="pk-footer-tagline-second">Starke Partner.</span></div>
-    <p class="pk-footer-status">Website im Aufbau</p>
-    <div class="pk-footer-links"><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
-  </div>
-</footer>
-
-
-<script id="pk-mobile-navigation-behavior">
-document.addEventListener("DOMContentLoaded", function () {
-  const header = document.querySelector("body > header.pk-site-header");
-  const toggle = header && header.querySelector(".pk-mobile-menu-toggle");
-  const nav = header && header.querySelector("#pk-mobile-navigation");
-  if (!toggle || !nav) return;
-  function closeMenu() {
-    nav.classList.remove("pk-menu-open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Menü öffnen");
-  }
-  toggle.addEventListener("click", function () {
-    const opening = toggle.getAttribute("aria-expanded") !== "true";
-    nav.classList.toggle("pk-menu-open", opening);
-    toggle.setAttribute("aria-expanded", String(opening));
-    toggle.setAttribute("aria-label", opening ? "Menü schließen" : "Menü öffnen");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
-  window.addEventListener("resize", () => { if (window.innerWidth > 700) closeMenu(); });
-});
 </script>
-
-
-<script id="pk-partner-sidebar-navigation">
-(function(){
-  function init(){
-    const body=document.body;
-    if(!body || !body.hasAttribute('data-pk-partner-shell') || body.dataset.pkPartnerShellReady==='1') return;
-    const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
-    const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Partnerbereich-Navigation');
-    const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
-    const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
-    const links=[
-      ['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],
-      ['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],
-      ['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],
-      ['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Partnerbereich','partner.html','current']
-    ];
-    links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
-    nav.append(el('div','pk-partner-nav-separator'));
-    const actions=[['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton'],['Abmelden','logoutButton']];
-    actions.forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());nav.append(b);});
-    sidebar.append(nav);
-    const top=el('header','pk-partner-top');
-    const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-    const topBrand=el('a','pk-partner-top-brand');topBrand.href='index.html';topBrand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'));
-    const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');
-    const spacer=el('div','pk-partner-top-spacer');
-    const quick=el('div','pk-partner-top-actions');
-    [['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
-    top.append(toggle,topBrand,slogan,spacer,quick);
-    const overlay=el('div','pk-partner-overlay');
-    const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
-    toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});
-    overlay.addEventListener('click',close);
-    body.prepend(sidebar,top,overlay);body.classList.add('pk-partner-shell-active');body.dataset.pkPartnerShellReady='1';
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
-
 </body>
 </html>
