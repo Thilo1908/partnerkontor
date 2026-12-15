@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARTNERKONTOR – Simulationsbank</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,sans-serif;color:#20364a;background:#eaf4fb}
+    .shell{width:min(980px,calc(100% - 32px));margin:22px auto;padding:26px;border:1.5px solid #c9a65b;border-radius:16px;background:rgba(255,255,255,.82);box-shadow:0 4px 18px rgba(23,52,77,.08)}
+    header{text-align:center;margin-bottom:24px}.brand{font-size:clamp(28px,5vw,40px);font-weight:700;letter-spacing:1px}.brand span:first-child{color:#fff;text-shadow:0 1px 3px #567}.brand span:last-child{color:#b18a3d}.swoosh{width:190px;height:4px;margin:5px auto 12px;border-radius:50%;background:#c9a65b;transform:skewX(-35deg)}
+    h1,h2,h3{color:#17344d}h1{font-size:25px}h2{font-size:21px;margin-top:0}.sub{color:#61778a}.notice{padding:13px 15px;border:1px solid #c9a65b;border-radius:9px;background:#f8fbfd;margin:18px 0}.bank-card{padding:20px;border:1px solid #d5e5ef;border-radius:12px;background:#fff;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-weight:700;color:#304c63}.field input,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #b9ccd9;border-radius:7px;background:#fff;color:#20364a;font-size:16px}.field input[readonly]{background:#f1f6fa}.amount{font-size:22px;font-weight:700;color:#17344d}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button,.linkbtn{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 18px;border:1px solid #c9a65b;border-radius:8px;background:#eaf4fb;color:#17344d;font-weight:700;text-decoration:none;cursor:pointer}button.primary{background:#17344d;color:#fff;border-color:#c9a65b}button:disabled{opacity:.55;cursor:not-allowed}#message{min-height:26px;margin-top:14px;font-weight:700}.success{color:#17643b}.error{color:#a12626}.small{font-size:13px;color:#667b8d;line-height:1.5}.account{font-weight:700;color:#17344d;overflow-wrap:anywhere}
+    @media(max-width:640px){.shell{width:calc(100% - 18px);margin:9px auto;padding:17px 14px}.grid{grid-template-columns:1fr}.actions>*{width:100%}.bank-card{padding:15px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span>PARTNER</span><span>KONTOR</span></div><div class="swoosh"></div>
+      <p class="sub">Interne Simulationsbank</p>
+    </header>
+    <section class="bank-card">
+      <h1>Überweisung an PARTNERKONTOR</h1>
+      <p class="sub">Hier kannst du einen bankähnlichen Überweisungsvorgang vollständig simulieren. Es wird keine echte Bank angesprochen und kein echtes Geld bewegt.</p>
+      <div class="notice"><strong>SIMULATION – KEINE ECHTE BANKVERBINDUNG</strong><br><span class="small">Die Buchung wird ausschließlich als Testgutschrift im vorhandenen PARTNERKONTOR-Wallet deines angemeldeten Partnerkontos gespeichert.</span></div>
+      <div class="grid">
+        <div class="field"><label>Auftraggeber / angemeldetes Konto</label><div id="sender" class="account">Kontoinhaber wird geprüft ...</div></div>
+        <div class="field"><label>Auftraggeber-E-Mail</label><div id="senderEmail" class="account">–</div></div>
+      </div>
+      <div class="field"><label>Empfänger</label><input value="PARTNERKONTOR – internes Simulationskonto" readonly></div>
+      <div class="grid">
+        <div class="field"><label>Simulierte Empfängerkennung</label><input value="PK-SIMULATION-0001" readonly></div>
+        <div class="field"><label>Währung</label><input value="EUR – Euro" readonly></div>
+      </div>
+      <div class="grid">
+        <div class="field"><label for="amount">Überweisungsbetrag</label><select id="amount"><option value="1000">10,00 €</option><option value="2500">25,00 €</option><option value="5000">50,00 €</option><option value="10000">100,00 €</option></select></div>
+        <div class="field"><label>Verwendungszweck</label><input value="Wallet-Gutschrift – Simulation" readonly></div>
+      </div>
+      <p class="small">Die Beträge sind fest vorgegeben, damit die bestehende serverseitige Testbuchung verwendet wird. Die Gutschrift erscheint anschließend im Wallet und in der Buchungshistorie.</p>
+      <div class="actions"><button class="primary" id="submit" disabled>Überweisung ausführen</button><a class="linkbtn" href="partner.html">Zurück zum Partnerbereich</a></div>
+      <p id="message" aria-live="polite"></p>
+    </section>
+    <p class="small">Jeder Vorgang erhält eine eindeutige Simulationsreferenz. Die Ausführung erfolgt erst nach deiner Bestätigung. Bei Abbruch oder Ablehnung erfolgt keine Gutschrift.</p>
+  </main>
+<script>
+const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const sender=document.getElementById('sender'), senderEmail=document.getElementById('senderEmail'), message=document.getElementById('message'), submit=document.getElementById('submit');
+let currentUserId=null, currentEmail='';
+function euro(cents){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100)}
+function setMessage(text,type=''){message.textContent=text;message.className=type}
+function newReference(){return 'sim_'+(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'_'+Math.random().toString(36).slice(2,12))}
+async function init(){
+  let {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
+  if(sessionError||!sessionData.session){location.href='login.html';return}
+  let {data:verifiedData,error:verifiedError}=await supabaseClient.auth.getUser();
+  if(verifiedError||!verifiedData?.user){const refreshed=await supabaseClient.auth.refreshSession();if(!refreshed.error&&refreshed.data?.session){const check=await supabaseClient.auth.getUser();verifiedData=check.data;verifiedError=check.error}}
+  if(verifiedError||!verifiedData?.user){await supabaseClient.auth.signOut();location.href='login.html';return}
+  const user=verifiedData.user;
+  const {data:partner,error}=await supabaseClient.from('partners').select('id,partner_number,company_name,first_name,last_name,display_name,status').eq('auth_user_id',user.id).maybeSingle();
+  if(error||!partner||partner.status!=='approved'){setMessage('Kein freigegebener Partnerzugang gefunden.','error');return}
+  currentUserId=user.id;currentEmail=user.email||'';
+  sender.textContent=partner.display_name||partner.company_name||[partner.first_name,partner.last_name].filter(Boolean).join(' ')||'PARTNERKONTOR-Partner';
+  senderEmail.textContent=currentEmail||'–';submit.disabled=false;
+}
+submit.addEventListener('click',async()=>{
+  if(!currentUserId){setMessage('Keine gültige Anmeldung. Bitte erneut anmelden.','error');return}
+  const amount=Number(document.getElementById('amount').value);
+  if(![1000,2500,5000,10000].includes(amount)){setMessage('Ungültiger Überweisungsbetrag.','error');return}
+  const reference=newReference();
+  const confirmed=window.confirm('Simulierte Überweisung über '+euro(amount)+' ausführen?\n\nEmpfänger: PARTNERKONTOR – internes Simulationskonto\nVerwendungszweck: Wallet-Gutschrift – Simulation\n\nEs wird kein echtes Geld bewegt. Das angemeldete Partner-Wallet erhält eine Testgutschrift.');
+  if(!confirmed){setMessage('Überweisung abgebrochen. Es wurde nichts gutgeschrieben.');return}
+  submit.disabled=true;setMessage('Überweisung wird simuliert und serverseitig verbucht ...');
+  try{
+    const {data,error}=await supabaseClient.rpc('simulate_partner_wallet_topup',{p_amount_cents:amount,p_reference:reference});
+    if(error)throw error;
+    if(!data||data.success!==true)throw new Error('Die Serverbuchung wurde nicht bestätigt.');
+    setMessage('Überweisung erfolgreich. '+euro(amount)+' wurden dem PARTNERKONTOR-Wallet gutgeschrieben. Neuer Kontostand: '+euro(data.balance_cents)+'. Referenz: '+reference,'success');
+  }catch(error){setMessage('Überweisung nicht ausgeführt: '+(error.message||'Unbekannter Fehler')+'. Es wurde keine erfolgreiche Gutschrift bestätigt.','error')}
+  finally{submit.disabled=false}
+});
+init();
+</script>
+</body>
+</html>
