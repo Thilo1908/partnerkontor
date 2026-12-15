@@ -1622,6 +1622,16 @@ function pkOeffneRegistrierung(event) {
   document.body.classList.add("pk-registration-open");
   document.body.style.overflow = "hidden";
 }
+// Öffnet die Formularauswahl automatisch, wenn von einer anderen Seite
+// über index.html#pk-registration-modal hierher gewechselt wird.
+function pkPruefeRegistrierungsLink() {
+  if (window.location.hash === "#pk-registration-modal") {
+    requestAnimationFrame(() => pkOeffneRegistrierung());
+  }
+}
+window.addEventListener("DOMContentLoaded", pkPruefeRegistrierungsLink);
+window.addEventListener("hashchange", pkPruefeRegistrierungsLink);
+
 function pkSchliesseRegistrierung(zumSeitenende = false, event) {
   if (event) event.preventDefault();
   const modal = document.getElementById("pk-registration-modal");
