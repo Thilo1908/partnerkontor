@@ -1376,6 +1376,34 @@ body.pk-shell-active > footer .footer-row { width:100%; max-width:none; }
   body.pk-shell-active > footer { margin:0 !important; padding:12px 12px !important; }
 }
 </style>
+
+<style id="pk-compact-footer-half-height">
+/* Fußzeile kompakter: ungefähr halbe bisherige Höhe. */
+body.pk-shell-active > footer {
+  min-height:29px !important;
+  padding:5px 16px !important;
+}
+body.pk-shell-active > footer .footer-row {
+  min-height:19px;
+  gap:2px 8px;
+}
+body.pk-shell-active > footer .footer-tagline,
+body.pk-shell-active > footer .footer-status {
+  line-height:1.15;
+  font-size:11px;
+}
+body.pk-shell-active > footer .footer-links a {
+  line-height:1.15;
+  font-size:11px;
+}
+@media (max-width:700px) {
+  body.pk-shell-active > footer { min-height:34px !important; padding:5px 8px !important; }
+  body.pk-shell-active > footer .footer-row { gap:2px 6px; }
+  body.pk-shell-active > footer .footer-tagline,
+  body.pk-shell-active > footer .footer-status { font-size:9px; }
+  body.pk-shell-active > footer .footer-links a { min-height:22px; padding:2px 8px; font-size:10px; }
+}
+</style>
 </head>
 <body data-pk-shell data-pk-page="start"><header>
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
