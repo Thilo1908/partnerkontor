@@ -1427,6 +1427,59 @@ body > header .pk-header-login:focus-visible {
 }
 </style>
 
+
+<style id="pk-sidebar-navigation-finish">
+/* Einheitliche, ruhige Seitennavigation: feine Trennlinien und feste Symbole. */
+body > header nav#pk-main-navigation {
+  gap:0 !important;
+  scroll-behavior:auto !important;
+  overscroll-behavior:contain;
+}
+body > header nav#pk-main-navigation a {
+  position:relative !important;
+  box-sizing:border-box !important;
+  min-height:43px !important;
+  padding:10px 12px 10px 42px !important;
+  margin:0 !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(23,54,75,.16) !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#17364b !important;
+  transform:none !important;
+  transition:background-color .12s ease,color .12s ease !important;
+  animation:none !important;
+}
+body > header nav#pk-main-navigation a::before {
+  position:absolute; left:13px; top:50%; transform:translateY(-50%);
+  width:18px; text-align:center; color:#17364b; font-size:15px; line-height:1;
+}
+body > header nav#pk-main-navigation a[href="index.html"]::before { content:"⌂"; }
+body > header nav#pk-main-navigation a[href="ueber-uns.html"]::before { content:"▱"; }
+body > header nav#pk-main-navigation a[href="geschaeftsbereiche.html"]::before { content:"▦"; }
+body > header nav#pk-main-navigation a[href="kontakt.html"]::before { content:"✉"; }
+body > header nav#pk-main-navigation a[href="marktplatz.html"]::before { content:"▣"; }
+body > header nav#pk-main-navigation a[href="produkte.html"]::before { content:"◇"; }
+body > header nav#pk-main-navigation a.pk-member-link::before { content:"▣"; }
+body > header nav#pk-main-navigation a:hover,
+body > header nav#pk-main-navigation a:focus-visible,
+body > header nav#pk-main-navigation a[aria-current="page"] {
+  background:#e5f1f7 !important; color:#17364b !important;
+  border-bottom-color:rgba(23,54,75,.22) !important;
+  outline:none;
+}
+body > header nav#pk-main-navigation a.pk-member-link {
+  margin-top:10px !important; padding-left:42px !important;
+  border:1px solid #c5a15b !important; border-radius:9px !important;
+  background:linear-gradient(120deg,#f7edcf,#e8d39c) !important;
+}
+body > header nav#pk-main-navigation a.pk-member-link:hover { background:#fff3d2 !important; }
+@media (prefers-reduced-motion:reduce) {
+  body > header nav#pk-main-navigation a { transition:none !important; }
+}
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
