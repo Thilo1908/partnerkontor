@@ -1959,4 +1959,78 @@ body > footer .footer-links p { margin:0 !important; padding:0 !important; }
 }
 </style>
 
+
+<style id="pk-navigation-final-cleanup">
+/* Einheitliche, ruhige Seitenleiste wie im Partnerbereich */
+:root { --pk-sidebar-width:268px; }
+@media (min-width:761px) {
+  body > header {
+    position:fixed !important; inset:0 auto 0 0 !important;
+    width:var(--pk-sidebar-width) !important; height:100vh !important; height:100dvh !important;
+    min-height:100vh !important; max-height:none !important;
+    display:flex !important; flex-direction:column !important; align-items:stretch !important;
+    justify-content:flex-start !important; gap:0 !important; padding:16px 13px 18px !important;
+    box-sizing:border-box !important;
+    background:linear-gradient(180deg,#b8d8e8 0%,#91bad0 100%) !important;
+    border:0 !important; border-right:1px solid rgba(189,152,79,.65) !important;
+    box-shadow:3px 0 14px rgba(16,46,68,.10) !important;
+  }
+  body > header .logo {
+    display:block !important; position:relative !important; flex:0 0 auto !important;
+    width:100% !important; margin:0 0 14px !important; padding:8px 7px 17px !important;
+    box-sizing:border-box !important; background:transparent !important; border:0 !important;
+    border-radius:0 !important; box-shadow:none !important; text-align:center !important;
+    color:#17364b !important; font-size:20px !important; font-weight:700 !important;
+    text-decoration:none !important; cursor:default !important;
+  }
+  body > header .logo span { color:#c5a15b !important; }
+  body > header .logo:after {
+    content:"" !important; position:absolute !important; left:7px !important; right:7px !important;
+    bottom:0 !important; height:1px !important;
+    background:linear-gradient(90deg,transparent,rgba(197,161,91,.9),transparent) !important;
+  }
+  body > header nav#pk-main-navigation {
+    position:relative !important; inset:auto !important; flex:1 1 auto !important;
+    display:flex !important; flex-direction:column !important; flex-wrap:nowrap !important;
+    align-items:stretch !important; justify-content:flex-start !important; gap:5px !important;
+    width:100% !important; min-width:0 !important; max-width:none !important; height:auto !important;
+    margin:0 !important; padding:0 0 12px !important; overflow-y:auto !important; overflow-x:hidden !important;
+    background:transparent !important; border:0 !important; box-shadow:none !important;
+  }
+  body > header nav#pk-main-navigation a {
+    display:flex !important; flex:0 0 auto !important; align-items:center !important;
+    width:100% !important; min-height:42px !important; margin:0 !important;
+    padding:10px 13px !important; box-sizing:border-box !important;
+    border:1px solid transparent !important; border-bottom:1px solid transparent !important;
+    border-radius:10px !important; background:transparent !important;
+    color:#203746 !important; box-shadow:none !important; text-decoration:none !important;
+    font-size:14px !important; font-weight:600 !important; transition:background-color .15s ease,border-color .15s ease !important;
+  }
+  body > header nav#pk-main-navigation a:hover,
+  body > header nav#pk-main-navigation a:focus-visible,
+  body > header nav#pk-main-navigation a[aria-current="page"] {
+    background:#e5f1f7 !important; border:1px solid #c5a15b !important;
+    color:#17364b !important; box-shadow:none !important; outline:none !important;
+  }
+  body > header nav#pk-main-navigation a.pk-member-link {
+    margin-top:5px !important; background:linear-gradient(110deg,#fff1c9,#e8cf91) !important;
+    border:1px solid #c5a15b !important; color:#263b4b !important; font-weight:700 !important;
+  }
+  body > header .pk-header-login {
+    display:inline-flex !important; position:fixed !important; top:14px !important; right:24px !important;
+    left:auto !important; bottom:auto !important; z-index:10120 !important;
+    min-height:38px !important; height:38px !important; padding:8px 18px !important; margin:0 !important;
+    border:1px solid #a9d8ed !important; border-radius:22px !important;
+    background:linear-gradient(120deg,#eaf7fc,#cceaf7) !important; color:#17384a !important;
+    font-weight:700 !important; text-decoration:none !important; box-shadow:0 2px 9px rgba(43,111,145,.16) !important;
+  }
+}
+@media (max-width:760px) {
+  body > header .logo { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+  body > header nav#pk-main-navigation a { border-bottom:1px solid transparent !important; }
+  body > header nav#pk-main-navigation a:hover, body > header nav#pk-main-navigation a[aria-current="page"] { border:1px solid #c5a15b !important; }
+  body > header .pk-header-login { top:13px !important; right:16px !important; bottom:auto !important; left:auto !important; }
+}
+@media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation a { transition:none !important; } }
+</style>
 </html>
