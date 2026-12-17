@@ -114,50 +114,66 @@ main > .card p {
   line-height: 1.55;
 }
 
-/* Kompakter, zentrierter Begrüßungsbereich */
+/* Begrüßungsdaten als gemeinsame, mittig ausgerichtete Zeile */
 main > .partner-welcome-card {
   width: 100%;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.2vw, 32px);
   padding: 12px 20px 14px;
   border: 0;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  text-align: center;
 }
-.partner-welcome-card { text-align: center; }
 .partner-welcome-card .partner-title-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  width: 100%;
-  margin: 0 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
 }
 .partner-welcome-card .partner-title-row h1 {
-  width: 100%;
+  width: auto;
   margin: 0;
-  justify-self: stretch;
   text-align: center;
+  white-space: nowrap;
   font-size: 23px;
 }
 .partner-welcome-card #partnerInfo {
   display: block;
-  width: 100%;
-  margin: 5px 0 2px;
+  flex: 0 1 auto;
+  width: auto;
+  margin: 0;
   text-align: center;
+  white-space: nowrap;
   font-size: 16px;
   font-weight: 600;
   line-height: 1.35;
 }
 .partner-welcome-card .partner-email-info {
   display: block;
-  width: 100%;
+  flex: 0 1 auto;
+  width: auto;
   margin: 0;
   text-align: center;
+  white-space: nowrap;
   color: #526b7c;
   font-size: 14px;
   line-height: 1.3;
 }
 .partner-welcome-card #status { width: 100%; margin: 3px 0 0; text-align: center; }
+@media (max-width: 1050px) {
+  main > .partner-welcome-card { flex-wrap: wrap; row-gap: 8px; }
+  .partner-welcome-card #partnerInfo,
+  .partner-welcome-card .partner-email-info { white-space: normal; }
+}
 
 h1,
 h2 {
