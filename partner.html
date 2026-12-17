@@ -32,10 +32,10 @@ body {
   min-height: calc(100vh - 24px);
   margin: 12px auto;
   padding: 28px 22px 48px;
-  border: 1.5px solid #c9a65b;
-  border-radius: 18px;
-  background: rgba(247, 251, 254, .42);
-  box-shadow: 0 0 0 1px rgba(201, 166, 91, .12), 0 3px 14px rgba(23, 52, 77, .06);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 header.partner-heading {
@@ -115,7 +115,15 @@ main > .card p {
 }
 
 /* Kompakter, zentrierter Begrüßungsbereich */
-main > .partner-welcome-card { padding: 12px 20px 14px; }
+main > .partner-welcome-card {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 20px 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
 .partner-welcome-card .partner-title-row { margin-bottom: 5px; }
 .partner-welcome-card .partner-title-row h1 { font-size: 23px; }
 .partner-welcome-card #partnerInfo { margin: 5px 0 2px; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.35; }
@@ -705,7 +713,7 @@ body.pk-partner-shell-active>.pk-site-header{display:none!important}
 .pk-partner-sidebrand{display:block;padding:24px 18px 20px;border-bottom:1px solid #ffffff80;text-align:center;text-decoration:none;color:#17364b;font-size:21px;font-weight:800;letter-spacing:.5px;white-space:nowrap}.pk-partner-sidebrand span{color:#d8b66d}.pk-partner-sidebrand i{display:block;height:3px;width:80%;margin:8px auto 0;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
 .pk-partner-sidenav{padding:14px 12px}.pk-partner-sidenav a,.pk-partner-sidenav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#17364b;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer}.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,.pk-partner-sidenav a[aria-current=page]{background:#e5f1f7;border-color:#c5a15b;color:#17364b}
 .pk-partner-nav-separator{height:1px;margin:12px 4px;background:#ffffffa8}.pk-partner-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}.pk-partner-overlay{display:none}
-body.pk-partner-shell-active .partner-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 24px);margin:12px 18px 12px 18px;padding:28px 22px 48px}
+body.pk-partner-shell-active .partner-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 24px);margin:12px 18px 12px 18px;padding:28px 22px 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
 body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar));margin-left:var(--pk-sidebar)}
 @media(max-width:900px){:root{--pk-sidebar:240px}.pk-partner-top-slogan{display:none}}
 @media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-top-brand{font-size:19px}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-top-actions{margin-left:auto}.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-partner-menu-open .pk-partner-overlay{display:block}body.pk-partner-shell-active .partner-shell{width:calc(100% - 16px);margin:8px auto;padding:22px 12px 32px}body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0}}
@@ -715,7 +723,6 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 </head>
 <body data-pk-partner-shell>
 <div class="partner-shell">
-    <div class="partner-heading-label">Mein Partnerbereich</div>
 
   <main>
     <section class="card partner-welcome-card">
