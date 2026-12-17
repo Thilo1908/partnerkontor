@@ -114,69 +114,43 @@ main > .card p {
   line-height: 1.55;
 }
 
-/* Partnerkopf: Titel links, Begrüßung mittig, E-Mail rechts */
+/* Partnerkopf: vier gleichmäßig verteilte Bereiche über die gesamte Arbeitsbreite */
 main > .partner-welcome-card {
-  width: calc(100vw - var(--pk-sidebar));
-  max-width: none;
-  margin-left: -42px;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 18px;
-  padding: 12px 28px 14px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  text-align: center;
+  width: 100%; max-width: none; margin: 0; box-sizing: border-box;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center; gap: 24px; padding: 12px 24px 14px;
+  border: 0; border-radius: 0; background: transparent; box-shadow: none;
 }
-.partner-welcome-card .partner-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  flex: none;
-  width: auto;
-  margin: 0;
-}
+.partner-welcome-card .partner-title-row { display: contents; }
 .partner-welcome-card .partner-title-row h1 {
-  width: auto;
-  margin: 0;
-  text-align: left;
-  white-space: nowrap;
-  font-size: 23px;
+  grid-column: 1; width: auto; margin: 0; text-align: left;
+  white-space: nowrap; font-size: 23px;
 }
 .partner-welcome-card .partner-account-actions,
 .partner-welcome-card #logoutButton { display: none !important; }
-.partner-welcome-card #partnerInfo {
-  display: block;
-  min-width: 0;
-  width: auto;
-  margin: 0;
-  text-align: center;
-  white-space: nowrap;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.35;
-}
+.partner-welcome-card #partnerInfo,
+.partner-welcome-card #partnerNumberInfo,
 .partner-welcome-card .partner-email-info {
-  display: block;
-  min-width: 0;
-  width: auto;
-  margin: 0;
-  text-align: right;
-  white-space: nowrap;
-  color: #526b7c;
-  font-size: 14px;
-  line-height: 1.3;
+  display: block; min-width: 0; width: auto; margin: 0;
+  white-space: nowrap; line-height: 1.35;
 }
+.partner-welcome-card #partnerInfo { grid-column: 2; text-align: center; font-size: 16px; font-weight: 600; }
+.partner-welcome-card #partnerNumberInfo { grid-column: 3; text-align: center; font-size: 16px; font-weight: 600; }
+.partner-welcome-card .partner-email-info { grid-column: 4; text-align: right; color: #526b7c; font-size: 14px; }
 .partner-welcome-card #status { grid-column: 1 / -1; width: 100%; margin: 3px 0 0; text-align: center; }
 @media (max-width: 1050px) {
-  main > .partner-welcome-card { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
-  .partner-welcome-card .partner-title-row { justify-content: center; }
+  main > .partner-welcome-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .partner-welcome-card .partner-title-row h1 { grid-column: 1; }
+  .partner-welcome-card #partnerInfo { grid-column: 2; }
+  .partner-welcome-card #partnerNumberInfo { grid-column: 1; }
+  .partner-welcome-card .partner-email-info { grid-column: 2; text-align: center; white-space: normal; }
+}
+@media (max-width: 520px) {
+  main > .partner-welcome-card { grid-template-columns: 1fr; justify-items: center; }
   .partner-welcome-card .partner-title-row h1,
   .partner-welcome-card #partnerInfo,
-  .partner-welcome-card .partner-email-info { text-align: center; white-space: normal; }
+  .partner-welcome-card #partnerNumberInfo,
+  .partner-welcome-card .partner-email-info { grid-column: 1; text-align: center; white-space: normal; }
 }
 
 h1,
@@ -755,7 +729,7 @@ html,body{min-height:100%;margin:0}
 body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
 body.pk-partner-shell-active>.pk-site-header{display:none!important}
 .pk-partner-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:18px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
-.pk-partner-top-brand{color:#17364b;text-decoration:none;font-size:clamp(20px,2vw,29px);font-weight:800;letter-spacing:1px;white-space:nowrap}.pk-partner-top-brand span{color:#bd9344}
+.pk-partner-top-brand{display:none!important}
 .pk-partner-top-slogan{color:#526b7c;font-size:14px;white-space:nowrap}.pk-partner-top-spacer{flex:1}
 .pk-partner-top-actions{display:flex;align-items:center;gap:8px}.pk-partner-top-actions button{padding:8px 13px!important;border-radius:22px!important;font-size:13px!important}
 .pk-partner-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#17364b;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease}
@@ -765,7 +739,7 @@ body.pk-partner-shell-active>.pk-site-header{display:none!important}
 body.pk-partner-shell-active .partner-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 24px);margin:12px 18px 12px 18px;padding:28px 22px 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
 body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar));margin-left:var(--pk-sidebar)}
 @media(max-width:900px){:root{--pk-sidebar:240px}.pk-partner-top-slogan{display:none}}
-@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-top-brand{font-size:19px}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-top-actions{margin-left:auto}.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-partner-menu-open .pk-partner-overlay{display:block}body.pk-partner-shell-active .partner-shell{width:calc(100% - 16px);margin:8px auto;padding:22px 12px 32px}body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left:0}body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0}}
+@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-top-brand{display:none!important}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-top-actions{margin-left:auto}.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-partner-menu-open .pk-partner-overlay{display:block}body.pk-partner-shell-active .partner-shell{width:calc(100% - 16px);margin:8px auto;padding:22px 12px 32px}body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left:0}body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0}}
 @media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
 </style>
 
@@ -783,7 +757,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         </div>
         <button id="logoutButton" type="button">Abmelden</button>
       </div>
-      <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
+      <p id="partnerInfo">Willkommen</p>
+      <p id="partnerNumberInfo">Partnernummer wird geladen ...</p>
       <p id="partnerEmailInfo" class="partner-email-info"></p>
       <p id="status" aria-live="polite"></p>
     </section>
@@ -1111,7 +1086,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         return;
       }
       message.textContent = "Anzeigename wurde gespeichert.";
-      info.textContent = "Willkommen " + (data || value) + ". Deine Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
+      info.textContent = "Willkommen " + (data || value);
+      document.getElementById("partnerNumberInfo").textContent = "Partnernummer: " + (document.getElementById("partnerInfo").dataset.partnerNumber || "Partnerkonto");
     });
 
     function updateUnreadCircle(rows) {
@@ -2328,7 +2304,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 
       const initialPartnerName = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
-      info.textContent = "Willkommen " + initialPartnerName + ". Deine Partnernummer: " + partner.partner_number;
+      info.textContent = "Willkommen " + initialPartnerName;
+      document.getElementById("partnerNumberInfo").textContent = "Partnernummer: " + partner.partner_number;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
