@@ -1486,6 +1486,52 @@ body > header nav#pk-main-navigation a.pk-member-link:hover { background:#fff3d2
 }
 </style>
 
+
+<style id="pk-start-navigation-partner-optik-1zu1">
+/* Optik der Partner-Seitenleiste auf der Startseite; Linkziele und Navigation bleiben unveraendert. */
+@media (min-width:761px) {
+  body > header .logo {
+    display:block !important; box-sizing:border-box !important; width:100% !important;
+    margin:0 0 0 !important; padding:0 4px 18px !important;
+    text-align:center !important; white-space:nowrap !important;
+    border-bottom:1px solid rgba(255,255,255,.55) !important;
+    font-size:21px !important; font-weight:800 !important; letter-spacing:.5px !important;
+  }
+  body > header .logo .pk-logo-swoosh { display:block !important; }
+  body > header nav#pk-main-navigation {
+    top:91px !important; padding:14px 12px 18px !important; gap:0 !important;
+  }
+  body > header nav#pk-main-navigation a {
+    display:flex !important; width:100% !important; box-sizing:border-box !important;
+    min-height:43px !important; align-items:center !important;
+    margin:3px 0 !important; padding:11px 13px 11px 42px !important;
+    border:1px solid transparent !important; border-radius:10px !important;
+    background:transparent !important; color:#17364b !important;
+    font:600 14px Arial,sans-serif !important; text-align:left !important;
+    box-shadow:none !important; transform:none !important;
+    transition:background-color .12s ease,color .12s ease,border-color .12s ease !important;
+  }
+  body > header nav#pk-main-navigation a::before {
+    left:13px !important; width:18px !important; color:#17364b !important;
+    font-size:15px !important; line-height:1 !important;
+  }
+  body > header nav#pk-main-navigation a:hover,
+  body > header nav#pk-main-navigation a:focus-visible,
+  body > header nav#pk-main-navigation a[aria-current="page"] {
+    background:#e5f1f7 !important; border-color:#c5a15b !important;
+    color:#17364b !important; outline:none !important;
+  }
+  body > header nav#pk-main-navigation a.pk-member-link {
+    margin-top:10px !important; border:1px solid #c5a15b !important;
+    border-radius:22px !important; background:linear-gradient(120deg,#f7edcf,#e8d39c) !important;
+  }
+}
+@media (max-width:760px) {
+  body > header nav#pk-main-navigation a { border-radius:10px !important; border-bottom:1px solid rgba(23,54,75,.22) !important; }
+}
+@media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation a { transition:none !important; } }
+</style>
+
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
