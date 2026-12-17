@@ -114,20 +114,17 @@ main > .card p {
   line-height: 1.55;
 }
 
-/* Begrüßungsdaten als gemeinsame, mittig ausgerichtete Zeile */
+/* Partnerkopf: Titel links, Begrüßung mittig, E-Mail rechts */
 main > .partner-welcome-card {
-  /* Begruessungszeile ueber die gesamte Arbeitsflaeche rechts neben der Seitenleiste zentrieren */
   width: calc(100vw - var(--pk-sidebar));
   max-width: none;
   margin-left: -42px;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  gap: clamp(14px, 2.2vw, 32px);
-  padding: 12px 20px 14px;
+  gap: 18px;
+  padding: 12px 28px 14px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -137,21 +134,23 @@ main > .partner-welcome-card {
 .partner-welcome-card .partner-title-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
+  justify-content: flex-start;
+  flex: none;
   width: auto;
   margin: 0;
 }
 .partner-welcome-card .partner-title-row h1 {
   width: auto;
   margin: 0;
-  text-align: center;
+  text-align: left;
   white-space: nowrap;
   font-size: 23px;
 }
+.partner-welcome-card .partner-account-actions,
+.partner-welcome-card #logoutButton { display: none !important; }
 .partner-welcome-card #partnerInfo {
   display: block;
-  flex: 0 1 auto;
+  min-width: 0;
   width: auto;
   margin: 0;
   text-align: center;
@@ -162,20 +161,22 @@ main > .partner-welcome-card {
 }
 .partner-welcome-card .partner-email-info {
   display: block;
-  flex: 0 1 auto;
+  min-width: 0;
   width: auto;
   margin: 0;
-  text-align: center;
+  text-align: right;
   white-space: nowrap;
   color: #526b7c;
   font-size: 14px;
   line-height: 1.3;
 }
-.partner-welcome-card #status { width: 100%; margin: 3px 0 0; text-align: center; }
+.partner-welcome-card #status { grid-column: 1 / -1; width: 100%; margin: 3px 0 0; text-align: center; }
 @media (max-width: 1050px) {
-  main > .partner-welcome-card { flex-wrap: wrap; row-gap: 8px; }
+  main > .partner-welcome-card { grid-template-columns: 1fr; gap: 8px; justify-items: center; }
+  .partner-welcome-card .partner-title-row { justify-content: center; }
+  .partner-welcome-card .partner-title-row h1,
   .partner-welcome-card #partnerInfo,
-  .partner-welcome-card .partner-email-info { white-space: normal; }
+  .partner-welcome-card .partner-email-info { text-align: center; white-space: normal; }
 }
 
 h1,
@@ -2399,12 +2400,11 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
     sidebar.append(nav);
     const top=el('header','pk-partner-top');
     const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-    const topBrand=el('a','pk-partner-top-brand');topBrand.href='index.html';topBrand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'));
     const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');
     const spacer=el('div','pk-partner-top-spacer');
     const quick=el('div','pk-partner-top-actions');
     [['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
-    top.append(toggle,topBrand,slogan,spacer,quick);
+    top.append(toggle,slogan,spacer,quick);
     const overlay=el('div','pk-partner-overlay');
     const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
     toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});
