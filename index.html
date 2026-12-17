@@ -1435,12 +1435,8 @@ body > header nav#pk-main-navigation {
   scroll-behavior:auto !important;
   overscroll-behavior:contain;
 }
-/* Feine Linie direkt unter dem Schriftzug; der goldene Schweif bleibt unverändert. */
+/* Eine saubere Trennlinie unter dem Logo; der goldene Schweif bleibt unverändert. */
 body > header .logo { position:relative; }
-body > header .logo::after {
-  content:""; position:absolute; left:0; right:0; bottom:-7px;
-  height:1px; background:rgba(255,255,255,.82); pointer-events:none;
-}
 body > header nav#pk-main-navigation a {
   position:relative !important;
   box-sizing:border-box !important;
@@ -1505,7 +1501,7 @@ body > header nav#pk-main-navigation a.pk-member-link:hover { background:#fff3d2
     display:flex !important; width:100% !important; box-sizing:border-box !important;
     min-height:43px !important; align-items:center !important;
     margin:3px 0 !important; padding:11px 13px 11px 42px !important;
-    border:1px solid transparent !important; border-radius:10px !important;
+    border:1px solid transparent !important; border-radius:22px !important;
     background:transparent !important; color:#17364b !important;
     font:600 14px Arial,sans-serif !important; text-align:left !important;
     box-shadow:none !important; transform:none !important;
@@ -1524,10 +1520,11 @@ body > header nav#pk-main-navigation a.pk-member-link:hover { background:#fff3d2
   body > header nav#pk-main-navigation a.pk-member-link {
     margin-top:10px !important; border:1px solid #c5a15b !important;
     border-radius:22px !important; background:linear-gradient(120deg,#f7edcf,#e8d39c) !important;
+    min-height:43px !important; font:600 14px Arial,sans-serif !important;
   }
 }
 @media (max-width:760px) {
-  body > header nav#pk-main-navigation a { border-radius:10px !important; border-bottom:1px solid rgba(23,54,75,.22) !important; }
+  body > header nav#pk-main-navigation a { border-radius:22px !important; }
 }
 @media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation a { transition:none !important; } }
 </style>
