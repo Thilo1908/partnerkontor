@@ -49,21 +49,6 @@ header.partner-heading {
   font-size: inherit;
 }
 
-.partner-heading h1 {
-  margin: 0;
-  font-size: clamp(27px, 4vw, 38px);
-  letter-spacing: .4px;
-  color: #17344d;
-}
-
-.partner-heading .brand-partner {
-  color: #17344d !important;
-}
-
-.partner-heading .brand-kontor {
-  color: #b28a3e !important;
-}
-
 .partner-heading p {
   margin: 0;
   color: #40566b;
@@ -97,14 +82,6 @@ header.partner-heading {
 
 .partner-message-count[hidden] { display: none !important; }
 
-.brand-swoosh {
-  width: 125px;
-  height: 3px;
-  margin: 9px auto 0;
-  border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #c9a65b 20%, #e6ca82 50%, #c9a65b 80%, transparent);
-}
-
 main {
   width: 100%;
   max-width: none;
@@ -136,6 +113,14 @@ main > .card h2 {
 main > .card p {
   line-height: 1.55;
 }
+
+/* Kompakter, zentrierter Begrüßungsbereich */
+main > .partner-welcome-card { padding: 12px 20px 14px; }
+.partner-welcome-card .partner-title-row { margin-bottom: 5px; }
+.partner-welcome-card .partner-title-row h1 { font-size: 23px; }
+.partner-welcome-card #partnerInfo { margin: 5px 0 2px; text-align: center; font-size: 16px; font-weight: 600; line-height: 1.35; }
+.partner-welcome-card .partner-email-info { margin: 0; text-align: center; color: #526b7c; font-size: 14px; line-height: 1.3; }
+.partner-welcome-card #status { margin: 3px 0 0; text-align: center; }
 
 h1,
 h2 {
@@ -729,33 +714,11 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 
 </head>
 <body data-pk-partner-shell>
-<header class="pk-site-header">
-  <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-  <div class="pk-site-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-  <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="pk-mobile-navigation">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="pk-mobile-navigation" aria-label="Hauptnavigation">
-    <a href="index.html">Start</a>
-    <a href="ueber-uns.html">Über uns</a>
-    <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-    <a href="kontakt.html">Kontakt</a>
-    <a href="marktplatz.html">Marktplatz</a>
-    <a href="produkte.html">Produkte</a>
-    <a class="pk-area-current" aria-current="page" href="partner.html">Mein Partnerbereich</a>
-    <a class="pk-mobile-only-link" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-  </nav>
-</header>
-
-  <div class="partner-shell">
-    <header class="partner-heading">
-      <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
-      <div class="brand-swoosh" aria-hidden="true"></div>
-      <p>Mein Partnerbereich</p>
-    </header>
+<div class="partner-shell">
+    <div class="partner-heading-label">Mein Partnerbereich</div>
 
   <main>
-    <section class="card">
+    <section class="card partner-welcome-card">
       <div class="partner-title-row">
         <h1>Partnerbereich</h1>
         <div class="partner-account-actions">
@@ -765,6 +728,7 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
         <button id="logoutButton" type="button">Abmelden</button>
       </div>
       <p id="partnerInfo">Partnerzugang wird geprüft ...</p>
+      <p id="partnerEmailInfo" class="partner-email-info"></p>
       <p id="status" aria-live="polite"></p>
     </section>
 
@@ -2296,6 +2260,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
       currentPartnerId = partner.id;
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
+      const partnerEmailInfo = document.getElementById("partnerEmailInfo");
+      if (partnerEmailInfo) partnerEmailInfo.textContent = user.email ? "E-Mail: " + user.email : "";
       document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
@@ -2351,36 +2317,11 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
 
 <footer class="pk-site-footer">
   <div class="pk-footer-row">
-    <div class="pk-footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
     <div class="pk-footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="pk-footer-tagline-second">Starke Partner.</span></div>
     <p class="pk-footer-status">Website im Aufbau</p>
     <div class="pk-footer-links"><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
   </div>
 </footer>
-
-
-<script id="pk-mobile-navigation-behavior">
-document.addEventListener("DOMContentLoaded", function () {
-  const header = document.querySelector("body > header.pk-site-header");
-  const toggle = header && header.querySelector(".pk-mobile-menu-toggle");
-  const nav = header && header.querySelector("#pk-mobile-navigation");
-  if (!toggle || !nav) return;
-  function closeMenu() {
-    nav.classList.remove("pk-menu-open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Menü öffnen");
-  }
-  toggle.addEventListener("click", function () {
-    const opening = toggle.getAttribute("aria-expanded") !== "true";
-    nav.classList.toggle("pk-menu-open", opening);
-    toggle.setAttribute("aria-expanded", String(opening));
-    toggle.setAttribute("aria-label", opening ? "Menü schließen" : "Menü öffnen");
-  });
-  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
-  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
-  window.addEventListener("resize", () => { if (window.innerWidth > 700) closeMenu(); });
-});
-</script>
 
 
 <script id="pk-partner-sidebar-navigation">
