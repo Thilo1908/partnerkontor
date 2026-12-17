@@ -701,6 +701,10 @@ body {
   .pk-footer-links { justify-content: center; width: 100%; margin-left: 0; }
 }
 
+
+/* Kontofunktionen werden ausschließlich oben rechts angezeigt. Die Original-Buttons bleiben als technische Ziele erhalten. */
+.partner-title-row .partner-account-actions,
+.partner-title-row #logoutButton { display:none !important; }
 </style>
 
 <style id="pk-partner-sidebar-shell">
@@ -2396,8 +2400,6 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
     links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
     nav.append(el('div','pk-partner-nav-separator'));
-    const actions=[['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton'],['Abmelden','logoutButton']];
-    actions.forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());nav.append(b);});
     sidebar.append(nav);
     const top=el('header','pk-partner-top');
     const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
