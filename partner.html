@@ -124,7 +124,7 @@ main > .partner-welcome-card {
 .partner-welcome-card .partner-title-row { display: contents; }
 .partner-welcome-card .partner-title-row h1 {
   grid-column: 1; width: auto; margin: 0; text-align: left;
-  white-space: nowrap; font-size: 14px;
+  white-space: nowrap; font-size: 17px; font-weight: 600;
 }
 .partner-welcome-card .partner-account-actions,
 .partner-welcome-card #logoutButton { display: none !important; }
@@ -134,9 +134,10 @@ main > .partner-welcome-card {
   display: block; min-width: 0; width: auto; margin: 0;
   white-space: nowrap; line-height: 1.35;
 }
-.partner-welcome-card #partnerInfo { grid-column: 2; text-align: center; font-size: 14px; font-weight: 600; }
-.partner-welcome-card #partnerNumberInfo { grid-column: 3; text-align: center; font-size: 16px; font-weight: 600; }
-.partner-welcome-card .partner-email-info { grid-column: 4; text-align: right; color: #526b7c; font-size: 14px; }
+.partner-welcome-card #partnerInfo { grid-column: 2; text-align: center; font-size: 14px; font-weight: 400; }
+.partner-welcome-card #partnerNumberInfo { grid-column: 3; text-align: center; font-size: 14px; font-weight: 400; }
+.partner-welcome-card .partner-email-info { grid-column: 4; text-align: right; color: #526b7c; font-size: 14px; font-weight: 400; }
+.partner-welcome-card .partner-email-info strong { font-weight: 700; }
 .partner-welcome-card #status { grid-column: 1 / -1; width: 100%; margin: 3px 0 0; text-align: center; }
 @media (max-width: 1050px) {
   main > .partner-welcome-card { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -2293,7 +2294,14 @@ body.pk-partner-shell-active>.pk-site-footer{width:calc(100% - var(--pk-sidebar)
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
       const partnerEmailInfo = document.getElementById("partnerEmailInfo");
-      if (partnerEmailInfo) partnerEmailInfo.textContent = user.email ? "E-Mail: " + user.email : "";
+      if (partnerEmailInfo) {
+        partnerEmailInfo.replaceChildren();
+        if (user.email) {
+          const emailLabel = document.createElement("strong");
+          emailLabel.textContent = "E-Mail: ";
+          partnerEmailInfo.append(emailLabel, document.createTextNode(user.email));
+        }
+      }
       document.getElementById("partnerInfo").dataset.partnerNumber = partner.partner_number;
       const partnerNav = document.getElementById("partnerSectionNav");
       if (partnerNav) partnerNav.hidden = false;
