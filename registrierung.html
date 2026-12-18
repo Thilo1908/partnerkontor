@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="PARTNERKONTOR – Die Plattform der offenen Möglichkeiten. Verbindungen schaffen. Chancen nutzen." name="description"/>
+<title>PARTNERKONTOR – Kundenregistrierung</title>
+<script>
+/* Beim Öffnen immer am Seitenanfang starten – nicht die alte Scrollposition wiederherstellen. */
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+function pkZumStartDerScrolleinheit() {
+  /* Die Kopfzeile bleibt außerhalb; nur der Inhaltsbereich darunter wird zurückgesetzt. */
+  const scrollbereich = document.querySelector("body > main");
+  if (scrollbereich) {
+    scrollbereich.scrollTop = 0;
+  }
+  window.scrollTo(0, 0);
+}
+window.addEventListener("load", pkZumStartDerScrolleinheit);
+window.addEventListener("pageshow", pkZumStartDerScrolleinheit);
+document.addEventListener("DOMContentLoaded", pkZumStartDerScrolleinheit);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="pk-base-styles">
+*{box-sizing: border-box; scroll-behavior: smooth;}html, body{width: 100%; max-width: 100%; overflow-x: clip;}body{margin: 0; font-family: Arial, sans-serif; color: #26364a;}.logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}.logo span{color: #d5ad68;}.logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}@media (max-width: 700px) {footer{padding: 9px 5px; font-size: 9px;}.footer-row{grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 6px;}footer .footer-logo{font-size: 11px; letter-spacing: 0;}.footer-links{gap: 8px;}.footer-tagline, .footer-status, .footer-links a{white-space: normal;}}@media (max-width: 650px) {header{justify-content: center; text-align: center;}nav{width: 100%; justify-content: center; gap: 12px;}nav a{font-size: 13px;}}*{box-sizing: border-box;}body{margin: 0; font-family: Arial, sans-serif; min-height: 100vh; display: flex; flex-direction: column;}header{padding: 12px 7%; color: white; border-bottom: 3px solid #c49b55; font-size: 23px; font-weight: bold;}header span{color: #d5ad68;}header .logo{position: relative; display: inline-block; font-size: 25px; font-weight: bold; letter-spacing: 1.5px; padding-bottom: 8px;}header .logo::after{content: ""; position: absolute; left: 1px; bottom: 1px; width: 92%; height: 3px; border-radius: 100% 12% 100% 12%; background: linear-gradient(90deg, #c49b55 0%, #f5d58b 55%, rgba(245,213,139,0) 100%); transform: skewX(-28deg) rotate(-1.5deg); transform-origin: left center; box-shadow: 0 1px 7px rgba(226,177,83,.48);}main{flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 35px 20px;}footer{text-align: center; padding: 22px; color: #c49b55; font-size: 12px;}html, body{width:100%; height:100%; min-height:100%;}body{min-height:100vh; height:100vh; overflow:hidden;}main{flex:1 1 auto; min-height:0; padding:12px 16px; gap:12px;}@media (max-height:760px) {header{padding-top:12px; padding-bottom:12px;}main{padding-top:8px; padding-bottom:8px; gap:8px;}}@media (max-width:600px) {body{overflow:hidden;}main{padding:8px 12px;}}input[type="submit"]:focus-visible, input[type="button"]:focus-visible{outline: 2px solid rgba(255,240,189,.98); outline-offset: 4px; box-shadow:
+    0 0 8px 3px rgba(255,224,153,.95),
+    0 0 22px 9px rgba(255,180,67,.7),
+    0 0 40px 15px rgba(225,139,28,.35);}main{position: relative; z-index: 1;}html, body{width:100% !important; height:100% !important; min-height:100% !important;}body{margin:0 !important; min-height:100vh !important; height:100vh !important; overflow:hidden !important; position:relative !important; background-color:#dff2fb !important; background-image:linear-gradient(145deg,#eaf8ff 0%,#c8e9f8 52%,#eaf8ff 100%) !important; background-attachment:fixed !important;}body > header{position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; min-height:var(--pk-header-h) !important; padding:12px 7% !important; margin:0 !important; display:flex !important; flex-direction:row !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px 24px !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-bottom:3px solid #c49b55 !important; box-shadow:0 3px 12px rgba(135,190,220,.16) !important;}body > header .logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:8px !important; color:#000000 !important; font-size:25px !important; font-weight:bold !important; letter-spacing:1.5px !important;}body > header .logo span{color:#d5ad68 !important;}body > header .logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:3px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important; box-shadow:0 1px 7px rgba(226,177,83,.48) !important;}body > header nav{position:relative !important; display:flex !important; flex:0 1 auto !important; align-items:center !important; justify-content:flex-end !important; flex-wrap:wrap !important; gap:8px 25px !important; min-width:0 !important; max-width:100% !important; margin:0 !important; padding:0 !important; background:transparent !important;}body > header nav a{display:inline-block !important; color:#000000 !important; text-decoration:none !important; font-family:Arial,sans-serif !important; font-size:14px !important; font-weight:600 !important; line-height:1.25 !important; padding:9px 13px !important; border:1px solid rgba(135,190,220,.28) !important; border-radius:30px !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; white-space:nowrap !important; transition:all .2s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58) !important; transform:translateY(-1px) !important; outline:none !important;}body > footer{position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:10000 !important; box-sizing:border-box !important; width:100% !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; margin:0 !important; padding:8px 7% !important; display:flex !important; align-items:center !important; justify-content:center !important; background:#ffffff !important; color:#000000 !important; border:0 !important; border-top:1px solid #b99045 !important; box-shadow:0 -3px 12px rgba(135,190,220,.12) !important;}body > footer .footer-row{width:100% !important; max-width:1500px !important; margin:0 auto !important; display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:space-between !important; gap:10px 18px !important;}body > footer .footer-logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; padding-bottom:6px !important; color:#000000 !important; font-size:16px !important; font-weight:700 !important; letter-spacing:1.5px !important;}body > footer .footer-logo span{color:#d5ad68 !important;}body > footer .footer-logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:2px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; transform-origin:left center !important;}body > footer .footer-tagline{color:#55585e !important; font-size:12px !important; margin:0 !important;}body > footer .footer-status{color:#55585e !important; font-size:11px !important; margin:0 !important; white-space:nowrap !important;}body > footer .footer-links{display:flex !important; align-items:center !important; gap:18px !important; margin:0 0 0 auto !important; padding:0 !important;}body > footer .footer-links p{margin:0 !important; padding:0 !important;}body > footer .footer-links a{color:#b99045 !important; font-size:12px !important; text-decoration:none !important; white-space:nowrap !important;}body > footer .footer-links a:hover{color:#ffffff !important;}body > main{position:fixed !important; top:var(--pk-header-h) !important; right:0 !important; bottom:var(--pk-footer-h) !important; left:0 !important; box-sizing:border-box !important; width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:12px 16px !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important; scrollbar-gutter:stable !important;}@media (max-width:760px) {body > header{padding:10px 16px !important; align-content:center !important; justify-content:center !important; gap:6px 12px !important;}body > header .logo{font-size:22px !important;}body > header nav{width:100% !important; justify-content:center !important; gap:5px 8px !important;}body > header nav a{font-size:12px !important; padding:7px 9px !important;}body > footer{padding:6px 10px !important;}body > footer .footer-row{flex-wrap:wrap !important; justify-content:center !important; gap:3px 12px !important; text-align:center !important;}body > footer .footer-logo{font-size:14px !important;}body > footer .footer-tagline{font-size:10px !important;}body > footer .footer-status{font-size:10px !important;}body > footer .footer-links{width:100% !important; justify-content:center !important; gap:16px !important; margin:0 !important;}body > footer .footer-links a{font-size:11px !important;}body > main{padding:10px 8px !important;}}@media (max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > header{display:flex !important; justify-content:space-between !important; align-items:center !important; flex-wrap:wrap !important; gap:10px !important; background:#ffffff !important; color:#000000 !important; border-bottom:1px solid #b99045 !important;}body > header nav{position:relative !important; min-width:0 !important; max-width:100% !important; display:flex !important; flex-wrap:wrap !important; align-items:center !important; justify-content:flex-end !important; gap:12px !important; padding:0 !important; background:transparent !important; isolation:auto !important;}body > header nav::before, body > header nav::after{content:none !important; display:none !important;}body > header nav a{position:relative !important; z-index:auto !important; color:#d7b56d !important; text-decoration:none !important; font-size:14px !important; font-weight:400 !important; padding:9px 13px !important; border-radius:30px !important; border:1px solid rgba(135,190,220,.28) !important; background:transparent !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important; text-shadow:none !important; transform:none !important; transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),
+             0 0 18px rgba(145,211,240,.85),
+             0 0 34px rgba(145,211,240,.58),
+             0 4px 14px rgba(95,157,190,.28) !important; transform:translateY(-2px) !important;}body > header nav a[aria-current="page"]{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),
+             0 0 18px rgba(145,211,240,.75),
+             0 0 30px rgba(145,211,240,.42) !important;}@media(max-width:760px) {body > header{justify-content:center !important; align-content:center !important; flex-wrap:wrap !important; gap:6px 10px !important; padding:10px 4% !important;}body > header nav{justify-content:center !important; gap:5px !important; width:100% !important;}body > header nav a{padding:8px 9px !important; font-size:12px !important;}}@media(max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > main{position: fixed !important; top: calc(var(--pk-header-h) + 10px) !important; right: 14px !important; bottom: calc(var(--pk-footer-h) + 10px) !important; left: 14px !important; width: auto !important; max-width: 1500px !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: clamp(12px, 1.8vw, 24px) !important; box-sizing: border-box !important; border: 2px solid #e1b65e !important; border-radius: 24px !important; background: #e6f4fb !important; background-color: #e6f4fb !important; color: #172b3b !important; box-shadow: 0 0 14px rgba(225,182,94,.34),
+              inset 0 0 24px rgba(255,255,255,.45) !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important; transform: none !important; transition: none !important;}@media (max-width: 760px) {body > main{top: calc(var(--pk-header-h) + 7px) !important; right: 7px !important; bottom: calc(var(--pk-footer-h) + 7px) !important; left: 7px !important; padding: 12px 10px !important; border-radius: 18px !important;}}@media (max-width: 390px) {body > main{top: calc(var(--pk-header-h) + 6px) !important; bottom: calc(var(--pk-footer-h) + 6px) !important; right: 6px !important; left: 6px !important; padding: 10px 8px !important; border-radius: 16px !important;}}html, body{width: 100% !important; height: 100% !important; min-height: 0 !important; overflow: hidden !important;}body{height: 100vh !important; height: 100dvh !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;}body > main{display: block !important; position: relative !important; flex: 1 1 auto !important; min-height: 0 !important; height: auto !important; width: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; padding: 0 !important;}@media (max-width: 760px) {body > main{min-height: 0 !important; padding-left: 0 !important; padding-right: 0 !important;}}html, body{width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; overflow-x: hidden !important;}html, body{width: 100% !important; height: 100% !important; min-height: 0 !important; max-width: 100% !important; overflow: hidden !important;}body{height: 100vh !important; height: 100dvh !important; min-height: 0 !important; display: flex !important; flex-direction: column !important; overflow: hidden !important;}body > main{flex: 1 1 0% !important; min-height: 0 !important; height: 0 !important; overflow-x: hidden !important; overflow-y: auto !important; align-items: stretch !important; -webkit-overflow-scrolling: touch;}body{background-image: none; background-position: center top; background-size: cover; background-attachment: fixed;}@media (max-width: 760px) {html, body{height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important;}body{min-height: 100vh !important; min-height: 100dvh !important; height: auto !important; display: flex !important; flex-direction: column !important; overflow: visible !important;}body > main{flex: 1 0 auto !important; min-height: auto !important; height: auto !important; overflow: visible !important; overscroll-behavior-y: auto !important; -webkit-overflow-scrolling: auto !important;}}html, body, body *{background-image: none !important;}body *::before, body *::after{content: none !important; display: none !important; background-image: none !important;}@media (max-width: 760px) {html, body{width: 100% !important; max-width: 100% !important; overflow-x: hidden !important;}body > main{width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; padding-left: 12px !important; padding-right: 12px !important;}}@media (max-width: 760px) {body > main{position: relative !important; left: 0 !important; right: 0 !important; transform: none !important; overflow-x: clip !important;}}html, body{width:100%; min-height:100%; margin:0;}body{min-height:100svh !important; display:flex !important; flex-direction:column !important; color:#172b3b !important; font-family:Arial,sans-serif;}body > main{position:relative !important; flex:1 0 auto !important; width:min(calc(100% - 28px),1500px) !important; max-width:1500px !important; min-width:0 !important; min-height:calc(100svh - 148px) !important; box-sizing:border-box !important; margin:10px auto !important; padding:clamp(12px,1.8vw,24px) !important; border:2px solid #e1b65e !important; border-radius:24px !important; background:#e6f4fb !important; background-color:#e6f4fb !important; color:#172b3b !important; box-shadow:0 0 14px rgba(225,182,94,.34),inset 0 0 24px rgba(255,255,255,.45) !important; overflow:visible !important; transform:none !important; transition:none !important;}@media(max-width:760px) {body > main{width:calc(100% - 14px) !important; min-height:calc(100svh - 124px) !important; margin:7px auto !important; padding:10px 8px !important; border-radius:18px !important;}}html, body{width: 100% !important; min-height: 100% !important; height: auto !important; overflow-x: hidden !important; overflow-y: auto !important;}body{display: block !important; min-height: 100vh !important; min-height: 100svh !important; padding-top: 76px !important; padding-bottom: 52px !important; box-sizing: border-box !important;}body > main{position: relative !important; width: 100% !important; height: auto !important; min-height: calc(100svh - 128px) !important; margin: 0 auto !important; overflow: visible !important;}@media (max-width: 760px) {body{padding-top: 62px !important; padding-bottom: 48px !important;}body > main{min-height: calc(100svh - 110px) !important;}}html, body{background: #ffffff !important; background-color: #ffffff !important; background-image: none !important;}body::before, body::after{background: transparent !important; background-image: none !important;}body *{border-width:1px !important;}body > main{border:1px solid rgba(189,152,79,.62) !important;}body > header, body > footer{border-color:rgba(189,152,79,.48) !important;}body > main{box-shadow:none !important;}body > header{border-bottom:1px solid rgba(196,155,85,.48) !important;}body > header nav::after{border-bottom:1px solid rgba(196,155,85,.42) !important; box-shadow:none !important;}body > header nav::after{content: "" !important; height: 0 !important; border: 0 !important; border-bottom: 1px solid #bd984f !important; border-radius: 0 !important; transform: none !important; box-shadow: none !important; opacity: .55 !important; background: none !important;}html, body{width:100% !important; max-width:100% !important; min-height:100% !important; overflow-x:hidden !important;}body{min-height:100vh !important; min-height:100svh !important; padding-top:var(--pk-header-h) !important; padding-bottom:var(--pk-footer-h) !important; box-sizing:border-box !important;}body > header{position:fixed !important; top:0 !important; left:0 !important; right:0 !important; z-index:10000 !important; width:100% !important; height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important; margin:0 !important; box-sizing:border-box !important; padding:12px 7% !important; display:flex !important; justify-content:space-between !important; align-items:center !important; flex-wrap:nowrap !important; gap:10px !important; background:#ffffff !important; color:#000000 !important; border-bottom:3px solid #c49b55 !important; transform:none !important;}body > header .logo{position:relative !important; display:inline-block !important; flex:0 0 auto !important; font-size:25px !important; font-weight:bold !important; letter-spacing:1.5px !important; padding-bottom:8px !important; color:#000000 !important;}body > header .logo span{color:#d5ad68 !important;}body > header .logo::after{content:"" !important; position:absolute !important; left:1px !important; bottom:1px !important; width:92% !important; height:3px !important; border-radius:100% 12% 100% 12% !important; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%) !important; transform:skewX(-28deg) rotate(-1.5deg) !important; box-shadow:0 1px 7px rgba(226,177,83,.48) !important;}body > header nav{position:relative !important; min-width:0 !important; max-width:100% !important; display:flex !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:flex-end !important; gap:25px !important; isolation:isolate !important;}body > header nav::after{content:"" !important; position:absolute !important; z-index:-1 !important; pointer-events:none !important; right:-12px !important; top:3px !important; width:calc(100% + 24px) !important; height:24px !important; border-bottom:2px solid rgba(226,177,83,.9) !important; border-radius:0 0 55% 45% !important; transform:rotate(-3deg) !important; box-shadow:0 5px 8px -5px rgba(245,213,139,.85) !important;}body > header nav a{position:relative !important; z-index:1 !important; color:#000000 !important; text-decoration:none !important; font-size:14px !important; padding:9px 13px !important; border-radius:30px !important; border:1px solid rgba(135,190,220,.28) !important; transition:color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease !important; box-shadow:0 0 8px rgba(170,220,245,.22),0 3px 12px rgba(120,180,215,.16) !important;}body > header nav a:hover{color:#17384a !important; background:linear-gradient(110deg,#dff3fc,#bfe5f6,#eaf8fd) !important; border-color:#9bd2ed !important; box-shadow:0 0 8px rgba(190,231,250,.95),0 0 18px rgba(145,211,240,.85),0 0 34px rgba(145,211,240,.58),0 4px 14px rgba(85,88,94,.22) !important; transform:translateY(-2px) !important;}body > footer{position:fixed !important; left:0 !important; right:0 !important; bottom:0 !important; z-index:10000 !important; width:100% !important; height:var(--pk-footer-h) !important; min-height:var(--pk-footer-h) !important; max-height:var(--pk-footer-h) !important; margin:0 !important; box-sizing:border-box !important; display:flex !important; align-items:center !important; background:#ffffff !important; color:#000000 !important; border-top:1px solid #bd984f !important; padding:12px 2vw !important; text-align:center !important; font-size:13px !important; line-height:1.35 !important; transform:none !important;}body > footer .footer-row{position:relative !important; display:grid !important; grid-template-columns:max-content minmax(0,1fr) max-content !important; align-items:center !important; justify-items:start !important; column-gap:16px !important; width:100% !important;}body > footer .footer-row > *{margin:0 !important; min-width:0 !important;}body > footer .footer-logo{font-size:19px !important; font-weight:bold !important; letter-spacing:1px !important; white-space:nowrap !important; color:#000000 !important;}body > footer .footer-logo span{color:#d5ad68 !important;}body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a{white-space:nowrap !important;}body > footer .footer-status{position:absolute !important; left:50% !important; top:50% !important; transform:translate(-50%,-50%) !important; text-align:center !important;}body > footer .footer-links{display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:16px !important; white-space:nowrap !important;}body > footer .footer-links p{margin:0 !important;}body > footer .footer-links a{color:#000000 !important; text-decoration:none !important; transition:color .2s ease,text-shadow .2s ease !important;}body > footer .footer-links a:hover{color:#b99045 !important; text-shadow:0 0 8px rgba(255,218,135,.55) !important;}body > main{position:fixed !important; top:var(--pk-header-h) !important; right:0 !important; bottom:var(--pk-footer-h) !important; left:0 !important; width:100% !important; height:auto !important; min-height:0 !important; margin:0 !important; padding:12px 16px !important; box-sizing:border-box !important; overflow-x:hidden !important; overflow-y:auto !important; overscroll-behavior:contain !important;}@media(max-width:760px) {body > header{padding:10px 16px !important; flex-direction:column !important; justify-content:center !important; align-content:center !important; gap:5px !important;}body > header .logo{font-size:22px !important;}body > header nav{width:100% !important; justify-content:center !important; gap:5px 8px !important; flex-wrap:wrap !important;}body > header nav a{font-size:12px !important; padding:7px 9px !important;}body > footer{padding:6px 10px !important; font-size:10px !important;}body > footer .footer-row{display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:center !important; gap:3px 12px !important; text-align:center !important;}body > footer .footer-logo{font-size:14px !important;}body > footer .footer-tagline, body > footer .footer-status{font-size:10px !important;}body > footer .footer-status{position:static !important; transform:none !important;}body > footer .footer-links{width:100% !important; justify-content:center !important; gap:16px !important; margin:0 !important;}body > footer .footer-links a{font-size:11px !important;}body > main{padding:10px 8px !important;}}@media(max-width:390px) {body > header nav{gap:4px 5px !important;}body > header nav a{font-size:11px !important; padding:6px 7px !important;}}body > main{width:calc(100% - 152px) !important; max-width:1348px !important; margin-left:auto !important; margin-right:auto !important;}@media (max-width:760px) {body > main{width:calc(100% - 28px) !important; max-width:none !important; margin-left:auto !important; margin-right:auto !important;}}body > header{height:var(--pk-header-h) !important; min-height:var(--pk-header-h) !important; max-height:var(--pk-header-h) !important;}body > main{top:calc(var(--pk-header-h) + 19px) !important;}body > header nav::after{border-bottom:1px solid rgba(196,155,85,.22) !important; box-shadow:none !important; opacity:.65 !important;}
+
+/* Handy: Der separate Link ist redundant; der Hinweis mit Checkbox bleibt sichtbar. */
+@media (max-width: 760px) {
+  .pk-customer-registration .privacy-link { display: none !important; }
+}
+
+</style>
+<style id="pk-registration-styles-clean">
+/* Arbeitsbereich innerhalb der festen Iceblue-Grundkachel */
+body > main#pk-main-kachel > #pk-page-content {
+  display: block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  box-sizing: border-box;
+  color: #172b3b;
+}
+/* Seiteninhalte sollen die äußere Grundkachel nicht verändern. */
+body > main#pk-main-kachel > #pk-page-content > :first-child {
+  margin-top: 0;
+}
+
+/* PARTNERKONTOR: Gestaltung passend zur Partnerbewerbung */
+:root{--pk-ice:#e8f5fb;--pk-ice-deep:#d9eef8;--pk-gold:#c9a45f;--pk-ink:#172b3b;--pk-line:#b8d9e8;}
+body{color:var(--pk-ink)!important;background:linear-gradient(135deg,#edf7fb 0%,#f8fbfd 48%,#e5f2f8 100%)!important;}
+body>main#pk-main-kachel{background:rgba(226,243,250,.82)!important;border:1px solid rgba(201,164,95,.78)!important;border-radius:22px!important;box-shadow:0 10px 32px rgba(28,69,91,.13),inset 0 0 0 1px rgba(255,255,255,.8)!important;padding:clamp(14px,2.5vw,30px)!important;}
+#pk-page-content{width:100%!important;max-width:1120px!important;margin:0 auto!important;padding:clamp(8px,2vw,22px)!important;}
+.pk-customer-registration{width:100%!important;max-width:900px!important;margin:0 auto!important;}
+.pk-customer-registration .card{background:var(--pk-ice)!important;border:1px solid var(--pk-gold)!important;border-radius:20px!important;padding:clamp(20px,3vw,38px)!important;box-shadow:0 8px 24px rgba(32,73,94,.12),inset 0 0 0 1px rgba(255,255,255,.7)!important;color:var(--pk-ink)!important;}
+.pk-customer-registration h1{color:#17364b!important;text-align:center!important;font-size:clamp(25px,3vw,34px)!important;font-weight:750!important;margin:0 0 10px!important;}
+.pk-customer-registration .intro{text-align:center!important;color:#314b5c!important;background:#fff!important;border:1px solid #d6e7ef!important;border-radius:14px!important;padding:16px 18px!important;margin:0 auto 25px!important;max-width:760px!important;line-height:1.6!important;}
+.pk-customer-registration label{display:block!important;color:#20394b!important;font-weight:650!important;margin:15px 0 7px!important;}
+.pk-customer-registration input:not([type=checkbox]):not([type=submit]),.pk-customer-registration select,.pk-customer-registration textarea{display:block!important;width:100%!important;min-height:44px!important;background:#fff!important;color:#172b3b!important;border:1px solid #b9cbd5!important;border-radius:9px!important;padding:11px 13px!important;font:16px Arial,sans-serif!important;box-shadow:inset 0 1px 2px rgba(20,50,70,.04)!important;}
+.pk-customer-registration textarea{min-height:110px!important;resize:vertical!important;}
+.pk-customer-registration input:focus,.pk-customer-registration textarea:focus,.pk-customer-registration select:focus{outline:none!important;border-color:#7ebbd5!important;box-shadow:0 0 0 3px rgba(126,187,213,.22)!important;}
+.pk-customer-registration #citySuggestions{width:100%;margin-top:5px;border:1px solid #b9cbd5;border-radius:9px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(20,50,70,.10);}
+.pk-customer-registration #citySuggestions[hidden]{display:none!important;}
+.pk-customer-registration #citySuggestions button{display:block;width:100%;min-height:44px;padding:10px 13px;border:0;border-bottom:1px solid #e5edf1;background:#fff;color:#172b3b;text-align:left;font:16px Arial,sans-serif;cursor:pointer;touch-action:manipulation;}
+.pk-customer-registration #citySuggestions button:last-child{border-bottom:0;}
+.pk-customer-registration #citySuggestions button:active,.pk-customer-registration #citySuggestions button:focus{background:#e6f4fb;outline:2px solid #7ebbd5;outline-offset:-2px;}
+
+.pk-customer-registration input[type=checkbox]{accent-color:#b99450!important;width:18px!important;height:18px!important;vertical-align:middle!important;}
+.pk-customer-registration .required{color:#b07828!important;font-weight:700!important;}
+.pk-customer-registration button[type=submit],.pk-customer-registration .password-toggle{background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(226,243,250,.96))!important;color:#17364b!important;border:1px solid #a9d1e2!important;border-radius:10px!important;font-weight:700!important;box-shadow:0 3px 10px rgba(36,83,105,.12)!important;transition:all .2s ease!important;cursor:pointer!important;}
+.pk-customer-registration button[type=submit]{display:block!important;width:min(100%,420px)!important;margin:24px auto 12px!important;padding:14px 22px!important;font-size:16px!important;}
+.pk-customer-registration button[type=submit]:hover,.pk-customer-registration .password-toggle:hover{background:#fff!important;border-color:#79b9d5!important;box-shadow:0 0 0 3px rgba(126,187,213,.22),0 0 18px rgba(126,187,213,.38)!important;transform:translateY(-1px)!important;}
+.pk-customer-registration .privacy-link,.pk-customer-registration .login-link a,.pk-customer-registration a{color:#246987!important;text-decoration:underline!important;text-underline-offset:3px!important;}
+.pk-customer-registration .privacy-check{display:flex!important;align-items:flex-start!important;gap:10px!important;background:#fff!important;border:1px solid #d4e5ed!important;border-radius:12px!important;padding:14px!important;line-height:1.5!important;}
+.pk-customer-registration #message{font-weight:600!important;text-align:center!important;}
+.pk-customer-registration .login-link{text-align:center!important;margin-top:18px!important;}
+@media(max-width:700px){body>main#pk-main-kachel{border-radius:16px!important;padding:10px!important;margin:8px auto!important;}#pk-page-content{padding:6px!important;}.pk-customer-registration .card{padding:18px 14px!important;border-radius:16px!important;}.pk-customer-registration h1{font-size:25px!important;}}
+
+/* Erklärungstext ohne separate weiße Innenfläche */
+.pk-customer-registration .pk-registration-heading-frame .intro{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:12px 14px!important;
+}
+
+/* Kompaktere Abstände im unteren Registrierungsbereich */
+.pk-customer-registration label{margin:9px 0 4px!important;}
+.pk-customer-registration input:not([type=checkbox]):not([type=submit]){min-height:36px!important;padding:7px 10px!important;}
+.pk-customer-registration .password-toggle{width:30px!important;height:30px!important;font-size:18px!important;}
+.pk-customer-registration .hint{margin-top:2px!important;line-height:1.2!important;}
+.pk-customer-registration .privacy-link{padding:8px 12px!important;margin-top:12px!important;line-height:1.3!important;}
+.pk-customer-registration .privacy-check{padding:9px 11px!important;margin-top:10px!important;gap:8px!important;line-height:1.35!important;}
+.pk-customer-registration .privacy-check input{margin-top:2px!important;}
+.pk-customer-registration button[type=submit]{margin:14px auto 8px!important;padding:10px 18px!important;min-height:40px!important;}
+.pk-customer-registration .login-link{margin-top:10px!important;}
+
+/* Fußzeile nicht mehr fixieren: Sie folgt dem Inhalt und steht bei kurzen Seiten unten. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  height: auto !important;
+  padding-top: 76px !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+}
+body > header {
+  position: fixed !important;
+  top: 0 !important;
+}
+body > main {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  flex: 1 0 auto !important;
+  min-height: calc(100svh - 76px - 48px - 24px) !important;
+  height: auto !important;
+  margin: 12px auto !important;
+}
+body > footer {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  flex: 0 0 48px !important;
+  width: 100% !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 760px) {
+  body {
+    padding-top: 112px !important;
+    padding-bottom: 0 !important;
+  }
+  body > main {
+    min-height: calc(100svh - 112px - 68px - 20px) !important;
+    margin: 10px auto !important;
+  }
+  body > footer {
+    flex-basis: 68px !important;
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+}
+@media (max-width: 390px) {
+  body {
+    padding-top: 126px !important;
+  }
+  body > main {
+    min-height: calc(100svh - 126px - 68px - 16px) !important;
+    margin: 8px auto !important;
+  }
+}
+
+/* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body > main {
+  position: relative !important;
+  flex: 1 0 auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+}
+body > main #pk-page-content,
+#pk-page-content {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+  scrollbar-gutter: auto !important;
+}
+body > footer {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  height: auto !important;
+  min-height: 48px !important;
+  margin-top: 0 !important;
+}
+@media (max-width: 760px) {
+  body { padding-top: 112px !important; padding-bottom: 0 !important; }
+  body > main #pk-page-content, #pk-page-content { padding: 12px 8px !important; }
+  body > footer { min-height: 68px !important; }
+}
+@media (max-width: 390px) {
+  body { padding-top: 126px !important; }
+}
+
+/* Formular innerhalb der großen Iceblue-Grundkachel exakt horizontal zentrieren */
+body > main#pk-main-kachel {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  box-sizing: border-box !important;
+}
+body > main#pk-main-kachel > #pk-page-content {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  max-width: 1120px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+#pk-page-content > .pk-customer-registration {
+  width: 100% !important;
+  max-width: 900px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 760px) {
+  body > main#pk-main-kachel { display: block !important; }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #pk-page-content > .pk-customer-registration {
+    max-width: 100% !important;
+  }
+}
+
+
+/* Dezenter Rahmen ausschließlich um Überschrift und Erklärungstext */
+.pk-customer-registration .pk-registration-heading-frame{
+  background:rgba(255,255,255,.18)!important;
+  border:1px solid rgba(190,157,94,.62)!important;
+  border-radius:14px!important;
+  padding:12px 18px 8px!important;
+  margin:0 0 22px!important;
+  box-shadow:0 2px 8px rgba(32,73,94,.05)!important;
+}
+.pk-customer-registration .pk-registration-heading-frame h1{
+  margin:0 0 8px!important;
+}
+.pk-customer-registration .pk-registration-heading-frame .intro{
+  margin:0 auto 4px!important;
+}
+
+
+/* Passwort-Sichtbarkeitsschalter rechts neben dem jeweiligen Eingabefeld */
+.pk-customer-registration div:has(> .password-toggle) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  position: static !important;
+  width: 100% !important;
+}
+.pk-customer-registration div:has(> .password-toggle) input {
+  flex: 1 1 auto !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  padding-right: 10px !important;
+}
+.pk-customer-registration div:has(> .password-toggle) .password-toggle {
+  position: static !important;
+  flex: 0 0 36px !important;
+  width: 36px !important;
+  min-width: 36px !important;
+  height: 36px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="pk-mobile-customer-registration-fit">
+@media (max-width: 760px) {
+  /* Die beiden äußeren Goldrahmen entfallen nur auf kleinen Bildschirmen. */
+  body > main#pk-main-kachel {
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 8px 6px !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 4px 2px !important;
+    margin: 0 auto !important;
+  }
+  #pk-page-content > .pk-customer-registration {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+  .pk-customer-registration .card {
+    width: 100% !important;
+    max-width: 100% !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 12px 8px !important;
+    background: transparent !important;
+  }
+  .pk-customer-registration h1 {
+    font-size: clamp(21px, 5.8vw, 25px) !important;
+    line-height: 1.2 !important;
+  }
+  .pk-customer-registration .pk-registration-heading-frame {
+    padding: 10px 8px 7px !important;
+    margin: 0 0 14px !important;
+  }
+  .pk-customer-registration .pk-registration-heading-frame .intro {
+    padding: 7px 2px !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+  .pk-customer-registration label {
+    font-size: 14px !important;
+    margin: 8px 0 4px !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;
+    padding: 9px 10px !important;
+  }
+  .pk-customer-registration .privacy-check {
+    padding: 8px !important;
+    gap: 7px !important;
+    font-size: 13px !important;
+  }
+  .pk-customer-registration button[type=submit] {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 14px auto 8px !important;
+    padding: 11px 12px !important;
+    font-size: 15px !important;
+  }
+}
+</style>
+
+
+<style id="pk-customer-mobile-footer-top-background-swoosh">
+@media (max-width: 760px) {
+  /* Mobile: Fußzeile ausblenden und den Inhalt direkt unter dem Kopf beginnen lassen. */
+  html, body {
+    width: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    background: #e8f5fb !important;
+    background-color: #e8f5fb !important;
+    background-image: none !important;
+  }
+  body {
+    display: block !important;
+    min-height: 100svh !important;
+    padding-top: 62px !important;
+    padding-bottom: 0 !important;
+    background: #e8f5fb !important;
+  }
+  body > header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 62px !important;
+    min-height: 62px !important;
+    max-height: 62px !important;
+    padding: 7px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid rgba(196,155,85,.55) !important;
+    box-shadow: 0 2px 8px rgba(80,125,150,.08) !important;
+  }
+  body > header .logo {
+    position: relative !important;
+    display: inline-block !important;
+    padding: 0 0 9px !important;
+    font-size: 22px !important;
+    line-height: 1.15 !important;
+    letter-spacing: 1.2px !important;
+    color: #172b3b !important;
+  }
+  body > header .logo span { color: #d5ad68 !important; }
+  body > header .logo::after { content: none !important; }
+  body > header .logo .pk-logo-swoosh {
+    position: absolute !important;
+    display: block !important;
+    left: 1px !important;
+    bottom: 1px !important;
+    width: 96% !important;
+    height: 3px !important;
+    border-radius: 100% 12% 100% 12% !important;
+    background: linear-gradient(90deg,#bd984f 0%,#f2d48e 58%,rgba(242,212,142,0) 100%) !important;
+    transform: skewX(-28deg) rotate(-1.5deg) !important;
+    transform-origin: left center !important;
+    box-shadow: 0 1px 6px rgba(226,177,83,.42) !important;
+  }
+  body > main#pk-main-kachel {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    min-height: calc(100svh - 62px) !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 8px 7px 18px !important;
+    background: #e8f5fb !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+    padding: 4px 3px !important;
+  }
+  body > footer { display: none !important; }
+}
+</style>
+
+
+<style id="pk-mobile-customer-fields-and-text-adjustment">
+@media (max-width: 760px) {
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    border: 1px solid #b9cbd5 !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus {
+    border-color: #7ebbd5 !important;
+    box-shadow: 0 0 0 3px rgba(126,187,213,.22) !important;
+    outline: none !important;
+  }
+  .pk-customer-registration .card,
+  .pk-customer-registration .card h1,
+  .pk-customer-registration .card .intro,
+  .pk-customer-registration .card label,
+  .pk-customer-registration .card .privacy-check,
+  .pk-customer-registration .card #message,
+  .pk-customer-registration .card .login-link {
+    text-align: left !important;
+  }
+}
+</style>
+
+<style id="pk-pc-customer-fields-gold-border">
+@media (min-width: 761px) {
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea {
+    border: 1px solid #c9a765 !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus {
+    border-color: #b58a43 !important;
+    box-shadow: 0 0 0 2px rgba(196,155,85,.2) !important;
+    outline: none !important;
+  }
+}
+</style>
+
+<style id="pk-mobile-customer-heading-and-gold-fields">
+@media (max-width: 760px) {
+  /* Erste Kachel: Überschrift und Einführung ohne eigenen Rahmen. */
+  .pk-customer-registration .pk-registration-heading-frame {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+  /* Goldrand für sämtliche Eingabefelder und Passwort-Augenbuttons. */
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]),
+  .pk-customer-registration select,
+  .pk-customer-registration textarea,
+  .pk-customer-registration .password-toggle {
+    border: 1px solid #c9a45f !important;
+    box-shadow: none !important;
+  }
+  .pk-customer-registration input:not([type=checkbox]):not([type=submit]):focus,
+  .pk-customer-registration select:focus,
+  .pk-customer-registration textarea:focus,
+  .pk-customer-registration .password-toggle:focus {
+    border-color: #b58a43 !important;
+    box-shadow: 0 0 0 2px rgba(196,155,85,.20) !important;
+    outline: none !important;
+  }
+}
+</style>
+
+
+<style id="pk-mobile-login-link-centered-alone">
+@media (max-width: 760px) {
+  .pk-customer-registration .card .login-link {
+    display: block !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin: 14px auto 0 !important;
+  }
+}
+</style>
+
+
+<style id="pk-final-registration-confirmation-styles">
+.pk-confirm-overlay[hidden]{display:none!important}
+.pk-confirm-overlay{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(18,42,58,.48)}
+.pk-confirm-dialog{width:min(100%,520px);padding:26px 24px;background:#e8f5fb;border:1px solid #c9a45f;border-radius:18px;box-shadow:0 16px 48px rgba(15,42,58,.28);color:#172b3b;text-align:center}
+.pk-confirm-dialog h2{margin:0 0 14px;color:#17364b;font-size:clamp(20px,3vw,25px);line-height:1.25}
+.pk-confirm-dialog p{margin:0 0 22px;line-height:1.55}
+.pk-confirm-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.pk-confirm-actions button{min-height:44px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer}
+.pk-confirm-cancel{background:#fff;color:#294253;border:1px solid #b9cbd5}
+.pk-confirm-yes{background:linear-gradient(135deg,#fff,#dff1f9);color:#17364b;border:1px solid #a9d1e2;box-shadow:0 3px 10px rgba(36,83,105,.12)}
+.pk-confirm-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:520px){.pk-confirm-dialog{padding:22px 16px}.pk-confirm-actions{flex-direction:column}.pk-confirm-actions button{width:100%}}
+</style>
+
+<style id="pk-already-logged-in-notice-styles">
+#pk-already-logged-in-notice {
+  box-sizing: border-box;
+  width: min(92%, 760px);
+  margin: 32px auto;
+  padding: 28px 22px;
+  text-align: center;
+  color: #172b3b;
+  background: #e8f5fb;
+  border: 1px solid #c9a45f;
+  border-radius: 16px;
+}
+#pk-already-logged-in-notice[hidden] { display: none !important; }
+#pk-already-logged-in-notice h1 { margin: 0 0 12px; }
+#pk-already-logged-in-notice p { margin: 0 0 18px; }
+#pk-already-logged-in-notice a { color: #17364b; font-weight: 700; }
+</style>
+
+</head>
+<body><header>
+<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+
+</header><main id="pk-main-kachel">
+<!--
+    FESTE PARTNERKONTOR-GRUNDKACHEL:
+    Künftig wird ausschließlich der jeweilige Seiteninhalt in
+    #pk-page-content eingefügt. Kopfzeile, Fußzeile und Kachel bleiben bestehen.
+  -->
+<div class="pk-page-content" id="pk-page-content"><div class="pk-customer-registration"><div class="card">
+
+  <div class="pk-registration-heading-frame">
+    <h1>Kundenkonto erstellen</h1>
+
+    <p class="intro">
+      Registrieren Sie sich für Ihren persönlichen Zugang.
+      Füllen Sie bitte die folgenden Felder aus.
+    </p>
+  </div>
+
+  <form id="registrationForm">
+
+    <label for="firstName">
+      Vorname <span class="required">*</span>
+    </label>
+    <input id="firstName" type="text" required autocomplete="given-name">
+
+    <label for="lastName">
+      Nachname <span class="required">*</span>
+    </label>
+    <input id="lastName" type="text" required autocomplete="family-name">
+
+    <label for="email">
+      E-Mail-Adresse <span class="required">*</span>
+    </label>
+    <input id="email" type="email" required autocomplete="email">
+
+    <label for="phone">Telefon</label>
+    <input id="phone" type="tel" autocomplete="tel">
+
+    <label for="street">
+      Straße und Hausnummer <span class="required">*</span>
+    </label>
+    <input id="street" type="text" required autocomplete="street-address">
+
+    <label for="postalCode">
+      Postleitzahl <span class="required">*</span>
+    </label>
+    <input
+      id="postalCode"
+      type="text"
+      required
+      pattern="[0-9]{5}"
+      maxlength="5"
+      inputmode="numeric"
+      autocomplete="postal-code"
+      title="Bitte eine fünfstellige Postleitzahl eingeben."
+    >
+
+    <label for="city">
+      Wohnort <span class="required">*</span>
+    </label>
+    <input
+      id="city"
+      type="text"
+      list="citySuggestions"
+      autocomplete="off"
+      required
+    >
+    <div id="citySuggestions" role="listbox" aria-label="Ortsvorschläge" hidden></div>
+
+    <label for="birthDate">Geburtsdatum</label>
+    <input id="birthDate" type="date" autocomplete="bday">
+
+    <label for="customerRequest">
+      Ihr Anliegen (optional)
+    </label>
+    <textarea
+      id="customerRequest"
+      rows="4"
+      placeholder="Beschreiben Sie kurz Ihr Anliegen..."
+      style="width:100%;padding:12px;border:1px solid #ccd3dc;border-radius:6px;font-size:15px;font-family:Arial,sans-serif;resize:vertical;"
+    ></textarea>
+
+    <label for="password">
+      Passwort <span class="required">*</span>
+    </label>
+
+    <div style="position:relative;">
+      <input
+        id="password"
+        type="password"
+        minlength="8"
+        required
+        autocomplete="new-password"
+        style="padding-right:45px;"
+      >
+      <button
+        type="button"
+        class="password-toggle"
+        aria-label="Passwort anzeigen"
+      >○</button>
+    </div>
+
+    <p class="hint">Mindestens 8 Zeichen.</p>
+
+    <label for="passwordRepeat">
+      Passwort wiederholen <span class="required">*</span>
+    </label>
+
+    <div style="position:relative;">
+      <input
+        id="passwordRepeat"
+        type="password"
+        minlength="8"
+        required
+        autocomplete="new-password"
+        style="padding-right:45px;"
+      >
+      <button
+        type="button"
+        class="password-toggle"
+        aria-label="Passwort anzeigen"
+      >○</button>
+    </div>
+
+    <label class="privacy-check">
+      <input type="checkbox" id="privacyAccepted" required>
+      <span>
+        Ich habe die
+        <a href="datenschutz.html?return=kundenregistrierung.html">
+          Datenschutzerklärung
+        </a>
+        gelesen und zur Kenntnis genommen.
+        <span class="required">*</span>
+      </span>
+    </label>
+
+    <button type="submit" id="submitButton">
+      Kundenkonto erstellen
+    </button>
+
+  </form>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <div id="pk-final-registration-confirmation" class="pk-confirm-overlay" hidden aria-hidden="true">
+    <section class="pk-confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="pk-confirm-title" aria-describedby="pk-confirm-description">
+      <h2 id="pk-confirm-title">Registrierung verbindlich abschließen?</h2>
+      <p id="pk-confirm-description">Möchten Sie Ihre Registrierung jetzt verbindlich abschließen?</p>
+      <div class="pk-confirm-actions">
+        <button type="button" id="pk-confirm-cancel" class="pk-confirm-cancel">Abbrechen</button>
+        <button type="button" id="pk-confirm-yes" class="pk-confirm-yes">Ja, verbindlich registrieren</button>
+      </div>
+    </section>
+  </div>
+
+  <p class="login-link">
+    <a href="login.html">Hier anmelden</a>
+  </p>
+
+</div></div></div>
+</main><footer>
+<div class="footer-row">
+<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+<p class="footer-status">Website im Aufbau</p>
+<div class="footer-links">
+<p><a href="datenschutz.html?return=kundenregistrierung.html">Datenschutz</a></p>
+<p><a href="impressum.html">Impressum</a></p>
+</div>
+</div>
+</footer>
+
+<div aria-hidden="true" hidden="" id="pk-registration-modal">
+<main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
+<h1 id="pk-registration-title">Wie möchten Sie sich registrieren?</h1>
+<p class="intro">Wählen Sie den passenden Registrierungsweg bei
+      <span class="pk-brand-inline">PARTNER<span>KONTOR</span></span>.
+    </p>
+<div class="choices">
+<section class="choice">
+<h2>KUNDENREGISTRIERUNG</h2>
+<p>Suchen Sie einen passenden Anbieter oder möchten Sie eine Anfrage stellen? Registrieren Sie sich für Ihren persönlichen Zugang.</p>
+<a class="gold-button" href="kundenregistrierung.html">Kundenkonto erstellen</a>
+</section>
+<section class="choice">
+<h2>Partnerregistrierung</h2>
+<p>Möchten Sie Ihr Unternehmen vorstellen und Partner bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span></span> werden? Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus.</p>
+<a class="gold-button" href="partnerbewerbung.html">Partnerkonto erstellen</a>
+</section>
+</div>
+<a class="back" href="#seitenende" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
+</main>
+</div><script id="pk-registration-modal-script">
+let pkRegistrierungsScrollPosition = 0;
+function pkOeffneRegistrierung(event) {
+  if (event) event.preventDefault();
+  pkRegistrierungsScrollPosition = window.scrollY || window.pageYOffset || 0;
+  const modal = document.getElementById("pk-registration-modal");
+  if (!modal) return;
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("pk-registration-open");
+  document.body.style.overflow = "hidden";
+}
+function pkSchliesseRegistrierung(zumSeitenende = false, event) {
+  if (event) event.preventDefault();
+  const modal = document.getElementById("pk-registration-modal");
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("pk-registration-open");
+  document.body.style.overflow = "";
+  if (zumSeitenende) {
+    // Der Zurück-Button schließt die Kachel und führt zum Anfang der Startseite.
+    requestAnimationFrame(() => {
+      const scrollbereich = document.querySelector("body > main");
+      if (scrollbereich) scrollbereich.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  } else {
+    // Das X schließt nur das Fenster und lässt die bisherige Seitenposition bestehen.
+    requestAnimationFrame(() => window.scrollTo(0, pkRegistrierungsScrollPosition));
+  }
+}
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") pkSchliesseRegistrierung();
+});
+document.addEventListener("click", function(event) {
+  const modal = document.getElementById("pk-registration-modal");
+  if (modal && event.target === modal) pkSchliesseRegistrierung();
+});
+</script><script id="pk-start-scroll-reset">
+document.addEventListener("DOMContentLoaded", function () {
+  const main = document.querySelector("body > main#pk-main-kachel");
+  if (main) main.scrollTop = 0;
+});
+</script>
+
+
+
+
+
+<script>
+const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+// Ein bereits angemeldeter Nutzer benötigt das Registrierungsformular nicht.
+(function () {
+  const registrationArea = document.getElementById("pk-main-kachel");
+  if (!registrationArea) return;
+
+  const notice = document.createElement("section");
+  notice.id = "pk-already-logged-in-notice";
+  notice.setAttribute("role", "status");
+  notice.innerHTML = '<h1>Sie sind bereits angemeldet</h1><p>Ein neues Kundenkonto muss nicht erstellt werden.</p><a href="index.html">Zur Startseite</a>';
+  notice.hidden = true;
+  registrationArea.insertAdjacentElement("afterend", notice);
+
+  function updateRegistrationVisibility(session) {
+    const loggedIn = !!session;
+    registrationArea.style.display = loggedIn ? "none" : "";
+    notice.hidden = !loggedIn;
+  }
+
+  supabaseClient.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      console.error("Anmeldestatus konnte nicht geprüft werden:", error.message);
+      return;
+    }
+    updateRegistrationVisibility(data.session);
+  });
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    updateRegistrationVisibility(session);
+  });
+})();
+
+
+// Passwort nur während des Gedrückthaltens anzeigen – auf PC und Handy.
+document.querySelectorAll(".pk-customer-registration .password-toggle").forEach((button) => {
+  const wrapper = button.parentElement;
+  const field = wrapper.querySelector('input[type="password"], input[type="text"]');
+  if (!field) return;
+
+  const showPassword = (event) => {
+    if (event) event.preventDefault();
+    field.type = "text";
+    button.textContent = "◉";
+    button.setAttribute("aria-label", "Passwort wird angezeigt");
+  };
+  const hidePassword = () => {
+    field.type = "password";
+    button.textContent = "○";
+    button.setAttribute("aria-label", "Passwort anzeigen");
+  };
+
+  button.textContent = "○";
+  button.style.touchAction = "none";
+  button.addEventListener("pointerdown", (event) => {
+    showPassword(event);
+    if (button.setPointerCapture && event.pointerId !== undefined) {
+      try { button.setPointerCapture(event.pointerId); } catch (_) {}
+    }
+  });
+  button.addEventListener("pointerup", hidePassword);
+  button.addEventListener("pointerleave", hidePassword);
+  button.addEventListener("pointercancel", hidePassword);
+  button.addEventListener("lostpointercapture", hidePassword);
+  button.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") showPassword(event);
+  });
+  button.addEventListener("keyup", (event) => {
+    if (event.key === " " || event.key === "Enter") hidePassword();
+  });
+  button.addEventListener("blur", hidePassword);
+});
+
+
+// Automatische Ortssuche anhand der Postleitzahl
+// Eigene Schaltflächen statt datalist: zuverlässige Auswahl auch auf Mobilgeräten.
+
+const postalCodeInput = document.getElementById("postalCode");
+const cityInput = document.getElementById("city");
+const citySuggestions = document.getElementById("citySuggestions");
+
+postalCodeInput.addEventListener("input", async function() {
+  const postalCode = postalCodeInput.value.trim();
+
+  citySuggestions.replaceChildren();
+  citySuggestions.hidden = true;
+  cityInput.value = "";
+
+  if (!/^[0-9]{5}$/.test(postalCode)) return;
+
+  const { data, error } = await supabaseClient
+    .from("postal_code_coordinates")
+    .select("place_name")
+    .eq("postal_code", postalCode)
+    .order("place_name");
+
+  // Veraltete Suchergebnisse nicht anzeigen, wenn inzwischen eine andere PLZ eingegeben wurde.
+  if (postalCodeInput.value.trim() !== postalCode) return;
+
+  if (error) {
+    console.error("Fehler bei der Ortssuche:", error);
+    return;
+  }
+
+  const uniquePlaces = [...new Set(
+    (data || []).map(item => item.place_name).filter(Boolean)
+  )];
+
+  uniquePlaces.forEach(place => {
+    const option = document.createElement("button");
+    option.type = "button";
+    option.textContent = place;
+    option.setAttribute("role", "option");
+    option.addEventListener("click", function() {
+      cityInput.value = place;
+      citySuggestions.hidden = true;
+      citySuggestions.replaceChildren();
+      cityInput.dispatchEvent(new Event("input", { bubbles: true }));
+      cityInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    citySuggestions.appendChild(option);
+  });
+
+  citySuggestions.hidden = uniquePlaces.length === 0;
+});
+
+cityInput.addEventListener("input", function() {
+  if (cityInput.value.trim()) {
+    citySuggestions.hidden = true;
+  }
+});
+
+
+// Datenschutz-Einwilligung: verständlichen Hinweis beim Absenden anzeigen
+const privacyAccepted = document.getElementById("privacyAccepted");
+const privacyMessage = document.getElementById("message");
+
+privacyAccepted.setCustomValidity(
+  "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben."
+);
+
+privacyAccepted.addEventListener("change", function () {
+  privacyAccepted.setCustomValidity(
+    privacyAccepted.checked
+      ? ""
+      : "Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben."
+  );
+  if (privacyAccepted.checked) {
+    privacyMessage.textContent = "";
+  }
+});
+
+privacyAccepted.addEventListener("invalid", function () {
+  privacyMessage.textContent =
+    "Bitte bestätigen Sie vor dem Absenden, dass Sie die Datenschutzerklärung gelesen haben.";
+});
+
+// Kundenregistrierung
+
+const registrationForm = document.getElementById("registrationForm");
+const confirmationModal = document.getElementById("pk-final-registration-confirmation");
+const confirmRegistrationButton = document.getElementById("pk-confirm-yes");
+const cancelRegistrationButton = document.getElementById("pk-confirm-cancel");
+let registrationInProgress = false;
+
+function pkOpenFinalRegistrationConfirmation() {
+  confirmationModal.hidden = false;
+  confirmationModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  confirmRegistrationButton.focus();
+}
+function pkCloseFinalRegistrationConfirmation() {
+  confirmationModal.hidden = true;
+  confirmationModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  document.getElementById("submitButton").focus();
+}
+cancelRegistrationButton.addEventListener("click", pkCloseFinalRegistrationConfirmation);
+confirmationModal.addEventListener("click", function(event) {
+  if (event.target === confirmationModal) pkCloseFinalRegistrationConfirmation();
+});
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && !confirmationModal.hidden) pkCloseFinalRegistrationConfirmation();
+});
+
+registrationForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const message = document.getElementById("message");
+  const password = document.getElementById("password").value;
+  const passwordRepeat = document.getElementById("passwordRepeat").value;
+  if (password !== passwordRepeat) {
+    message.textContent = "Die Passwörter stimmen nicht überein.";
+    return;
+  }
+  if (password.length < 8) {
+    message.textContent = "Das Passwort muss mindestens 8 Zeichen enthalten.";
+    return;
+  }
+  message.textContent = "";
+  pkOpenFinalRegistrationConfirmation();
+});
+
+confirmRegistrationButton.addEventListener("click", async function() {
+  if (registrationInProgress) return;
+  const message = document.getElementById("message");
+  const submitButton = document.getElementById("submitButton");
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const phone = document.getElementById("phone").value.trim();
+  const street = document.getElementById("street").value.trim();
+  const postalCode = document.getElementById("postalCode").value.trim();
+  const city = document.getElementById("city").value.trim();
+  const birthDate = document.getElementById("birthDate").value;
+  const customerRequest = document.getElementById("customerRequest").value.trim();
+  const password = document.getElementById("password").value;
+
+  registrationInProgress = true;
+  confirmRegistrationButton.disabled = true;
+  cancelRegistrationButton.disabled = true;
+  confirmRegistrationButton.textContent = "Registrierung wird gesendet ...";
+  submitButton.disabled = true;
+  submitButton.textContent = "Bitte warten ...";
+  message.textContent = "Registrierung wird durchgeführt ...";
+
+  try {
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: "https://thilo1908.github.io/partnerkontor/login.html",
+        data: {
+          account_type: "customer",
+          first_name: firstName,
+          last_name: lastName,
+          phone: phone || null,
+          street: street,
+          postal_code: postalCode,
+          city: city,
+          birth_date: birthDate || null,
+          customer_request: customerRequest
+        }
+      }
+    });
+    if (error) {
+      message.textContent = "Registrierung fehlgeschlagen: " + error.message;
+      pkCloseFinalRegistrationConfirmation();
+      return;
+    }
+    if (!data.user) {
+      message.textContent = "Es konnte kein Benutzerkonto erstellt werden.";
+      pkCloseFinalRegistrationConfirmation();
+      return;
+    }
+    if (Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      message.textContent = "Für diese E-Mail-Adresse besteht bereits ein Kundenkonto. Bitte melden Sie sich an oder nutzen Sie die Funktion „Passwort vergessen“. Eine neue Bestätigungsmail wurde nicht versendet.";
+      pkCloseFinalRegistrationConfirmation();
+      return;
+    }
+    message.textContent = "Registrierung erfolgreich! Bitte bestätigen Sie Ihre E-Mail-Adresse über den Link in Ihrem Postfach. Ihre 14-tägige Testphase beginnt mit der Freischaltung Ihres Kundenkontos. Nach Ablauf der Testphase ist eine kostenpflichtige Nutzung nur auf Grundlage eines zuvor ausdrücklich ausgewählten und bestätigten Tarifs möglich. Es wird nicht automatisch eine kostenpflichtige Verlängerung ausgelöst. Falls die Bestätigungsmail nicht ankommt, prüfen Sie bitte auch Ihren Spam-Ordner.";
+    registrationForm.reset();
+    requestAnimationFrame(() => {
+      message.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    citySuggestions.innerHTML = "";
+    pkCloseFinalRegistrationConfirmation();
+  } catch (error) {
+    console.error("Registrierungsfehler:", error);
+    message.textContent = "Die Registrierung konnte wegen eines Verbindungsfehlers nicht abgeschlossen werden. Bitte versuchen Sie es später erneut.";
+    pkCloseFinalRegistrationConfirmation();
+  } finally {
+    registrationInProgress = false;
+    confirmRegistrationButton.disabled = false;
+    cancelRegistrationButton.disabled = false;
+    confirmRegistrationButton.textContent = "Ja, verbindlich registrieren";
+    submitButton.disabled = false;
+    submitButton.textContent = "Kundenkonto erstellen";
+  }
+});
+
+</script>
+
+<script id="pk-customer-privacy-return">
+(function () {
+  const form = document.querySelector('form');
+  if (!form) return;
+  const storageKey = 'pk_kundenregistrierung_form_state_v1';
+
+  function saveFormState() {
+    const state = {};
+    Array.from(form.elements).forEach(function (el) {
+      if (!el.name && !el.id) return;
+      if (el.type === 'password' || el.type === 'file' ||
+          el.type === 'submit' || el.type === 'button' ||
+          el.id === 'privacyAccepted') return;
+      const key = el.name || el.id;
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        state[key] = { type: el.type, checked: el.checked };
+      } else {
+        state[key] = { type: el.type || el.tagName.toLowerCase(), value: el.value };
+      }
+    });
+    try { sessionStorage.setItem(storageKey, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function restoreFormState() {
+    let state;
+    try { state = JSON.parse(sessionStorage.getItem(storageKey) || 'null'); }
+    catch (_) { return; }
+    if (!state) return;
+    Array.from(form.elements).forEach(function (el) {
+      const key = el.name || el.id;
+      // Die Datenschutz-Zustimmung wird niemals über den Seitenwechsel hinweg gespeichert.
+      if (el.id === 'privacyAccepted') {
+        el.checked = false;
+        return;
+      }
+      const saved = key && state[key];
+      if (!saved) return;
+      if (saved.type === 'checkbox' || saved.type === 'radio') {
+        el.checked = !!saved.checked;
+      } else if (typeof saved.value === 'string' && el.type !== 'password') {
+        el.value = saved.value;
+      }
+    });
+
+    // Nach dem Wiederherstellen den Validierungszustand der Datenschutz-Checkbox
+    // an den tatsächlich wiederhergestellten Haken anpassen.
+    const privacyCheckbox = document.getElementById('privacyAccepted');
+    if (privacyCheckbox) {
+      privacyCheckbox.checked = false;
+      privacyCheckbox.setCustomValidity(
+        'Bitte bestätigen Sie, dass Sie die Datenschutzerklärung gelesen haben.'
+      );
+    }
+  }
+
+  document.querySelectorAll('a[href*="datenschutz.html"]').forEach(function (link) {
+    link.addEventListener('click', saveFormState);
+  });
+  window.addEventListener('pageshow', restoreFormState);
+  document.addEventListener('DOMContentLoaded', restoreFormState);
+})();
+</script>
+
+</body>
+</html>
