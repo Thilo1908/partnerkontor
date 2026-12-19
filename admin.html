@@ -974,14 +974,6 @@ Abbrechen
       </button>
     </div>
 
-    <input
-      type="search"
-      id="searchApplications"
-      placeholder="Bewerbungen suchen: PK-Nummer, Unternehmen, Ansprechpartner oder E-Mail ..."
-      aria-label="Partnerbewerbungen durchsuchen"
-      style="width:100%;max-width:520px;margin:12px 0;padding:11px 13px;border:1px solid #cbd9e5;border-radius:8px;box-sizing:border-box"
-    >
-
     <div id="applicationMessage" class="message">
       Bewerbungen werden geladen ...
     </div>
@@ -991,7 +983,6 @@ Abbrechen
         <thead>
           <tr>
             <th>Datum</th>
-            <th>PK-Nummer</th>
             <th>Unternehmen</th>
             <th>Ansprechpartner</th>
             <th>E-Mail</th>
@@ -3817,7 +3808,6 @@ if (postalCodeField && cityField) {
 
 let applications = [];
 let selectedApplication = null;
-let applicationPartnerNumbers = new Map();
 
 async function ladeBewerbungen() {
   const message = document.getElementById("applicationMessage");
@@ -3826,95 +3816,41 @@ async function ladeBewerbungen() {
   message.textContent = "Bewerbungen werden geladen ...";
   table.innerHTML = "";
 
-  const [applicationResult, partnerResult] = await Promise.all([
-    supabaseClient
-      .from("partner_applications")
-      .select("*")
-      .order("created_at", { ascending: false }),
-    supabaseClient
-      .from("partners")
-      .select("partner_number,email,status")
-  ]);
+  const { data, error } = await supabaseClient
+    .from("partner_applications")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  if (applicationResult.error) {
-    message.textContent = "Fehler beim Laden: " + applicationResult.error.message;
-    return;
-  }
-  if (partnerResult.error) {
-    message.textContent = "Partnernummern konnten nicht geladen werden: " + partnerResult.error.message;
+  if (error) {
+    message.textContent = "Fehler beim Laden: " + error.message;
     return;
   }
 
-  applications = applicationResult.data || [];
-  applicationPartnerNumbers = new Map();
-  (partnerResult.data || []).forEach(partner => {
-    const email = String(partner.email || "").trim().toLowerCase();
-    if (!email || !partner.partner_number) return;
-    const existing = applicationPartnerNumbers.get(email);
-    if (!existing || (partner.status === "approved" && existing.status !== "approved")) {
-      applicationPartnerNumbers.set(email, partner);
-    }
-  });
-
-  renderApplications();
-}
-
-function renderApplications() {
-  const message = document.getElementById("applicationMessage");
-  const table = document.getElementById("applicationTable");
-  const searchField = document.getElementById("searchApplications");
-  const search = String(searchField?.value || "").trim().toLowerCase();
-
-  const filtered = applications.filter(a => {
-    const partner = applicationPartnerNumbers.get(String(a.email || "").trim().toLowerCase());
-    const values = [
-      partner?.partner_number,
-      a.company_name,
-      a.first_name,
-      a.last_name,
-      a.email,
-      a.industry,
-      a.status
-    ];
-    return values.some(value => String(value || "").toLowerCase().includes(search));
-  });
+  applications = data || [];
 
   if (applications.length === 0) {
-    table.innerHTML = "";
     message.textContent = "Es liegen noch keine Bewerbungen vor.";
     return;
   }
 
-  if (filtered.length === 0) {
-    table.innerHTML = "";
-    message.textContent = "Keine passenden Bewerbungen gefunden.";
-    return;
-  }
+  table.innerHTML = applications.map(a => `
+    <tr>
+      <td>${escapeHTML(new Date(a.created_at).toLocaleDateString("de-DE"))}</td>
+      <td>${escapeHTML(a.company_name)}</td>
+      <td>${escapeHTML(a.first_name)} ${escapeHTML(a.last_name)}</td>
+      <td>${escapeHTML(a.email)}</td>
+      <td>${escapeHTML(a.industry)}</td>
+      <td>${escapeHTML(a.status)}</td>
+      <td>
+        <button type="button" class="secondary"
+          data-application-id="${escapeHTML(a.id)}">
+          Ansehen
+        </button>
+      </td>
+    </tr>
+  `).join("");
 
-  table.innerHTML = filtered.map(a => {
-    const partner = applicationPartnerNumbers.get(String(a.email || "").trim().toLowerCase());
-    return `
-      <tr>
-        <td>${escapeHTML(new Date(a.created_at).toLocaleDateString("de-DE"))}</td>
-        <td>${escapeHTML(partner?.partner_number || "—")}</td>
-        <td>${escapeHTML(a.company_name)}</td>
-        <td>${escapeHTML(a.first_name)} ${escapeHTML(a.last_name)}</td>
-        <td>${escapeHTML(a.email)}</td>
-        <td>${escapeHTML(a.industry)}</td>
-        <td>${escapeHTML(a.status)}</td>
-        <td>
-          <button type="button" class="secondary"
-            data-application-id="${escapeHTML(a.id)}">
-            Ansehen
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join("");
-
-  message.textContent = search
-    ? `${filtered.length} von ${applications.length} Bewerbung(en) gefunden.`
-    : applications.length + " Bewerbung(en) gefunden.";
+  message.textContent = applications.length + " Bewerbung(en) gefunden.";
 }
 
 function zeigeBewerbungsdetails(id) {
@@ -3981,9 +3917,9 @@ async function erstellePartnerZugangslink() {
       throw new Error(partnerError?.message || "Kein Partnerdatensatz zu dieser E-Mail-Adresse gefunden.");
     }
 
-    if (partner.auth_user_id) {
-      throw new Error("Für diesen Partner ist bereits ein Auth-Zugang verknüpft. Es wird kein neuer Link erzeugt.");
-    }
+    // Auch bei vorhandener, gültiger Auth-ID darf die Edge Function
+    // einen sicheren Magic-Link für das bestehende Konto erzeugen und per Brevo senden.
+    // Die Edge Function prüft die Auth-ID und verändert bestehende Konten nicht.
 
     const { data, error } = await supabaseClient.functions.invoke("invite-partner", {
       body: { partner_id: partner.id }
@@ -4013,7 +3949,20 @@ async function erstellePartnerZugangslink() {
     box.style.gap = "8px";
 
     const info = document.createElement("p");
-    info.textContent = "Persönlicher Zugangslink für " + selectedApplication.email + ":";
+    info.textContent = data.email_sent === true
+      ? "Der sichere Zugangslink wurde per E-Mail an " + selectedApplication.email + " versendet."
+      : "Der Zugangslink wurde erstellt, aber der E-Mail-Versand konnte nicht bestätigt werden. Empfänger: " + selectedApplication.email;
+    content.appendChild(info);
+
+    if (data.email_sent === false && data.email_error) {
+      const mailError = document.createElement("p");
+      mailError.style.color = "#9b3b32";
+      mailError.textContent = "Brevo-Fehler: " + data.email_error;
+      content.appendChild(mailError);
+    }
+
+    const linkInfo = document.createElement("p");
+    linkInfo.textContent = "Persönlicher Anmeldelink (nur bei Bedarf manuell kopieren):";
 
     const input = document.createElement("input");
     input.type = "text";
@@ -4037,9 +3986,9 @@ async function erstellePartnerZugangslink() {
       }
     });
 
-    box.append(info, input, copy);
+    box.append(linkInfo, input, copy);
     content.appendChild(box);
-    button.textContent = "Zugangslink erstellt";
+    button.textContent = data.email_sent === true ? "E-Mail versendet" : "Link erstellt – E-Mail prüfen";
   } catch (error) {
     alert("Zugangslink konnte nicht erstellt werden: " + error.message);
     button.disabled = false;
@@ -4144,9 +4093,6 @@ async function bearbeiteBewerbung(entscheidung) {
 // Liste aktualisieren
 document.getElementById("reloadApplications")
   .addEventListener("click", ladeBewerbungen);
-
-document.getElementById("searchApplications")
-  .addEventListener("input", renderApplications);
 
 // Bewerbungsdetails öffnen
 document.getElementById("applicationTable")
