@@ -2688,8 +2688,9 @@ async function initializeAuthReturn() {
   const hashParams = new URLSearchParams(url.hash.replace(/^#/, ""));
   const queryType = url.searchParams.get("type");
   const hashType = hashParams.get("type");
-  const hasRecoveryMarker = queryType === "recovery" || queryType === "invite" ||
-    hashType === "recovery" || hashType === "invite";
+  const hasRecoveryMarker = queryType === "recovery" || hashType === "recovery";
+  const hasAccessMarker = queryType === "magiclink" || queryType === "invite" ||
+    hashType === "magiclink" || hashType === "invite";
   const code = url.searchParams.get("code");
 
   if (code) {
@@ -2712,6 +2713,19 @@ async function initializeAuthReturn() {
     return;
   }
 
+  // Magic-Link/Einladung: vorhandene Sitzung übernehmen und dieselbe
+  // Rollen- und Abo-Prüfung wie beim normalen Login ausführen.
+  if (hasAccessMarker) {
+    if (!data.session) {
+      showMessage("Der sichere Anmeldelink wurde geöffnet, aber Supabase hat noch keine Sitzung bestätigt. Bitte öffne den Link aus der E-Mail erneut.");
+      return;
+    }
+    url.searchParams.delete("type");
+    window.history.replaceState({}, document.title, url.pathname + url.search + url.hash);
+    await weiterNachAnmeldung(data.session.user);
+    return;
+  }
+
   if (hasRecoveryMarker || (data.session && (hashType === "recovery" || queryType === "recovery"))) {
     if (!data.session) {
       showMessage("Der Passwort-Link wird noch geprüft. Bitte warte einen Moment oder öffne den Link erneut.");
@@ -2730,16 +2744,8 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 });
 
-// Anmeldung
-loginForm.addEventListener("submit", async function(event) {
-  event.preventDefault();
-  showMessage("Anmeldung wird geprüft ...");
-  const email = document.getElementById("email").value.trim();
-  const password = passwordInput.value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  hidePassword();
-  if (error) { showMessage("Anmeldung fehlgeschlagen: " + error.message); return; }
-
+// Gemeinsame Weiterleitung nach Passwort-Login oder sicherem E-Mail-Link.
+async function weiterNachAnmeldung(user) {
   showMessage("Anmeldung erfolgreich. Zugang wird geprüft ...");
   const { error: auditError } = await supabaseClient.rpc("log_my_auth_event", { p_event_type: "login" });
   if (auditError) console.error("Login-Protokollierung fehlgeschlagen:", auditError);
@@ -2752,16 +2758,16 @@ loginForm.addEventListener("submit", async function(event) {
   // den Partnerzugang nicht sperren und umgekehrt.
   const [partnerResult, customerResult, partnerSubResult, customerSubResult] = await Promise.all([
     supabaseClient.from("partners").select("id, partner_number, status")
-      .eq("auth_user_id", data.user.id).maybeSingle(),
+      .eq("auth_user_id", user.id).maybeSingle(),
     supabaseClient.from("customers").select("id, status")
-      .eq("auth_user_id", data.user.id).maybeSingle(),
+      .eq("auth_user_id", user.id).maybeSingle(),
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
-      .eq("user_id", data.user.id).eq("account_type", "partner")
+      .eq("user_id", user.id).eq("account_type", "partner")
       .order("created_at", { ascending: false }).limit(1).maybeSingle(),
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
-      .eq("user_id", data.user.id).eq("account_type", "customer")
+      .eq("user_id", user.id).eq("account_type", "customer")
       .order("created_at", { ascending: false }).limit(1).maybeSingle()
   ]);
   if (partnerResult.error) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerResult.error.message); return; }
@@ -2817,6 +2823,18 @@ loginForm.addEventListener("submit", async function(event) {
   }
 
   showMessage("Du bist angemeldet, aber diesem Konto ist noch kein freigegebener Kunden- oder Partnerzugang zugeordnet.");
+}
+
+// Anmeldung mit E-Mail-Adresse und bestehendem Passwort.
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  showMessage("Anmeldung wird geprüft ...");
+  const email = document.getElementById("email").value.trim();
+  const password = passwordInput.value;
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  hidePassword();
+  if (error) { showMessage("Anmeldung fehlgeschlagen: " + error.message); return; }
+  await weiterNachAnmeldung(data.user);
 });
 
 openCustomerArea.addEventListener("click", () => { window.location.href = "customer.html"; });
