@@ -974,6 +974,14 @@ Abbrechen
       </button>
     </div>
 
+    <input
+      type="search"
+      id="searchApplications"
+      placeholder="Bewerbungen suchen: PK-Nummer, Unternehmen, Ansprechpartner oder E-Mail ..."
+      aria-label="Partnerbewerbungen durchsuchen"
+      style="width:100%;max-width:520px;margin:12px 0;padding:11px 13px;border:1px solid #cbd9e5;border-radius:8px;box-sizing:border-box"
+    >
+
     <div id="applicationMessage" class="message">
       Bewerbungen werden geladen ...
     </div>
@@ -983,6 +991,7 @@ Abbrechen
         <thead>
           <tr>
             <th>Datum</th>
+            <th>PK-Nummer</th>
             <th>Unternehmen</th>
             <th>Ansprechpartner</th>
             <th>E-Mail</th>
@@ -3808,6 +3817,7 @@ if (postalCodeField && cityField) {
 
 let applications = [];
 let selectedApplication = null;
+let applicationPartnerNumbers = new Map();
 
 async function ladeBewerbungen() {
   const message = document.getElementById("applicationMessage");
@@ -3816,41 +3826,95 @@ async function ladeBewerbungen() {
   message.textContent = "Bewerbungen werden geladen ...";
   table.innerHTML = "";
 
-  const { data, error } = await supabaseClient
-    .from("partner_applications")
-    .select("*")
-    .order("created_at", { ascending: false });
+  const [applicationResult, partnerResult] = await Promise.all([
+    supabaseClient
+      .from("partner_applications")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    supabaseClient
+      .from("partners")
+      .select("partner_number,email,status")
+  ]);
 
-  if (error) {
-    message.textContent = "Fehler beim Laden: " + error.message;
+  if (applicationResult.error) {
+    message.textContent = "Fehler beim Laden: " + applicationResult.error.message;
+    return;
+  }
+  if (partnerResult.error) {
+    message.textContent = "Partnernummern konnten nicht geladen werden: " + partnerResult.error.message;
     return;
   }
 
-  applications = data || [];
+  applications = applicationResult.data || [];
+  applicationPartnerNumbers = new Map();
+  (partnerResult.data || []).forEach(partner => {
+    const email = String(partner.email || "").trim().toLowerCase();
+    if (!email || !partner.partner_number) return;
+    const existing = applicationPartnerNumbers.get(email);
+    if (!existing || (partner.status === "approved" && existing.status !== "approved")) {
+      applicationPartnerNumbers.set(email, partner);
+    }
+  });
+
+  renderApplications();
+}
+
+function renderApplications() {
+  const message = document.getElementById("applicationMessage");
+  const table = document.getElementById("applicationTable");
+  const searchField = document.getElementById("searchApplications");
+  const search = String(searchField?.value || "").trim().toLowerCase();
+
+  const filtered = applications.filter(a => {
+    const partner = applicationPartnerNumbers.get(String(a.email || "").trim().toLowerCase());
+    const values = [
+      partner?.partner_number,
+      a.company_name,
+      a.first_name,
+      a.last_name,
+      a.email,
+      a.industry,
+      a.status
+    ];
+    return values.some(value => String(value || "").toLowerCase().includes(search));
+  });
 
   if (applications.length === 0) {
+    table.innerHTML = "";
     message.textContent = "Es liegen noch keine Bewerbungen vor.";
     return;
   }
 
-  table.innerHTML = applications.map(a => `
-    <tr>
-      <td>${escapeHTML(new Date(a.created_at).toLocaleDateString("de-DE"))}</td>
-      <td>${escapeHTML(a.company_name)}</td>
-      <td>${escapeHTML(a.first_name)} ${escapeHTML(a.last_name)}</td>
-      <td>${escapeHTML(a.email)}</td>
-      <td>${escapeHTML(a.industry)}</td>
-      <td>${escapeHTML(a.status)}</td>
-      <td>
-        <button type="button" class="secondary"
-          data-application-id="${escapeHTML(a.id)}">
-          Ansehen
-        </button>
-      </td>
-    </tr>
-  `).join("");
+  if (filtered.length === 0) {
+    table.innerHTML = "";
+    message.textContent = "Keine passenden Bewerbungen gefunden.";
+    return;
+  }
 
-  message.textContent = applications.length + " Bewerbung(en) gefunden.";
+  table.innerHTML = filtered.map(a => {
+    const partner = applicationPartnerNumbers.get(String(a.email || "").trim().toLowerCase());
+    return `
+      <tr>
+        <td>${escapeHTML(new Date(a.created_at).toLocaleDateString("de-DE"))}</td>
+        <td>${escapeHTML(partner?.partner_number || "—")}</td>
+        <td>${escapeHTML(a.company_name)}</td>
+        <td>${escapeHTML(a.first_name)} ${escapeHTML(a.last_name)}</td>
+        <td>${escapeHTML(a.email)}</td>
+        <td>${escapeHTML(a.industry)}</td>
+        <td>${escapeHTML(a.status)}</td>
+        <td>
+          <button type="button" class="secondary"
+            data-application-id="${escapeHTML(a.id)}">
+            Ansehen
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  message.textContent = search
+    ? `${filtered.length} von ${applications.length} Bewerbung(en) gefunden.`
+    : applications.length + " Bewerbung(en) gefunden.";
 }
 
 function zeigeBewerbungsdetails(id) {
@@ -4080,6 +4144,9 @@ async function bearbeiteBewerbung(entscheidung) {
 // Liste aktualisieren
 document.getElementById("reloadApplications")
   .addEventListener("click", ladeBewerbungen);
+
+document.getElementById("searchApplications")
+  .addEventListener("input", renderApplications);
 
 // Bewerbungsdetails öffnen
 document.getElementById("applicationTable")
