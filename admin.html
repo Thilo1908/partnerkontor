@@ -576,6 +576,9 @@ footer { color:#52677b; }
 @media(max-width:850px){.finance-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.finance-columns{grid-template-columns:1fr}}
 @media(max-width:520px){.finance-overview{gap:8px}.finance-stat{padding:12px}.finance-stat strong{font-size:1.15rem}.finance-tile-grid{grid-template-columns:1fr}}
 
+.detail-field { display:flex; flex-direction:column; gap:5px; padding:10px 12px; border:1px solid #d7e3eb; border-radius:8px; background:#fff; min-width:0; }
+.detail-field strong { color:#526575; font-size:.88rem; }
+.detail-field span { color:#172b3a; overflow-wrap:anywhere; }
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -827,6 +830,15 @@ body > header.pk-site-header nav a[aria-current="page"] {
 </table>
 </div>
 
+</div>
+
+<div id="partnerDetailsPanel" class="panel hidden" style="margin-top:25px">
+  <div class="toolbar">
+    <h2>Partnerdetails – reine Leseansicht</h2>
+    <button type="button" class="secondary" id="closePartnerDetails">Schließen</button>
+  </div>
+  <div id="partnerDetailsContent"></div>
+  <p class="message">Diese Ansicht ist schreibgeschützt. Änderungen sind hier nicht möglich.</p>
 </div>
 
 <div id="partnerFormPanel" class="panel hidden" style="margin-top:25px">
@@ -2475,6 +2487,9 @@ function renderPartner() {
         </select>
       </td>
       <td>
+        <button class="secondary" data-detail-id="${escapeHTML(p.id)}">
+          Details ansehen
+        </button>
         <button class="secondary" data-edit-id="${escapeHTML(p.id)}">
           Bearbeiten
         </button>
@@ -2486,6 +2501,62 @@ function renderPartner() {
 
     table.appendChild(row);
   });
+}
+
+async function zeigePartnerDetails(partnerId) {
+  const partner = partners.find(item => item.id === partnerId);
+  if (!partner) {
+    alert("Partnerdatensatz wurde nicht gefunden. Bitte die Übersicht aktualisieren.");
+    return;
+  }
+
+  const panel = document.getElementById("partnerDetailsPanel");
+  const content = document.getElementById("partnerDetailsContent");
+  content.textContent = "Geschäftsbereiche werden geladen ...";
+  panel.classList.remove("hidden");
+  document.getElementById("partnerFormPanel").classList.add("hidden");
+
+  const { data: assignments, error } = await supabaseClient
+    .from("partner_business_areas")
+    .select("business_area_id, business_areas(name)")
+    .eq("partner_id", partner.id);
+
+  if (error) {
+    content.textContent = "Geschäftsbereiche konnten nicht geladen werden: " + error.message;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+
+  const areas = (assignments || [])
+    .map(item => item.business_areas?.name)
+    .filter(Boolean);
+  const field = (label, value) => `<div class="detail-field"><strong>${escapeHTML(label)}</strong><span>${escapeHTML(value || "–")}</span></div>`;
+
+  content.innerHTML = `
+    <div class="form-grid">
+      ${field("Partnernummer", partner.partner_number)}
+      ${field("Firmenname", partner.company_name)}
+      ${field("Vorname", partner.first_name)}
+      ${field("Nachname", partner.last_name)}
+      ${field("E-Mail-Adresse", partner.email)}
+      ${field("Telefon", partner.phone)}
+      ${field("Straße und Hausnummer", partner.street)}
+      ${field("Postleitzahl", partner.postal_code)}
+      ${field("Wohnort", partner.city)}
+      ${field("Website", partner.website)}
+      ${field("Status", statusNames[partner.status] || partner.status)}
+      ${field("Auth-Konto-ID", partner.auth_user_id)}
+    </div>
+    <div style="margin-top:16px">
+      <strong>Geschäftsbereiche (${areas.length})</strong>
+      <ul>${areas.length ? areas.map(area => `<li>${escapeHTML(area)}</li>`).join("") : "<li>Keine Geschäftsbereiche zugeordnet.</li>"}</ul>
+    </div>
+    <div style="margin-top:16px">
+      <strong>Beschreibung</strong>
+      <p style="white-space:pre-wrap">${escapeHTML(partner.description || "–")}</p>
+    </div>`;
+
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 async function zeigeForm(partner = null) {
@@ -2780,6 +2851,11 @@ document.getElementById("cancelForm")
       .classList.add("hidden");
   });
 
+document.getElementById("closePartnerDetails")
+  .addEventListener("click", () => {
+    document.getElementById("partnerDetailsPanel").classList.add("hidden");
+  });
+
 document.getElementById("partnerForm")
   .addEventListener("submit", speicherePartner);
 
@@ -2788,8 +2864,14 @@ document.getElementById("searchPartner")
 
 document.getElementById("partnerTable")
   .addEventListener("click", event => {
+    const detailId = event.target.dataset.detailId;
     const editId = event.target.dataset.editId;
     const deleteId = event.target.dataset.deleteId;
+
+    if (detailId) {
+      zeigePartnerDetails(detailId);
+      return;
+    }
 
     if (editId) {
       const partner = partners.find(p => p.id === editId);
