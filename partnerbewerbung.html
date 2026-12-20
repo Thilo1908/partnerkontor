@@ -328,6 +328,168 @@ main {
 }
 </style>
 
+
+<style id="pk-partner-index-design-match">
+:root {
+  --pk-iceblue:#e6f4fb;
+  --pk-ink:#172b3b;
+  --pk-gold:#bd984f;
+}
+html, body {
+  width:100%;
+  min-height:100%;
+  margin:0;
+  color:var(--pk-ink);
+  font-family:Arial,sans-serif;
+  background:#fff;
+}
+body {
+  min-height:100vh;
+  min-height:100dvh;
+  padding:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+}
+body > main {
+  box-sizing:border-box;
+  width:calc(100% - 48px);
+  max-width:1348px;
+  min-height:calc(100vh - 32px);
+  min-height:calc(100dvh - 32px);
+  height:auto;
+  margin:16px auto;
+  padding:22px clamp(16px,2.4vw,30px) 28px;
+  overflow:visible;
+  border:1px solid var(--pk-gold);
+  border-radius:22px;
+  background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%);
+  color:var(--pk-ink);
+  box-shadow:0 0 14px rgba(225,182,94,.22),inset 0 0 24px rgba(255,255,255,.45);
+}
+.page-intro {
+  box-sizing:border-box;
+  width:100%;
+  max-width:1240px;
+  margin:0 auto 16px;
+  padding:22px 28px;
+  text-align:left;
+  border:1px solid rgba(190,155,78,.65);
+  border-radius:20px;
+  background:linear-gradient(135deg,rgba(236,248,253,.97),rgba(211,235,247,.97));
+  box-shadow:0 5px 16px rgba(35,75,100,.10),inset 0 0 18px rgba(255,255,255,.65);
+}
+.eyebrow {
+  margin:0 0 8px;
+  color:#9a762d;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+h1 {
+  margin:0 0 7px;
+  color:#172b3b;
+  font-size:clamp(25px,2.5vw,34px);
+  line-height:1.2;
+}
+.intro {
+  margin:0;
+  max-width:950px;
+  color:#40596d;
+  font-size:14px;
+  line-height:1.6;
+}
+.form-heading {
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+  padding:10px 8px 12px;
+  color:#172b3b;
+  font-size:16px;
+  font-weight:700;
+}
+#applicationForm {
+  width:100%;
+  max-width:1240px;
+  margin:0 auto;
+}
+.application-columns {
+  width:100%;
+  max-width:none;
+  margin:0 auto;
+  padding:0 0 18px;
+  gap:16px;
+  grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+}
+.panel {
+  min-width:0;
+  padding:22px 24px;
+  border:1px solid rgba(190,155,78,.65);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(220,241,250,.94));
+  box-shadow:0 5px 16px rgba(35,75,100,.10),inset 0 0 14px rgba(255,255,255,.55);
+}
+.section-title {
+  color:#172b3b;
+  border-bottom:1px solid rgba(190,155,78,.55);
+}
+label { color:#29475e; }
+input:not([type=checkbox]), textarea {
+  border:1px solid #c9b47e;
+  border-radius:9px;
+  background:#fff;
+}
+.branch-open-button,
+button.submit {
+  border:1px solid rgba(190,155,78,.72);
+  border-radius:10px;
+  background:linear-gradient(110deg,#f7fcff 0%,#dceff8 52%,#c7e4f2 100%);
+  color:#20384b;
+  box-shadow:0 3px 10px rgba(36,83,105,.10);
+}
+@media (max-width:850px) {
+  body > main {
+    width:calc(100% - 24px);
+    min-height:calc(100dvh - 24px);
+    margin:12px auto;
+    padding:16px 14px 22px;
+  }
+  .application-columns {
+    grid-template-columns:1fr;
+    max-width:700px;
+    gap:12px;
+  }
+}
+@media (max-width:600px) {
+  body > main {
+    width:100%;
+    min-height:100dvh;
+    margin:0;
+    padding:12px 10px 24px;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+  }
+  .page-intro {
+    padding:18px 15px;
+    margin:0 auto 10px;
+    border:1px solid rgba(190,155,78,.55);
+    border-radius:15px;
+    background:linear-gradient(135deg,rgba(236,248,253,.97),rgba(211,235,247,.97));
+    box-shadow:0 4px 13px rgba(35,75,100,.08);
+  }
+  .form-heading { padding:10px 5px; }
+  .application-columns { padding:0 0 14px; gap:10px; }
+  .panel {
+    padding:16px 14px;
+    border:1px solid rgba(190,155,78,.55);
+    border-radius:14px;
+    background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(220,241,250,.95));
+    box-shadow:0 4px 12px rgba(35,75,100,.08);
+  }
+  .field-grid { grid-template-columns:1fr; }
+}
+</style>
+
 </head>
 <body class="pk-partner-auth-check">
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
