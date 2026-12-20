@@ -2761,10 +2761,17 @@ async function weiterNachAnmeldung(user) {
       .eq("auth_user_id", user.id).maybeSingle(),
     supabaseClient.from("customers").select("id, status")
       .eq("auth_user_id", user.id).maybeSingle(),
+    // Dieselbe Abfrage wie im Partnerbereich verwenden:
+    // Nur ein tatsächlich aktives bzw. laufendes Test-Abo berücksichtigen.
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
-      .eq("user_id", user.id).eq("account_type", "partner")
-      .order("created_at", { ascending: false }),
+      .eq("user_id", user.id)
+      .eq("account_type", "partner")
+      .in("status", ["trial", "active"])
+      .gt("expires_at", new Date().toISOString())
+      .order("expires_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
       .eq("user_id", user.id).eq("account_type", "customer")
@@ -2777,7 +2784,8 @@ async function weiterNachAnmeldung(user) {
 
   const partner = partnerResult.data;
   const customer = customerResult.data;
-  const partnerSubscriptions = partnerSubResult.data || [];
+  // maybeSingle liefert ein Objekt statt einer Liste.
+  const partnerSubscriptions = partnerSubResult.data ? [partnerSubResult.data] : [];
   const customerSubscriptions = customerSubResult.data || [];
   const hasPartnerAccess = !!partner && partner.status === "approved";
   const hasCustomerAccess = !!customer && customer.status === "active";
