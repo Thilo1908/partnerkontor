@@ -1076,19 +1076,19 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
     let currentUserId = null;
     let currentPartnerId = null;
 
+    function setPartnerInfoLine(element, label, value) {
+      if (!element) return;
+      const labelNode = document.createElement("strong");
+      labelNode.textContent = label;
+      const valueNode = document.createElement("span");
+      valueNode.className = "partner-info-value";
+      valueNode.textContent = value ?? "";
+      element.replaceChildren(labelNode, document.createTextNode(" "), valueNode);
+    }
+
     document.getElementById("savePartnerDisplayName").addEventListener("click", async () => {
       const input = document.getElementById("partnerDisplayName");
       const message = document.getElementById("partnerDisplayNameMessage");
-      function setPartnerInfoLine(element, label, value) {
-        if (!element) return;
-        const labelNode = document.createElement("strong");
-        labelNode.textContent = label;
-        const valueNode = document.createElement("span");
-        valueNode.className = "partner-info-value";
-        valueNode.textContent = value;
-        element.replaceChildren(labelNode, document.createTextNode(" "), valueNode);
-      }
-
       const button = document.getElementById("savePartnerDisplayName");
       const value = input.value.trim();
       if (value.length < 2 || value.length > 80) {
