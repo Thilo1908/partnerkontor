@@ -99,7 +99,18 @@ button { cursor: pointer; }
   color: white;
 }
 
-button:hover { opacity: .85; }
+button:hover:not(:disabled) { opacity: .85; }
+
+/* Ausgeführte Aktionen bleiben sichtbar, sind aber eindeutig deaktiviert. */
+button:disabled,
+.primary:disabled,
+.secondary:disabled,
+.danger:disabled {
+  opacity: .38 !important;
+  filter: grayscale(.65);
+  cursor: not-allowed !important;
+  box-shadow: none !important;
+}
 
 #partnerSection { margin-top: 35px; }
 
@@ -3812,6 +3823,7 @@ if (postalCodeField && cityField) {
 
 let applications = [];
 let selectedApplication = null;
+const partnerAccessLinkCreatedIds = new Set();
 
 async function ladeBewerbungen() {
   const message = document.getElementById("applicationMessage");
@@ -3890,13 +3902,18 @@ function zeigeBewerbungsdetails(id) {
   detailsPanel.classList.remove("hidden");
   detailsPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 
-  document.getElementById("approveApplication").disabled = a.status !== "pending";
-  document.getElementById("rejectApplication").disabled = a.status !== "pending";
+  const approveButton = document.getElementById("approveApplication");
+  const rejectButton = document.getElementById("rejectApplication");
+  approveButton.disabled = a.status !== "pending";
+  rejectButton.disabled = a.status !== "pending";
+  approveButton.textContent = a.status === "approved" ? "Bewerbung angenommen" : "Bewerbung annehmen";
+  rejectButton.textContent = a.status === "rejected" ? "Bewerbung abgelehnt" : "Bewerbung ablehnen";
 
   const accessButton = document.getElementById("createPartnerAccessLink");
+  const accessAlreadyCreated = partnerAccessLinkCreatedIds.has(a.id);
   accessButton.style.display = a.status === "approved" ? "inline-block" : "none";
-  accessButton.disabled = false;
-  accessButton.textContent = "Zugangslink erstellen";
+  accessButton.disabled = accessAlreadyCreated;
+  accessButton.textContent = accessAlreadyCreated ? "Zugangslink erstellt" : "Zugangslink erstellen";
 
   const oldLinkBox = document.getElementById("partnerAccessLinkBox");
   if (oldLinkBox) oldLinkBox.remove();
@@ -3938,7 +3955,9 @@ async function erstellePartnerZugangslink() {
       info.style.marginTop = "14px";
       info.textContent = "Der Partner wurde mit dem bestehenden Kundenkonto verknüpft. Das bisherige Passwort bleibt gültig; ein neuer Zugangslink ist nicht erforderlich.";
       content.appendChild(info);
+      partnerAccessLinkCreatedIds.add(selectedApplication.id);
       button.textContent = "Mit Kundenkonto verknüpft";
+      button.disabled = true;
       return;
     }
 
@@ -3992,7 +4011,9 @@ async function erstellePartnerZugangslink() {
 
     box.append(linkInfo, input, copy);
     content.appendChild(box);
+    partnerAccessLinkCreatedIds.add(selectedApplication.id);
     button.textContent = data.email_sent === true ? "E-Mail versendet" : "Link erstellt – E-Mail prüfen";
+    button.disabled = true;
   } catch (error) {
     alert("Zugangslink konnte nicht erstellt werden: " + error.message);
     button.disabled = false;
@@ -4093,9 +4114,9 @@ async function bearbeiteBewerbung(entscheidung) {
       message.appendChild(linkBox);
     }
 
-    document.getElementById("applicationDetails").classList.add("hidden");
-    selectedApplication = null;
+    const bearbeiteteBewerbungsId = selectedApplication.id;
     await ladeBewerbungen();
+    zeigeBewerbungsdetails(bearbeiteteBewerbungsId);
   } catch (error) {
     message.textContent = "Fehler: " + (error?.message || String(error));
     approveButton.disabled = false;
