@@ -2692,7 +2692,6 @@ async function initializeAuthReturn() {
   const hasAccessMarker = queryType === "magiclink" || queryType === "invite" ||
     hashType === "magiclink" || hashType === "invite";
   const code = url.searchParams.get("code");
-  let codeWasExchanged = false;
 
   if (code) {
     showMessage("Der sichere Link wird geprüft ...");
@@ -2701,7 +2700,6 @@ async function initializeAuthReturn() {
       showMessage("Der Link konnte nicht bestätigt werden. Bitte fordere einen neuen Passwort-Link an. Hinweis: " + error.message);
       return;
     }
-    codeWasExchanged = true;
     // Den einmaligen Code aus der Adresszeile entfernen.
     url.searchParams.delete("code");
     url.searchParams.delete("type");
@@ -2717,7 +2715,7 @@ async function initializeAuthReturn() {
 
   // Magic-Link/Einladung: vorhandene Sitzung übernehmen und dieselbe
   // Rollen- und Abo-Prüfung wie beim normalen Login ausführen.
-  if (hasAccessMarker || (codeWasExchanged && !hasRecoveryMarker)) {
+  if (hasAccessMarker) {
     if (!data.session) {
       showMessage("Der sichere Anmeldelink wurde geöffnet, aber Supabase hat noch keine Sitzung bestätigt. Bitte öffne den Link aus der E-Mail erneut.");
       return;
@@ -2766,11 +2764,11 @@ async function weiterNachAnmeldung(user) {
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
       .eq("user_id", user.id).eq("account_type", "partner")
-      .order("created_at", { ascending: false }).limit(1).maybeSingle(),
+      .order("created_at", { ascending: false }),
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
       .eq("user_id", user.id).eq("account_type", "customer")
-      .order("created_at", { ascending: false }).limit(1).maybeSingle()
+      .order("created_at", { ascending: false })
   ]);
   if (partnerResult.error) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerResult.error.message); return; }
   if (customerResult.error) { showMessage("Kundenprüfung fehlgeschlagen: " + customerResult.error.message); return; }
@@ -2779,13 +2777,21 @@ async function weiterNachAnmeldung(user) {
 
   const partner = partnerResult.data;
   const customer = customerResult.data;
-  const partnerSubscription = partnerSubResult.data;
-  const customerSubscription = customerSubResult.data;
+  const partnerSubscriptions = partnerSubResult.data || [];
+  const customerSubscriptions = customerSubResult.data || [];
   const hasPartnerAccess = !!partner && partner.status === "approved";
   const hasCustomerAccess = !!customer && customer.status === "active";
   const now = Date.now();
-  const subscriptionIsValid = sub => !!sub && ["active", "trial"].includes(String(sub.status || "").toLowerCase()) &&
+  const subscriptionIsValid = sub => !!sub &&
+    ["active", "trial"].includes(String(sub.status || "").toLowerCase()) &&
+    (!sub.starts_at || new Date(sub.starts_at).getTime() <= now) &&
     (!sub.expires_at || new Date(sub.expires_at).getTime() > now);
+  // Bei mehreren Abo-Einträgen zählt ein aktuell gültiger Eintrag vor
+  // einem neueren, bereits abgelaufenen historischen Eintrag.
+  const selectCurrentSubscription = rows =>
+    rows.find(subscriptionIsValid) || rows[0] || null;
+  const partnerSubscription = selectCurrentSubscription(partnerSubscriptions);
+  const customerSubscription = selectCurrentSubscription(customerSubscriptions);
   const formatExpiry = value => value
     ? new Date(value).toLocaleDateString("de-DE", { day: "2-digit", month: "long", year: "numeric" })
     : "kein Ablaufdatum hinterlegt";
@@ -2800,7 +2806,11 @@ async function weiterNachAnmeldung(user) {
       return;
     }
     const isTrial = String(subscription.status || "").toLowerCase() === "trial";
-    if (valid) {
+    const startsAt = subscription.starts_at ? new Date(subscription.starts_at).getTime() : null;
+    if (startsAt !== null && startsAt > Date.now()) {
+      element.textContent = "Der Tarif beginnt am " + formatExpiry(subscription.starts_at) + ".";
+      element.classList.add("expired");
+    } else if (valid) {
       element.textContent = (isTrial ? roleLabel.replace("abo", "") + "Testphase endet am " : roleLabel + " endet am ") + formatExpiry(subscription.expires_at) + ".";
     } else {
       element.textContent = (isTrial ? roleLabel.replace("abo", "") + "Testphase endete am " : roleLabel + " endete am ") + formatExpiry(subscription.expires_at) + ". Bitte Tarif verlängern.";
