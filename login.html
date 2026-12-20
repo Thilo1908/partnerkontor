@@ -2692,6 +2692,7 @@ async function initializeAuthReturn() {
   const hasAccessMarker = queryType === "magiclink" || queryType === "invite" ||
     hashType === "magiclink" || hashType === "invite";
   const code = url.searchParams.get("code");
+  let codeWasExchanged = false;
 
   if (code) {
     showMessage("Der sichere Link wird geprüft ...");
@@ -2700,6 +2701,7 @@ async function initializeAuthReturn() {
       showMessage("Der Link konnte nicht bestätigt werden. Bitte fordere einen neuen Passwort-Link an. Hinweis: " + error.message);
       return;
     }
+    codeWasExchanged = true;
     // Den einmaligen Code aus der Adresszeile entfernen.
     url.searchParams.delete("code");
     url.searchParams.delete("type");
@@ -2715,7 +2717,7 @@ async function initializeAuthReturn() {
 
   // Magic-Link/Einladung: vorhandene Sitzung übernehmen und dieselbe
   // Rollen- und Abo-Prüfung wie beim normalen Login ausführen.
-  if (hasAccessMarker) {
+  if (hasAccessMarker || (codeWasExchanged && !hasRecoveryMarker)) {
     if (!data.session) {
       showMessage("Der sichere Anmeldelink wurde geöffnet, aber Supabase hat noch keine Sitzung bestätigt. Bitte öffne den Link aus der E-Mail erneut.");
       return;
