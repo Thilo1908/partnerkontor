@@ -136,6 +136,19 @@ main > .partner-welcome-card {
 }
 .partner-welcome-card #partnerInfo { grid-column: 2; text-align: center; font-size: 14px; font-weight: 700; }
 .partner-welcome-card #partnerInfo .partner-info-value { font-weight: 400; }
+.partner-return-greeting {
+  grid-column: 1 / -1;
+  margin: 4px 0 2px;
+  padding: 11px 16px;
+  border: 1px solid #d4c08f;
+  border-radius: 10px;
+  background: #f4faff;
+  color: #40566b;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+.partner-return-greeting[hidden] { display: none !important; }
 .partner-welcome-card #partnerNumberInfo { grid-column: 3; text-align: center; font-size: 14px; font-weight: 700; }
 .partner-welcome-card #partnerNumberInfo .partner-info-value { font-weight: 400; }
 .partner-welcome-card .partner-email-info { grid-column: 4; text-align: right; color: #526b7c; font-size: 14px; font-weight: 400; }
@@ -769,6 +782,7 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       <p id="partnerInfo">Willkommen</p>
       <p id="partnerNumberInfo">Partnernummer wird geladen ...</p>
       <p id="partnerEmailInfo" class="partner-email-info"></p>
+      <p id="partnerReturnGreeting" class="partner-return-greeting" hidden>Schön, dass du wieder da bist :-)</p>
       <p id="status" aria-live="polite"></p>
     </section>
 
@@ -994,9 +1008,14 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       const settingsPanel = document.getElementById("partnerSettingsPanel");
       const settingsButton = document.getElementById("partnerSettingsButton");
       const newMessagesButton = document.getElementById("partnerNewMessagesButton");
+      const returnGreeting = document.getElementById("partnerReturnGreeting");
       const buttons = Array.from(nav.querySelectorAll("[data-section]"));
+      function hideReturnGreeting() {
+        if (returnGreeting) returnGreeting.hidden = true;
+      }
       const sections = buttons.map(button => document.getElementById(button.dataset.section)).filter(Boolean);
       function openPartnerSection(sectionId) {
+        hideReturnGreeting();
         if (settingsPanel) settingsPanel.hidden = true;
         if (settingsButton) settingsButton.setAttribute("aria-expanded", "false");
         sections.forEach(section => { section.hidden = section.id !== sectionId; });
@@ -1008,6 +1027,7 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       }
       settingsButton?.addEventListener("click", () => {
         const opening = settingsPanel.hidden;
+        if (opening) hideReturnGreeting();
         settingsPanel.hidden = !opening;
         settingsButton.setAttribute("aria-expanded", String(opening));
         sections.forEach(section => { section.hidden = true; });
@@ -2331,6 +2351,8 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       document.getElementById("partnerDisplayName").value = partner.display_name || partner.company_name || [partner.first_name, partner.last_name].filter(Boolean).join(" ");
       setPartnerInfoLine(info, "Willkommen", initialPartnerName);
       setPartnerInfoLine(document.getElementById("partnerNumberInfo"), "Partnernummer:", partner.partner_number);
+      const returnGreeting = document.getElementById("partnerReturnGreeting");
+      if (returnGreeting) returnGreeting.hidden = false;
 
       // Tarif zuerst laden, damit die Kontingente korrekt angezeigt und geprüft werden.
       await Promise.all([ladeTarif(currentUserId), ladePartnertarife()]);
