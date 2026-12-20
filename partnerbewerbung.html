@@ -461,28 +461,48 @@ const supabaseClient = createClient(
   SUPABASE_ANON_KEY
 );
 
-// Partnerbewerbung nur anzeigen, wenn keine aktive Supabase-Sitzung besteht.
+// Partnerbewerbung nur für Besucher ohne gültig bestätigtes Supabase-Konto anzeigen.
 const partnerAuthNotice = document.getElementById("pk-partner-auth-notice");
 const partnerApplicationMain = document.querySelector("body > main");
 
-function updatePartnerRegistrationVisibility(session) {
-  const isLoggedIn = !!session;
+function updatePartnerRegistrationVisibility(isLoggedIn) {
   document.body.classList.remove("pk-partner-auth-check");
   if (partnerApplicationMain) partnerApplicationMain.style.display = isLoggedIn ? "none" : "";
   if (partnerAuthNotice) partnerAuthNotice.style.display = isLoggedIn ? "block" : "none";
 }
 
-supabaseClient.auth.getSession().then(({ data, error }) => {
-  if (error) {
+async function pruefePartnerAnmeldestatus() {
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError || !sessionData?.session) {
+      updatePartnerRegistrationVisibility(false);
+      return;
+    }
+
+    // getUser prüft das Token beim Supabase-Server statt nur einen lokal
+    // gespeicherten Sitzungsrest als gültige Anmeldung zu behandeln.
+    const { data: userData, error: userError } =
+      await supabaseClient.auth.getUser();
+
+    updatePartnerRegistrationVisibility(!userError && !!userData?.user);
+  } catch (error) {
     console.error("Anmeldestatus konnte nicht geprüft werden:", error);
-    updatePartnerRegistrationVisibility(null);
-    return;
+    updatePartnerRegistrationVisibility(false);
   }
-  updatePartnerRegistrationVisibility(data.session);
-});
+}
+
+pruefePartnerAnmeldestatus();
 
 supabaseClient.auth.onAuthStateChange((_event, session) => {
-  updatePartnerRegistrationVisibility(session);
+  // Bei Abmeldung sofort das Formular zeigen. Bei einer Sitzung zuerst
+  // die Gültigkeit serverseitig bestätigen.
+  if (!session) {
+    updatePartnerRegistrationVisibility(false);
+  } else {
+    setTimeout(() => pruefePartnerAnmeldestatus(), 0);
+  }
 });
 
 const applicationForm =
