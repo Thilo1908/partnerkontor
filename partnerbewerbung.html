@@ -9,57 +9,43 @@
 
 <style>
 * { box-sizing: border-box; }
-html { scroll-behavior:auto; 
-  background:transparent;}
-html, body { width:100%; min-height:100%; margin:0; 
-
-  background:transparent;}
+html { scroll-behavior: smooth; }
+html, body { width:100%; min-height:100%; margin:0; }
 body {
   min-height:100vh;
-  min-height:100dvh;
   overflow-x:hidden;
-  overflow-y:auto;
-
+  background:#e7f4fa;
   color:#17283a;
   font-family:Arial,sans-serif;
-
-  background:transparent;}
-body > main {
+}
+main {
   box-sizing:border-box;
   width:calc(100% - 56px);
   max-width:1360px;
   min-height:calc(100vh - 32px);
-  min-height:calc(100dvh - 32px);
-  height:auto;
   margin:16px auto;
-  padding:24px clamp(14px,2.4vw,30px) 34px;
-
-  border:0 !important;
-  outline:0 !important;
-  border-radius:18px;
-
-  overflow:visible;
-
+  padding:24px clamp(16px,2.4vw,30px) 30px;
   background:transparent;
-  box-shadow:none;}
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
 .page-intro {
   max-width:1290px;
   margin:0 auto 14px;
   padding:34px 40px;
   text-align:left;
-
-  border:0;
-  border-radius:18px;
-
-
-  background:transparent;
-  box-shadow:none;}
+  background:#fff;
+  border:1px solid rgba(196,155,85,.55);
+  border-radius:22px;
+  box-shadow:0 8px 24px rgba(30,65,90,.07);
+}
 .eyebrow { margin:0 0 10px; color:#a98545; font-size:12px; font-weight:bold; letter-spacing:3px; }
 h1 { margin:0 0 8px; color:#172f43; font-size:clamp(25px,3vw,34px); }
 .intro { margin:0; max-width:900px; color:#526a7c; font-size:14px; line-height:1.7; }
 .form-heading { max-width:1290px; margin:0 auto; padding:12px 2px; color:#243f55; font-size:16px; font-weight:bold; }
-.application-columns { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr); gap:16px; max-width:1240px; margin:0 auto; padding:4px 0 20px; align-items:start; }
-.panel { min-width:0; padding:22px 24px; background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96)); border:1px solid rgba(189,152,79,.78); border-radius:18px; box-shadow:0 5px 16px rgba(37,83,110,.10),inset 0 1px 0 #fff; }
+.application-columns { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:20px; max-width:1290px; margin:0 auto; padding:4px 0 20px; align-items:start; }
+.panel { min-width:0; padding:26px 28px; background:rgba(255,255,255,.24); border:1px solid rgba(196,155,85,.65); border-radius:18px; box-shadow:0 5px 18px rgba(30,65,90,.04); }
 .section-title { margin:0 0 12px; padding-bottom:12px; color:#243f55; border-bottom:1px solid rgba(196,155,85,.55); font-size:18px; }
 .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
 .field { min-width:0; }
@@ -117,33 +103,15 @@ button.submit:hover { filter:brightness(1.08); }
 button.submit:disabled { opacity:.7; cursor:wait; }
 #message { margin:10px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:850px) {
-  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0 !important; border-radius:0 !important; box-shadow:none !important; 
-  background:transparent;
-  box-shadow:none;}
+  main { width:calc(100% - 24px); margin:12px auto; padding:20px 14px 24px; }
   .application-columns { grid-template-columns:1fr; max-width:650px; gap:14px; }
 }
 @media(max-width:600px) {
   main { width:100%; margin:0; padding:12px 10px 28px; border:0; border-radius:0; }
-  .page-intro {
-    padding:20px 18px;
-    margin:0 auto 12px;
-    border:0;
-    border-radius:16px;
-
-
-  
-  background:transparent;
-  box-shadow:none;}
-  .form-heading { padding:10px 4px; }
-  .application-columns { grid-template-columns:1fr; max-width:650px; padding:0 0 16px; gap:12px; }
+  .page-intro { padding:12px 5px; margin-bottom:8px; border:0; border-radius:0; box-shadow:none; background:transparent; }
+  .application-columns { padding:0 5px 15px; gap:8px; }
   .field-grid { grid-template-columns:1fr; }
-  .panel {
-    padding:17px 15px;
-    border:1px solid rgba(189,152,79,.78);
-    border-radius:15px;
-    box-shadow:0 4px 13px rgba(37,83,110,.09),inset 0 1px 0 #fff;
-    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
-  }
+  .panel { padding:8px 0; border:0; border-radius:0; box-shadow:none; background:transparent; }
 
   /* Handy: dieselbe Buttonoptik wie bei „Wie möchten Sie sich registrieren?“ */
   .branch-open-button,
@@ -197,6 +165,34 @@ button.submit:disabled { opacity:.7; cursor:wait; }
   }
 }
 
+/* Registrierungsformular nur für Besucher ohne aktive Anmeldung anzeigen. */
+#pk-partner-auth-notice {
+  display:none;
+  width:calc(100% - 60px);
+  max-width:900px;
+  margin:30px auto;
+  padding:28px 24px;
+  border:1px solid #c9a765;
+  border-radius:18px;
+  background:#fff;
+  color:#17283a;
+  text-align:center;
+  line-height:1.6;
+}
+#pk-partner-auth-notice a {
+  display:inline-block;
+  margin-top:12px;
+  color:#8b672d;
+  font-weight:bold;
+}
+body.pk-partner-auth-check > main { visibility:hidden; }
+@media(max-width:600px) {
+  #pk-partner-auth-notice {
+    width:calc(100% - 20px);
+    margin:16px auto;
+    padding:22px 14px;
+  }
+}
 </style>
 
 <style id="pk-partner-desktop-branch-eisblau-style">
@@ -275,10 +271,11 @@ button.submit:disabled { opacity:.7; cursor:wait; }
 </style>
 
 </head>
-<body>
+<body class="pk-partner-auth-check">
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
   <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
 </header>
+<div id="pk-partner-auth-notice" role="status" aria-live="polite">Sie sind bereits angemeldet. Eine weitere Partnerbewerbung ist über dieses Formular nicht erforderlich.<br><a href="index.html">Zur Startseite</a></div>
 <main>
   <section class="page-intro">
     <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
@@ -406,7 +403,29 @@ const supabaseClient = createClient(
   SUPABASE_ANON_KEY
 );
 
-// Das Bewerbungsformular bleibt für die optische Prüfung sichtbar.
+// Partnerbewerbung nur anzeigen, wenn keine aktive Supabase-Sitzung besteht.
+const partnerAuthNotice = document.getElementById("pk-partner-auth-notice");
+const partnerApplicationMain = document.querySelector("body > main");
+
+function updatePartnerRegistrationVisibility(session) {
+  const isLoggedIn = !!session;
+  document.body.classList.remove("pk-partner-auth-check");
+  if (partnerApplicationMain) partnerApplicationMain.style.display = isLoggedIn ? "none" : "";
+  if (partnerAuthNotice) partnerAuthNotice.style.display = isLoggedIn ? "block" : "none";
+}
+
+supabaseClient.auth.getSession().then(({ data, error }) => {
+  if (error) {
+    console.error("Anmeldestatus konnte nicht geprüft werden:", error);
+    updatePartnerRegistrationVisibility(null);
+    return;
+  }
+  updatePartnerRegistrationVisibility(data.session);
+});
+
+supabaseClient.auth.onAuthStateChange((_event, session) => {
+  updatePartnerRegistrationVisibility(session);
+});
 
 const applicationForm =
   document.getElementById("applicationForm");
