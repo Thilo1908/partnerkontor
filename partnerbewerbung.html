@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Partnerbewerbung bei PARTNERKONTOR.">
 <title>PARTNERKONTOR – Partnerbewerbung</title>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <style>
 * { box-sizing: border-box; }
@@ -368,12 +369,24 @@ body.pk-partner-auth-check > main { visibility:hidden; }
           <input type="checkbox" id="privacyAccepted" required>
           <span>Ich habe die <a href="datenschutz.html?return=partnerbewerbung.html">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Prüfung meiner Partnerbewerbung einverstanden. <span class="required">*</span></span>
         </label>
+        <div style="display:flex;justify-content:center;margin:18px 0 10px;">
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAG5Kj_jPZFYkbKsQ" data-callback="pkPartnerTurnstileSuccess" data-expired-callback="pkPartnerTurnstileExpired" data-error-callback="pkPartnerTurnstileExpired"></div>
+        </div>
         <button type="submit" class="submit" id="submitButton">Partnerbewerbung absenden</button>
         <p id="message" role="status" aria-live="polite"></p>
       </section>
     </div>
   </form>
   </main>
+<script>
+window.pkPartnerTurnstileToken = "";
+window.pkPartnerTurnstileSuccess = function(token) { window.pkPartnerTurnstileToken = token || ""; };
+window.pkPartnerTurnstileExpired = function() { window.pkPartnerTurnstileToken = ""; };
+window.pkResetPartnerTurnstile = function() {
+  window.pkPartnerTurnstileToken = "";
+  if (window.turnstile) { try { window.turnstile.reset(); } catch (error) { console.warn("Turnstile konnte nicht zurückgesetzt werden:", error); } }
+};
+</script>
 <script type="module">
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
@@ -544,6 +557,12 @@ applicationForm.addEventListener(
       return;
     }
 
+    if (!window.pkPartnerTurnstileToken) {
+      message.textContent = "Bitte schließen Sie zuerst die Sicherheitsprüfung ab.";
+      message.style.color = "#b33a32";
+      return;
+    }
+
     submitButton.disabled = true;
     submitButton.textContent = "Bewerbung wird gesendet ...";
 
@@ -606,19 +625,18 @@ applicationForm.addEventListener(
 
     try {
 
-      const { error } = await supabaseClient
-        .from("partner_applications")
-        .insert([application]);
+      const { data, error } = await supabaseClient.functions.invoke(
+        "submit-partner-application",
+        { body: { ...application, captchaToken: window.pkPartnerTurnstileToken } }
+      );
 
-      if (error) {
-        throw error;
+      if (error) throw error;
+      if (!data || data.success !== true) {
+        throw new Error(data && data.error ? data.error : "Die Bewerbung konnte nicht übermittelt werden.");
       }
 
-      message.textContent =
-        "Vielen Dank für Ihre Bewerbung! " +
-        "Ihre Angaben wurden erfolgreich übermittelt. " +
-        "Wir werden Ihre Bewerbung persönlich prüfen. " +
-        "Eine Freischaltung erfolgt erst nach unserer Zustimmung.";
+      message.textContent = data.message ||
+        "Vielen Dank für Ihre Bewerbung! Ihre Angaben wurden erfolgreich übermittelt.";
 
       message.style.color = "#176b45";
       message.style.display = "block";
@@ -651,6 +669,7 @@ applicationForm.addEventListener(
 
     } finally {
 
+      window.pkResetPartnerTurnstile();
       submitButton.disabled = false;
       submitButton.textContent = "Partnerbewerbung absenden";
 
