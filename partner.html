@@ -138,15 +138,47 @@ main > .partner-welcome-card {
 .partner-welcome-card #partnerInfo .partner-info-value { font-weight: 400; }
 .partner-return-greeting {
   grid-column: 1 / -1;
-  margin: 4px 0 2px;
-  padding: 11px 16px;
-  border: 1px solid #d4c08f;
-  border-radius: 10px;
-  background: #f4faff;
-  color: #40566b;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin: 8px 0 2px;
+  padding: 15px 20px 14px;
+  overflow: hidden;
+  border: 1px solid #d8c28e;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f8fcff 0%, #eaf5fb 52%, #f8fcff 100%);
+  color: #29485d;
   text-align: center;
-  font-size: 16px;
-  font-weight: 600;
+  box-shadow: 0 3px 12px rgba(37, 76, 101, .07);
+}
+.partner-return-greeting::before {
+  content: "✦";
+  color: #bd9850;
+  font-size: 20px;
+  line-height: 1;
+}
+.partner-return-greeting .greeting-main {
+  color: #203d52;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: .1px;
+}
+.partner-return-greeting .greeting-sub {
+  color: #60798a;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+.partner-return-greeting .greeting-signature {
+  margin-top: 2px;
+  color: #a7833f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
 }
 .partner-return-greeting[hidden] { display: none !important; }
 .partner-welcome-card #partnerNumberInfo { grid-column: 3; text-align: center; font-size: 14px; font-weight: 700; }
@@ -782,7 +814,11 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       <p id="partnerInfo">Willkommen</p>
       <p id="partnerNumberInfo">Partnernummer wird geladen ...</p>
       <p id="partnerEmailInfo" class="partner-email-info"></p>
-      <p id="partnerReturnGreeting" class="partner-return-greeting" hidden>Schön, dass du wieder da bist :-)</p>
+      <div id="partnerReturnGreeting" class="partner-return-greeting" role="status" aria-live="polite" hidden>
+        <span class="greeting-main">Schön, dass du wieder da bist.</span>
+        <span class="greeting-sub">Dein Partnerbereich ist bereit – für neue Möglichkeiten, starke Partnerschaften und gemeinsame Erfolge.</span>
+        <span class="greeting-signature">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span>
+      </div>
       <p id="status" aria-live="polite"></p>
     </section>
 
