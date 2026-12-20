@@ -2847,13 +2847,28 @@ async function weiterNachAnmeldung(user) {
 // Anmeldung mit E-Mail-Adresse und bestehendem Passwort.
 loginForm.addEventListener("submit", async function(event) {
   event.preventDefault();
+  const submitButton = loginForm.querySelector('button[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
   showMessage("Anmeldung wird geprüft ...");
   const email = document.getElementById("email").value.trim();
   const password = passwordInput.value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  hidePassword();
-  if (error) { showMessage("Anmeldung fehlgeschlagen: " + error.message); return; }
-  await weiterNachAnmeldung(data.user);
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    hidePassword();
+    if (error || !data?.user) {
+      // Keine Auth-Fehlerdetails anzeigen: verhindert Hinweise darauf,
+      // ob ein Konto existiert oder welcher Teil der Anmeldung falsch ist.
+      showMessage("Die Anmeldung war nicht erfolgreich. Bitte überprüfe deine Zugangsdaten oder versuche es später erneut.");
+      return;
+    }
+    await weiterNachAnmeldung(data.user);
+  } catch (error) {
+    console.error("Anmeldeanfrage fehlgeschlagen:", error);
+    hidePassword();
+    showMessage("Die Anmeldung ist momentan nicht möglich. Bitte versuche es später erneut.");
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
 });
 
 openCustomerArea.addEventListener("click", () => {
@@ -2876,10 +2891,15 @@ forgotPasswordLink.addEventListener("click", async function(event) {
   try {
     const redirectTo = window.location.origin + window.location.pathname;
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
-    if (error) showMessage("Die E-Mail konnte nicht versendet werden: " + error.message);
-    else showMessage("Wenn für diese E-Mail-Adresse ein Konto besteht, wurde eine E-Mail zum Zurücksetzen versendet. Bitte öffne den Link in derselben Browser-App und prüfe auch den Spam-Ordner.");
+    if (error) {
+      console.error("Passwort-Wiederherstellung fehlgeschlagen:", error);
+      showMessage("Die Anfrage konnte momentan nicht verarbeitet werden. Bitte versuche es später erneut.");
+    } else {
+      showMessage("Wenn für diese E-Mail-Adresse ein Konto besteht, wurde eine E-Mail zum Zurücksetzen versendet. Bitte öffne den Link in derselben Browser-App und prüfe auch den Spam-Ordner.");
+    }
   } catch (error) {
-    showMessage("Beim Senden ist ein Fehler aufgetreten: " + error.message);
+    console.error("Passwort-Wiederherstellung fehlgeschlagen:", error);
+    showMessage("Die Anfrage konnte momentan nicht verarbeitet werden. Bitte versuche es später erneut.");
   } finally {
     forgotPasswordLink.style.pointerEvents = "";
   }
