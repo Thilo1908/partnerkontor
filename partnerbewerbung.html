@@ -9,17 +9,21 @@
 
 <style>
 * { box-sizing: border-box; }
-html { scroll-behavior:auto; }
-html, body { width:100%; min-height:100%; margin:0; }
+html { scroll-behavior:auto; 
+  background:transparent;}
+html, body { width:100%; min-height:100%; margin:0; 
+
+  background:transparent;}
 body {
   min-height:100vh;
   min-height:100dvh;
   overflow-x:hidden;
   overflow-y:auto;
-  background:transparent;
+
   color:#17283a;
   font-family:Arial,sans-serif;
-}
+
+  background:transparent;}
 body > main {
   box-sizing:border-box;
   width:calc(100% - 56px);
@@ -29,23 +33,27 @@ body > main {
   height:auto;
   margin:16px auto;
   padding:24px clamp(14px,2.4vw,30px) 34px;
-  background:transparent;
+
   border:0 !important;
   outline:0 !important;
   border-radius:18px;
-  box-shadow:0 8px 24px rgba(37,83,110,.07);
+
   overflow:visible;
-}
+
+  background:transparent;
+  box-shadow:none;}
 .page-intro {
   max-width:1290px;
   margin:0 auto 14px;
   padding:34px 40px;
   text-align:left;
-  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
+
   border:0;
   border-radius:18px;
-  box-shadow:none;
-}
+
+
+  background:transparent;
+  box-shadow:none;}
 .eyebrow { margin:0 0 10px; color:#a98545; font-size:12px; font-weight:bold; letter-spacing:3px; }
 h1 { margin:0 0 8px; color:#172f43; font-size:clamp(25px,3vw,34px); }
 .intro { margin:0; max-width:900px; color:#526a7c; font-size:14px; line-height:1.7; }
@@ -109,7 +117,9 @@ button.submit:hover { filter:brightness(1.08); }
 button.submit:disabled { opacity:.7; cursor:wait; }
 #message { margin:10px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:850px) {
-  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0 !important; border-radius:0 !important; box-shadow:none !important; 
+  background:transparent;
+  box-shadow:none;}
   .application-columns { grid-template-columns:1fr; max-width:650px; gap:14px; }
 }
 @media(max-width:600px) {
@@ -119,9 +129,11 @@ button.submit:disabled { opacity:.7; cursor:wait; }
     margin:0 auto 12px;
     border:0;
     border-radius:16px;
-    box-shadow:none;
-    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
-  }
+
+
+  
+  background:transparent;
+  box-shadow:none;}
   .form-heading { padding:10px 4px; }
   .application-columns { grid-template-columns:1fr; max-width:650px; padding:0 0 16px; gap:12px; }
   .field-grid { grid-template-columns:1fr; }
