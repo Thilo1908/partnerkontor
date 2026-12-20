@@ -2344,6 +2344,10 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       // Daten im Hintergrund laden, aber beim Seitenstart keinen Anwendungsbereich öffnen.
       // Alle Partnerbereiche bleiben geschlossen, bis der Partner sie selbst auswählt.
       await ladeVermittlungsangebote();
+      if (new URLSearchParams(window.location.search).get("open") === "tarife") {
+        window.pkOpenPartnerSection?.("subscriptionSection");
+        document.getElementById("subscriptionSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     document.getElementById("logoutButton").addEventListener("click", async () => {

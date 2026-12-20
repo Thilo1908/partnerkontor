@@ -1463,6 +1463,11 @@ const user = session.user;
     await loadApprovedOffers();
     await loadPublishedProducts();
     closeCustomerSections();
+    const requestedSection = new URLSearchParams(window.location.search).get("open");
+    if (requestedSection === "tarife") {
+      showCustomerSection("walletCard", false);
+      document.getElementById("subscriptionCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   // Ausschließlich veröffentlichte Produkte anzeigen; getrennt von user_offers.

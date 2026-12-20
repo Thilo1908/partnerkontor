@@ -2799,17 +2799,19 @@ async function weiterNachAnmeldung(user) {
     }
     const isTrial = String(subscription.status || "").toLowerCase() === "trial";
     if (valid) {
-      element.textContent = (isTrial ? "Partner-Testphase endet am " : roleLabel + " endet am ") + formatExpiry(subscription.expires_at) + ".";
+      element.textContent = (isTrial ? roleLabel.replace("abo", "") + "Testphase endet am " : roleLabel + " endet am ") + formatExpiry(subscription.expires_at) + ".";
     } else {
-      element.textContent = (isTrial ? "Partner-Testphase endete am " : roleLabel + " endete am ") + formatExpiry(subscription.expires_at) + ". Bitte Tarif verlängern.";
+      element.textContent = (isTrial ? roleLabel.replace("abo", "") + "Testphase endete am " : roleLabel + " endete am ") + formatExpiry(subscription.expires_at) + ". Bitte Tarif verlängern.";
       element.classList.add("expired");
     }
   }
 
   setSubscriptionInfo("customerSubscriptionInfo", customerSubscription, customerSubscriptionValid, "Kundenabo");
   setSubscriptionInfo("partnerSubscriptionInfo", partnerSubscription, partnerSubscriptionValid, "Partnerabo");
-  openCustomerArea.textContent = customerSubscriptionValid ? "Kundenbereich öffnen" : "Kundenabo verlängern";
-  openPartnerArea.textContent = partnerSubscriptionValid ? "Partnerbereich öffnen" : "Partnerabo verlängern";
+  openCustomerArea.textContent = customerSubscriptionValid ? "Kundenbereich öffnen" : "Kundentarif auswählen / verlängern";
+  openPartnerArea.textContent = partnerSubscriptionValid ? "Partnerbereich öffnen" : "Partnertarif auswählen / verlängern";
+  openCustomerArea.dataset.needsPlan = String(!customerSubscriptionValid);
+  openPartnerArea.dataset.needsPlan = String(!partnerSubscriptionValid);
 
   if (hasCustomerAccess || hasPartnerAccess) {
     openCustomerArea.hidden = !hasCustomerAccess;
@@ -2837,8 +2839,12 @@ loginForm.addEventListener("submit", async function(event) {
   await weiterNachAnmeldung(data.user);
 });
 
-openCustomerArea.addEventListener("click", () => { window.location.href = "customer.html"; });
-openPartnerArea.addEventListener("click", () => { window.location.href = "partner.html"; });
+openCustomerArea.addEventListener("click", () => {
+  window.location.href = openCustomerArea.dataset.needsPlan === "true" ? "customer.html?open=tarife" : "customer.html";
+});
+openPartnerArea.addEventListener("click", () => {
+  window.location.href = openPartnerArea.dataset.needsPlan === "true" ? "partner.html?open=tarife" : "partner.html";
+});
 
 // Passwort-Reset-E-Mail anfordern
 forgotPasswordLink.addEventListener("click", async function(event) {
