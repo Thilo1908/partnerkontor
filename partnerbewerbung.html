@@ -22,18 +22,18 @@ body {
 }
 body > main {
   box-sizing:border-box;
-  width:100%;
-  max-width:none;
-  min-height:100vh;
-  min-height:100dvh;
+  width:calc(100% - 56px);
+  max-width:1360px;
+  min-height:calc(100vh - 32px);
+  min-height:calc(100dvh - 32px);
   height:auto;
-  margin:0;
-  padding:24px clamp(14px,3vw,34px) 34px;
-  background:transparent;
+  margin:16px auto;
+  padding:24px clamp(14px,2.4vw,30px) 34px;
+  background:linear-gradient(145deg,#eaf6fc 0%,#dceff8 52%,#edf8fc 100%);
   border:0 !important;
   outline:0 !important;
-  border-radius:0 !important;
-  box-shadow:none !important;
+  border-radius:18px;
+  box-shadow:0 8px 24px rgba(37,83,110,.07);
   overflow:visible;
 }
 .page-intro {
