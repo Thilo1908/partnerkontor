@@ -30,9 +30,10 @@ body > main {
   margin:0;
   padding:24px clamp(14px,3vw,34px) 34px;
   background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  border:0 !important;
+  outline:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
   overflow:visible;
 }
 .page-intro {
@@ -108,15 +109,29 @@ button.submit:hover { filter:brightness(1.08); }
 button.submit:disabled { opacity:.7; cursor:wait; }
 #message { margin:10px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:850px) {
-  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0; border-radius:0; box-shadow:none; }
+  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
   .application-columns { grid-template-columns:1fr; max-width:650px; gap:14px; }
 }
 @media(max-width:600px) {
   main { width:100%; margin:0; padding:12px 10px 28px; border:0; border-radius:0; }
-  .page-intro { padding:12px 5px; margin-bottom:8px; border:0; border-radius:0; box-shadow:none; background:transparent; }
-  .application-columns { padding:0 5px 15px; gap:8px; }
+  .page-intro {
+    padding:20px 18px;
+    margin:0 auto 12px;
+    border:1px solid rgba(189,152,79,.78);
+    border-radius:16px;
+    box-shadow:0 4px 13px rgba(37,83,110,.09),inset 0 1px 0 #fff;
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
+  }
+  .form-heading { padding:10px 4px; }
+  .application-columns { grid-template-columns:1fr; max-width:650px; padding:0 0 16px; gap:12px; }
   .field-grid { grid-template-columns:1fr; }
-  .panel { padding:8px 0; border:0; border-radius:0; box-shadow:none; background:transparent; }
+  .panel {
+    padding:17px 15px;
+    border:1px solid rgba(189,152,79,.78);
+    border-radius:15px;
+    box-shadow:0 4px 13px rgba(37,83,110,.09),inset 0 1px 0 #fff;
+    background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
+  }
 
   /* Handy: dieselbe Buttonoptik wie bei „Wie möchten Sie sich registrieren?“ */
   .branch-open-button,
