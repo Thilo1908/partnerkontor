@@ -798,9 +798,7 @@ body > header.pk-site-header nav a[aria-current="page"] {
 
 <div class="toolbar">
   <h2>Partnerübersicht</h2>
-  <button class="primary" id="newPartner">
-    + Neuen Partner anlegen
-  </button>
+  <!-- Neue Partner entstehen ausschließlich über Bewerbung und sichere Freigabe. -->
 </div>
 
 <input
@@ -2568,8 +2566,7 @@ async function zeigeForm(partner = null) {
   document.getElementById("partnerNumber").value =
     partner?.partner_number || "Wird automatisch vergeben";
 
-  document.getElementById("formTitle").textContent =
-    partner ? "Partner bearbeiten" : "Neuen Partner anlegen";
+  document.getElementById("formTitle").textContent = "Partner bearbeiten";
 
   document.getElementById("companyName").value =
     partner?.company_name || "";
@@ -2601,8 +2598,10 @@ async function zeigeForm(partner = null) {
   document.getElementById("description").value =
     partner?.description || "";
 
-  document.getElementById("partnerStatus").value =
-    partner?.status || "pending";
+  const partnerStatusSelect = document.getElementById("partnerStatus");
+  partnerStatusSelect.value = partner?.status || "pending";
+  const approvedOption = partnerStatusSelect.querySelector('option[value="approved"]');
+  if (approvedOption) approvedOption.disabled = !partner || partner.status !== "approved";
 
   let selectedIds = [];
 
@@ -2660,6 +2659,9 @@ async function speicherePartner(event) {
 
   try {
     const id = document.getElementById("partnerId").value;
+    if (!id) {
+      throw new Error("Neue Partner werden ausschließlich über eine Partnerbewerbung und die sichere Freigabe angelegt.");
+    }
 
     const partnerData = {
       company_name: document.getElementById("companyName").value.trim(),
@@ -2681,26 +2683,25 @@ async function speicherePartner(event) {
       return;
     }
 
-    let partnerId = id;
+    const { data: currentPartner, error: currentPartnerError } = await supabaseClient
+      .from("partners")
+      .select("id,status")
+      .eq("id", id)
+      .maybeSingle();
 
-    if (id) {
-      const { error } = await supabaseClient
-        .from("partners")
-        .update(partnerData)
-        .eq("id", id);
-
-      if (error) throw error;
-
-    } else {
-      const { data, error } = await supabaseClient
-        .from("partners")
-        .insert(partnerData)
-        .select("id, partner_number")
-        .single();
-
-      if (error) throw error;
-      partnerId = data.id;
+    if (currentPartnerError) throw currentPartnerError;
+    if (!currentPartner) throw new Error("Der Partnerdatensatz wurde nicht gefunden.");
+    if (currentPartner.status !== "approved" && partnerData.status === "approved") {
+      throw new Error("Eine Freigabe ist ausschließlich über die Partnerbewerbung möglich. Bitte dort die Bewerbung freigeben.");
     }
+
+    const { error } = await supabaseClient
+      .from("partners")
+      .update(partnerData)
+      .eq("id", id);
+
+    if (error) throw error;
+    const partnerId = id;
 
     const { error: deleteError } = await supabaseClient
       .from("partner_business_areas")
@@ -2757,6 +2758,12 @@ async function speicherePartner(event) {
 }
 
 async function aendereStatus(id, neuerStatus) {
+  if (neuerStatus === "approved") {
+    alert("Eine Partnerfreigabe erfolgt ausschließlich über die Partnerbewerbung. Dort werden Auth-Konto, Partnerdatensatz und Einladung gemeinsam verarbeitet.");
+    await ladePartner();
+    return;
+  }
+
   const { data: aktualisierterPartner, error } = await supabaseClient
     .from("partners")
     .update({
@@ -2841,9 +2848,6 @@ document.getElementById("backDashboard")
   .addEventListener("click", () => {
     document.getElementById("navBack").click();
   });
-
-document.getElementById("newPartner")
-  .addEventListener("click", () => zeigeForm());
 
 document.getElementById("cancelForm")
   .addEventListener("click", () => {
@@ -4013,6 +4017,8 @@ async function bearbeiteBewerbung(entscheidung) {
   try {
     let einladungsLink = null;
     let bestehendesKundenkonto = false;
+    let einladungsEmailVersendet = false;
+    let einladungsEmailFehler = null;
 
     if (entscheidung === "approved") {
       const applicationId = selectedApplication.id;
@@ -4033,6 +4039,8 @@ async function bearbeiteBewerbung(entscheidung) {
 
       bestehendesKundenkonto = data.existing_customer_account === true;
       einladungsLink = data.action_link || null;
+      einladungsEmailVersendet = data.email_sent === true;
+      einladungsEmailFehler = data.email_error || null;
     } else {
       const { error } = await supabaseClient.rpc("review_partner_application", {
         p_application_id: selectedApplication.id,
@@ -4043,9 +4051,15 @@ async function bearbeiteBewerbung(entscheidung) {
 
     message.textContent = entscheidung === "approved"
       ? (bestehendesKundenkonto
-          ? "Bewerbung freigegeben. Das bestehende Kundenkonto wurde für den Partnerzugang verwendet. Das bisherige Passwort bleibt gültig; es ist kein neuer Zugangslink erforderlich."
-          : "Bewerbung freigegeben. Persönlichen Zugangslink unten kopieren und selbst per E-Mail versenden.")
+          ? "Bewerbung freigegeben. Das bestehende Kundenkonto wurde für den Partnerzugang verwendet. Das bisherige Passwort bleibt gültig."
+          : einladungsEmailVersendet
+            ? "Bewerbung freigegeben. Die Einladungs-E-Mail wurde automatisch versendet."
+            : "Bewerbung freigegeben, aber der E-Mail-Versand konnte nicht bestätigt werden. Bitte den Zugangslink unten manuell versenden.")
       : "Bewerbung erfolgreich abgelehnt.";
+
+    if (entscheidung === "approved" && einladungsEmailFehler) {
+      message.textContent += " E-Mail-Fehler: " + einladungsEmailFehler;
+    }
 
     if (einladungsLink) {
       const linkBox = document.createElement("div");
