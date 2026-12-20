@@ -268,6 +268,66 @@ body.pk-partner-auth-check > main { visibility:hidden; }
 }
 </style>
 
+
+<style id="pk-partner-layout-unification">
+/* Äußerer Seitenrahmen: ruhige Eisblau-/Goldgestaltung, ohne Navigation oder Fußzeile. */
+html {
+  scroll-behavior: auto !important;
+  overflow-x: hidden !important;
+}
+body {
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  height: auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
+}
+main {
+  box-sizing: border-box !important;
+  width: calc(100% - 48px) !important;
+  max-width: 1348px !important;
+  min-height: calc(100vh - 60px) !important;
+  min-height: calc(100dvh - 60px) !important;
+  height: auto !important;
+  margin: 30px auto !important;
+  padding: clamp(18px,2.5vw,30px) !important;
+  border: 1px solid rgba(190,155,78,.65) !important;
+  border-radius: 22px !important;
+  background: linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
+  box-shadow: 0 8px 26px rgba(37,83,110,.09) !important;
+}
+.page-intro {
+  background: rgba(255,255,255,.96) !important;
+  border-color: rgba(190,155,78,.55) !important;
+  box-shadow: 0 5px 18px rgba(37,83,110,.07) !important;
+}
+.panel {
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 5px 18px rgba(37,83,110,.06) !important;
+}
+@media (max-width:850px) {
+  main {
+    width: calc(100% - 24px) !important;
+    min-height: calc(100vh - 24px) !important;
+    min-height: calc(100dvh - 24px) !important;
+    margin: 12px auto !important;
+  }
+}
+@media (max-width:600px) {
+  main {
+    width: 100% !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    padding: 12px 10px 28px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+</style>
+
 </head>
 <body class="pk-partner-auth-check">
 <header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
