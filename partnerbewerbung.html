@@ -14,21 +14,19 @@ html, body { width:100%; min-height:100%; margin:0; }
 body {
   min-height:100vh;
   overflow-x:hidden;
-  background:#e7f4fa;
+  background:#eaf5fb;
   color:#17283a;
   font-family:Arial,sans-serif;
 }
 main {
-  box-sizing:border-box;
-  width:calc(100% - 56px);
-  max-width:1360px;
-  min-height:calc(100vh - 32px);
-  margin:16px auto;
-  padding:24px clamp(16px,2.4vw,30px) 30px;
-  background:transparent;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
+  width:calc(100% - 60px);
+  max-width:1500px;
+  min-height:calc(100vh - 30px);
+  margin:30px auto;
+  padding:40px clamp(20px,4vw,64px) 36px;
+  background:#eaf5fb;
+  border:1px solid #c9a765;
+  border-radius:24px;
 }
 .page-intro {
   max-width:1290px;
@@ -270,13 +268,115 @@ body.pk-partner-auth-check > main { visibility:hidden; }
 }
 </style>
 
-</head>
-<body class="pk-partner-auth-check">
-<header id="pk-partner-mobile-brand-header" aria-label="PARTNERKONTOR">
-  <div class="pk-partner-mobile-logo">PARTNER<span>KONTOR</span><i aria-hidden="true"></i></div>
-</header>
+<style id="pk-index-shell-transfer">\n
+:root { --pk-sidebar-width: 248px; --pk-topbar-height: 76px; --pk-footer-height: 48px; }
+html, body { overflow:hidden; }
+body > header {
+  position:fixed; inset:0 0 auto 0; height:var(--pk-topbar-height); min-height:var(--pk-topbar-height);
+  max-height:var(--pk-topbar-height); padding:8px 24px; justify-content:flex-start; gap:18px;
+  z-index:10040;
+}
+body > header .logo { margin-left:8px; }
+body > header .pk-header-help, body > header .pk-header-login { display:none !important; }
+body > header nav#pk-main-navigation {
+  position:fixed; z-index:10030; top:var(--pk-topbar-height); left:0; bottom:var(--pk-footer-height);
+  width:var(--pk-sidebar-width); min-width:var(--pk-sidebar-width); max-width:var(--pk-sidebar-width);
+  display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start;
+  gap:5px; padding:18px 13px; overflow-y:auto; overflow-x:hidden;
+  background:linear-gradient(180deg,#10344d 0%,#08283d 100%); border-right:1px solid #bd984f;
+  box-shadow:3px 0 14px rgba(16,46,68,.16);
+}
+body > header nav#pk-main-navigation a {
+  display:flex; flex:0 0 auto; justify-content:flex-start; width:100%; min-height:42px;
+  padding:10px 13px; border:1px solid transparent; border-radius:10px;
+  background:transparent; color:#f5f9fc; box-shadow:none; white-space:normal;
+  font-size:14px; text-align:left;
+}
+body > header nav#pk-main-navigation a:hover,
+body > header nav#pk-main-navigation a:focus-visible,
+body > header nav#pk-main-navigation a[aria-current="page"] {
+  background:rgba(255,255,255,.10); border-color:#c5a15b; color:#ffe4a5; box-shadow:none;
+}
+body > header nav#pk-main-navigation a.pk-member-link {
+  margin-top:0; border-color:transparent; background:transparent;
+  color:#f5f9fc; font-weight:400;
+}
+body > header nav#pk-main-navigation a.pk-member-link:hover,
+body > header nav#pk-main-navigation a.pk-member-link:focus-visible {
+  background:rgba(255,255,255,.10); border-color:#c5a15b; color:#ffe4a5;
+}
+body > header .pk-mobile-menu-toggle { display:none; }
+body > main#pk-main-kachel {
+  top:calc(var(--pk-topbar-height) + 10px); left:calc(var(--pk-sidebar-width) + 12px);
+  right:12px; bottom:calc(var(--pk-footer-height) + 10px); width:auto; max-width:none;
+}
+body > footer { position:fixed; z-index:10035; left:var(--pk-sidebar-width); right:0; bottom:0; height:var(--pk-footer-height); }
+@media (max-width:760px) {
+  :root { --pk-sidebar-width:248px; --pk-topbar-height:64px; --pk-footer-height:48px; }
+  body > header { height:var(--pk-topbar-height); min-height:var(--pk-topbar-height); max-height:var(--pk-topbar-height); padding:7px 12px; justify-content:space-between; }
+  body > header .logo { margin-left:0; font-size:21px; }
+  body > header .pk-mobile-menu-toggle { display:flex; position:relative; z-index:10050; }
+  body > header nav#pk-main-navigation {
+    top:var(--pk-topbar-height); bottom:0; left:0; width:min(var(--pk-sidebar-width),84vw);
+    min-width:0; max-width:84vw; padding:16px 12px; transform:translateX(-105%);
+    transition:transform .22s ease; box-shadow:3px 0 14px rgba(16,46,68,.25);
+  }
+  body > header.pk-mobile-menu-open nav#pk-main-navigation { display:flex; transform:translateX(0); }
+  body > header nav#pk-main-navigation a { display:flex; }
+  body > main#pk-main-kachel {
+    top:calc(var(--pk-topbar-height) + 8px); left:6px; right:6px;
+    bottom:calc(var(--pk-footer-height) + 8px); width:auto; margin:0; padding:10px 8px;
+  }
+  body > footer { left:0; right:0; height:var(--pk-footer-height); }
+}
+@media (prefers-reduced-motion:reduce) { body > header nav#pk-main-navigation { transition:none; } }
+\n
+:root { --pk-sidebar-width:248px; --pk-topbar-height:76px; --pk-footer-height:48px; }
+html, body { margin:0; width:100%; min-height:100%; overflow:hidden; }
+body { background:#e7f4fa; color:#172b3b; }
+body > header { background:#fff; color:#172b3b; border-bottom:1px solid #c49b55; }
+body > header .logo { position:relative; display:inline-block; flex:0 0 auto; padding-bottom:11px; color:#172b3b; font-size:25px; font-weight:700; letter-spacing:1.5px; white-space:nowrap; }
+body > header .logo span { color:#d5ad68; }
+body > header .pk-logo-swoosh { position:absolute; left:1px; bottom:2px; display:block; width:92%; height:3px; border:0; border-radius:100% 12% 100% 12%; background:linear-gradient(90deg,#c49b55 0%,#f5d58b 55%,rgba(245,213,139,0) 100%); transform:skewX(-28deg) rotate(-1.5deg); transform-origin:left center; box-shadow:0 1px 7px rgba(226,177,83,.48); pointer-events:none; }
+body > header .pk-mobile-menu-toggle { border:0; background:transparent; }
+body > footer { background:#fff; color:#172b3b; border-top:1px solid #c49b55; font-size:12px; }
+body > footer .footer-row { display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; align-items:center; column-gap:16px; width:100%; max-width:1500px; margin:0 auto; }
+body > footer .footer-tagline { font-size:9px; white-space:normal; line-height:1.2; }
+body > footer .footer-status { margin:0; color:#55585e; white-space:nowrap; }
+body > main#pk-main-kachel { position:fixed; top:86px; left:260px; right:12px; bottom:58px; width:auto; max-width:none; margin:0; padding:24px clamp(16px,2.4vw,30px) 30px; overflow-y:auto; overflow-x:hidden; box-sizing:border-box; background:transparent; }
+@media(max-width:760px) {
+  :root { --pk-topbar-height:64px; --pk-footer-height:48px; }
+  body > header { height:64px; min-height:64px; max-height:64px; padding:7px 12px; justify-content:space-between; }
+  body > header .logo { margin-left:0; font-size:21px; }
+  body > header .pk-mobile-menu-toggle { display:flex; position:relative; z-index:10060; }
+  body > header nav#pk-main-navigation { top:64px; bottom:48px; left:0; width:min(248px,84vw); min-width:0; max-width:84vw; padding:14px 12px; transform:translateX(-105%); transition:transform .22s ease; }
+  body > header.pk-mobile-menu-open nav#pk-main-navigation { display:flex; transform:translateX(0); }
+  body > main#pk-main-kachel { top:72px; left:6px; right:6px; bottom:56px; width:auto; margin:0; padding:12px 8px 24px; }
+  body > footer { left:0; right:0; height:48px; }
+  body > footer .footer-row { grid-template-columns:1fr; gap:1px; text-align:center; }
+  body > footer .footer-tagline, body > footer .footer-status { font-size:8px; white-space:nowrap; }
+}
+\n</style>\n</head>
+<body class="pk-partner-auth-check">\n<header>
+<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
+<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<nav id="pk-main-navigation" aria-label="Seitennavigation">
+<a class="pk-header-login" href="login.html">Login</a>
+<a aria-current="page" href="index.html">Start</a>
+<a href="ueber-uns.html">Über uns</a>
+<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
+<a href="kontakt.html">Kontakt</a>
+<a href="marktplatz.html">Marktplatz</a>
+<a href="produkte.html">Produkte</a>
+<a href="chat.html">Öffentlicher Chat</a>
+<a class="pk-member-link" aria-controls="pk-registration-modal" aria-haspopup="dialog" href="#pk-registration-modal" onclick="pkOeffneRegistrierung(event)">Mitglied werden</a>
+</nav>
+
+</header>\n
 <div id="pk-partner-auth-notice" role="status" aria-live="polite">Sie sind bereits angemeldet. Eine weitere Partnerbewerbung ist über dieses Formular nicht erforderlich.<br><a href="index.html">Zur Startseite</a></div>
-<main>
+<main id="pk-main-kachel">
   <section class="page-intro">
     <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
     <h1>Partnerbewerbung</h1>
@@ -379,7 +479,16 @@ body.pk-partner-auth-check > main { visibility:hidden; }
       </section>
     </div>
   </form>
-  </main>
+  </main>\n<footer>
+<div class="footer-row">
+<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+<p class="footer-status">Website im Aufbau</p>
+<div class="footer-links">
+<p><a href="datenschutz.html">Datenschutz</a></p>
+<p><a href="impressum.html">Impressum</a></p>
+</div>
+</div>
+</footer>\n
 <script>
 window.pkPartnerTurnstileToken = "";
 window.pkPartnerTurnstileSuccess = function(token) { window.pkPartnerTurnstileToken = token || ""; };
@@ -721,5 +830,38 @@ applicationForm.addEventListener(
   document.addEventListener("DOMContentLoaded", restoreFormState);
 })();
 </script>
-</body>
+<script id="pk-mobile-menu-script">\n
+(() => {
+  const header = document.querySelector("body > header");
+  const toggle = document.querySelector(".pk-mobile-menu-toggle");
+  const navigation = document.getElementById("pk-main-navigation");
+  if (!header || !toggle || !navigation) return;
+
+  function setMenuOpen(open) {
+    header.classList.toggle("pk-mobile-menu-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+  }
+
+  toggle.addEventListener("click", () => {
+    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  navigation.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenuOpen(false);
+  });
+
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target)) setMenuOpen(false);
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") setMenuOpen(false);
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760) setMenuOpen(false);
+  });
+})();
+\n</script>\n</body>
 </html>
