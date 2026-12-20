@@ -247,7 +247,7 @@ body > footer .footer-links a:hover { color:#b99045; }
 #pk-registration-modal[hidden] { display:none !important; }
 #pk-registration-modal {
   position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center;
-  overflow-y:auto; padding:22px 14px; background:#e2f2fa; -webkit-overflow-scrolling:touch;
+  overflow-y:auto; padding:22px 14px; background:rgba(226,242,250,.96); -webkit-overflow-scrolling:touch;
 }
 #pk-registration-modal > main.registration-card {
   position:relative; width:min(calc(100vw - 48px),666px); max-width:666px; margin:auto; padding:30px;
@@ -1034,7 +1034,7 @@ body > footer .footer-links a:hover { color:#b99045; }
   /* Auswahlfenster ohne äußeren Goldrahmen und ohne eigene Kartenfläche */
   #pk-registration-modal {
     padding: 18px 16px;
-    background: #e2f2fa;
+    background: rgba(226,242,250,.97);
   }
   #pk-registration-modal > main.registration-card {
     width: 100%;
@@ -1415,7 +1415,7 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
 <a href="chat.html">Öffentlicher Chat</a>
-<a class="pk-member-link" aria-controls="pk-registration-modal" aria-haspopup="dialog" href="#pk-registration-modal" onclick="pkOeffneRegistrierung(event)">Mitglied werden</a>
+<a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
 </nav>
 
 </header><main id="pk-main-kachel">
@@ -1563,78 +1563,7 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 </div>
 </div>
 </footer>
-<div aria-hidden="true" hidden="" id="pk-registration-modal">
-<main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
-<h1 id="pk-registration-title">Wie möchten Sie sich registrieren?</h1>
-<p class="intro">Wählen Sie den passenden Registrierungsweg bei
-      <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>.
-    </p>
-<div class="choices">
-<section class="choice">
-<h2>KUNDENREGISTRIERUNG</h2>
-<p>Suchen Sie einen passenden Anbieter oder möchten Sie eine Anfrage stellen? Registrieren Sie sich für Ihren persönlichen Zugang.</p>
-<a class="gold-button" href="kundenregistrierung.html">Kundenkonto erstellen</a>
-</section>
-<section class="choice">
-<h2>Partnerregistrierung</h2>
-<p>Möchten Sie Ihr Unternehmen vorstellen und Partner bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> werden? Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus.</p>
-<a class="gold-button" href="partnerbewerbung.html">Partnerkonto erstellen</a>
-</section>
-</div>
-<a class="back" href="#pk-main-kachel" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
-</main>
-</div><script id="pk-registration-modal-script">
-let pkRegistrierungsScrollPosition = 0;
-function pkOeffneRegistrierung(event) {
-  if (event) event.preventDefault();
-  pkRegistrierungsScrollPosition = window.scrollY || window.pageYOffset || 0;
-  const modal = document.getElementById("pk-registration-modal");
-  if (!modal) return;
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("pk-registration-open");
-  document.body.style.overflow = "hidden";
-}
-// Öffnet die Formularauswahl automatisch, wenn von einer anderen Seite
-// über index.html#pk-registration-modal hierher gewechselt wird.
-function pkPruefeRegistrierungsLink() {
-  if (window.location.hash === "#pk-registration-modal") {
-    requestAnimationFrame(() => pkOeffneRegistrierung());
-  }
-}
-window.addEventListener("DOMContentLoaded", pkPruefeRegistrierungsLink);
-window.addEventListener("hashchange", pkPruefeRegistrierungsLink);
 
-function pkSchliesseRegistrierung(zumSeitenende = false, event) {
-  if (event) event.preventDefault();
-  const modal = document.getElementById("pk-registration-modal");
-  if (!modal) return;
-  modal.hidden = true;
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("pk-registration-open");
-  document.body.style.overflow = "";
-  if (zumSeitenende) {
-    // Der Zurück-Button schließt die Kachel und führt zum Anfang der Startseite.
-    requestAnimationFrame(() => {
-      if (!window.matchMedia("(max-width: 760px)").matches) {
-        const scrollbereich = document.querySelector("body > main");
-        if (scrollbereich) scrollbereich.scrollTo({ top: 0, behavior: "smooth" });
-      }
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  } else {
-    // Das X schließt nur das Fenster und lässt die bisherige Seitenposition bestehen.
-    requestAnimationFrame(() => window.scrollTo(0, pkRegistrierungsScrollPosition));
-  }
-}
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") pkSchliesseRegistrierung();
-});
-document.addEventListener("click", function(event) {
-  const modal = document.getElementById("pk-registration-modal");
-  if (modal && event.target === modal) pkSchliesseRegistrierung();
-});
-</script>
 <script id="pk-mobile-menu-script">
 (() => {
   const header = document.querySelector("body > header");
