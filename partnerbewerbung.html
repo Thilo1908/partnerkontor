@@ -9,45 +9,48 @@
 
 <style>
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior:auto; }
 html, body { width:100%; min-height:100%; margin:0; }
 body {
   min-height:100vh;
+  min-height:100dvh;
   overflow-x:hidden;
-  background:#eaf5fb;
+  overflow-y:auto;
+  background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%);
   color:#17283a;
   font-family:Arial,sans-serif;
 }
-main {
+body > main {
   box-sizing:border-box;
-  width:calc(100% - 48px);
-  max-width:1348px;
-  min-height:calc(100vh - 32px);
-  min-height:calc(100dvh - 32px);
+  width:100%;
+  max-width:none;
+  min-height:100vh;
+  min-height:100dvh;
   height:auto;
-  margin:16px auto;
-  padding:22px clamp(16px,2.4vw,30px) 28px;
-  background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%);
+  margin:0;
+  padding:24px clamp(14px,3vw,34px) 34px;
+  background:transparent;
   border:0;
   border-radius:0;
-  box-shadow:0 0 14px rgba(225,182,94,.22),inset 0 0 24px rgba(255,255,255,.45);
+  box-shadow:none;
+  overflow:visible;
 }
 .page-intro {
   max-width:1290px;
   margin:0 auto 14px;
   padding:34px 40px;
   text-align:left;
-  background:linear-gradient(135deg,rgba(236,248,253,.97),rgba(211,235,247,.97));
-  border:1px solid rgba(190,155,78,.65);
-  border-radius:20px;
-  box-shadow:0 5px 16px rgba(35,75,100,.10),inset 0 0 18px rgba(255,255,255,.65);
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96));
+  border:1px solid rgba(189,152,79,.78);
+  border-radius:18px;
+  box-shadow:0 5px 16px rgba(37,83,110,.10),inset 0 1px 0 #fff;
 }
 .eyebrow { margin:0 0 10px; color:#a98545; font-size:12px; font-weight:bold; letter-spacing:3px; }
 h1 { margin:0 0 8px; color:#172f43; font-size:clamp(25px,3vw,34px); }
 .intro { margin:0; max-width:900px; color:#526a7c; font-size:14px; line-height:1.7; }
 .form-heading { max-width:1290px; margin:0 auto; padding:12px 2px; color:#243f55; font-size:16px; font-weight:bold; }
 .application-columns { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr); gap:16px; max-width:1240px; margin:0 auto; padding:4px 0 20px; align-items:start; }
-.panel { min-width:0; padding:22px 24px; background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(220,241,250,.94)); border:1px solid rgba(190,155,78,.65); border-radius:17px; box-shadow:0 5px 16px rgba(35,75,100,.10),inset 0 0 14px rgba(255,255,255,.55); }
+.panel { min-width:0; padding:22px 24px; background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,243,250,.96)); border:1px solid rgba(189,152,79,.78); border-radius:18px; box-shadow:0 5px 16px rgba(37,83,110,.10),inset 0 1px 0 #fff; }
 .section-title { margin:0 0 12px; padding-bottom:12px; color:#243f55; border-bottom:1px solid rgba(196,155,85,.55); font-size:18px; }
 .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
 .field { min-width:0; }
@@ -105,15 +108,15 @@ button.submit:hover { filter:brightness(1.08); }
 button.submit:disabled { opacity:.7; cursor:wait; }
 #message { margin:10px 0 0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
 @media(max-width:850px) {
-  main { width:calc(100% - 24px); margin:12px auto; padding:20px 14px 24px; }
+  body > main { width:100%; min-height:100dvh; margin:0; padding:20px 14px 28px; border:0; border-radius:0; box-shadow:none; }
   .application-columns { grid-template-columns:1fr; max-width:650px; gap:14px; }
 }
 @media(max-width:600px) {
-  main { width:100%; min-height:100dvh; margin:0; padding:12px 10px 24px; border:0; border-radius:0; box-shadow:none; }
-  .page-intro { padding:18px 15px; margin:0 auto 10px; border:1px solid rgba(190,155,78,.55); border-radius:15px; box-shadow:0 4px 13px rgba(35,75,100,.08); background:linear-gradient(135deg,rgba(236,248,253,.97),rgba(211,235,247,.97)); }
-  .application-columns { padding:0 0 14px; gap:10px; }
+  main { width:100%; margin:0; padding:12px 10px 28px; border:0; border-radius:0; }
+  .page-intro { padding:12px 5px; margin-bottom:8px; border:0; border-radius:0; box-shadow:none; background:transparent; }
+  .application-columns { padding:0 5px 15px; gap:8px; }
   .field-grid { grid-template-columns:1fr; }
-  .panel { padding:16px 14px; border:1px solid rgba(190,155,78,.55); border-radius:14px; box-shadow:0 4px 12px rgba(35,75,100,.08); background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(220,241,250,.95)); }
+  .panel { padding:8px 0; border:0; border-radius:0; box-shadow:none; background:transparent; }
 
   /* Handy: dieselbe Buttonoptik wie bei „Wie möchten Sie sich registrieren?“ */
   .branch-open-button,
@@ -243,7 +246,6 @@ button.submit:disabled { opacity:.7; cursor:wait; }
   button.submit:disabled { opacity:.7 !important; cursor:wait !important; }
 }
 </style>
-
 
 </head>
 <body>
@@ -377,9 +379,8 @@ const supabaseClient = createClient(
   SUPABASE_ANON_KEY
 );
 
-// Das Bewerbungsformular bleibt sichtbar. Eine vorhandene Browser-Sitzung
-// darf die Ansicht nicht vollständig ausblenden; die sichere Prüfung erfolgt
-// beim Absenden serverseitig.
+// Das Bewerbungsformular bleibt für die optische Prüfung sichtbar.
+
 const applicationForm =
   document.getElementById("applicationForm");
 
