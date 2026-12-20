@@ -2428,6 +2428,7 @@ base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUE
           👁
         </button>
 </div>
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAG5Kj_jPZFYkbKsQ" data-callback="pkTurnstileSuccess" data-expired-callback="pkTurnstileExpired" data-error-callback="pkTurnstileExpired"></div>
 <button type="submit">
         Sicher anmelden
       </button>
@@ -2618,7 +2619,7 @@ body > footer {
     button.setAttribute("aria-label", "Passwort anzeigen");
   }
 }
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+</script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 
 const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
@@ -2642,6 +2643,17 @@ const openCustomerArea = document.getElementById("openCustomerArea");
 const openPartnerArea = document.getElementById("openPartnerArea");
 let recoveryMode = false;
 let recoveryReady = false;
+let pkTurnstileToken = "";
+
+// Cloudflare Turnstile liefert ein kurzlebiges Einmal-Token.
+window.pkTurnstileSuccess = function(token) { pkTurnstileToken = token || ""; };
+window.pkTurnstileExpired = function() { pkTurnstileToken = ""; };
+function resetPkTurnstile() {
+  pkTurnstileToken = "";
+  if (window.turnstile) {
+    try { window.turnstile.reset(); } catch (error) { console.warn("Turnstile konnte nicht zurückgesetzt werden:", error); }
+  }
+}
 
 function showMessage(text) { message.textContent = text; }
 
@@ -2852,19 +2864,28 @@ loginForm.addEventListener("submit", async function(event) {
   showMessage("Anmeldung wird geprüft ...");
   const email = document.getElementById("email").value.trim();
   const password = passwordInput.value;
+  if (!pkTurnstileToken) {
+    if (submitButton) submitButton.disabled = false;
+    showMessage("Bitte warte, bis die Sicherheitsprüfung abgeschlossen ist.");
+    return;
+  }
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email, password, options: { captchaToken: pkTurnstileToken }
+    });
     hidePassword();
     if (error || !data?.user) {
       // Keine Auth-Fehlerdetails anzeigen: verhindert Hinweise darauf,
       // ob ein Konto existiert oder welcher Teil der Anmeldung falsch ist.
       showMessage("Die Anmeldung war nicht erfolgreich. Bitte überprüfe deine Zugangsdaten oder versuche es später erneut.");
+      resetPkTurnstile();
       return;
     }
     await weiterNachAnmeldung(data.user);
   } catch (error) {
     console.error("Anmeldeanfrage fehlgeschlagen:", error);
     hidePassword();
+    resetPkTurnstile();
     showMessage("Die Anmeldung ist momentan nicht möglich. Bitte versuche es später erneut.");
   } finally {
     if (submitButton) submitButton.disabled = false;
@@ -2885,12 +2906,15 @@ forgotPasswordLink.addEventListener("click", async function(event) {
   const email = emailInput.value.trim();
   if (!email) { showMessage("Bitte gib zuerst deine E-Mail-Adresse ein."); emailInput.focus(); return; }
   if (!emailInput.checkValidity()) { emailInput.reportValidity(); return; }
+  if (!pkTurnstileToken) { showMessage("Bitte warte, bis die Sicherheitsprüfung abgeschlossen ist."); return; }
 
   showMessage("Die Anfrage zum Zurücksetzen des Passworts wird gesendet ...");
   forgotPasswordLink.style.pointerEvents = "none";
   try {
     const redirectTo = window.location.origin + window.location.pathname;
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo, captchaToken: pkTurnstileToken
+    });
     if (error) {
       console.error("Passwort-Wiederherstellung fehlgeschlagen:", error);
       showMessage("Die Anfrage konnte momentan nicht verarbeitet werden. Bitte versuche es später erneut.");
@@ -2902,6 +2926,7 @@ forgotPasswordLink.addEventListener("click", async function(event) {
     showMessage("Die Anfrage konnte momentan nicht verarbeitet werden. Bitte versuche es später erneut.");
   } finally {
     forgotPasswordLink.style.pointerEvents = "";
+    resetPkTurnstile();
   }
 });
 
