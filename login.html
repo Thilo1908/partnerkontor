@@ -2761,17 +2761,13 @@ async function weiterNachAnmeldung(user) {
       .eq("auth_user_id", user.id).maybeSingle(),
     supabaseClient.from("customers").select("id, status")
       .eq("auth_user_id", user.id).maybeSingle(),
-    // Dieselbe Abfrage wie im Partnerbereich verwenden:
-    // Nur ein tatsächlich aktives bzw. laufendes Test-Abo berücksichtigen.
+    // Alle Partner-Abos laden, damit auch abgelaufene Einträge erkannt
+    // und im Login korrekt als „abgelaufen“ angezeigt werden.
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
       .eq("user_id", user.id)
       .eq("account_type", "partner")
-      .in("status", ["trial", "active"])
-      .gt("expires_at", new Date().toISOString())
-      .order("expires_at", { ascending: false })
-      .limit(1)
-      .maybeSingle(),
+      .order("created_at", { ascending: false }),
     supabaseClient.from("user_subscriptions")
       .select("id, account_type, status, starts_at, expires_at, created_at")
       .eq("user_id", user.id).eq("account_type", "customer")
@@ -2784,8 +2780,9 @@ async function weiterNachAnmeldung(user) {
 
   const partner = partnerResult.data;
   const customer = customerResult.data;
-  // maybeSingle liefert ein Objekt statt einer Liste.
-  const partnerSubscriptions = partnerSubResult.data ? [partnerSubResult.data] : [];
+  // Beide Abfragen liefern Listen. So bleiben auch abgelaufene Abos
+  // sichtbar und ein gültiges älteres Abo kann bevorzugt werden.
+  const partnerSubscriptions = partnerSubResult.data || [];
   const customerSubscriptions = customerSubResult.data || [];
   const hasPartnerAccess = !!partner && partner.status === "approved";
   const hasCustomerAccess = !!customer && customer.status === "active";
