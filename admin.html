@@ -2008,6 +2008,102 @@ footer { color:#52677b; }
     margin-right:0 !important;
   }
 }
+</style><style>
+/* Adminbereich – optisch an den Partnerbereich angeglichen.
+   Bestehende Formulare und Funktionsbereiche bleiben unverändert. */
+#pk-page-content > .admin-shell {
+  width:100% !important;
+  max-width:none !important;
+  min-height:calc(100vh - 190px) !important;
+  margin:0 !important;
+  padding:22px 24px 36px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#20364a !important;
+  box-sizing:border-box !important;
+}
+#pk-page-content > .admin-shell .admin-account-bar {
+  display:grid !important;
+  grid-template-columns:minmax(210px,1.2fr) minmax(100px,.7fr) minmax(170px,1fr) auto !important;
+  align-items:center !important;
+  gap:20px !important;
+  width:100% !important;
+  min-height:58px !important;
+  margin:0 0 12px !important;
+  padding:8px 10px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#pk-page-content > .admin-shell .admin-account-bar h1,
+#pk-page-content > .admin-shell .admin-account-bar h2 {
+  margin:0 !important;
+  color:#40566b !important;
+  font-size:17px !important;
+  font-weight:600 !important;
+}
+#pk-page-content > .admin-shell .admin-navigation {
+  position:static !important;
+  display:flex !important;
+  flex-flow:row wrap !important;
+  align-items:center !important;
+  justify-content:flex-start !important;
+  gap:8px !important;
+  width:calc(100% + 48px) !important;
+  margin:0 -24px 22px !important;
+  padding:10px 24px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:linear-gradient(180deg,#b8d8e8 0%,#a8cddd 100%) !important;
+  box-shadow:0 2px 7px rgba(32,54,74,.08) !important;
+}
+#pk-page-content > .admin-shell .admin-navigation button {
+  min-height:38px !important;
+  padding:8px 14px !important;
+  border:1px solid transparent !important;
+  border-radius:8px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:#203746 !important;
+  font-size:14px !important;
+  font-weight:600 !important;
+}
+#pk-page-content > .admin-shell .admin-navigation button:hover:not(:disabled),
+#pk-page-content > .admin-shell .admin-navigation button.active,
+#pk-page-content > .admin-shell .admin-navigation button[aria-current="page"] {
+  background:#eaf4fb !important;
+  border-color:#c9b47e !important;
+}
+#pk-page-content > .admin-shell .admin-navigation button:disabled {
+  opacity:.45 !important;
+}
+#pk-page-content > .admin-shell .admin-section,
+#pk-page-content > .admin-shell .admin-panel,
+#pk-page-content > .admin-shell .admin-card {
+  border-radius:12px !important;
+}
+@media(max-width:900px) {
+  #pk-page-content > .admin-shell { padding:16px 12px 28px !important; }
+  #pk-page-content > .admin-shell .admin-account-bar {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+  }
+  #pk-page-content > .admin-shell .admin-navigation {
+    width:calc(100% + 24px) !important;
+    margin-left:-12px !important;
+    margin-right:-12px !important;
+    padding:10px 12px !important;
+  }
+}
+@media(max-width:560px) {
+  #pk-page-content > .admin-shell .admin-account-bar {
+    grid-template-columns:1fr !important;
+    justify-items:start !important;
+  }
+}
 </style></head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
