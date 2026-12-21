@@ -1966,6 +1966,48 @@ footer { color:#52677b; }
     padding-right:12px !important;
   }
 }
+</style><style>
+/* Admin: Inhaltsfläche muss den kompletten Bereich rechts der Sidebar ausfüllen. */
+@media (min-width:761px) {
+  body > main#pk-main-kachel {
+    box-sizing:border-box !important;
+    width:calc(100% - var(--pk-sidebar-width)) !important;
+    max-width:none !important;
+    margin-left:var(--pk-sidebar-width) !important;
+    margin-right:0 !important;
+    left:auto !important;
+    right:auto !important;
+  }
+  body > main#pk-main-kachel > #pk-page-content {
+    display:block !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+  }
+  #pk-page-content > .admin-shell {
+    display:block !important;
+    box-sizing:border-box !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin:0 !important;
+  }
+}
+@media (max-width:760px) {
+  body > main#pk-main-kachel,
+  body > main#pk-main-kachel > #pk-page-content,
+  #pk-page-content > .admin-shell {
+    box-sizing:border-box !important;
+    width:100% !important;
+    max-width:none !important;
+    min-width:0 !important;
+    margin-left:0 !important;
+    margin-right:0 !important;
+  }
+}
 </style></head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
