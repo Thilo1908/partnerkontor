@@ -1968,6 +1968,47 @@ footer { color:#52677b; }
     padding-right:12px !important;
   }
 }
+</style><style>
+/* Admin-Kopfzeile: Anmeldestatus anstelle des Slogans in der vorhandenen Topbar. */
+body > .pk-index-partner-topbar {
+  justify-content:flex-start !important;
+  padding:6px 24px !important;
+  box-sizing:border-box !important;
+}
+body > .pk-index-partner-topbar .admin-account-bar,
+body > .pk-index-partner-topbar .admin-account-bar-in-topbar {
+  display:flex !important;
+  flex:1 1 auto !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  height:auto !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+body > .pk-index-partner-topbar .admin-access-status {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+}
+@media(max-width:700px) {
+  body > .pk-index-partner-topbar { padding:5px 10px !important; }
+  body > .pk-index-partner-topbar .admin-account-bar {
+    gap:6px !important;
+    flex-wrap:wrap !important;
+    font-size:11px !important;
+  }
+}
 </style></head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -2647,7 +2688,6 @@ Abbrechen
   });
 })();
 </script>
-
 <script referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script id="pk-start-extras-script">
 (() => {
@@ -2697,20 +2737,22 @@ Abbrechen
 
 })();
 </script>
-<script id="pk-index-partner-topbar-script">
-(() => {
+<script id="pk-index-partner-topbar-script">(() => {
   const header = document.querySelector('body > header');
   if (!header || document.querySelector('.pk-index-partner-topbar')) return;
   const topbar = document.createElement('div');
   topbar.className = 'pk-index-partner-topbar';
   topbar.setAttribute('role', 'banner');
-  const slogan = document.createElement('span');
-  slogan.className = 'pk-index-partner-topbar-slogan';
-  slogan.textContent = 'Die Plattform der offenen Möglichkeiten';
-  topbar.appendChild(slogan);
+
+  /* Admin-Anmeldezeile aus dem Inhaltsbereich in die bisherige Slogan-Position verschieben. */
+  const accountBar = document.querySelector('.admin-account-bar');
+  if (accountBar) {
+    accountBar.classList.add('admin-account-bar-in-topbar');
+    topbar.appendChild(accountBar);
+  }
+
   document.body.insertBefore(topbar, header);
-})();
-</script>
+})();</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const SUPABASE_URL =
 "https://gzcsqwnkusvbngljqxbd.supabase.co";
