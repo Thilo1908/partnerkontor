@@ -1940,6 +1940,32 @@ footer { color:#52677b; }
 .detail-field { display:flex; flex-direction:column; gap:5px; padding:10px 12px; border:1px solid #d7e3eb; border-radius:8px; background:#fff; min-width:0; }
 .detail-field strong { color:#526575; font-size:.88rem; }
 .detail-field span { color:#172b3a; overflow-wrap:anywhere; }
+
+/* Adminbereich: volle verfügbare Seitenbreite, ohne äußeren Goldrahmen */
+#pk-page-content > .admin-shell {
+  box-sizing:border-box !important;
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+}
+@media (max-width:900px) {
+  #pk-page-content > .admin-shell {
+    width:100% !important;
+    margin:0 !important;
+  }
+}
+@media (max-width:600px) {
+  #pk-page-content > .admin-shell {
+    width:100% !important;
+    margin:0 !important;
+    padding-left:12px !important;
+    padding-right:12px !important;
+  }
+}
 </style></head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
