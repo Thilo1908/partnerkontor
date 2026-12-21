@@ -1773,11 +1773,11 @@ footer {
 html, 
 
 .admin-shell {
-  width:min(1600px, calc(100% - 160px)); max-width:none;
-  min-height:calc(100vh - 24px); margin:12px auto; padding:28px 22px 40px;
-  border:1.5px solid #c9a65b; border-radius:18px;
-  background:rgba(247,251,254,.48);
-  box-shadow:0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
+  box-sizing:border-box; width:100%; max-width:none; min-width:0;
+min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); margin:0; padding:22px 22px 40px;
+  border:0; border-radius:0;
+  background:transparent;
+  box-shadow:none;
 }
 
 .admin-account-bar {
@@ -1805,10 +1805,11 @@ html,
 }
 #logout { float:none; flex:0 0 auto; margin:0; padding:10px 18px; background:#dceefa; color:#173b57; border:1px solid #c9b47e; border-radius:9px; box-shadow:none; }
 .admin-navigation {
-  position:static; display:flex; flex-flow:row wrap; align-items:center; justify-content:center;
-  gap:8px; width:100%; margin:0 0 18px; padding:10px;
-  background:rgba(247,251,254,.88); border:1.5px solid #c9a65b;
-  border-radius:12px; box-shadow:none;
+  position:relative; display:flex; flex-flow:row wrap; align-items:center; justify-content:flex-start;
+  gap:8px; box-sizing:border-box; width:calc(100% + 44px); margin:0 -22px 22px;
+  padding:10px 22px;
+  background:linear-gradient(180deg,#b8d8e8 0%,#a8cddd 100%);
+  border:0; border-radius:0; box-shadow:0 2px 7px rgba(32,54,74,.08);
 }
 .admin-navigation button {
   display:inline-flex; flex:0 1 auto; min-width:0; align-items:center; justify-content:center;
@@ -2646,24 +2647,7 @@ Abbrechen
   });
 })();
 </script>
-<style id="pk-mobile-background-full-width-square">
-@media (max-width: 760px) {
-  /* Handy: Hintergrund über die gesamte Seitenbreite, ohne Außenabstand oder Rundungen. */
-  html, body {
-    background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
-  }
-  body > main#pk-main-kachel {
-    width:100% !important;
-    max-width:none !important;
-    margin-left:0 !important;
-    margin-right:0 !important;
-    border:0 !important;
-    border-radius:0 !important;
-    background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%) !important;
-    box-shadow:none !important;
-  }
-}
-</style>
+
 <script referrerpolicy="no-referrer" src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script id="pk-start-extras-script">
 (() => {
