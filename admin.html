@@ -1301,9 +1301,10 @@ body > footer { position:fixed; z-index:10035; left:var(--pk-sidebar-width); rig
   body > header nav#pk-main-navigation a { width:100% !important; min-height:42px !important; }
   body > header .pk-mobile-menu-toggle { display:none !important; }
   body > main#pk-main-kachel {
-    top:10px !important; left:calc(var(--pk-sidebar-width) + 12px) !important;
-    right:12px !important; bottom:calc(var(--pk-footer-height) + 10px) !important;
+    top:80px !important; left:var(--pk-sidebar-width) !important;
+    right:0 !important; bottom:calc(var(--pk-footer-height) + 10px) !important;
     width:auto !important; max-width:none !important; margin:0 !important;
+    padding:0 !important;
   }
   body > footer {
     position:fixed !important; left:var(--pk-sidebar-width) !important; right:0 !important; bottom:0 !important;
@@ -1774,7 +1775,7 @@ html,
 
 .admin-shell {
   box-sizing:border-box; width:100%; max-width:none; min-width:0;
-min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); margin:0; padding:22px 22px 40px;
+min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); margin:0; padding:0 22px 40px;
   border:0; border-radius:0;
   background:transparent;
   box-shadow:none;
