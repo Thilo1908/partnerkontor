@@ -1,0 +1,26 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Vertrag widerrufen – PARTNERKONTOR</title><style>
+:root{--ice:#eaf5fb;--gold:#b58a32;--ink:#17232c;--muted:#60717d;--line:#c8dce7}
+*{box-sizing:border-box}body{margin:0;background:#f4f9fc;color:var(--ink);font:15px Arial,sans-serif;line-height:1.55}
+header,footer{background:#fff;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:800;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}
+main{max-width:760px;margin:28px auto;padding:0 16px 50px}.panel{background:#fff;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:24px}
+h1{font-size:30px;margin:6px 0 10px}.muted{color:var(--muted)}label{display:block;font-weight:700;font-size:13px;margin:13px 0 5px}
+input{width:100%;padding:11px;border:1px solid #bfd2de;border-radius:8px;font:inherit}
+button{margin-top:16px;padding:11px 16px;border:1px solid #9fc6dc;border-radius:8px;background:var(--ice);font-weight:700;font:inherit;cursor:pointer}
+.notice{background:#fff8e9;border:1px solid #e6d4a9;border-radius:9px;padding:12px;margin:15px 0}
+.result{display:none;margin-top:16px;padding:13px;background:#eef7fb;border:1px solid #a9cadb;border-radius:9px}
+footer{border-top:1px solid var(--line);border-bottom:0;text-align:center;color:var(--muted);font-size:13px}
+</style></head><body>
+<header><a class="brand" href="angebote.html">PARTNER<span>KONTOR</span></a></header>
+<main><section class="panel"><div class="muted">KUNDENSERVICE · OHNE LOGIN</div><h1>Vertrag widerrufen</h1><p>Diese Funktion ist für Kunden vorgesehen, die einen online geschlossenen Vertrag widerrufen möchten. Sie ist während der jeweils geltenden Widerrufsfrist leicht erreichbar zu halten, sofern ein gesetzliches Widerrufsrecht besteht.</p>
+<div class="notice"><b>Testversion:</b> Dieses Formular übermittelt noch keinen Widerruf. Für den Echtbetrieb müssen die Eingaben sicher an den zuständigen Vertragspartner übermittelt und eine Eingangsbestätigung mit Datum und Uhrzeit auf dauerhaftem Datenträger versendet werden.</div>
+<form id="wForm">
+<label for="full">Name des Verbrauchers *</label><input id="full" required autocomplete="name">
+<label for="contract">Bestell- oder Vertragsnummer / Identifikation des Vertrags *</label><input id="contract" required>
+<label for="email">E-Mail-Adresse für die Eingangsbestätigung *</label><input id="email" type="email" required autocomplete="email">
+<button type="submit">Widerruf bestätigen</button>
+</form><div id="result" class="result" role="status"></div>
+<p class="muted" style="font-size:12px">Die Übermittlung einer Widerrufserklärung ist nicht von einer Registrierung abhängig. Gesetzliche Ausnahmen und der konkrete Beginn beziehungsweise Ablauf der Widerrufsfrist müssen je Vertrag geprüft werden.</p>
+</section></main><footer><a href="datenschutz.html">Datenschutz</a> · <a href="impressum.html">Impressum</a></footer>
+<script>document.getElementById('wForm').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('result');r.style.display='block';r.textContent='Test erfolgreich: Die Eingaben wurden geprüft. Es wurde noch kein Widerruf übermittelt. Die Serverübermittlung und E-Mail-Eingangsbestätigung sind noch anzuschließen.';});</script>
+</body></html>
