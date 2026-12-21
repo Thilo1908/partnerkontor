@@ -2053,7 +2053,31 @@ body > .pk-index-partner-topbar .admin-access-status {
     font-size:11px !important;
   }
 }
-</style></head>
+</style>
+<style id="pk-admin-sidebar-page-links">
+/* Zusätzliche Modul-Links erscheinen nur im angemeldeten Adminbereich. */
+body > header nav#pk-main-navigation .pk-admin-nav-label,
+body > header nav#pk-main-navigation .pk-admin-page-link { display:none; }
+body.admin-dashboard-active > header nav#pk-main-navigation .pk-admin-nav-label {
+  display:block; margin:12px 4px 4px; padding:10px 10px 5px;
+  border-top:1px solid rgba(197,161,91,.65); color:#6b582e;
+  font:700 11px Arial,sans-serif; letter-spacing:1.2px;
+}
+body.admin-dashboard-active > header nav#pk-main-navigation .pk-admin-page-link {
+  display:flex; min-height:36px; margin:2px 0; padding:8px 13px 8px 39px;
+  border:1px solid transparent; border-radius:9px; background:transparent;
+  color:#17364b; font:500 13px Arial,sans-serif; text-decoration:none;
+  white-space:normal;
+}
+body.admin-dashboard-active > header nav#pk-main-navigation .pk-admin-page-link:hover,
+body.admin-dashboard-active > header nav#pk-main-navigation .pk-admin-page-link:focus-visible {
+  background:#e5f1f7; border-color:#c5a15b; outline:none;
+}
+@media(max-width:760px) {
+  body.admin-dashboard-active > header nav#pk-main-navigation .pk-admin-page-link { min-height:38px; }
+}
+</style>
+</head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
@@ -2069,6 +2093,21 @@ body > .pk-index-partner-topbar .admin-access-status {
 <a href="produkte.html">Produkte</a>
 <a href="chat.html">Öffentlicher Chat</a>
 <a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
+<div class="pk-admin-nav-label" aria-hidden="true">ADMIN-BEREICHE</div>
+<a class="pk-admin-page-link" href="vorlagen-shop.html">Digitale Vorlagen</a>
+<a class="pk-admin-page-link" href="widerruf.html">Widerruf</a>
+<a class="pk-admin-page-link" href="leadpilot.html">Leadpilot</a>
+<a class="pk-admin-page-link" href="branchenverzeichnis.html">Branchenverzeichnis</a>
+<a class="pk-admin-page-link" href="vergleichsportal.html">Vergleichsportal</a>
+<a class="pk-admin-page-link" href="terminbuchung.html">Terminbuchung</a>
+<a class="pk-admin-page-link" href="dokumentengenerator.html">Dokumentengenerator</a>
+<a class="pk-admin-page-link" href="mitgliederbereich.html">Mitgliederbereich</a>
+<a class="pk-admin-page-link" href="jobboerse.html">Jobbörse</a>
+<a class="pk-admin-page-link" href="bestandsmanagement.html">Bestandsmanagement</a>
+<a class="pk-admin-page-link" href="nischenmarktplatz.html">Nischenmarktplatz</a>
+<a class="pk-admin-page-link" href="angebote.html">Angebote</a>
+<a class="pk-admin-page-link" href="vertragsinformationen.html">Vertragsinformationen</a>
+<a class="pk-admin-page-link" href="vertragsabschluss.html">Vertragsabschluss</a>
 </nav>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><div class="admin-shell">
