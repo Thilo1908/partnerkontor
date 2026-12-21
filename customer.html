@@ -867,48 +867,50 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin:12px 0 0!importan
 @media(max-width:700px){body.pk-partner-shell-active>main.customer-shell{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}.pk-footer-row{flex-wrap:wrap;gap:8px 14px}.pk-footer-status{margin:0}.pk-footer-links{margin-left:auto}}
 </style>
 <style id="pk-customer-footer-flow-fix">
-/* Kundenbereich: Fußzeile wie im Partnerbereich, aber im normalen Seitenfluss */
+/* Fußzeile wie auf der Startseite: kompakt, einzeilig und im normalen Dokumentfluss. */
 html, body { min-height:100%; }
-body.pk-partner-shell-active { min-height:100vh; display:flex; flex-direction:column; }
-body.pk-partner-shell-active > .customer-shell { flex:1 0 auto; }
+body.pk-partner-shell-active { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+body.pk-partner-shell-active > main.customer-shell { flex:1 0 auto; }
 body.pk-partner-shell-active > .pk-site-footer {
-  position:relative !important; inset:auto !important; z-index:auto !important;
-  flex:0 0 auto; display:block; width:100%; height:auto !important; min-height:0 !important;
-  margin:12px 0 0 !important; padding:10px 2vw; box-sizing:border-box;
-  background:#fff; border-top:1px solid #bd984f; color:#526b7c;
+  position:relative !important; inset:auto !important; z-index:1 !important;
+  flex:0 0 auto !important; display:block !important;
+  box-sizing:border-box !important; width:calc(100% - var(--pk-sidebar)) !important;
+  height:auto !important; min-height:22px !important;
+  margin:0 0 0 var(--pk-sidebar) !important; padding:2px 16px !important;
+  background:#fff !important; border:0 !important;
+  border-top:1px solid #c5a15b70 !important; border-radius:0 !important;
+  color:#55585e;
 }
 body.pk-partner-shell-active > .pk-site-footer .pk-footer-row {
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
-  gap:10px 18px; width:100%; max-width:none; margin:0;
+  display:flex !important; flex-flow:row nowrap !important; align-items:center !important;
+  justify-content:space-between !important; gap:8px 18px !important;
+  width:100% !important; max-width:none !important; min-height:18px !important; margin:0 !important;
 }
-body.pk-partner-shell-active > .pk-site-footer .footer-logo {
-  position:relative; flex:0 0 auto; display:inline-block; padding-bottom:8px;
-  color:#203746; font-size:16px; font-weight:700; letter-spacing:1.5px;
-}
-body.pk-partner-shell-active > .pk-site-footer .footer-logo span { color:#98712d; }
 body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline {
-  display:flex; flex-direction:column; gap:2px; color:#555; font-size:12px;
+  display:block !important; width:auto !important; margin:0 !important;
+  color:#55585e !important; font-size:12px !important; line-height:1.2 !important; white-space:nowrap !important;
 }
-body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline-second { padding-left:22px; }
-body.pk-partner-shell-active > .pk-site-footer .pk-footer-status { margin:0; color:#555; font-size:12px; }
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-status {
+  position:static !important; margin:0 !important; transform:none !important;
+  color:#55585e !important; font-size:12px !important; line-height:1.2 !important; white-space:nowrap !important;
+}
 body.pk-partner-shell-active > .pk-site-footer .pk-footer-links {
-  display:flex; gap:16px; margin-left:auto;
+  display:flex !important; align-items:center !important; justify-content:flex-end !important;
+  gap:16px !important; width:auto !important; margin:0 0 0 auto !important; white-space:nowrap !important;
 }
 body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a {
-  color:#263b4b; font-size:12px; text-decoration:none;
+  color:#263b4b !important; font-size:12px !important; text-decoration:none !important;
 }
-body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a:hover { color:#98712d; }
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a:hover { color:#b99045 !important; }
 @media(max-width:700px) {
-  body.pk-partner-shell-active > .pk-site-footer { margin-top:10px !important; padding:10px 12px; }
+  body.pk-partner-shell-active > .pk-site-footer { width:100% !important; margin:0 !important; padding:5px 8px !important; }
   body.pk-partner-shell-active > .pk-site-footer .pk-footer-row {
-    justify-content:center; text-align:center; gap:5px 12px;
+    flex-wrap:wrap !important; justify-content:center !important; gap:4px 12px !important; text-align:center !important;
   }
-  body.pk-partner-shell-active > .pk-site-footer .footer-logo { font-size:14px; }
-  body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline,
-  body.pk-partner-shell-active > .pk-site-footer .pk-footer-status { width:100%; }
-  body.pk-partner-shell-active > .pk-site-footer .pk-footer-links {
-    justify-content:center; width:100%; margin-left:0;
-  }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline { white-space:normal !important; font-size:10px !important; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-status { font-size:10px !important; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-links { justify-content:center !important; gap:12px !important; margin:0 !important; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a { font-size:10px !important; }
 }
 </style>
 </head>
@@ -1204,15 +1206,14 @@ body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a:hover { color:
 <p id="status"></p>
 </main>
 <footer class="pk-site-footer">
-<div class="pk-footer-row">
-<div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<div class="pk-footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="pk-footer-tagline-second">Starke Partner.</span></div>
-<p class="pk-footer-status">Website im Aufbau</p>
-<div class="pk-footer-links">
-<a href="datenschutz.html" id="datenschutz-oeffnen">Datenschutz</a>
-<a href="impressum.html" id="impressum-oeffnen">Impressum</a>
-</div>
-</div>
+  <div class="pk-footer-row">
+    <div class="pk-footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+    <p class="pk-footer-status">Website im Aufbau</p>
+    <div class="pk-footer-links">
+      <a href="datenschutz.html" id="datenschutz-oeffnen">Datenschutz</a>
+      <a href="impressum.html" id="impressum-oeffnen">Impressum</a>
+    </div>
+  </div>
 </footer>
 <script id="pk-customer-mobile-navigation">
 document.addEventListener("DOMContentLoaded",function(){
