@@ -865,7 +865,53 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin:12px 0 0!importan
 .pk-footer-links a{color:#526b7c;font-size:12px;text-decoration:none}
 .pk-footer-links a:hover{color:#9a7837;text-decoration:underline}
 @media(max-width:700px){body.pk-partner-shell-active>main.customer-shell{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}.pk-footer-row{flex-wrap:wrap;gap:8px 14px}.pk-footer-status{margin:0}.pk-footer-links{margin-left:auto}}
-</style></head>
+</style>
+<style id="pk-customer-footer-flow-fix">
+/* Kundenbereich: Fußzeile wie im Partnerbereich, aber im normalen Seitenfluss */
+html, body { min-height:100%; }
+body.pk-partner-shell-active { min-height:100vh; display:flex; flex-direction:column; }
+body.pk-partner-shell-active > .customer-shell { flex:1 0 auto; }
+body.pk-partner-shell-active > .pk-site-footer {
+  position:relative !important; inset:auto !important; z-index:auto !important;
+  flex:0 0 auto; display:block; width:100%; height:auto !important; min-height:0 !important;
+  margin:12px 0 0 !important; padding:10px 2vw; box-sizing:border-box;
+  background:#fff; border-top:1px solid #bd984f; color:#526b7c;
+}
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-row {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:10px 18px; width:100%; max-width:none; margin:0;
+}
+body.pk-partner-shell-active > .pk-site-footer .footer-logo {
+  position:relative; flex:0 0 auto; display:inline-block; padding-bottom:8px;
+  color:#203746; font-size:16px; font-weight:700; letter-spacing:1.5px;
+}
+body.pk-partner-shell-active > .pk-site-footer .footer-logo span { color:#98712d; }
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline {
+  display:flex; flex-direction:column; gap:2px; color:#555; font-size:12px;
+}
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline-second { padding-left:22px; }
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-status { margin:0; color:#555; font-size:12px; }
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-links {
+  display:flex; gap:16px; margin-left:auto;
+}
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a {
+  color:#263b4b; font-size:12px; text-decoration:none;
+}
+body.pk-partner-shell-active > .pk-site-footer .pk-footer-links a:hover { color:#98712d; }
+@media(max-width:700px) {
+  body.pk-partner-shell-active > .pk-site-footer { margin-top:10px !important; padding:10px 12px; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-row {
+    justify-content:center; text-align:center; gap:5px 12px;
+  }
+  body.pk-partner-shell-active > .pk-site-footer .footer-logo { font-size:14px; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-tagline,
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-status { width:100%; }
+  body.pk-partner-shell-active > .pk-site-footer .pk-footer-links {
+    justify-content:center; width:100%; margin-left:0;
+  }
+}
+</style>
+</head>
 <body data-pk-partner-shell="">
 <header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
