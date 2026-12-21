@@ -1806,16 +1806,20 @@ min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); marg
 }
 #logout { float:none; flex:0 0 auto; margin:0; padding:10px 18px; background:#dceefa; color:#173b57; border:1px solid #c9b47e; border-radius:9px; box-shadow:none; }
 .admin-navigation {
-  position:relative;
+  position:fixed;
+  z-index:10020;
+  top:var(--pk-header-h);
+  left:var(--pk-sidebar-width);
+  right:0;
   display:flex;
   flex-flow:row wrap;
   align-items:center;
   justify-content:flex-start;
   gap:0;
   box-sizing:border-box;
-  width:calc(100% + 44px);
+  width:auto;
   min-height:56px;
-  margin:0 -22px 22px;
+  margin:0;
   padding:0 20px;
   background:linear-gradient(180deg,#b8d8e8 0%,#a8cddd 100%);
   border:0;
@@ -1856,42 +1860,28 @@ min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); marg
   color:#17384a;
   box-shadow:none;
 }
-.admin-navigation button:disabled {
-  opacity:.55;
-  cursor:not-allowed;
-}
+.admin-navigation button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-navigation button .admin-count-badge {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:20px;
-  height:20px;
-  margin-left:2px;
-  padding:0 5px;
-  border:1px solid rgba(189,152,79,.55);
-  border-radius:50%;
-  background:linear-gradient(145deg,#f8e9bd,#d7b66f);
-  color:#5f481b;
-  box-shadow:0 1px 4px rgba(32,66,91,.12);
-  font-size:11px;
-  line-height:1;
-  font-weight:700;
-  vertical-align:middle;
-  box-sizing:border-box;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:20px; height:20px; margin-left:2px; padding:0 5px;
+  border:1px solid rgba(189,152,79,.55); border-radius:50%;
+  background:linear-gradient(145deg,#f8e9bd,#d7b66f); color:#5f481b;
+  box-shadow:0 1px 4px rgba(32,66,91,.12); font-size:11px; line-height:1; font-weight:700;
+  vertical-align:middle; box-sizing:border-box;
 }
 .admin-navigation button .admin-count-badge.is-zero {
-  background:#f1f6f9;
-  border-color:#d6e2e9;
-  color:#718292;
-  box-shadow:none;
+  background:#f1f6f9; border-color:#d6e2e9; color:#718292; box-shadow:none;
 }
 @media(max-width:900px) {
   .admin-navigation { gap:0; padding:4px 10px; }
   .admin-navigation button { min-height:44px; padding:0 10px; }
 }
-@media(max-width:600px) {
-  .admin-navigation { flex-wrap:nowrap; overflow-x:auto; }
-  .admin-navigation button { flex:0 0 auto; }
+@media(max-width:760px) {
+  .admin-navigation {
+    top:64px; left:0; right:0; min-height:48px;
+    flex-wrap:nowrap; overflow-x:auto; padding:2px 8px;
+  }
+  .admin-navigation button { flex:0 0 auto; min-height:44px; }
 }
 
 /* Hamburger-Schnellnavigation: auf langen Verwaltungsseiten jederzeit erreichbar. */
