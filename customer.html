@@ -1,8 +1,9 @@
 <!DOCTYPE html>
+
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PARTNERKONTOR – Kundenbereich</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -390,13 +391,6 @@ button:disabled { opacity: .6; cursor: wait; }
   }
 }
 </style>
-
-
-
-
-
-
-
 <style id="pk-customer-startpage-shell">
 :root {
   --pk-header-h:76px;
@@ -617,8 +611,6 @@ body > footer .footer-links a:hover { color:#b99045; }
   body > header .pk-mobile-menu-toggle { order:1; flex:0 0 44px; width:44px; height:42px; }
 }
 </style>
-
-
 <style id="pk-unified-header-button-shapes">
 
 /* Kopfbereich wie auf der Startseite: identische Pillen und automatisch gleiche Zwischenräume */
@@ -703,7 +695,6 @@ body > header .pk-header-account-actions .account-unread-button {
 }
 
 </style>
-
 <style id="pk-header-one-row-and-continuous-rule">
 /* Kopfbereich: Startseiten-Buttonform, kompakte Einzeile und gleichmäßige automatische Abstände. */
 @media (min-width:761px) {
@@ -784,7 +775,6 @@ body > header.pk-site-header {
   background:#fff !important;
 }
 </style>
-
 <style id="pk-customer-header-final-layout">
 /* Kundenkopf wie Referenzbild: ohne Logo, einheitliche Schrift und ruhige, feste Anordnung. */
 @media (min-width:761px) {
@@ -834,15 +824,56 @@ body > header.pk-site-header {
   body > header.pk-site-header nav.pk-mobile-menu-open { display:flex !important; }
 }
 </style>
-</head>
-<body>
+<style>
+:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746}
+html,body{min-height:100%;margin:0}
+body.pk-partner-shell-active{padding:calc(var(--pk-topbar) + 52px) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
+/* Partner-Schaltflächen als randlose Leiste direkt unter dem Kopfbereich */
+body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{position:fixed;z-index:10021;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;box-sizing:border-box;display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:52px;margin:0;padding:7px 16px;overflow-x:auto;overflow-y:hidden;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));border:0;border-radius:0;box-shadow:0 2px 6px #173b5718;scrollbar-width:thin}
+body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar[hidden]{display:none!important}
+body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{flex:0 0 auto;min-height:38px;padding:8px 14px;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#17364b!important;font:600 14px Arial,sans-serif;box-shadow:none!important}
+body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button:hover,
+body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button[aria-expanded="true"]{background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important}
+body.pk-partner-shell-active>.pk-site-header{display:none!important}
+.pk-partner-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:18px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
+.pk-partner-top-brand{display:none!important}
+.pk-partner-top-slogan{color:#526b7c;font-size:14px;white-space:nowrap}.pk-partner-top-spacer{flex:1}
+.pk-partner-top-actions{display:flex;align-items:center;gap:8px}.pk-partner-top-actions button{padding:8px 13px!important;border-radius:22px!important;font-size:13px!important}
+.pk-partner-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#17364b;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease}
+.pk-partner-sidebrand{height:var(--pk-topbar);box-sizing:border-box;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;padding:0 12px 8px;border-bottom:1px solid #ffffff80;text-align:center;text-decoration:none;color:#17364b;font-size:20px;font-weight:800;letter-spacing:.2px;white-space:nowrap;line-height:1.15}.pk-partner-sidebrand span{color:#d8b66d}.pk-partner-sidebrand i{position:absolute;left:10%;right:10%;bottom:9px;display:block;height:3px;width:80%;margin:0 auto;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
+.pk-partner-sidenav{padding:14px 12px}.pk-partner-sidenav a,.pk-partner-sidenav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#17364b;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer}.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,.pk-partner-sidenav a[aria-current=page]{background:#e5f1f7;border-color:#c5a15b;color:#17364b}
+.pk-partner-nav-separator{height:1px;margin:12px 4px;background:#ffffffa8}.pk-partner-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}.pk-partner-overlay{display:none}
+body.pk-partner-shell-active .customer-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 76px);margin:12px 18px 12px 18px;padding:18px 22px 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing:border-box;align-self:stretch}
+@media(max-width:900px){:root{--pk-sidebar:240px}.pk-partner-top-slogan{display:none}}
+@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{left:0;right:0}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-top-brand{display:none!important}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-top-actions{margin-left:auto}.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}body.pk-partner-menu-open .pk-partner-overlay{display:block}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{gap:2px;padding:6px 8px}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{padding:7px 10px;font-size:12px}body.pk-partner-shell-active .customer-shell{width:calc(100% - 16px);margin:8px auto;padding:18px 12px 32px}body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left:0}body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0}}
+@media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
+
+/* Kundenbereich: Partner-Layout, Kundeninhalte bleiben unverändert */
+html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+body.pk-partner-shell-active{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
+body.pk-partner-shell-active>header.pk-site-header{display:none!important}
+body.pk-partner-shell-active>main.customer-shell{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:calc(100% - 36px)!important;max-width:1600px!important;min-width:0!important;min-height:calc(100vh - var(--pk-topbar) - 76px)!important;height:auto!important;margin:12px 18px!important;padding:18px 22px 48px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.pk-partner-shell-active .customer-heading{margin:0 0 20px!important}
+body.pk-partner-shell-active>.pk-site-footer{width:100%;margin:12px 0 0!important;box-sizing:border-box;align-self:stretch}
+.pk-site-footer{padding:14px 22px;background:#fff;border-top:1px solid var(--pk-gold);color:#526b7c}
+.pk-footer-row{display:flex;align-items:center;gap:18px;max-width:1600px;margin:0 auto}
+.pk-footer-tagline{display:flex;flex-direction:column;gap:2px;color:#526b7c;font-size:13px}
+.pk-footer-tagline-second{padding-left:22px}
+.pk-footer-status{margin:0 auto;font-size:12px;color:#718391}
+.pk-footer-links{display:flex;gap:18px}
+.pk-footer-links a{color:#526b7c;font-size:12px;text-decoration:none}
+.pk-footer-links a:hover{color:#9a7837;text-decoration:underline}
+@media(max-width:700px){body.pk-partner-shell-active>main.customer-shell{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}.pk-footer-row{flex-wrap:wrap;gap:8px 14px}.pk-footer-status{margin:0}.pk-footer-links{margin-left:auto}}
+</style></head>
+<body data-pk-partner-shell="">
 <header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="pk-header-account-actions"><button id="settingsToggleButton" type="button" aria-expanded="false" aria-controls="customerSettingsPanel">Einstellungen</button><button id="pkUnreadCircle" class="account-unread-button" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span>Neue Nachrichten</span><span id="pkUnreadCount" class="unread-count-circle">0</span></button></div>
-<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
-  <span></span><span></span><span></span>
+<div class="pk-header-account-actions"><button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button><button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button></div>
+<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
+<span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Hauptnavigation">
+<nav aria-label="Hauptnavigation" id="pk-main-navigation">
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -854,236 +885,231 @@ body > header.pk-site-header {
 <div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
 </header>
 <main class="customer-shell">
-  <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
+<div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
 <div class="customer-title-row">
-  <h2>Mein Kundenkonto</h2>
-  
+<h2>Mein Kundenkonto</h2>
 </div>
 <div class="customer-account-details account-data-row">
-  <p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
-  <p class="account-data-part" id="welcomeEmail"></p>
-  <p class="account-data-part" id="customerNumber"></p>
-  <p class="muted" id="customerEmail" hidden></p>
+<p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
+<p class="account-data-part" id="welcomeEmail"></p>
+<p class="account-data-part" id="customerNumber"></p>
+<p class="muted" hidden="" id="customerEmail"></p>
 </div>
-<section id="customerSettingsPanel" class="customer-settings-panel" hidden>
-  <h3>Kontoeinstellungen</h3>
-  <div class="customer-setting-row" style="display:block;margin-bottom:16px">
-    <strong>Mein Profil</strong>
-    <div class="form-field" style="margin-top:10px">
-      <label for="customerProfileEmail">Meine E-Mail-Adresse</label>
-      <input id="customerProfileEmail" type="email" readonly aria-readonly="true" autocomplete="email">
-    </div>
-    <p class="muted">Diese Adresse ist nur für dich in deinen Profileinstellungen sichtbar.</p>
-  </div>
-  <div class="customer-setting-row" style="display:block;margin-bottom:16px">
-    <strong>Mein Anzeigename</strong>
-    <p class="muted">Dieser Name wird anderen Nutzern angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-      <input id="customerDisplayName" type="text" maxlength="80" autocomplete="name" placeholder="Dein angezeigter Name" style="flex:1 1 220px;min-width:0;padding:10px;border:1px solid #c9d9e5;border-radius:9px">
-      <button id="saveCustomerDisplayName" type="button">Anzeigename speichern</button>
-    </div>
-    <p id="customerDisplayNameMessage" class="muted" aria-live="polite"></p>
-  </div>
-  <div class="customer-setting-row">
-    <div>
-      <strong>Lesebestätigungen senden</strong>
-      <p class="muted">Andere dürfen sehen, wann du ihre Nachrichten gelesen hast.</p>
-    </div>
-    <label class="customer-switch">
-      <input id="customerReadReceiptsToggle" type="checkbox" checked>
-      <span class="customer-switch-track" aria-hidden="true"></span>
-      <span class="customer-switch-label" id="customerReadReceiptsLabel">Ein</span>
-    </label>
-  </div>
-  <div class="customer-settings-list" aria-label="Weitere Kontoeinstellungen">
-    <h4>Kontoverwaltung</h4>
-    <ul>
-      <li>Kundendaten bearbeiten <span>In Vorbereitung</span></li>
-      <li>Adresse ändern <span>In Vorbereitung</span></li>
-      <li>E-Mail-Adresse ändern <span>In Vorbereitung</span></li>
-      <li>Telefonnummer ändern <span>In Vorbereitung</span></li>
-      <li>Bedingungen einsehen und Änderungen verwalten <span>In Vorbereitung</span></li>
-      <li>Tarifübersicht <span>In Vorbereitung</span></li>
-    </ul>
-  </div>
-  <div class="customer-settings-list" id="customerDeletionPanel" style="margin-top:18px;border:1px solid #b78b3b;border-radius:10px;padding:14px;background:#fff">
-    <h4>Konto löschen lassen</h4>
-    <p>Du kannst die Löschung deines Kundenkontos, deines Partnerkontos oder beider Konten beantragen. Der Antrag führt nicht zur sofortigen Löschung. Der Admin prüft ihn gesondert.</p>
-    <label><input type="checkbox" id="delCustomerChoice" checked> Kundenkonto</label>
-    <label id="delPartnerChoiceLabel" style="display:none;margin-top:6px"><input type="checkbox" id="delPartnerChoice"> Partnerkonto</label>
-    <label for="delCustomerReason" style="display:block;margin-top:10px">Grund für die Löschung des Kundenkontos</label>
-    <select id="delCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
-    <textarea id="delCustomerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)" style="width:100%;margin-top:6px"></textarea>
-    <div id="delPartnerReasonWrap" hidden>
-      <label for="delPartnerReason" style="display:block;margin-top:10px">Grund für die Löschung des Partnerkontos</label>
-      <select id="delPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
-      <textarea id="delPartnerReasonText" rows="2" placeholder="Weitere Erläuterung (optional)" style="width:100%;margin-top:6px"></textarea>
-    </div>
-    <label style="display:block;margin-top:10px"><input type="checkbox" id="delConfirm"> Ich bestätige ausdrücklich, dass ich für die ausgewählten Konten einen Löschantrag stellen möchte.</label>
-    <button type="button" id="submitCustomerDeletionRequest" style="margin-top:10px">Löschantrag absenden</button>
-    <p id="customerDeletionMessage" class="muted" aria-live="polite"></p>
-  </div>
-  <p id="customerSettingsMessage" class="muted" aria-live="polite">Einstellungen werden geladen ...</p>
+<section class="customer-settings-panel" hidden="" id="customerSettingsPanel">
+<h3>Kontoeinstellungen</h3>
+<div class="customer-setting-row" style="display:block;margin-bottom:16px">
+<strong>Mein Profil</strong>
+<div class="form-field" style="margin-top:10px">
+<label for="customerProfileEmail">Meine E-Mail-Adresse</label>
+<input aria-readonly="true" autocomplete="email" id="customerProfileEmail" readonly="" type="email"/>
+</div>
+<p class="muted">Diese Adresse ist nur für dich in deinen Profileinstellungen sichtbar.</p>
+</div>
+<div class="customer-setting-row" style="display:block;margin-bottom:16px">
+<strong>Mein Anzeigename</strong>
+<p class="muted">Dieser Name wird anderen Nutzern angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+<input autocomplete="name" id="customerDisplayName" maxlength="80" placeholder="Dein angezeigter Name" style="flex:1 1 220px;min-width:0;padding:10px;border:1px solid #c9d9e5;border-radius:9px" type="text"/>
+<button id="saveCustomerDisplayName" type="button">Anzeigename speichern</button>
+</div>
+<p aria-live="polite" class="muted" id="customerDisplayNameMessage"></p>
+</div>
+<div class="customer-setting-row">
+<div>
+<strong>Lesebestätigungen senden</strong>
+<p class="muted">Andere dürfen sehen, wann du ihre Nachrichten gelesen hast.</p>
+</div>
+<label class="customer-switch">
+<input checked="" id="customerReadReceiptsToggle" type="checkbox"/>
+<span aria-hidden="true" class="customer-switch-track"></span>
+<span class="customer-switch-label" id="customerReadReceiptsLabel">Ein</span>
+</label>
+</div>
+<div aria-label="Weitere Kontoeinstellungen" class="customer-settings-list">
+<h4>Kontoverwaltung</h4>
+<ul>
+<li>Kundendaten bearbeiten <span>In Vorbereitung</span></li>
+<li>Adresse ändern <span>In Vorbereitung</span></li>
+<li>E-Mail-Adresse ändern <span>In Vorbereitung</span></li>
+<li>Telefonnummer ändern <span>In Vorbereitung</span></li>
+<li>Bedingungen einsehen und Änderungen verwalten <span>In Vorbereitung</span></li>
+<li>Tarifübersicht <span>In Vorbereitung</span></li>
+</ul>
+</div>
+<div class="customer-settings-list" id="customerDeletionPanel" style="margin-top:18px;border:1px solid #b78b3b;border-radius:10px;padding:14px;background:#fff">
+<h4>Konto löschen lassen</h4>
+<p>Du kannst die Löschung deines Kundenkontos, deines Partnerkontos oder beider Konten beantragen. Der Antrag führt nicht zur sofortigen Löschung. Der Admin prüft ihn gesondert.</p>
+<label><input checked="" id="delCustomerChoice" type="checkbox"/> Kundenkonto</label>
+<label id="delPartnerChoiceLabel" style="display:none;margin-top:6px"><input id="delPartnerChoice" type="checkbox"/> Partnerkonto</label>
+<label for="delCustomerReason" style="display:block;margin-top:10px">Grund für die Löschung des Kundenkontos</label>
+<select id="delCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
+<textarea id="delCustomerReasonText" placeholder="Weitere Erläuterung (optional)" rows="2" style="width:100%;margin-top:6px"></textarea>
+<div hidden="" id="delPartnerReasonWrap">
+<label for="delPartnerReason" style="display:block;margin-top:10px">Grund für die Löschung des Partnerkontos</label>
+<select id="delPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
+<textarea id="delPartnerReasonText" placeholder="Weitere Erläuterung (optional)" rows="2" style="width:100%;margin-top:6px"></textarea>
+</div>
+<label style="display:block;margin-top:10px"><input id="delConfirm" type="checkbox"/> Ich bestätige ausdrücklich, dass ich für die ausgewählten Konten einen Löschantrag stellen möchte.</label>
+<button id="submitCustomerDeletionRequest" style="margin-top:10px" type="button">Löschantrag absenden</button>
+<p aria-live="polite" class="muted" id="customerDeletionMessage"></p>
+</div>
+<p aria-live="polite" class="muted" id="customerSettingsMessage">Einstellungen werden geladen ...</p>
 </section>
-<nav class="customer-section-nav" id="customerSectionNav" aria-label="Kundenbereich">
-  <button type="button" class="customer-section-button" data-section="productCatalogCard">Produkte ansehen</button>
-  <button type="button" class="customer-section-button" data-section="walletCard">Mein Kontostand</button>
-  <button type="button" class="customer-section-button" data-section="approvedOffersCard">Angebote ansehen</button>
-  <button type="button" class="customer-section-button" data-section="generalRequestCard">Hilfe oder Leistung suchen</button>
-  <button type="button" class="customer-section-button" data-section="newRequestCard">Angebot anfragen</button>
-  <button type="button" class="customer-section-button" data-section="businessSuggestionCard">Neuen Bereich vorschlagen</button>
-  <button type="button" class="customer-section-button" data-section="requestsCard">Meine Anfragen und Nachrichten</button>
+<nav aria-label="Kundenbereich" class="customer-section-nav" id="customerSectionNav">
+<button class="customer-section-button" data-section="productCatalogCard" type="button">Produkte ansehen</button>
+<button class="customer-section-button" data-section="walletCard" type="button">Mein Kontostand</button>
+<button class="customer-section-button" data-section="approvedOffersCard" type="button">Angebote ansehen</button>
+<button class="customer-section-button" data-section="generalRequestCard" type="button">Hilfe oder Leistung suchen</button>
+<button class="customer-section-button" data-section="newRequestCard" type="button">Angebot anfragen</button>
+<button class="customer-section-button" data-section="businessSuggestionCard" type="button">Neuen Bereich vorschlagen</button>
+<button class="customer-section-button" data-section="requestsCard" type="button">Meine Anfragen und Nachrichten</button>
 </nav>
-<section class="customer-wallet-inline" hidden id="walletCard">
+<section class="customer-wallet-inline" hidden="" id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
 <div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
-
-<div id="subscriptionCard" class="customer-tariff-area">
-  <h3>Meine Tarife</h3>
-  <p class="muted">Verfügbare Kundentarife aus der Tarifverwaltung. BASIC, PRO und PREMIUM werden angezeigt, sofern sie dort als aktive Kundentarife hinterlegt sind.</p>
-  <div id="currentSubscription" class="form-note">Aktueller Tarif wird geladen ...</div>
-  <div class="form-field" style="margin-top:14px">
-    <label for="customerPlanSelect">Verfügbarer Tarif</label>
-    <select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
-  </div>
-  <div id="customerPlanDetails" class="form-note" aria-live="polite">Tarifdetails werden geladen ...</div>
-  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-    <button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
-    <button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
-  </div>
-  <p id="customerPlanMessage" aria-live="polite"></p>
+<div class="customer-tariff-area" id="subscriptionCard">
+<h3>Meine Tarife</h3>
+<p class="muted">Verfügbare Kundentarife aus der Tarifverwaltung. BASIC, PRO und PREMIUM werden angezeigt, sofern sie dort als aktive Kundentarife hinterlegt sind.</p>
+<div class="form-note" id="currentSubscription">Aktueller Tarif wird geladen ...</div>
+<div class="form-field" style="margin-top:14px">
+<label for="customerPlanSelect">Verfügbarer Tarif</label>
+<select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
 </div>
-
+<div aria-live="polite" class="form-note" id="customerPlanDetails">Tarifdetails werden geladen ...</div>
+<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+<button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
+<button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
+</div>
+<p aria-live="polite" id="customerPlanMessage"></p>
+</div>
 <h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
 <div class="request-list" id="walletTransactions">
-<select id="walletTransactionSelector" aria-label="Wallet-Buchung auswählen" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
+<select aria-label="Wallet-Buchung auswählen" id="walletTransactionSelector" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
 <option value="">Bitte Buchung auswählen</option>
 </select>
-<div id="walletTransactionDetails" class="entry-detail-body" hidden></div>
+<div class="entry-detail-body" hidden="" id="walletTransactionDetails"></div>
 </div>
 <p aria-live="polite" id="walletMessage"></p>
 <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
 <button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
 <button id="walletTopupButton" type="button">Guthaben aufladen</button>
 </div>
-<div id="walletCheckoutCard" hidden style="margin-top:16px;padding:16px;border:1px solid #c8ddeb;border-radius:10px;background:#fff">
-  <h3>Guthaben aufladen – Testzahlung</h3>
-  <p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Testumgebung bewegt kein echtes Geld.</p>
-  <div class="form-grid">
-    <div class="form-field">
-      <label for="walletTopupAmount">Aufladebetrag</label>
-      <select id="walletTopupAmount">
-        <option value="1000">10,00 €</option>
-        <option value="2500">25,00 €</option>
-        <option value="5000">50,00 €</option>
-        <option value="10000">100,00 €</option>
-      </select>
-    </div>
-    <div class="form-field">
-      <label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
-      <select id="walletPaymentScenario">
-        <option value="success">Zahlung erfolgreich</option>
-        <option value="declined">Zahlung abgelehnt</option>
-        <option value="cancel">Zahlung abgebrochen</option>
-      </select>
-    </div>
-  </div>
-  <p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
-  <div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px">
-    <button id="walletPayButton" type="button">Testzahlung durchführen</button>
-    <button id="walletCancelButton" type="button">Zurück</button>
-  </div>
-  <p id="walletCheckoutStatus" aria-live="polite"></p>
-  <p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
+<div hidden="" id="walletCheckoutCard" style="margin-top:16px;padding:16px;border:1px solid #c8ddeb;border-radius:10px;background:#fff">
+<h3>Guthaben aufladen – Testzahlung</h3>
+<p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Testumgebung bewegt kein echtes Geld.</p>
+<div class="form-grid">
+<div class="form-field">
+<label for="walletTopupAmount">Aufladebetrag</label>
+<select id="walletTopupAmount">
+<option value="1000">10,00 €</option>
+<option value="2500">25,00 €</option>
+<option value="5000">50,00 €</option>
+<option value="10000">100,00 €</option>
+</select>
+</div>
+<div class="form-field">
+<label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
+<select id="walletPaymentScenario">
+<option value="success">Zahlung erfolgreich</option>
+<option value="declined">Zahlung abgelehnt</option>
+<option value="cancel">Zahlung abgebrochen</option>
+</select>
+</div>
+</div>
+<p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
+<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px">
+<button id="walletPayButton" type="button">Testzahlung durchführen</button>
+<button id="walletCancelButton" type="button">Zurück</button>
+</div>
+<p aria-live="polite" id="walletCheckoutStatus"></p>
+<p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
 </div>
 </section>
 </div>
-
-<section class="card customer-section-card" hidden id="productCatalogCard">
-  <h2>Produktangebote unserer Partner</h2>
-  <p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
-  <div class="product-catalog-tools">
-    <input id="productSearch" type="search" placeholder="Produkt oder Beschreibung suchen ..." aria-label="Produkte suchen">
-    <select id="productCategoryFilter" aria-label="Nach Kategorie filtern"><option value="">Alle Geschäftsbereiche</option></select>
-  </div>
-  <p id="productCatalogMessage" class="muted" aria-live="polite">Produkte werden geladen ...</p>
-  <div id="productCatalogList" class="product-catalog-grid"></div>
-  <section id="productDetailPanel" class="product-detail-panel" hidden aria-live="polite">
-    <div class="product-detail-heading">
-      <h3 id="productDetailTitle">Produktdetails</h3>
-      <button id="closeProductDetailButton" type="button">Schließen</button>
-    </div>
-    <div id="productDetailGallery" class="product-detail-gallery"></div>
-    <div id="productDetailContent"></div>
-  </section>
-  <button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
+<section class="card customer-section-card" hidden="" id="productCatalogCard">
+<h2>Produktangebote unserer Partner</h2>
+<p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
+<div class="product-catalog-tools">
+<input aria-label="Produkte suchen" id="productSearch" placeholder="Produkt oder Beschreibung suchen ..." type="search"/>
+<select aria-label="Nach Kategorie filtern" id="productCategoryFilter"><option value="">Alle Geschäftsbereiche</option></select>
+</div>
+<p aria-live="polite" class="muted" id="productCatalogMessage">Produkte werden geladen ...</p>
+<div class="product-catalog-grid" id="productCatalogList"></div>
+<section aria-live="polite" class="product-detail-panel" hidden="" id="productDetailPanel">
+<div class="product-detail-heading">
+<h3 id="productDetailTitle">Produktdetails</h3>
+<button id="closeProductDetailButton" type="button">Schließen</button>
+</div>
+<div class="product-detail-gallery" id="productDetailGallery"></div>
+<div id="productDetailContent"></div>
 </section>
-
-<section class="card customer-section-card" hidden id="approvedOffersCard">
+<button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
+</section>
+<section class="card customer-section-card" hidden="" id="approvedOffersCard">
 <h2>Freigegebene Partnerangebote</h2>
 <p class="muted">Hier findest du Angebote, die von PARTNERKONTOR geprüft und freigegeben wurden.</p>
 <div class="request-list" id="approvedOffersList">
-<select id="approvedOfferSelector" aria-label="Partnerangebot auswählen" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
+<select aria-label="Partnerangebot auswählen" id="approvedOfferSelector" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
 <option value="">Bitte Partnerangebot auswählen</option>
 </select>
-<div id="approvedOfferDetails" class="entry-detail-body" hidden></div>
+<div class="entry-detail-body" hidden="" id="approvedOfferDetails"></div>
 </div>
 <p aria-live="polite" id="approvedOffersMessage"></p>
 <button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
 </section>
-<section class="card customer-section-card" hidden id="generalRequestCard">
+<section class="card customer-section-card" hidden="" id="generalRequestCard">
 <h2>Allgemeine Vermittlungsanfrage</h2>
 <p class="muted">Beschreibe dein Anliegen und wähle den passenden Geschäftsbereich. PARTNERKONTOR leitet die Anfrage an freigegebene Partner weiter, die diesem Geschäftsbereich zugeordnet sind.</p>
 <form id="generalRequestForm">
-  <div class="form-grid">
-    <div class="form-field full">
-      <label for="generalRequestBusinessArea">Geschäftsbereich *</label>
-      <select id="generalRequestBusinessArea" required><option value="">Geschäftsbereiche werden geladen ...</option></select>
-    </div>
-    <div class="form-field full">
-      <label for="generalRequestSubject">Betreff *</label>
-      <input id="generalRequestSubject" maxlength="160" placeholder="Worum geht es?" required>
-    </div>
-    <div class="form-field full">
-      <label for="generalRequestDescription">Beschreibung deines Anliegens *</label>
-      <textarea id="generalRequestDescription" maxlength="5000" placeholder="Beschreibe möglichst genau, welche Leistung du suchst." required></textarea>
-    </div>
-    <div class="form-field full">
-      <div class="form-note"><strong>So geht es weiter:</strong><p>Deine Anfrage ist noch kein verbindlicher Auftrag. Sie wird passenden, freigegebenen Partnern im ausgewählten Geschäftsbereich angezeigt. Angebote und weitere Kommunikation erfolgen zunächst über PARTNERKONTOR.</p></div>
-    </div>
-    <div class="form-field full">
-      <label class="checkbox-line"><input id="generalRequestConsent" type="checkbox" required><span>Ich bin einverstanden, dass meine Anfrage zur Vermittlung an passende Partner im ausgewählten Geschäftsbereich weitergeleitet wird. Mir ist bekannt, dass daraus noch kein verbindlicher Auftrag entsteht. *</span></label>
-    </div>
-  </div>
-  <p id="generalRequestMessage" aria-live="polite"></p>
-  <button class="gold-button" id="submitGeneralRequestButton" type="submit">Vermittlungsanfrage absenden</button>
+<div class="form-grid">
+<div class="form-field full">
+<label for="generalRequestBusinessArea">Geschäftsbereich *</label>
+<select id="generalRequestBusinessArea" required=""><option value="">Geschäftsbereiche werden geladen ...</option></select>
+</div>
+<div class="form-field full">
+<label for="generalRequestSubject">Betreff *</label>
+<input id="generalRequestSubject" maxlength="160" placeholder="Worum geht es?" required=""/>
+</div>
+<div class="form-field full">
+<label for="generalRequestDescription">Beschreibung deines Anliegens *</label>
+<textarea id="generalRequestDescription" maxlength="5000" placeholder="Beschreibe möglichst genau, welche Leistung du suchst." required=""></textarea>
+</div>
+<div class="form-field full">
+<div class="form-note"><strong>So geht es weiter:</strong><p>Deine Anfrage ist noch kein verbindlicher Auftrag. Sie wird passenden, freigegebenen Partnern im ausgewählten Geschäftsbereich angezeigt. Angebote und weitere Kommunikation erfolgen zunächst über PARTNERKONTOR.</p></div>
+</div>
+<div class="form-field full">
+<label class="checkbox-line"><input id="generalRequestConsent" required="" type="checkbox"/><span>Ich bin einverstanden, dass meine Anfrage zur Vermittlung an passende Partner im ausgewählten Geschäftsbereich weitergeleitet wird. Mir ist bekannt, dass daraus noch kein verbindlicher Auftrag entsteht. *</span></label>
+</div>
+</div>
+<p aria-live="polite" id="generalRequestMessage"></p>
+<button class="gold-button" id="submitGeneralRequestButton" type="submit">Vermittlungsanfrage absenden</button>
 </form>
 </section>
-<section class="card customer-section-card" hidden id="newRequestCard">
+<section class="card customer-section-card" hidden="" id="newRequestCard">
 <h2>Anfrage zu einem Partnerangebot</h2>
 <p class="muted">Wähle zuerst das Angebot und den gewünschten Partner aus. Deine Anfrage wird deinem Kundenkonto und genau diesem Angebot zugeordnet.</p>
 <form id="requestForm">
 <div class="form-grid">
 <div class="form-field full">
 <label for="requestOffer">Partnerangebot auswählen *</label>
-<select id="requestOffer" name="offer_id" required>
+<select id="requestOffer" name="offer_id" required="">
 <option value="">Bitte zuerst ein freigegebenes Angebot auswählen</option>
 </select>
 <p class="muted" id="selectedOfferInfo">Wähle ein Angebot aus der Liste oben oder hier im Formular.</p>
 </div>
-<div class="form-field full" id="priceProposalField" hidden>
+<div class="form-field full" hidden="" id="priceProposalField">
 <label for="requestPriceProposal">Dein Preisvorschlag in Euro</label>
-<input id="requestPriceProposal" name="price_proposal" type="number" min="0.01" step="0.01" placeholder="z. B. 250,00"/>
-</div>
+<input id="requestPriceProposal" min="0.01" name="price_proposal" placeholder="z. B. 250,00" step="0.01" type="number">
+</input></div>
 <div class="form-field full">
 <label for="requestSubject">Betreff *</label>
-<input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required/>
-</div>
+<input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required="">
+</input></div>
 <div class="form-field full">
 <label for="requestDescription">Beschreibung / gewünschter Leistungsumfang *</label>
-<textarea id="requestDescription" name="description" maxlength="5000" placeholder="Beschreibe dein Anliegen möglichst genau." required></textarea>
+<textarea id="requestDescription" maxlength="5000" name="description" placeholder="Beschreibe dein Anliegen möglichst genau." required=""></textarea>
 </div>
 <div class="form-field full">
 <div class="form-note">
@@ -1093,9 +1119,9 @@ body > header.pk-site-header {
 </div>
 <div class="form-field full">
 <label class="checkbox-line">
-<input id="requestPrivacyConsent" type="checkbox" required/>
+<input id="requestPrivacyConsent" required="" type="checkbox">
 <span>Ich bestätige, dass meine Anfrage zur Bearbeitung an den ausgewählten Partner über PARTNERKONTOR weitergeleitet werden darf. Mir ist bekannt, dass die Anfrage noch keinen verbindlichen Auftrag darstellt. *</span>
-</label>
+</input></label>
 </div>
 </div>
 <p aria-live="polite" id="requestFormMessage"></p>
@@ -1109,11 +1135,11 @@ body > header.pk-site-header {
 <div class="form-grid">
 <div class="form-field full">
 <label for="suggestionName">Name des Geschäftsbereichs *</label>
-<input id="suggestionName" name="proposed_name" maxlength="100" placeholder="z. B. Garten- und Landschaftsbau" required="" />
-</div>
+<input id="suggestionName" maxlength="100" name="proposed_name" placeholder="z. B. Garten- und Landschaftsbau" required="">
+</input></div>
 <div class="form-field full">
 <label for="suggestionDescription">Beschreibung *</label>
-<textarea id="suggestionDescription" name="description" maxlength="2000" placeholder="Beschreibe kurz, welche Leistungen zu diesem Geschäftsbereich gehören." required=""></textarea>
+<textarea id="suggestionDescription" maxlength="2000" name="description" placeholder="Beschreibe kurz, welche Leistungen zu diesem Geschäftsbereich gehören." required=""></textarea>
 </div>
 </div>
 <p aria-live="polite" id="businessSuggestionMessage"></p>
@@ -1131,15 +1157,14 @@ body > header.pk-site-header {
 </section>
 <p id="status"></p>
 </main>
-
-<footer>
-<div class="footer-row">
+<footer class="pk-site-footer">
+<div class="pk-footer-row">
 <div class="footer-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<div class="footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="footer-tagline-second">Starke Partner.</span></div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a id="datenschutz-oeffnen" href="datenschutz.html">Datenschutz</a></p>
-<p><a id="impressum-oeffnen" href="impressum.html">Impressum</a></p>
+<div class="pk-footer-tagline"><span>Eine Plattform. Viele Möglichkeiten.</span><span class="pk-footer-tagline-second">Starke Partner.</span></div>
+<p class="pk-footer-status">Website im Aufbau</p>
+<div class="pk-footer-links">
+<a href="datenschutz.html" id="datenschutz-oeffnen">Datenschutz</a>
+<a href="impressum.html" id="impressum-oeffnen">Impressum</a>
 </div>
 </div>
 </footer>
@@ -2692,5 +2717,26 @@ function checkoutMeldung(text, type="") {
 
 
 </script>
-</body>
+<script id="pk-customer-partner-shell-navigation">(function(){
+ function init(){
+  const body=document.body;
+  if(!body||!body.hasAttribute('data-pk-partner-shell')||body.dataset.pkPartnerShellReady==='1')return;
+  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Kundenbereich-Navigation');
+  const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
+  const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
+  const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
+  links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
+  nav.append(el('div','pk-partner-nav-separator'));sidebar.append(nav);
+  const top=el('header','pk-partner-top');
+  const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
+  const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');const spacer=el('div','pk-partner-top-spacer');const quick=el('div','pk-partner-top-actions');
+  [['Einstellungen','settingsToggleButton'],['Neue Nachrichten','pkUnreadCircle'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
+  top.append(toggle,slogan,spacer,quick);const overlay=el('div','pk-partner-overlay');
+  const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
+  toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);
+  body.prepend(sidebar,top,overlay);const sectionNav=document.getElementById('customerSectionNav');if(sectionNav){sectionNav.classList.add('pk-partner-section-bar');top.after(sectionNav);}body.classList.add('pk-partner-shell-active');body.dataset.pkPartnerShellReady='1';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();</script></body>
 </html>
