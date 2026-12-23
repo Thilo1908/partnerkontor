@@ -1353,6 +1353,26 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 </main>
 </div><script id="pk-registration-modal-script">
 let pkRegistrierungsScrollPosition = 0;
+let pkVorherigerAktiverNavLink = null;
+function pkSetzeRegistrierungsNavigation(aktiv) {
+  const navigation = document.getElementById("pk-main-navigation");
+  if (!navigation) return;
+  const chatLink = navigation.querySelector('a[href="chat.html"]');
+  const mitgliedLink = navigation.querySelector("a.pk-member-link");
+  if (aktiv) {
+    pkVorherigerAktiverNavLink = navigation.querySelector('a[aria-current="page"]');
+    if (pkVorherigerAktiverNavLink) pkVorherigerAktiverNavLink.removeAttribute("aria-current");
+    if (mitgliedLink) mitgliedLink.setAttribute("aria-current", "page");
+  } else {
+    if (mitgliedLink) mitgliedLink.removeAttribute("aria-current");
+    if (pkVorherigerAktiverNavLink && navigation.contains(pkVorherigerAktiverNavLink)) {
+      pkVorherigerAktiverNavLink.setAttribute("aria-current", "page");
+    } else if (chatLink) {
+      chatLink.setAttribute("aria-current", "page");
+    }
+    pkVorherigerAktiverNavLink = null;
+  }
+}
 function pkOeffneRegistrierung(event) {
   if (event) event.preventDefault();
   pkRegistrierungsScrollPosition = window.scrollY || window.pageYOffset || 0;
@@ -1360,6 +1380,7 @@ function pkOeffneRegistrierung(event) {
   if (!modal) return;
   modal.hidden = false;
   modal.setAttribute("aria-hidden", "false");
+  pkSetzeRegistrierungsNavigation(true);
   document.body.classList.add("pk-registration-open");
   document.body.style.overflow = "hidden";
   if (!history.state || history.state.pkRegistrationModal !== true) {
@@ -1372,6 +1393,7 @@ function pkSchliesseRegistrierung(zumSeitenende = false, event) {
   if (!modal) return;
   modal.hidden = true;
   modal.setAttribute("aria-hidden", "true");
+  pkSetzeRegistrierungsNavigation(false);
   document.body.classList.remove("pk-registration-open");
   document.body.style.overflow = "";
   if (history.state && history.state.pkRegistrationModal === true) history.back();
@@ -1394,6 +1416,7 @@ window.addEventListener("popstate", function(event) {
   if (modal && !modal.hidden) {
     modal.hidden = true;
     modal.setAttribute("aria-hidden", "true");
+    pkSetzeRegistrierungsNavigation(false);
     document.body.classList.remove("pk-registration-open");
     document.body.style.overflow = "";
   }
