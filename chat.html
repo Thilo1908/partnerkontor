@@ -246,7 +246,7 @@ body > footer .footer-links a { color:#263b4b; font-size:12px; text-decoration:n
 body > footer .footer-links a:hover { color:#b99045; }
 #pk-registration-modal[hidden] { display:none !important; }
 #pk-registration-modal {
-  position:fixed; inset:0; z-index:99999; display:flex; align-items:center; justify-content:center;
+  position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center;
   overflow-y:auto; padding:22px 14px; background:#e2f2fa; -webkit-overflow-scrolling:touch;
 }
 #pk-registration-modal > main.registration-card {
@@ -1349,7 +1349,7 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <a class="gold-button" href="partnerbewerbung.html">Partnerkonto erstellen</a>
 </section>
 </div>
-<a class="back" href="#pk-main-kachel" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
+<a class="back" href="#" onclick="pkSchliesseRegistrierung(false, event);">← Zurück</a>
 </main>
 </div><script id="pk-registration-modal-script">
 let pkRegistrierungsScrollPosition = 0;
@@ -1362,6 +1362,9 @@ function pkOeffneRegistrierung(event) {
   modal.setAttribute("aria-hidden", "false");
   document.body.classList.add("pk-registration-open");
   document.body.style.overflow = "hidden";
+  if (!history.state || history.state.pkRegistrationModal !== true) {
+    history.pushState({ ...(history.state || {}), pkRegistrationModal: true }, "", window.location.href);
+  }
 }
 function pkSchliesseRegistrierung(zumSeitenende = false, event) {
   if (event) event.preventDefault();
@@ -1371,6 +1374,7 @@ function pkSchliesseRegistrierung(zumSeitenende = false, event) {
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("pk-registration-open");
   document.body.style.overflow = "";
+  if (history.state && history.state.pkRegistrationModal === true) history.back();
   if (zumSeitenende) {
     // Der Zurück-Button schließt die Kachel und führt zum Anfang der Startseite.
     requestAnimationFrame(() => {
@@ -1385,6 +1389,15 @@ function pkSchliesseRegistrierung(zumSeitenende = false, event) {
     requestAnimationFrame(() => window.scrollTo(0, pkRegistrierungsScrollPosition));
   }
 }
+window.addEventListener("popstate", function(event) {
+  const modal = document.getElementById("pk-registration-modal");
+  if (modal && !modal.hidden) {
+    modal.hidden = true;
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("pk-registration-open");
+    document.body.style.overflow = "";
+  }
+});
 document.addEventListener("keydown", function(event) {
   if (event.key === "Escape") pkSchliesseRegistrierung();
 });
