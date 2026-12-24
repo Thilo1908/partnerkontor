@@ -1704,17 +1704,7 @@ body > footer { left:0 !important; right:0 !important; bottom:0 !important; heig
 body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width))!important;height:auto!important;min-height:22px!important;margin:0 0 0 var(--pk-sidebar-width)!important;padding:0 16px!important;border:0!important;border-top:1px solid #c5a15b70!important;border-radius:0!important;background:#fff!important;z-index:2!important}
 @media (max-width:760px){
 body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}
-}</style>
-
-<style id="pk-customer-login-back-row">
-/* Dieselbe Button-Zeile und dieselben Maße wie in index.html */
-body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
-body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important}
-body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold)!important}
-body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
-</style>
-
-</head>
+}</style></head>
 <body data-pk-partner-shell="">
 <header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -1727,7 +1717,6 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 <a class="pk-header-login" href="login.html">Login</a>
 <a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
 </div>
-
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -3693,6 +3682,12 @@ body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
   body.pk-partner-shell-active>footer .footer-tagline,body.pk-partner-shell-active>footer .footer-status{white-space:normal!important}
   body.pk-partner-shell-active>footer .footer-links{justify-content:center!important;margin:0!important}
 }
+
+/* Login und Zurück wie auf index.html nebeneinander */
+body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold)!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
 </style>
 </body>
 </html>
