@@ -1730,9 +1730,6 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <main class="customer-shell">
 <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
-<div class="customer-title-row">
-<h2>Mein Kundenkonto</h2>
-</div>
 <div class="customer-account-details account-data-row">
 <p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
 <p class="account-data-part" id="welcomeEmail"></p>
@@ -3589,7 +3586,7 @@ function checkoutMeldung(text, type="") {
   sidebar.append(nav);
   const top=el('header','pk-partner-top');
   const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-  const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');const spacer=el('div','pk-partner-top-spacer');const quick=el('div','pk-partner-top-actions');
+  const slogan=el('div','pk-partner-top-slogan','Mein Kundenkonto');const spacer=el('div','pk-partner-top-spacer');const quick=el('div','pk-partner-top-actions');
   [['Neue Nachrichten','pkUnreadCircle'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
   top.append(toggle,slogan,spacer,quick);const overlay=el('div','pk-partner-overlay');
   const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
