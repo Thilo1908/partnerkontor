@@ -1042,6 +1042,36 @@ body > main.customer-shell { width:calc(100% - 12px); padding:14px 8px; }
 .pk-header-auth button { color:#80652f; border-color:#d9c99f; }
 
 
+
+.pk-login-back-row.customer-login-back-row{
+  display:flex; flex:0 0 auto; align-items:center; justify-content:center;
+  gap:6px; width:auto; margin:0 0 0 8px; padding:0;
+}
+.pk-login-back-row.customer-login-back-row a,
+.pk-login-back-row.customer-login-back-row button{
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; min-height:36px; margin:0; padding:7px 12px;
+  border:1px solid #d9c99f; border-radius:22px; background:#fff;
+  color:#80652f; font:600 13px Arial,sans-serif; text-decoration:none;
+  white-space:nowrap; cursor:pointer; box-shadow:0 2px 8px rgba(32,66,91,.08);
+}
+.pk-login-back-row.customer-login-back-row .pk-back-link{
+  color:#263b4b; border-color:rgba(135,190,220,.45);
+}
+.pk-login-back-row.customer-login-back-row a:hover,
+.pk-login-back-row.customer-login-back-row button:hover{
+  background:#eaf4fb; border-color:#c49b55; color:#80652f;
+}
+.pk-login-back-row.customer-login-back-row .pk-back-link::before{content:"←";margin-right:5px}
+.pk-login-back-row.customer-login-back-row #logoutButton{display:none}
+@media(max-width:900px){
+  .pk-login-back-row.customer-login-back-row{
+    flex:1 1 100%; width:100%; margin:6px 0 0; order:20;
+  }
+  .pk-login-back-row.customer-login-back-row a,
+  .pk-login-back-row.customer-login-back-row button{flex:1 1 0}
+}
+
 .pk-header-auth #logoutButton { display:none; }
 
 
@@ -1741,8 +1771,12 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
 <a aria-current="page" href="customer.html">Mein Kundenbereich</a>
+<div class="pk-login-back-row customer-login-back-row">
+<a class="pk-header-login" href="login.html" id="headerLoginLink">Login</a>
+<button id="logoutButton" type="button">Abmelden</button>
+<a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
+</div>
 </nav>
-<div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
 </header>
 <main class="customer-shell">
 <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
