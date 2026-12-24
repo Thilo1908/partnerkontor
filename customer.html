@@ -1399,7 +1399,45 @@ body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left
 .pk-partner-sidebar{transition:none}
 }
 
+/* Seitenaufbau: eisblaue horizontale Fläche unter der Kopfzeile beibehalten. */
+body.pk-partner-shell-active::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  top:var(--pk-topbar);
+  left:var(--pk-sidebar);
+  right:0;
+  height:96px;
+  pointer-events:none;
+  background:linear-gradient(110deg,#b8d8e8 0%,#a9cfe2 55%,#c4e2f0 100%);
+}
 
+/* Inhalt wächst bis zur Fußzeile; die Fußzeile bleibt im normalen Dokumentfluss. */
+html,body{min-height:100%;height:100%}
+body.pk-partner-shell-active{
+  min-height:100vh;
+  height:auto;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+}
+body.pk-partner-shell-active .customer-shell{
+  position:relative;
+  z-index:1;
+  flex:1 0 auto;
+  min-height:0;
+}
+body.pk-partner-shell-active>footer{
+  position:relative;
+  z-index:1;
+  flex:0 0 auto;
+  width:100%;
+  margin-top:auto;
+  box-sizing:border-box;
+}
+@media (max-width:700px){
+  body.pk-partner-shell-active::before{left:0;height:78px}
+}
 
 </style></head>
 <body data-pk-partner-shell="">
