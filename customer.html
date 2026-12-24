@@ -3691,12 +3691,15 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;f
 body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold)!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
 
-/* Abmelden und Zurück stehen gemeinsam am Anfang der Kunden-Navigation. */
-.pk-partner-sidenav .pk-customer-nav-action-row{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:7px!important;width:100%!important;margin:2px 0 9px!important;padding:0!important;}
+/* Abmelden und Zurück: exakt kompakte Login-/Zurück-Optik aus index.html. */
+.pk-partner-sidenav .pk-customer-nav-action-row{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important;padding:0!important;}
 .pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout,
-.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back{display:flex!important;flex:1 1 0!important;min-width:0!important;min-height:40px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:8px 6px!important;border:1px solid #c5a15b!important;border-radius:9px!important;background:#edf6fb!important;color:#233b4d!important;font:600 13px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back{display:flex!important;flex:1 1 0!important;min-width:0!important;min-height:34px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;gap:4px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text,#17364b)!important;font:600 12px Arial,sans-serif!important;line-height:1.25!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;box-shadow:none!important;transform:none!important;transition:background .15s ease,border-color .15s ease!important;}
 .pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout:hover,
-.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back:hover{background:#e5f1f7!important;border-color:#b99045!important;}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back:hover,
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout:focus-visible,
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold,#c5a15b)!important;color:var(--pk-text,#17364b)!important;outline:none!important;}
+.pk-partner-sidenav .pk-customer-nav-action-row .pk-customer-action-icon{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;margin:0 3px 0 0!important;color:#29495b!important;font:600 12px Arial,sans-serif!important;}
 </style>
 </body>
 </html>
