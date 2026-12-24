@@ -1,4 +1,5 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <!DOCTYPE html>
 
 <html lang="de"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Digitaler Vorlagen-Shop – PARTNERKONTOR</title>
@@ -65,14 +66,20 @@ body>footer .footer-links{grid-area:links!important;width:auto!important;justify
 body>footer .footer-links a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:27px!important;padding:4px 11px!important;border:1px solid #c5a15b!important;border-radius:7px!important;background:rgba(222,239,248,.92)!important;color:#182b3a!important;font-size:11px!important;font-weight:700!important;letter-spacing:.2px!important;text-decoration:none!important;box-shadow:0 1px 4px rgba(0,0,0,.10)!important}}
 @media(prefers-reduced-motion:reduce){body>header nav#pk-main-navigation{transition:none!important}}
 
-</style></head><body>
+</style><style>
+/* Einheitliche Login-/Zurück-Zeile wie auf index.html */
+body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text,#172b3b)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold,#bd984f)!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
+</style>
+</head><body>
 <header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation">
-<a class="pk-header-login" href="login.html">Login</a>
+<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
