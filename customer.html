@@ -1783,27 +1783,12 @@ body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row >
   display:inline-flex;
 }
 
-ss="pk-site-header">
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="pk-header-account-actions"><button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button><button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button></div>
-<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
-<nav aria-label="Hauptnavigation" id="pk-main-navigation">
-<a href="index.html">Start</a>
-<a href="ueber-uns.html">Über uns</a>
-<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-<a href="kontakt.html">Kontakt</a>
-<a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html">Produkte</a>
-<a aria-current="page" href="customer.html">Mein Kundenbereich</a>
-<div class="pk-login-back-row customer-login-back-row">
-<a class="pk-header-login" href="login.html" id="headerLoginLink">Login</a>
+<div class="pk-customer-legacy-controls" hidden aria-hidden="true">
+<button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button>
+<button aria-label="Ungelesene Nachrichten anzeigen" id="pkUnreadCircle" type="button"><span id="pkUnreadCount">0</span></button>
+<a href="login.html" id="headerLoginLink">Login</a>
 <button id="logoutButton" type="button">Abmelden</button>
-<a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
 </div>
-</nav>
-</header>
 <main class="customer-shell">
 <div class="customer-heading"><h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1><div class="brand-swoosh"></div><p>Mein Kundenbereich</p></div>
 <div class="card" id="customerCard">
@@ -2338,6 +2323,8 @@ document.addEventListener("DOMContentLoaded",function(){
     const headerLoginLink = document.getElementById("headerLoginLink");
     const headerLogoutButton = document.getElementById("logoutButton");
     if (headerLoginLink) headerLoginLink.style.display = "none";
+    const sidebarLoginLink = document.getElementById('customerSidebarLoginLink');
+    if (sidebarLoginLink) sidebarLoginLink.style.display = 'none';
     if (headerLogoutButton) headerLogoutButton.style.display = "inline-flex";
 
 const user = session.user;
@@ -3654,7 +3641,10 @@ function checkoutMeldung(text, type="") {
   const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
   links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
-  nav.append(el('div','pk-partner-nav-separator'));sidebar.append(nav);
+  nav.append(el('div','pk-partner-nav-separator'));
+  const login=el('a');login.href='login.html';login.id='customerSidebarLoginLink';login.append(el('span','','↪'),document.createTextNode('Login'));nav.append(login);
+  const back=el('a');back.href='index.html';back.id='customerSidebarBackLink';back.append(el('span','','←'),document.createTextNode('Zurück'));back.addEventListener('click',function(e){if(window.history.length>1){e.preventDefault();window.history.back();}});nav.append(back);
+  sidebar.append(nav);
   const top=el('header','pk-partner-top');
   const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
   const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');const spacer=el('div','pk-partner-top-spacer');const quick=el('div','pk-partner-top-actions');
