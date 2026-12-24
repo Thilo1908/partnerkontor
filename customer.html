@@ -1745,6 +1745,11 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <p class="account-data-part" id="customerNumber"></p>
 <p class="muted" hidden="" id="customerEmail"></p>
 </div>
+<div id="customerReturnGreeting" class="customer-return-greeting" role="status" aria-live="polite">
+  <span class="greeting-main">Schön, dass du wieder da bist.</span>
+  <span class="greeting-sub">Dein Kundenbereich ist bereit – für neue Möglichkeiten, starke Angebote und gute Entscheidungen.</span>
+  <span class="greeting-signature">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span>
+</div>
 <section class="customer-settings-panel" hidden="" id="customerSettingsPanel">
 <h3>Kontoeinstellungen</h3>
 <div class="customer-setting-row" style="display:block;margin-bottom:16px">
@@ -2103,6 +2108,8 @@ document.addEventListener("DOMContentLoaded",function(){
     const open = button.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(!open));
     panel.hidden = open;
+    const greeting = document.getElementById("customerReturnGreeting");
+    if (greeting) greeting.hidden = !open;
     button.textContent = open ? "Einstellungen" : "Einstellungen schließen";
   });
 
@@ -3748,3 +3755,18 @@ body.pk-partner-shell-active #welcome{font-weight:400!important;}
 body.pk-partner-shell-active #welcome::before{content:"Willkommen ";font-weight:700!important;}
 </style>
 
+<style id="pk-customer-return-greeting-style">
+.customer-return-greeting{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  margin:18px 0 2px;padding:20px 24px 18px;overflow:hidden;
+  border:1px solid #d8c28e;border-radius:12px;
+  background:linear-gradient(110deg,#f8fcff 0%,#eaf5fb 52%,#f8fcff 100%);
+  color:#29485d;text-align:center;box-shadow:0 3px 12px rgba(37,76,101,.07);
+}
+.customer-return-greeting::before{content:"✦";color:#bd9850;font-size:20px;line-height:1}
+.customer-return-greeting .greeting-main{color:#203d52;font-size:20px;line-height:1.3;font-weight:700;letter-spacing:.1px}
+.customer-return-greeting .greeting-sub{color:#60798a;font-size:14px;line-height:1.5;font-weight:400}
+.customer-return-greeting .greeting-signature{margin-top:3px;color:#a7833f;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+.customer-return-greeting[hidden]{display:none!important}
+@media(max-width:700px){.customer-return-greeting{margin:14px 0 2px;padding:16px 12px}.customer-return-greeting .greeting-main{font-size:18px}.customer-return-greeting .greeting-sub{font-size:13px}}
+</style>
