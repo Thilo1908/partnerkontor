@@ -3578,7 +3578,7 @@ function checkoutMeldung(text, type="") {
   back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
   nav.append(actionRow);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
-  links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current){a.setAttribute('aria-current','page');nav.append(a);const original=document.getElementById('settingsToggleButton');if(original){const settings=el('button','pk-customer-sidebar-settings','Einstellungen');settings.type='button';settings.addEventListener('click',()=>original.click());nav.append(settings);}}else nav.append(a);});
+  links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current){a.setAttribute('aria-current','page');nav.append(a);const original=document.getElementById('settingsToggleButton');if(original){const settings=el('button','pk-customer-sidebar-settings','Einstellungen');settings.type='button';settings.setAttribute('aria-expanded','false');settings.addEventListener('click',()=>{original.click();const isOpen=original.getAttribute('aria-expanded')==='true';settings.setAttribute('aria-expanded',String(isOpen));settings.classList.toggle('is-active',isOpen);});nav.append(settings);}}else nav.append(a);});
   nav.append(el('div','pk-partner-nav-separator'));
   const sectionNav=document.getElementById('customerSectionNav');
   if(sectionNav){
@@ -3717,8 +3717,8 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
  margin:0 5px 0 0!important;color:#29495b!important;font:600 12px Arial,sans-serif!important;
 }
 
-.pk-partner-sidenav .pk-customer-sidebar-settings{display:flex;width:100%;box-sizing:border-box;align-items:center;text-align:left;margin:2px 0 8px;padding:10px 13px;min-height:40px;border:1px solid #c5a15b;border-radius:9px;background:#edf6fb;color:#233b4d;font:inherit;cursor:pointer;}
-.pk-partner-sidenav .pk-customer-sidebar-settings:hover{background:#dcecf5;color:#233b4d;border-color:#c5a15b;}
+.pk-partner-sidenav .pk-customer-sidebar-settings{display:flex;width:100%;box-sizing:border-box;align-items:center;text-align:left;margin:2px 0 8px;padding:11px 13px;min-height:40px;border:1px solid transparent;border-radius:10px;background:transparent;color:#17364b;font:600 14px Arial,sans-serif;cursor:pointer;}
+.pk-partner-sidenav .pk-customer-sidebar-settings:hover,.pk-partner-sidenav .pk-customer-sidebar-settings.is-active{background:#e5f1f7;color:#17364b;border-color:#c5a15b;}
 </style>
 </body>
 </html>
