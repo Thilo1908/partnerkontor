@@ -2118,7 +2118,7 @@ document.addEventListener("DOMContentLoaded",function(){
     }
     currentCustomer.display_name = data || value;
     message.textContent = "Anzeigename wurde gespeichert.";
-    document.getElementById("welcome").textContent = "Willkommen " + (data || value);
+    document.getElementById("welcome").textContent = (data || value);
     document.getElementById("welcomeEmail").textContent = "E-Mail: " + (currentUser?.email || "");
   });
 
@@ -2310,7 +2310,7 @@ const user = session.user;
     await loadCustomerSettings();
 
     welcome.textContent =
-      "Willkommen " + (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" "));
+      (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" "));
     document.getElementById("welcomeEmail").textContent = "E-Mail: " + (user.email || "");
 
     customerNumberElement.textContent = "Kundennummer: " + customer.customer_number;
@@ -3730,5 +3730,6 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 </html>
 <style id="pk-customer-welcome-bold-fix">
 /* Willkommen-Zeile in der Kopfzeile deutlich hervorheben. */
-body.pk-partner-shell-active #welcome{font-weight:700!important;}
+body.pk-partner-shell-active #welcome{font-weight:400!important;}
+body.pk-partner-shell-active #welcome::before{content:"Willkommen ";font-weight:700!important;}
 </style>
