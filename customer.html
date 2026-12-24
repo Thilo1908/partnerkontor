@@ -3576,7 +3576,6 @@ function checkoutMeldung(text, type="") {
   const back=el('a','pk-customer-sidebar-back','Zurück');
   back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
   nav.append(actionRow);
-  const login=el('a','pk-customer-sidebar-login','Login');login.href='login.html';nav.append(login);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
   links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
   nav.append(el('div','pk-partner-nav-separator'));
