@@ -1704,7 +1704,52 @@ body > footer { left:0 !important; right:0 !important; bottom:0 !important; heig
 body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width))!important;height:auto!important;min-height:22px!important;margin:0 0 0 var(--pk-sidebar-width)!important;padding:0 16px!important;border:0!important;border-top:1px solid #c5a15b70!important;border-radius:0!important;background:#fff!important;z-index:2!important}
 @media (max-width:760px){
 body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}
-}</style></head>
+}</style>
+
+<style id="pk-customer-login-back-row">
+/* Login und Zurück: identische Button-Anordnung wie in index.html */
+body > header nav#pk-main-navigation > .pk-login-back-row {
+  display:flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  width:100% !important;
+  margin:0 0 5px !important;
+  padding:0 !important;
+}
+body > header nav#pk-main-navigation > .pk-login-back-row > a {
+  display:flex !important;
+  width:auto !important;
+  max-width:calc(50% - 4px) !important;
+  flex:1 1 0 !important;
+  align-items:center !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+  min-width:0 !important;
+  min-height:38px !important;
+  margin:0 !important;
+  padding:8px 10px !important;
+  border:1px solid #c5a15b !important;
+  border-radius:9px !important;
+  background:#edf6fb !important;
+  color:#233b4d !important;
+  font:600 13px Arial,sans-serif !important;
+  text-align:center !important;
+  text-decoration:none !important;
+}
+body > header nav#pk-main-navigation > .pk-login-back-row > a:hover,
+body > header nav#pk-main-navigation > .pk-login-back-row > a:focus-visible {
+  background:#e5f1f7 !important;
+  border-color:#c49b55 !important;
+}
+body > header nav#pk-main-navigation > .pk-login-back-row > a.pk-back-link::before {
+  content:"←" !important;
+  margin-right:5px !important;
+}
+</style>
+
+</head>
 <body data-pk-partner-shell="">
 <header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
@@ -1713,6 +1758,11 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <span></span><span></span><span></span>
 </button>
 <nav aria-label="Hauptnavigation" id="pk-main-navigation">
+<div class="pk-login-back-row">
+<a class="pk-header-login" href="login.html">Login</a>
+<a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
+</div>
+
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
