@@ -415,8 +415,6 @@ main {position: relative; z-index: 1;}
 #pk-page-content #bereiche .branch-suggestion-message {margin-top:8px;color:#35475a;font-size:12px;line-height:1.4;}
 @media(max-width:760px){#pk-page-content #bereiche .branch-tools-row{grid-template-columns:minmax(0,1fr);gap:12px;margin:12px 0 18px;}#pk-page-content #bereiche .branch-suggestion{padding:12px;}#pk-page-content #bereiche .branch-menu-toggle{min-height:44px;}}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
 <style id="pk-index-partner-shell-clean">
 /* Einheitliche Shell nach partner.html: eine Sidebar, eine Topbar, keine schwebenden Login-Elemente. */
 :root{--pk-sidebar-width:276px;--pk-topbar-height:78px;--pk-ice:#b8d8e8;--pk-ice-dark:#91bad0;--pk-gold:#c5a15b;--pk-text:#17364b}
@@ -499,15 +497,20 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
   body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a { font-size:10px !important; }
 }
 </style>
-
+<style>
+/* Einheitliche Login-/Zurück-Zeile wie auf index.html */
+body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text,#172b3b)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold,#bd984f)!important}
+body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
-  <span></span><span></span><span></span>
+<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
+<span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Seitennavigation">
-<a class="pk-header-login" href="login.html">Login</a>
+<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a aria-current="page" href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -517,7 +520,6 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 <a href="chat.html">Öffentlicher Chat</a>
 <a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
 </nav>
-
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><section id="bereiche">
 <div class="intro">
@@ -530,23 +532,23 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 </div>
 <div class="business-content-row">
 <div class="branch-tools-row">
-  <div class="branch-menu-wrap">
-    <button type="button" class="branch-menu-toggle" id="branchMenuToggle" aria-expanded="false" aria-controls="branchMenuList">
-      <span class="branch-menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span>Geschäftsbereiche</span>
-    </button>
-    <div class="branch-menu-list" id="branchMenuList" hidden aria-label="Freigegebene Geschäftsbereiche"></div>
-  </div>
-  <form class="branch-suggestion" id="branchSuggestionForm">
-    <h3>Branche vorschlagen</h3>
-    <p>Sie vermissen einen Geschäftsbereich? Reichen Sie einen Vorschlag zur Prüfung ein.</p>
-    <label for="branchSuggestionName">Neue Branche</label>
-    <input id="branchSuggestionName" name="proposed_name" maxlength="100" required placeholder="Name der Branche">
-    <label for="branchSuggestionDescription">Kurze Beschreibung (optional)</label>
-    <textarea id="branchSuggestionDescription" name="description" maxlength="1000" rows="2" placeholder="Worum geht es in diesem Geschäftsbereich?"></textarea>
-    <button type="submit" id="branchSuggestionSubmit">Vorschlag einreichen</button>
-    <div id="branchSuggestionMessage" class="branch-suggestion-message" aria-live="polite"></div>
-  </form>
+<div class="branch-menu-wrap">
+<button aria-controls="branchMenuList" aria-expanded="false" class="branch-menu-toggle" id="branchMenuToggle" type="button">
+<span aria-hidden="true" class="branch-menu-icon"><i></i><i></i><i></i></span>
+<span>Geschäftsbereiche</span>
+</button>
+<div aria-label="Freigegebene Geschäftsbereiche" class="branch-menu-list" hidden="" id="branchMenuList"></div>
+</div>
+<form class="branch-suggestion" id="branchSuggestionForm">
+<h3>Branche vorschlagen</h3>
+<p>Sie vermissen einen Geschäftsbereich? Reichen Sie einen Vorschlag zur Prüfung ein.</p>
+<label for="branchSuggestionName">Neue Branche</label>
+<input id="branchSuggestionName" maxlength="100" name="proposed_name" placeholder="Name der Branche" required=""/>
+<label for="branchSuggestionDescription">Kurze Beschreibung (optional)</label>
+<textarea id="branchSuggestionDescription" maxlength="1000" name="description" placeholder="Worum geht es in diesem Geschäftsbereich?" rows="2"></textarea>
+<button id="branchSuggestionSubmit" type="submit">Vorschlag einreichen</button>
+<div aria-live="polite" class="branch-suggestion-message" id="branchSuggestionMessage"></div>
+</form>
 </div>
 <div class="business-left-column">
 <div class="business-banner-heading">
@@ -554,7 +556,7 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 <div class="business-banner-tagline">VERBINDUNGEN SCHAFFEN. CHANCEN NUTZEN.</div>
 </div>
 <div aria-label="Partnerangebote durchsuchen" class="public-catalog-controls">
-<input aria-label="Angebote suchen" id="publicOfferSearch" placeholder="Angebote suchen ..." type="search"/>
+<input aria-label="Angebote suchen" id="publicOfferSearch" placeholder="Angebote suchen ..." type="search">
 <select aria-label="Geschäftsbereich filtern" id="publicOfferArea">
 <option value="">Alle Geschäftsbereiche</option>
 </select>
@@ -567,7 +569,7 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
 <option value="10">10 Angebote</option>
 <option selected="" value="20">20 Angebote</option>
 </select>
-</div>
+</input></div>
 <div aria-live="polite" class="business-areas-status" id="businessAreasStatus">Geschäftsbereiche werden geladen ...</div>
 <div aria-label="Geschäftsbereiche" class="business-side-list" id="businessAreasList"></div>
 <div aria-label="Seitennavigation" class="public-offer-pagination" id="publicOfferPagination"></div>
@@ -823,7 +825,6 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
   }
 })();
 </script>
-
 <script id="pk-mobile-menu-script">
 (() => {
   const header = document.querySelector("body > header");
@@ -858,6 +859,5 @@ body > footer .footer-links a:hover { color:#b99045 !important; }
   });
 })();
 </script>
-
 </body>
 </html>
