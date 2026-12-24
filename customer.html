@@ -3578,7 +3578,7 @@ function checkoutMeldung(text, type="") {
   back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
   nav.append(actionRow);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
-  links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
+  links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current){a.setAttribute('aria-current','page');nav.append(a);const original=document.getElementById('settingsToggleButton');if(original){const settings=el('button','pk-customer-sidebar-settings','Einstellungen');settings.type='button';settings.addEventListener('click',()=>original.click());nav.append(settings);}}else nav.append(a);});
   nav.append(el('div','pk-partner-nav-separator'));
   const sectionNav=document.getElementById('customerSectionNav');
   if(sectionNav){
@@ -3590,7 +3590,7 @@ function checkoutMeldung(text, type="") {
   const top=el('header','pk-partner-top');
   const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
   const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');const spacer=el('div','pk-partner-top-spacer');const quick=el('div','pk-partner-top-actions');
-  [['Einstellungen','settingsToggleButton'],['Neue Nachrichten','pkUnreadCircle'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
+  [['Neue Nachrichten','pkUnreadCircle'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
   top.append(toggle,slogan,spacer,quick);const overlay=el('div','pk-partner-overlay');
   const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
   toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);
@@ -3716,6 +3716,9 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
  display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;
  margin:0 5px 0 0!important;color:#29495b!important;font:600 12px Arial,sans-serif!important;
 }
+
+.pk-partner-sidenav .pk-customer-sidebar-settings{display:flex;width:100%;box-sizing:border-box;align-items:center;text-align:left;margin:2px 0 8px;padding:10px 13px;min-height:40px;border:1px solid #c5a15b;border-radius:9px;background:#edf6fb;color:#233b4d;font:inherit;cursor:pointer;}
+.pk-partner-sidenav .pk-customer-sidebar-settings:hover{background:#dcecf5;color:#233b4d;border-color:#c5a15b;}
 </style>
 </body>
 </html>
