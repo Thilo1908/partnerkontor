@@ -1161,7 +1161,7 @@ body > header nav a,
 }
 
 
-body > header #headerLoginLink { display:none !important; }
+
 
 
 body > header .pk-header-account-actions button,
@@ -1757,7 +1757,33 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}
 }</style></head>
 <body data-pk-partner-shell="">
-<header class="pk-site-header">
+<header cla
+/* Login/Abmelden und Zurück wie in index.html – innerhalb der Hauptnavigation */
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row{
+  display:flex !important; flex:0 0 100% !important; order:-1 !important;
+  align-items:center !important; justify-content:center !important;
+  gap:6px !important; width:100% !important; margin:2px 0 7px !important;
+}
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row > a,
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row > button{
+  display:inline-flex; flex:1 1 0; align-items:center; justify-content:center;
+  box-sizing:border-box; min-width:0; min-height:36px; margin:0; padding:7px 10px;
+  border:1px solid rgba(135,190,220,.35); border-radius:24px;
+  background:#fff; color:#263b4b; font-size:14px; font-weight:600;
+  line-height:1.25; text-decoration:none; white-space:nowrap; cursor:pointer;
+  box-shadow:0 2px 8px rgba(32,66,91,.08);
+}
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row > .pk-back-link::before{
+  content:"←"; margin-right:5px;
+}
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row > #logoutButton{
+  display:none;
+}
+body > header.pk-site-header nav#pk-main-navigation > .customer-login-back-row > #headerLoginLink{
+  display:inline-flex;
+}
+
+ss="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
 <div class="pk-header-account-actions"><button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button><button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button></div>
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
