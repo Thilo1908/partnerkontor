@@ -1704,7 +1704,11 @@ body > footer { left:0 !important; right:0 !important; bottom:0 !important; heig
 body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width))!important;height:auto!important;min-height:22px!important;margin:0 0 0 var(--pk-sidebar-width)!important;padding:0 16px!important;border:0!important;border-top:1px solid #c5a15b70!important;border-radius:0!important;background:#fff!important;z-index:2!important}
 @media (max-width:760px){
 body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}
-}</style></head>
+}</style><style id="pk-customer-empty-main-card-cleanup">
+/* Der leere Rahmen um den Kundenbereich wird entfernt; Inhalte/Funktionen bleiben erhalten. */
+#customerCard { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
+</style>
+</head>
 <body data-pk-partner-shell="">
 <header class="pk-site-header">
 <a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
