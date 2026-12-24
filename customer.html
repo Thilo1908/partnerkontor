@@ -3570,10 +3570,11 @@ function checkoutMeldung(text, type="") {
   const actionRow=el('div','pk-customer-nav-action-row');
   const logoutOriginal=document.getElementById('logoutButton');
   if(logoutOriginal){
-    const logout=el('button','pk-customer-sidebar-logout','Abmelden');
-    logout.type='button';logout.addEventListener('click',()=>logoutOriginal.click());actionRow.append(logout);
+    const logout=el('button','pk-customer-sidebar-logout');
+    logout.type='button';logout.append(el('span','pk-customer-action-icon','↪'),document.createTextNode('Abmelden'));logout.addEventListener('click',()=>logoutOriginal.click());actionRow.append(logout);
   }
-  const back=el('a','pk-customer-sidebar-back','Zurück');
+  const back=el('a','pk-customer-sidebar-back');
+  back.append(el('span','pk-customer-action-icon','←'),document.createTextNode('Zurück'));
   back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
   nav.append(actionRow);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
