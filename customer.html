@@ -3759,7 +3759,7 @@ body.pk-partner-shell-active #welcome::before{content:"Willkommen ";font-weight:
 .customer-return-greeting{
   position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
   margin:18px 0 2px;padding:20px 24px 18px;overflow:hidden;
-  border:1px solid #d8c28e;border-radius:12px;
+  border:0;border-radius:12px;
   background:linear-gradient(110deg,#f8fcff 0%,#eaf5fb 52%,#f8fcff 100%);
   color:#29485d;text-align:center;box-shadow:0 3px 12px rgba(37,76,101,.07);
 }
@@ -3769,4 +3769,20 @@ body.pk-partner-shell-active #welcome::before{content:"Willkommen ";font-weight:
 .customer-return-greeting .greeting-signature{margin-top:3px;color:#a7833f;font-size:11px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
 .customer-return-greeting[hidden]{display:none!important}
 @media(max-width:700px){.customer-return-greeting{margin:14px 0 2px;padding:16px 12px}.customer-return-greeting .greeting-main{font-size:18px}.customer-return-greeting .greeting-sub{font-size:13px}}
+</style>
+<style id="pk-customer-footer-match-index">
+/* Kundenbereich: Fußzeile wie die normale Index-Fußzeile */
+body.pk-partner-shell-active>footer{
+  height:24px!important;
+  min-height:24px!important;
+  padding:0 16px!important;
+}
+body.pk-partner-shell-active>footer .footer-row{min-height:24px!important;}
+@media(max-width:700px){
+  body.pk-partner-shell-active>footer{
+    height:auto!important;
+    min-height:48px!important;
+    padding:5px 8px!important;
+  }
+}
 </style>
