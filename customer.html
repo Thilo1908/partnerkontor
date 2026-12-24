@@ -3735,28 +3735,3 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 body.pk-partner-shell-active #welcome{font-weight:400!important;}
 body.pk-partner-shell-active #welcome::before{content:"Willkommen ";font-weight:700!important;}
 </style>
-<style id="pk-customer-header-three-equal-sections">
-/* Mein Kundenkonto bleibt unverändert; die drei Angaben teilen sich rechts daneben gleichmäßig den verfügbaren Platz. */
-@media (min-width:761px){
-  body.pk-partner-shell-active .pk-partner-top{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:14px!important;}
-  body.pk-partner-shell-active .pk-partner-top-slogan{flex:0 0 auto!important;}
-  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{
-    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    flex:1 1 0!important;width:100%!important;min-width:0!important;
-    align-items:center!important;justify-content:stretch!important;gap:0!important;
-  }
-  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row>.account-data-part{
-    display:block!important;width:100%!important;min-width:0!important;
-    text-align:center!important;white-space:nowrap!important;
-  }
-}
-@media (max-width:760px){
-  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{
-    display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
-    width:100%!important;gap:6px!important;
-  }
-  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row>.account-data-part{
-    white-space:normal!important;text-align:center!important;font-size:13px!important;
-  }
-}
-</style>
