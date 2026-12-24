@@ -3567,6 +3567,15 @@ function checkoutMeldung(text, type="") {
   const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Kundenbereich-Navigation');
   const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
   const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
+  const actionRow=el('div','pk-customer-nav-action-row');
+  const logoutOriginal=document.getElementById('logoutButton');
+  if(logoutOriginal){
+    const logout=el('button','pk-customer-sidebar-logout','Abmelden');
+    logout.type='button';logout.addEventListener('click',()=>logoutOriginal.click());actionRow.append(logout);
+  }
+  const back=el('a','pk-customer-sidebar-back','Zurück');
+  back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
+  nav.append(actionRow);
   const login=el('a','pk-customer-sidebar-login','Login');login.href='login.html';nav.append(login);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
   links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
@@ -3577,13 +3586,6 @@ function checkoutMeldung(text, type="") {
     sectionNav.classList.add('pk-customer-sidebar-sections');
     nav.append(sectionNav);
   }
-  const logoutOriginal=document.getElementById('logoutButton');
-  if(logoutOriginal){
-    const logout=el('button','pk-customer-sidebar-logout','Abmelden');
-    logout.type='button';logout.addEventListener('click',()=>logoutOriginal.click());nav.append(logout);
-  }
-  const back=el('a','pk-customer-sidebar-back','Zurück');
-  back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});nav.append(back);
   sidebar.append(nav);
   const top=el('header','pk-partner-top');
   const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
@@ -3688,6 +3690,13 @@ body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;fle
 body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold)!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
+
+/* Abmelden und Zurück stehen gemeinsam am Anfang der Kunden-Navigation. */
+.pk-partner-sidenav .pk-customer-nav-action-row{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:7px!important;width:100%!important;margin:2px 0 9px!important;padding:0!important;}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout,
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back{display:flex!important;flex:1 1 0!important;min-width:0!important;min-height:40px!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:8px 6px!important;border:1px solid #c5a15b!important;border-radius:9px!important;background:#edf6fb!important;color:#233b4d!important;font:600 13px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;cursor:pointer!important;}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout:hover,
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-back:hover{background:#e5f1f7!important;border-color:#b99045!important;}
 </style>
 </body>
 </html>
