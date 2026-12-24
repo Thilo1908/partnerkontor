@@ -2313,7 +2313,7 @@ const user = session.user;
       (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" "));
     document.getElementById("welcomeEmail").textContent = (user.email || "");
 
-    customerNumberElement.textContent = "Kundennummer: " + customer.customer_number;
+    customerNumberElement.textContent = customer.customer_number;
 
     // Die E-Mail-Adresse wird ausschließlich im persönlichen Profil angezeigt.
     document.getElementById("customerEmail").textContent = "";
@@ -3725,6 +3725,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 .pk-partner-top .pk-customer-top-account-row{display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:8px 18px!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:12px!important}
 .pk-partner-top .pk-customer-top-account-row p{display:block!important;flex:0 1 auto!important;min-width:0!important;margin:0!important;color:#17344d!important;font-size:17px!important;line-height:1.35!important;white-space:nowrap!important}
 .pk-partner-top #welcomeEmail::before{content:"E-Mail: ";font-weight:700!important}
+.pk-partner-top #customerNumber::before{content:"Kundennummer: ";font-weight:700!important}
 @media(max-width:700px){.pk-partner-top{gap:7px!important;flex-wrap:wrap!important}.pk-partner-top-slogan{font-size:24px!important}.pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;flex-flow:row wrap!important;gap:4px 10px!important}.pk-partner-top .pk-customer-top-account-row p{font-size:15px!important;white-space:normal!important}}
 </style>
 </body>
