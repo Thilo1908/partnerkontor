@@ -2109,7 +2109,7 @@ document.addEventListener("DOMContentLoaded",function(){
     button.setAttribute("aria-expanded", String(!open));
     panel.hidden = open;
     const greeting = document.getElementById("customerReturnGreeting");
-    if (greeting) greeting.hidden = !open;
+    if (greeting) greeting.hidden = !open || customerSectionIds.some(id => { const el = document.getElementById(id); return el && !el.hidden; });
     button.textContent = open ? "Einstellungen" : "Einstellungen schließen";
   });
 
@@ -2172,6 +2172,9 @@ document.addEventListener("DOMContentLoaded",function(){
       if (button) button.setAttribute("aria-expanded", "true");
       if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    const greeting = document.getElementById("customerReturnGreeting");
+    const settingsPanel = document.getElementById("customerSettingsPanel");
+    if (greeting) greeting.hidden = !!(settingsPanel && !settingsPanel.hidden) || customerSectionIds.some(id => { const el = document.getElementById(id); return el && !el.hidden; });
   }
   document.querySelectorAll(".customer-section-button").forEach(button => {
     button.addEventListener("click", () => showCustomerSection(button.dataset.section, false));
