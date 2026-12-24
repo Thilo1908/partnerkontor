@@ -1367,6 +1367,135 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 @media(max-width:760px){:root{--pk-sidebar-width:0px;--pk-topbar-height:64px}body{min-height:100vh!important;min-height:100dvh!important}body>.pk-index-partner-topbar{display:none!important}body>header{inset:0 0 auto 0!important;width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:0 12px!important;overflow:visible!important;border-bottom:1px solid var(--pk-gold)!important;box-shadow:0 2px 10px #173b5712!important}body>header .logo{display:flex!important;flex:0 0 auto!important;width:auto!important;height:64px!important;min-height:64px!important;margin:0!important;padding:0 0 5px!important;border:0!important;font-size:19px!important}body>header .logo{border-bottom:0!important} body>header .logo::after{display:none!important}body>header .logo>.pk-logo-swoosh{left:0!important;bottom:7px!important;width:100%!important}body>header .pk-mobile-menu-toggle{display:inline-flex!important;position:relative!important;z-index:10060!important}body>header nav#pk-main-navigation{position:fixed!important;z-index:10050!important;top:64px!important;left:0!important;right:auto!important;bottom:0!important;width:min(290px,84vw)!important;height:auto!important;max-height:none!important;margin:0!important;padding:14px 12px!important;overflow-y:auto!important;transform:translateX(-105%)!important;transition:transform .22s ease!important;background:linear-gradient(180deg,var(--pk-ice) 0%,var(--pk-ice-dark) 100%)!important;box-shadow:3px 0 14px #102e4426!important}body>header.pk-mobile-menu-open nav#pk-main-navigation{transform:translateX(0)!important}body>header nav#pk-main-navigation>a,body>header nav#pk-main-navigation>a.pk-member-link,body>header nav#pk-main-navigation>a.pk-header-login{min-height:42px!important;margin:3px 0!important}body>main#pk-main-kachel{width:100%!important;min-height:0!important;margin:64px 0 0!important;padding:12px 8px 24px!important}body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}}
 @media(prefers-reduced-motion:reduce){body>header nav#pk-main-navigation{transition:none!important}}
 </style>
+<style>
+
+/* PARTNERKONTOR – einheitliche Handy-Navigation nach index.html
+   Gilt ausschließlich für schmale Ansichten; Desktop-Regeln bleiben unverändert. */
+@media screen and (max-width: 760px) {
+  body > header,
+  body > header.pk-site-header {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px 10px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 9px 12px !important;
+    box-sizing: border-box !important;
+  }
+  body > header .logo {
+    order: 0 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    font-size: clamp(18px, 5vw, 23px) !important;
+    line-height: 1.15 !important;
+  }
+  body > header .pk-mobile-menu-toggle {
+    order: 1 !important;
+    display: flex !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 42px !important;
+    min-width: 46px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    margin: 0 !important;
+    padding: 7px !important;
+    box-sizing: border-box !important;
+  }
+  body > header nav#pk-main-navigation {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 1px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    z-index: 10030 !important;
+    order: 2 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 90px) !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    margin: 0 !important;
+    padding: 11px 12px 14px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box !important;
+    background: rgba(255,255,255,.98) !important;
+    border: 1px solid #c5a15b !important;
+    border-top: 0 !important;
+    border-radius: 0 0 14px 14px !important;
+    box-shadow: 0 8px 18px rgba(23,43,59,.16) !important;
+  }
+  body > header.pk-mobile-menu-open nav#pk-main-navigation {
+    display: flex !important;
+  }
+  body > header nav#pk-main-navigation > a {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 12px !important;
+    box-sizing: border-box !important;
+    border-radius: 9px !important;
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+  body > header nav#pk-main-navigation > .pk-login-back-row {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    width: 100% !important;
+    margin: 0 0 5px !important;
+    padding: 0 !important;
+  }
+  body > header nav#pk-main-navigation > .pk-login-back-row > a {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    min-height: 38px !important;
+    margin: 0 !important;
+    padding: 8px 10px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #c5a15b !important;
+    border-radius: 9px !important;
+    background: #edf6fb !important;
+    color: #233b4d !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+  }
+  body > header nav#pk-main-navigation > .pk-login-back-row > a.pk-back-link::before {
+    content: "←" !important;
+    margin-right: 5px !important;
+  }
+}
+
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
