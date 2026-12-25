@@ -3801,6 +3801,18 @@ body.pk-partner-shell-active>footer .footer-row{min-height:24px!important;}
 </style>
 
 <style id="pk-customer-active-navigation-bold">
+/* Geöffnete Kundenformulare beginnen unterhalb des eisblauen Querbalkens. */
+body.pk-partner-shell-active>main.customer-shell .customer-section-card:not([hidden]){
+  margin-top:64px!important;
+  scroll-margin-top:calc(var(--pk-topbar) + 60px)!important;
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active>main.customer-shell .customer-section-card:not([hidden]){
+    margin-top:92px!important;
+    scroll-margin-top:calc(var(--pk-topbar) + 86px)!important;
+  }
+}
+
 /* Aktiver Navigationspunkt wird wie gewünscht deutlich fett dargestellt. */
 .pk-partner-sidenav a[aria-current="page"],
 .pk-partner-sidenav .pk-customer-sidebar-settings.is-active,
