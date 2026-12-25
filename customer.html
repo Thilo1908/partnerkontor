@@ -2185,6 +2185,15 @@ document.addEventListener("DOMContentLoaded",function(){
     const target = document.getElementById(sectionId);
     const wasOpen = target && !target.hidden;
     closeCustomerSettings();
+    // Beim Wechsel zu einem Kunden-Unterbereich ist nicht "Einstellungen" aktiv.
+    const sidebarCustomerLink = document.querySelector('.pk-partner-sidenav a[aria-current="page"], .pk-partner-sidenav a[href="customer.html"]');
+    const sidebarSettingsButton = document.querySelector('.pk-partner-sidenav .pk-customer-sidebar-settings');
+    if (sidebarSettingsButton) {
+      sidebarSettingsButton.classList.remove('is-active');
+      sidebarSettingsButton.removeAttribute('aria-current');
+      sidebarSettingsButton.setAttribute('aria-expanded', 'false');
+    }
+    if (sidebarCustomerLink) sidebarCustomerLink.setAttribute('aria-current', 'page');
     closeCustomerSections();
     if (target && !wasOpen) {
       target.hidden = false;
