@@ -2167,6 +2167,15 @@ document.addEventListener("DOMContentLoaded",function(){
     // Die Begrüßung erscheint nur in der normalen Kontoübersicht.
     if (greeting) greeting.hidden = settingsOpen || customerContentOpen;
   }
+  function closeCustomerSettings() {
+    const panel = document.getElementById("customerSettingsPanel");
+    const button = document.getElementById("settingsToggleButton");
+    if (panel) panel.hidden = true;
+    if (button) {
+      button.setAttribute("aria-expanded", "false");
+      button.textContent = "Einstellungen";
+    }
+  }
   function closeCustomerSections() {
     customerSectionIds.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
     document.querySelectorAll(".customer-section-button").forEach(button => button.setAttribute("aria-expanded", "false"));
@@ -2175,6 +2184,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if (!customerSectionIds.includes(sectionId)) return;
     const target = document.getElementById(sectionId);
     const wasOpen = target && !target.hidden;
+    closeCustomerSettings();
     closeCustomerSections();
     if (target && !wasOpen) {
       target.hidden = false;
