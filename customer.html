@@ -2108,8 +2108,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const open = button.getAttribute("aria-expanded") === "true";
     button.setAttribute("aria-expanded", String(!open));
     panel.hidden = open;
-    const greeting = document.getElementById("customerReturnGreeting");
-    if (greeting) greeting.hidden = !open || customerSectionIds.some(id => { const el = document.getElementById(id); return el && !el.hidden; });
+    updateCustomerReturnGreeting();
     button.textContent = open ? "Einstellungen" : "Einstellungen schließen";
   });
 
@@ -2157,6 +2156,17 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 
   const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "generalRequestCard", "newRequestCard", "businessSuggestionCard", "requestsCard"];
+  function updateCustomerReturnGreeting() {
+    const greeting = document.getElementById("customerReturnGreeting");
+    const settingsPanel = document.getElementById("customerSettingsPanel");
+    const settingsOpen = !!(settingsPanel && !settingsPanel.hidden);
+    const customerContentOpen = customerSectionIds.some(id => {
+      const section = document.getElementById(id);
+      return !!(section && !section.hidden);
+    });
+    // Die Begrüßung erscheint nur in der normalen Kontoübersicht.
+    if (greeting) greeting.hidden = settingsOpen || customerContentOpen;
+  }
   function closeCustomerSections() {
     customerSectionIds.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
     document.querySelectorAll(".customer-section-button").forEach(button => button.setAttribute("aria-expanded", "false"));
@@ -2172,9 +2182,7 @@ document.addEventListener("DOMContentLoaded",function(){
       if (button) button.setAttribute("aria-expanded", "true");
       if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    const greeting = document.getElementById("customerReturnGreeting");
-    const settingsPanel = document.getElementById("customerSettingsPanel");
-    if (greeting) greeting.hidden = !!(settingsPanel && !settingsPanel.hidden) || customerSectionIds.some(id => { const el = document.getElementById(id); return el && !el.hidden; });
+    updateCustomerReturnGreeting();
   }
   document.querySelectorAll(".customer-section-button").forEach(button => {
     button.addEventListener("click", () => showCustomerSection(button.dataset.section, false));
@@ -2182,6 +2190,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
   // Beim Öffnen des Kundenbereichs bleiben alle Inhaltsbereiche geschlossen.
   closeCustomerSections();
+  updateCustomerReturnGreeting();
 
   document.getElementById("pkUnreadCircle").addEventListener("click", async () => {
     if (document.getElementById("requestsCard").hidden) showCustomerSection("requestsCard", true);
