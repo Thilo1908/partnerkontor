@@ -3666,7 +3666,7 @@ body.pk-partner-shell-active #customerSectionNav.pk-customer-sidebar-sections .c
 .pk-partner-sidenav .pk-customer-sidebar-back{color:#17364b!important;border-color:transparent!important;background:transparent!important}
 .pk-partner-sidenav .pk-customer-sidebar-logout:hover,.pk-partner-sidenav .pk-customer-sidebar-back:hover{background:#e5f1f7!important;border-color:#c5a15b!important}
 /* Der eisblaue horizontale Seitenstreifen unter der weißen Kopfzeile bleibt erhalten. */
-body.pk-partner-shell-active::before{content:"";position:fixed;z-index:0;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;height:48px;pointer-events:none;background:linear-gradient(110deg,#b8d8e8 0%,#a9cfe2 55%,#c4e2f0 100%)}
+body.pk-partner-shell-active::before{content:"";position:fixed;z-index:0;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;height:28px;pointer-events:none;background:linear-gradient(110deg,#b8d8e8 0%,#a9cfe2 55%,#c4e2f0 100%)}
 /* Seitenaufbau: linke Navigation, weißer Kopf, eisblauer Streifen und Fußzeile unten. */
 html,body{min-height:100%;height:100%}
 body.pk-partner-shell-active{
@@ -3702,7 +3702,7 @@ body.pk-partner-shell-active>footer .footer-links{justify-self:end!important;dis
 body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
 @media(max-width:700px){
   body.pk-partner-shell-active{padding-left:0!important}
-  body.pk-partner-shell-active::before{left:0!important;height:78px!important}
+  body.pk-partner-shell-active::before{left:0!important;height:42px!important}
   body.pk-partner-shell-active>main.customer-shell{width:100%!important;margin:8px 0 0!important;padding:18px 12px 24px!important;min-height:calc(100dvh - var(--pk-topbar) - 48px)!important}
   body.pk-partner-shell-active>footer{width:100%!important;height:auto!important;min-height:48px!important;padding:5px 8px!important}
   body.pk-partner-shell-active>footer .footer-row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 12px!important;text-align:center!important}
@@ -3818,5 +3818,26 @@ body.pk-partner-shell-active>main.customer-shell .customer-section-card:not([hid
 .pk-partner-sidenav .pk-customer-sidebar-settings.is-active,
 body.pk-partner-shell-active #customerSectionNav.pk-customer-sidebar-sections .customer-section-button[aria-expanded="true"]{
   font-weight:700!important;
+}
+</style>
+<style id="pk-customer-forms-page-background">
+/* Formulare liegen direkt auf dem Seitenhintergrund; Eingabefelder bleiben abgesetzt. */
+body.pk-partner-shell-active .customer-section-card,
+body.pk-partner-shell-active #customerSettingsPanel,
+body.pk-partner-shell-active .customer-settings-list,
+body.pk-partner-shell-active .customer-settings-panel,
+body.pk-partner-shell-active .customer-tariff-area,
+body.pk-partner-shell-active #customerDeletionPanel {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+body.pk-partner-shell-active .customer-section-card,
+body.pk-partner-shell-active #customerSettingsPanel,
+body.pk-partner-shell-active .customer-settings-panel,
+body.pk-partner-shell-active .customer-tariff-area {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
 </style>
