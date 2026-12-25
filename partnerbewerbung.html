@@ -2,6 +2,9 @@
 
 <html lang="de">
 <head>
+<link rel="icon" type="image/webp" href="partnerkontor-logo-kompakt.webp?v=2"/>
+<link rel="apple-touch-icon" href="partnerkontor-logo-kompakt.webp?v=2"/>
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="Partnerbewerbung bei PARTNERKONTOR." name="description"/>
@@ -1872,7 +1875,6 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 <a href="marktplatz.html">Marktplatz</a>
 <a href="produkte.html">Produkte</a>
 <a href="chat.html">Öffentlicher Chat</a>
-<a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
 </nav>
 </header><main id="pk-main-kachel">
 <section class="page-intro">
@@ -2447,5 +2449,66 @@ applicationForm.addEventListener(
   window.addEventListener("pageshow", restoreFormState);
   document.addEventListener("DOMContentLoaded", restoreFormState);
 })();
-</script></body>
+</script><style id="pk-session-nav-style">
+#pkCustomerAreaLink[hidden],#pkLogoutAction[hidden]{display:none!important}
+#pkCustomerAreaLink{white-space:nowrap}
+</style>
+<script id="pk-session-nav-script">
+(async function pkSyncPublicNavigation(){
+  const nav=document.getElementById('pk-main-navigation');
+  if(!nav || !window.supabase) return;
+  const login=nav.querySelector('.pk-login-back-row .pk-header-login, .pk-login-back-row a[href="login.html"]');
+  if(!login) return;
+  const row=login.closest('.pk-login-back-row');
+  if(!row) return;
+  let areaLink=nav.querySelector('#pkCustomerAreaLink');
+  if(!areaLink){
+    areaLink=document.createElement('a');
+    areaLink.id='pkCustomerAreaLink';
+    areaLink.hidden=true;
+    areaLink.href='customer.html';
+    areaLink.textContent='Mein Kundenbereich';
+    const chat=Array.from(nav.querySelectorAll('a')).find(a=>/Öffentlicher Chat/i.test(a.textContent));
+    if(chat) chat.insertAdjacentElement('afterend',areaLink); else row.insertAdjacentElement('afterend',areaLink);
+  }
+  const client=window.supabase.createClient(
+    'https://gzcsqwnkusvbngljqxbd.supabase.co',
+    'sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I',
+    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+  );
+  try{
+    const {data:{session},error:sessionError}=await client.auth.getSession();
+    if(sessionError || !session) return;
+    const {data:{user},error:userError}=await client.auth.getUser();
+    if(userError || !user) return;
+    let target=null;
+    const {data:isAdmin,error:adminError}=await client.rpc('is_app_admin');
+    if(!adminError && isAdmin===true){ target={href:'admin.html',label:'Administration'}; }
+    if(!target){
+      const {data:partner,error}=await client.from('partners').select('status').eq('auth_user_id',user.id).maybeSingle();
+      if(!error && partner && partner.status==='approved') target={href:'partner.html',label:'Mein Partnerbereich'};
+    }
+    if(!target){
+      const {data:customer,error}=await client.from('customers').select('status').eq('auth_user_id',user.id).maybeSingle();
+      if(!error && customer && customer.status==='active') target={href:'customer.html',label:'Mein Kundenbereich'};
+    }
+    if(!target) return;
+    areaLink.href=target.href;
+    areaLink.textContent=target.label;
+    areaLink.hidden=false;
+    login.textContent='Abmelden';
+    login.href='#';
+    login.setAttribute('aria-label','Von PARTNERKONTOR abmelden');
+    login.addEventListener('click',async function(ev){
+      ev.preventDefault();
+      login.textContent='Abmeldung ...';
+      login.setAttribute('aria-disabled','true');
+      const {error}=await client.auth.signOut();
+      if(error){login.textContent='Abmelden';login.removeAttribute('aria-disabled');return;}
+      window.location.href='index.html';
+    },{once:true});
+  }catch(error){console.error('Anmeldestatus konnte nicht geladen werden:',error);}
+})();
+</script>
+</body>
 </html>
