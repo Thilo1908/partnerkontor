@@ -196,3 +196,10 @@ body.pk-partner-shell-active>main#pk-main-kachel .pk-page-content{
 @media(max-width:700px){
   body.pk-partner-shell-active>main#pk-main-kachel{padding:14px 10px 28px!important}
 }
+
+
+/* Auf der Startseite keine leere zusätzliche Kopfzeile oder Kunden-Unterleiste anzeigen. */
+body.pk-partner-start-page{padding-top:0!important}
+body.pk-partner-start-page>.pk-partner-top{display:none!important}
+body.pk-partner-start-page #customerSectionNav.pk-partner-section-bar{display:none!important}
+body.pk-partner-start-page>main#pk-main-kachel{margin-top:0!important;padding-top:0!important}
