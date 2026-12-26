@@ -1542,7 +1542,10 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><header>
-<div class="logo"><img src="partnerkontor-logo-kompakt.webp" alt="PARTNERKONTOR" class="pk-header-logo"></div>
+<div class="logo" aria-label="PARTNERKONTOR">
+  <span style="color:#ffffff;font-weight:600;">PARTNER</span><span style="color:#d5ad68;font-weight:600;">KONTOR</span>
+  <span class="pk-logo-swoosh" aria-hidden="true"></span>
+</div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
@@ -1889,7 +1892,7 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
   try{
     const {data:{session},error:sessionError}=await client.auth.getSession();
     if(sessionError || !session) return;
-    if(memberLink) memberLink.hidden=true;
+    nav.querySelectorAll(".pk-member-link").forEach(link=>{link.hidden=true;});
     const {data:{user},error:userError}=await client.auth.getUser();
     if(userError || !user) return;
     let target=null;
