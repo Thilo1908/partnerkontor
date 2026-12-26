@@ -3480,6 +3480,13 @@ async function initializeAuthReturn() {
     }
     recoveryReady = true;
     showPasswordSetup();
+    return;
+  }
+
+  // Bereits angemeldete Nutzer nicht erneut zur Passworteingabe schicken.
+  // Die vorhandene Supabase-Sitzung wird direkt durch die Zugangsprüfung geführt.
+  if (data.session && data.session.user) {
+    await weiterNachAnmeldung(data.session.user);
   }
 }
 
@@ -3492,14 +3499,19 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 });
 
 // Gemeinsame Weiterleitung nach Passwort-Login oder sicherem E-Mail-Link.
+let authRoutingInProgress = false;
 async function weiterNachAnmeldung(user) {
+  // Verhindert parallele Rollenprüfungen, wenn Sitzungserkennung und Login
+  // nahezu gleichzeitig ausgelöst werden.
+  if (authRoutingInProgress) return;
+  authRoutingInProgress = true;
   showMessage("Anmeldung erfolgreich. Zugang wird geprüft ...");
   const { error: auditError } = await supabaseClient.rpc("log_my_auth_event", { p_event_type: "login" });
   if (auditError) console.error("Login-Protokollierung fehlgeschlagen:", auditError);
 
   const { data: admin, error: adminError } = await supabaseClient.rpc("is_app_admin");
-  if (adminError) { showMessage("Anmeldung erfolgreich, aber die Administratorrechte konnten nicht geprüft werden: " + adminError.message); return; }
-  if (admin) { window.location.href = "admin.html"; return; }
+  if (adminError) { showMessage("Anmeldung erfolgreich, aber die Administratorrechte konnten nicht geprüft werden: " + adminError.message); authRoutingInProgress = false; return; }
+  if (admin) { window.location.href = "admin.html"; authRoutingInProgress = false; return; }
 
   // Rollen und Abos getrennt prüfen. Ein abgelaufenes Kundenabo darf
   // den Partnerzugang nicht sperren und umgekehrt.
@@ -3520,10 +3532,10 @@ async function weiterNachAnmeldung(user) {
       .eq("user_id", user.id).eq("account_type", "customer")
       .order("created_at", { ascending: false })
   ]);
-  if (partnerResult.error) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerResult.error.message); return; }
-  if (customerResult.error) { showMessage("Kundenprüfung fehlgeschlagen: " + customerResult.error.message); return; }
-  if (partnerSubResult.error) { showMessage("Partnerabo konnte nicht geprüft werden: " + partnerSubResult.error.message); return; }
-  if (customerSubResult.error) { showMessage("Kundenabo konnte nicht geprüft werden: " + customerSubResult.error.message); return; }
+  if (partnerResult.error) { showMessage("Partnerprüfung fehlgeschlagen: " + partnerResult.error.message); authRoutingInProgress = false; return; }
+  if (customerResult.error) { showMessage("Kundenprüfung fehlgeschlagen: " + customerResult.error.message); authRoutingInProgress = false; return; }
+  if (partnerSubResult.error) { showMessage("Partnerabo konnte nicht geprüft werden: " + partnerSubResult.error.message); authRoutingInProgress = false; return; }
+  if (customerSubResult.error) { showMessage("Kundenabo konnte nicht geprüft werden: " + customerSubResult.error.message); authRoutingInProgress = false; return; }
 
   const partner = partnerResult.data;
   const customer = customerResult.data;
@@ -3555,7 +3567,7 @@ async function weiterNachAnmeldung(user) {
     if (!subscription) {
       element.textContent = "Kein Abo gefunden. Bitte im Bereich einen Tarif auswählen.";
       element.classList.add("expired");
-      return;
+      authRoutingInProgress = false; return;
     }
     const isTrial = String(subscription.status || "").toLowerCase() === "trial";
     const startsAt = subscription.starts_at ? new Date(subscription.starts_at).getTime() : null;
@@ -3585,10 +3597,11 @@ async function weiterNachAnmeldung(user) {
     loginForm.style.display = "none";
     roleChoice.hidden = false;
     showMessage("Anmeldung erfolgreich. Bitte wähle den gewünschten Bereich.");
-    return;
+    authRoutingInProgress = false; return;
   }
 
   showMessage("Du bist angemeldet, aber diesem Konto ist noch kein freigegebener Kunden- oder Partnerzugang zugeordnet.");
+  authRoutingInProgress = false;
 }
 
 // Anmeldung mit E-Mail-Adresse und bestehendem Passwort.
