@@ -1093,7 +1093,7 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_ANON_KEY,
-      { auth: { storage: window.sessionStorage, detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
+      { auth: { storage: window.localStorage, detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
     );
 
     const info = document.getElementById("partnerInfo");
