@@ -3344,7 +3344,7 @@ document.addEventListener("DOMContentLoaded", function () {
     button.setAttribute("aria-label", "Passwort anzeigen");
   }
 }
-</script><script async="" defer="" src="https://challenges.cloudflare.com/turnstile/v0/api.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 
 const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
@@ -3373,6 +3373,16 @@ let pkTurnstileToken = "";
 // Cloudflare Turnstile liefert ein kurzlebiges Einmal-Token.
 window.pkTurnstileSuccess = function(token) { pkTurnstileToken = token || ""; };
 window.pkTurnstileExpired = function() { pkTurnstileToken = ""; };
+
+// Turnstile erst laden, nachdem beide Callback-Funktionen bereitstehen.
+const pkTurnstileScript = document.createElement("script");
+pkTurnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+pkTurnstileScript.async = true;
+pkTurnstileScript.defer = true;
+document.head.appendChild(pkTurnstileScript);
+
+// Turnstile erst laden, nachdem beide Callback-Funktionen bereitstehen.
+
 function resetPkTurnstile() {
   pkTurnstileToken = "";
   if (window.turnstile) {
