@@ -2983,7 +2983,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   {
-    auth: { storage: window.sessionStorage,
+    auth: { storage: window.localStorage,
       detectSessionInUrl: true,
       persistSession: true,
       autoRefreshToken: true
@@ -3811,8 +3811,18 @@ async function pruefeZugang() {
   let { data: sessionData, error: sessionError } =
     await supabaseClient.auth.getSession();
 
+  // Nach dem Seitenwechsel kann der Browser den Speicherzugriff kurz verzögern.
+  // Einmal kurz warten und erneut lesen, statt sofort zurück zum Login zu springen.
+  if (!sessionError && !sessionData?.session) {
+    await new Promise(resolve => setTimeout(resolve, 350));
+    const retry = await supabaseClient.auth.getSession();
+    sessionData = retry.data;
+    sessionError = retry.error;
+  }
+
   if (sessionError || !sessionData?.session) {
-    window.location.href = "login.html";
+    status.textContent = "Keine aktive Anmeldung gefunden. Bitte melde dich erneut an. " +
+      (sessionError?.message || "Die Sitzung wurde im Browser nicht gespeichert.");
     return;
   }
 
@@ -3833,8 +3843,9 @@ async function pruefeZugang() {
   }
 
   if (userError || !userData?.user) {
-    await supabaseClient.auth.signOut();
-    window.location.href = "login.html";
+    status.textContent = "Die Anmeldung ist gespeichert, konnte aber nicht bestätigt werden: " +
+      (userError?.message || "Benutzerdaten fehlen.") +
+      " Bitte lade diese Seite neu; die Sitzung bleibt erhalten.";
     return;
   }
 
