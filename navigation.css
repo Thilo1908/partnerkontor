@@ -198,27 +198,18 @@ body.pk-partner-shell-active>main#pk-main-kachel .pk-page-content{
 }
 
 
-/* Auf der Startseite keine leere zusätzliche Kopfzeile oder Kunden-Unterleiste anzeigen. */
-body.pk-partner-start-page{padding-top:0!important}
-body.pk-partner-start-page>.pk-partner-top{display:none!important}
-body.pk-partner-start-page #customerSectionNav.pk-partner-section-bar{display:none!important}
-body.pk-partner-start-page>main#pk-main-kachel{margin-top:0!important;padding-top:0!important}
 
-
-/* Bereinigtes Startseitenlayout: alte Kopfzeile wird im JS entfernt. */
-body.pk-partner-start-page{padding:0!important;margin:0!important;overflow:hidden!important}
-body.pk-partner-start-page>.pk-partner-top{display:none!important}
-body.pk-partner-start-page #customerSectionNav,
-body.pk-partner-start-page .pk-partner-section-bar{display:none!important}
+/* Startseite im angemeldeten Zustand: gleicher Kopf- und Seitenaufbau wie customer.html. */
+body.pk-partner-start-page{padding:78px 0 0 276px!important;overflow-x:hidden!important;overflow-y:auto!important;}
+body.pk-partner-start-page>.pk-partner-top{display:flex!important;left:276px!important;}
+body.pk-partner-start-page>.pk-partner-top .pk-partner-top-slogan{display:block!important;}
 body.pk-partner-start-page>main#pk-main-kachel{
- position:fixed!important;top:0!important;right:0!important;bottom:0!important;
- left:var(--pk-sidebar)!important;width:auto!important;max-width:none!important;
- min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;
- padding:18px!important;overflow-x:hidden!important;overflow-y:auto!important;
- border:0!important;border-radius:0!important;
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  box-sizing:border-box!important;width:auto!important;max-width:none!important;min-width:0!important;
+  min-height:calc(100vh - 78px - 34px)!important;height:auto!important;margin:0!important;
+  padding:24px!important;overflow:visible!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
 }
-@media(max-width:700px){
- body.pk-partner-start-page>main#pk-main-kachel{
-  left:0!important;top:var(--pk-topbar)!important;padding:12px 10px 24px!important;
- }
-}
+body.pk-partner-start-page>footer{margin-left:276px!important;width:calc(100% - 276px)!important;box-sizing:border-box!important;position:relative!important;}
+@media(max-width:900px){body.pk-partner-start-page{padding-left:240px!important}body.pk-partner-start-page>.pk-partner-top{left:240px!important}body.pk-partner-start-page>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
+@media(max-width:700px){body.pk-partner-start-page{padding:62px 0 0!important}body.pk-partner-start-page>.pk-partner-top{left:0!important;height:62px!important}body.pk-partner-start-page>main#pk-main-kachel{padding:14px 10px 28px!important;min-height:calc(100vh - 62px - 34px)!important}body.pk-partner-start-page>footer{margin:0!important;width:100%!important}}
