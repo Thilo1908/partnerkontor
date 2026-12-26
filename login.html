@@ -3353,7 +3353,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
-  { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
+  { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: window.sessionStorage } }
 );
 
 const message = document.getElementById("message");
@@ -3483,6 +3483,18 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 
 // Gemeinsame Weiterleitung nach Passwort-Login oder sicherem E-Mail-Link.
 async function weiterNachAnmeldung(user) {
+  showMessage("Anmeldung erfolgreich. Andere aktive Sitzungen werden beendet ...");
+
+  // Einzelsitzung: Die aktuelle Anmeldung bleibt bestehen, alle anderen
+  // Sitzungen desselben Kontos werden serverseitig widerrufen.
+  // Das gilt für Passwort- und sichere E-Mail-Link-Anmeldungen.
+  const { error: sessionError } = await supabaseClient.auth.signOut({ scope: "others" });
+  if (sessionError) {
+    console.error("Andere Sitzungen konnten nicht beendet werden:", sessionError);
+    showMessage("Die Einzelsitzung konnte nicht hergestellt werden. Bitte versuche die Anmeldung erneut.");
+    return;
+  }
+
   showMessage("Anmeldung erfolgreich. Zugang wird geprüft ...");
   const { error: auditError } = await supabaseClient.rpc("log_my_auth_event", { p_event_type: "login" });
   if (auditError) console.error("Login-Protokollierung fehlgeschlagen:", auditError);
