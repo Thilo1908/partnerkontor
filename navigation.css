@@ -203,3 +203,22 @@ body.pk-partner-start-page{padding-top:0!important}
 body.pk-partner-start-page>.pk-partner-top{display:none!important}
 body.pk-partner-start-page #customerSectionNav.pk-partner-section-bar{display:none!important}
 body.pk-partner-start-page>main#pk-main-kachel{margin-top:0!important;padding-top:0!important}
+
+
+/* Bereinigtes Startseitenlayout: alte Kopfzeile wird im JS entfernt. */
+body.pk-partner-start-page{padding:0!important;margin:0!important;overflow:hidden!important}
+body.pk-partner-start-page>.pk-partner-top{display:none!important}
+body.pk-partner-start-page #customerSectionNav,
+body.pk-partner-start-page .pk-partner-section-bar{display:none!important}
+body.pk-partner-start-page>main#pk-main-kachel{
+ position:fixed!important;top:0!important;right:0!important;bottom:0!important;
+ left:var(--pk-sidebar)!important;width:auto!important;max-width:none!important;
+ min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;
+ padding:18px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ border:0!important;border-radius:0!important;
+}
+@media(max-width:700px){
+ body.pk-partner-start-page>main#pk-main-kachel{
+  left:0!important;top:var(--pk-topbar)!important;padding:12px 10px 24px!important;
+ }
+}
