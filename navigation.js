@@ -22,8 +22,10 @@
   sectionLinks.forEach(([label,id])=>{const a=el('a','',label);a.href='customer.html?bereich='+encodeURIComponent(id);sub.append(a);});
   nav.append(sub);sidebar.append(nav);
   const top=el('header','pk-partner-top');const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-  const title=el('div','pk-partner-top-slogan','Mein Kundenkonto');const spacer=el('div','pk-partner-top-spacer');const topActions=el('div','pk-partner-top-actions');
-  const topLogout=el('button','','Abmelden');topLogout.type='button';topLogout.addEventListener('click',()=>logout.click());topActions.append(topLogout);top.append(toggle,title,spacer,topActions);
+  const isStartPage=/\/(?:index\.html)?$/i.test(location.pathname);
+  const title=el('div','pk-partner-top-slogan',isStartPage?'':'Mein Kundenkonto');
+  const spacer=el('div','pk-partner-top-spacer');
+  top.append(toggle,title,spacer);
   const overlay=el('div','pk-partner-overlay');const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
   toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);
   body.prepend(sidebar,top,overlay);body.classList.add('pk-partner-shell-active');body.dataset.pkUnifiedCustomerShell='1';
