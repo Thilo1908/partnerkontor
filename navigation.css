@@ -163,3 +163,26 @@ body.pk-partner-shell-active .pk-partner-sidebar{display:block!important}
 body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% - 276px)!important;box-sizing:border-box!important;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important}
 @media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-top{left:0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
+
+
+/* Startseite: ursprünglichen Seiteninhalt erhalten, nur die Kundennavigation ergänzen. */
+body.pk-partner-shell-active>main#pk-main-kachel{
+  box-sizing:border-box!important;
+  width:auto!important;
+  max-width:none!important;
+  min-height:calc(100vh - var(--pk-topbar))!important;
+  margin:0!important;
+  padding:24px 24px 40px!important;
+  position:relative!important;
+  overflow:visible!important;
+}
+body.pk-partner-shell-active .pk-partner-top-slogan:empty{display:none!important}
+body.pk-partner-shell-active .pk-partner-top-actions{display:none!important}
+body.pk-partner-shell-active>main#pk-main-kachel .pk-page-content{
+  width:100%!important;
+  max-width:none!important;
+  margin:0 auto!important;
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active>main#pk-main-kachel{padding:14px 10px 28px!important}
+}
