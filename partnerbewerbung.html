@@ -2154,7 +2154,7 @@ const SUPABASE_ANON_KEY =
 const supabaseClient = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
-);
+, { auth: { persistSession: true, storage: window.sessionStorage, autoRefreshToken: true, detectSessionInUrl: true } });
 
 // Das Bewerbungsformular bleibt auch bei bestehender Anmeldung sichtbar.
 
@@ -2476,7 +2476,7 @@ applicationForm.addEventListener(
   const client=window.supabase.createClient(
     'https://gzcsqwnkusvbngljqxbd.supabase.co',
     'sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I',
-    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+    {auth:{ storage: window.sessionStorage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
   );
   try{
     const {data:{session},error:sessionError}=await client.auth.getSession();

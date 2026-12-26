@@ -2983,7 +2983,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY,
   {
-    auth: {
+    auth: { storage: window.sessionStorage,
       detectSessionInUrl: true,
       persistSession: true,
       autoRefreshToken: true
