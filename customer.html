@@ -2047,7 +2047,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
-    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.sessionStorage, autoRefreshToken: true } }
+    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.localStorage, autoRefreshToken: true } }
   );
 
   let currentCustomer = null;
@@ -3640,9 +3640,6 @@ function checkoutMeldung(text, type="") {
     const logout=el('button','pk-customer-sidebar-logout');
     logout.type='button';logout.textContent='Abmelden';logout.addEventListener('click',()=>logoutOriginal.click());actionRow.append(logout);
   }
-  const back=el('a','pk-customer-sidebar-back');
-  back.textContent='Zurück';
-  back.href='index.html';back.addEventListener('click',e=>{if(window.history.length>1){e.preventDefault();window.history.back();}});actionRow.append(back);
   nav.append(actionRow);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Kundenbereich','customer.html','current']];
   links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current){a.setAttribute('aria-current','page');nav.append(a);const original=document.getElementById('settingsToggleButton');if(original){const settings=el('button','pk-customer-sidebar-settings','Einstellungen');settings.type='button';settings.setAttribute('aria-expanded','false');settings.addEventListener('click',()=>{original.click();const isOpen=original.getAttribute('aria-expanded')==='true';settings.setAttribute('aria-expanded',String(isOpen));settings.classList.toggle('is-active',isOpen);if(isOpen){settings.setAttribute('aria-current','page');}else{settings.removeAttribute('aria-current');a.setAttribute('aria-current','page');}});nav.append(settings);}}else nav.append(a);});
@@ -3667,7 +3664,7 @@ function checkoutMeldung(text, type="") {
 })();</script>
 <style id="pk-customer-final-layout-fix">
 /* Customer-Seite: linke Navigation ist die einzige Navigation. */
-/* Login und Zurück als reguläre Schaltflächen in der linken Navigation. */
+/* Kunden-Navigation ohne Zurück-Schaltfläche. */
 .pk-partner-sidenav .pk-customer-sidebar-login{
   display:flex!important;width:100%!important;box-sizing:border-box!important;
   align-items:center!important;gap:10px!important;margin:2px 0 8px!important;
@@ -3752,13 +3749,13 @@ body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
   body.pk-partner-shell-active>footer .footer-links{justify-content:center!important;margin:0!important}
 }
 
-/* Login und Zurück wie auf index.html nebeneinander */
+/* Kunden-Navigation ohne Zurück-Schaltfläche. */
 body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a:hover,body>header nav#pk-main-navigation>.pk-login-back-row>a:focus-visible{background:#e5f1f7!important;border-color:var(--pk-gold)!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{content:"←"!important;margin-right:5px!important}
 
-/* Login-/Zurück-Zeile: identische Maße und Farben wie index.html */
+/* Kunden-Navigation ohne Zurück-Schaltfläche. */
 .pk-partner-sidenav .pk-customer-nav-action-row{
  display:flex!important;flex-direction:row!important;flex:0 0 auto!important;align-items:stretch!important;
  gap:6px!important;width:100%!important;margin:2px 0 7px!important;padding:0!important;

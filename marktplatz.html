@@ -1673,6 +1673,21 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 @media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-top{left:0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
 </style>
+<style id="pk-customer-view-overrides">
+:root{--pk-sidebar:287px;--pk-topbar:78px}
+body.pk-partner-shell-active{padding:78px 0 0 287px!important;background:#e7f4fa!important;color:#203746!important;min-height:100vh!important;box-sizing:border-box!important}
+body.pk-partner-shell-active>header:not(.pk-partner-top){display:none!important}
+body.pk-partner-shell-active>main{box-sizing:border-box!important;min-height:calc(100vh - 102px)!important;margin:0!important;padding:24px!important;width:auto!important;max-width:none!important;position:relative!important;overflow:visible!important}
+.pk-partner-sidebar{width:287px!important}.pk-partner-top{left:287px!important}
+.pk-partner-sidenav>a[aria-current="page"],.pk-partner-sidenav .pk-customer-area-link{background:linear-gradient(110deg,#eaf7fc,#d8edf7,#f3fbfe)!important;border:1px solid #c5a15b!important;border-radius:10px!important;color:#17364b!important}
+.pk-partner-sidenav .pk-customer-nav-action-row{display:flex!important;gap:7px!important;padding:18px 13px 10px!important}
+.pk-partner-sidenav .pk-customer-nav-action-row button{flex:1!important;min-height:34px!important;border:1px solid #d9c99f!important;border-radius:10px!important;background:#ffffff80!important;color:#80652f!important;font-weight:600!important}
+.pk-partner-top{display:flex!important;align-items:center!important;gap:14px!important}.pk-partner-top-slogan{font-size:32px!important;font-weight:700!important;white-space:nowrap!important;color:#203746!important}
+.pk-customer-top-account-row{display:flex!important;flex:1!important;justify-content:flex-end!important;align-items:center!important;gap:8px 18px!important;min-width:0!important;margin-right:20px!important}.pk-customer-top-account-row p{margin:0!important;white-space:nowrap!important;font-size:14px!important;color:#17344d!important}
+body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% - 287px)!important;box-sizing:border-box!important;position:relative!important}
+@media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-sidebar{width:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
+@media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-top{left:0!important}.pk-customer-top-account-row{flex-wrap:wrap!important;gap:4px 10px!important}.pk-customer-top-account-row p{white-space:normal!important}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -2009,51 +2024,28 @@ document.addEventListener('DOMContentLoaded',function(){
   }catch(error){console.error('Anmeldestatus konnte nicht geladen werden:',error);}
 })();
 </script>
-<script id="pk-unified-customer-navigation">
-(function(){
- const URL='https://gzcsqwnkusvbngljqxbd.supabase.co';
- const KEY='sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I';
- const sectionLinks=[['Produkte ansehen','productCatalogCard'],['Mein Kontostand','walletCard'],['Angebote ansehen','approvedOffersCard'],['Hilfe oder Leistung suchen','generalRequestCard'],['Angebot anfragen','newRequestCard'],['Neuen Bereich vorschlagen','businessSuggestionCard'],['Meine Anfragen und Nachrichten','requestsCard']];
- function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
- function buildShell(){
-  if(document.body.dataset.pkUnifiedCustomerShell==='1')return;
-  const body=document.body;
-  const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Kundenbereich-Navigation');
-  const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
-  const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
-  const actions=el('div','pk-customer-nav-action-row');
-  const logout=el('button','pk-customer-sidebar-logout','Abmelden');logout.type='button';logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Abmeldung läuft ...';try{const c=window.__pkUnifiedSupabase;if(c)await c.auth.signOut();sessionStorage.removeItem('pk-customer-auth');location.replace('login.html');}catch(e){logout.disabled=false;logout.textContent='Erneut abmelden';console.error(e);}});
-  const back=el('a','pk-customer-sidebar-back','Zurück');back.href='index.html';back.addEventListener('click',e=>{if(history.length>1){e.preventDefault();history.back();}});actions.append(logout,back);nav.append(actions);
-  const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html']];
-  links.forEach(([icon,label,url])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));nav.append(a);});
-  const customerLink=el('a','pk-customer-area-link');customerLink.href='customer.html';customerLink.setAttribute('aria-current','page');customerLink.append(el('span','','▣'),document.createTextNode('Mein Kundenbereich'));nav.append(customerLink);
-  const settings=el('button','pk-customer-sidebar-settings','Einstellungen');settings.type='button';settings.addEventListener('click',()=>{location.href='customer.html?einstellungen=1';});nav.append(settings);
-  const separator=el('div','pk-partner-nav-separator');nav.append(separator);
-  const sub=el('div','pk-customer-sidebar-sections');sub.setAttribute('aria-label','Kundenfunktionen');
-  sectionLinks.forEach(([label,id])=>{const a=el('a','',label);a.href='customer.html?bereich='+encodeURIComponent(id);sub.append(a);});
-  nav.append(sub);sidebar.append(nav);
-  const top=el('header','pk-partner-top');const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-  const title=el('div','pk-partner-top-slogan','Mein Kundenkonto');const spacer=el('div','pk-partner-top-spacer');const topActions=el('div','pk-partner-top-actions');
-  const topLogout=el('button','','Abmelden');topLogout.type='button';topLogout.addEventListener('click',()=>logout.click());topActions.append(topLogout);top.append(toggle,title,spacer,topActions);
-  const overlay=el('div','pk-partner-overlay');const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
-  toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);
-  body.prepend(sidebar,top,overlay);body.classList.add('pk-partner-shell-active');body.dataset.pkUnifiedCustomerShell='1';
- }
- async function start(){
-  if(!window.supabase)return;
-  let client;
-  try{client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=client;}catch(e){console.error('Kunden-Navigation:',e);return;}
-  try{
-   const {data:{session}}=await client.auth.getSession();if(!session)return;
-   const {data:userData}=await client.auth.getUser();const user=userData&&userData.user;if(!user)return;
-   const {data:customer,error}=await client.from('customers').select('id,status').eq('auth_user_id',user.id).maybeSingle();
-   if(error||!customer||customer.status!=='active')return;
-   buildShell();
-  }catch(e){console.error('Kundenstatus konnte nicht geprüft werden:',e);}
- }
- function load(){if(window.supabase){start();return;}const existing=document.querySelector('script[data-pk-supabase-loader]');if(existing){existing.addEventListener('load',start,{once:true});return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.dataset.pkSupabaseLoader='1';s.onload=start;document.head.append(s);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
-})();
-</script>
+
+<script id="pk-unified-customer-view">(function(){
+const URL='https://gzcsqwnkusvbngljqxbd.supabase.co';
+const KEY='sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I';
+const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html']];
+function node(t,c,txt){const n=document.createElement(t);if(c)n.className=c;if(txt!==undefined)n.textContent=txt;return n;}
+function build(customer,user,client){const b=document.body;if(b.dataset.pkCustomerView==='1')return;
+const side=node('aside','pk-partner-sidebar');side.setAttribute('aria-label','Kundenbereich-Navigation');
+const brand=node('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),node('span','','KONTOR'),node('i'));side.append(brand);
+const nav=node('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Kunden-Navigation');
+const actions=node('div','pk-customer-nav-action-row');const logout=node('button','pk-customer-sidebar-logout','Abmelden');logout.type='button';logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Abmeldung läuft ...';try{await client.auth.signOut();sessionStorage.removeItem('pk-customer-auth');location.replace('login.html');}catch(e){logout.disabled=false;logout.textContent='Abmelden';console.error(e);}});actions.append(logout);nav.append(actions);
+links.forEach(([ico,label,url])=>{const a=node('a');a.href=url;a.append(node('span','',ico),document.createTextNode(label));nav.append(a);});
+const active=node('a','pk-customer-area-link');active.href='customer.html';active.setAttribute('aria-current','page');active.append(node('span','','▣'),document.createTextNode('Mein Kundenbereich'));nav.append(active);
+const settings=node('a','pk-customer-sidebar-settings','Einstellungen');settings.href='customer.html?einstellungen=1';nav.append(settings);side.append(nav);
+const top=node('header','pk-partner-top');const toggle=node('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');const title=node('div','pk-partner-top-slogan','Mein Kundenkonto');
+const row=node('div','pk-customer-top-account-row');const name=customer.full_name||customer.name||customer.first_name||user.email||'Kunde';const email=customer.email||user.email||'';const number=customer.customer_number||customer.customer_no||customer.kundennummer||'';
+const w=node('p','','');w.id='welcome';w.append(node('strong','','Willkommen '),document.createTextNode(name));const e=node('p','','');e.id='welcomeEmail';e.append(node('strong','','E-Mail: '),document.createTextNode(email));const n=node('p','','');n.id='customerNumber';n.append(node('strong','','Kundennummer: '),document.createTextNode(number));row.append(w,e,n);top.append(toggle,title,row);
+const overlay=node('div','pk-partner-overlay');const close=()=>{b.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',()=>{const open=b.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});overlay.addEventListener('click',close);
+b.prepend(side,top,overlay);b.classList.add('pk-partner-shell-active');b.dataset.pkCustomerView='1';
+}
+async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnifiedSupabase;if(!c){c=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=c;}const {data:{session}}=await c.auth.getSession();if(!session)return;const {data:{user}}=await c.auth.getUser();if(!user)return;const {data:customer,error}=await c.from('customers').select('*').eq('auth_user_id',user.id).maybeSingle();if(error||!customer||!['active','approved'].includes(customer.status))return;build(customer,user,c);}catch(e){console.error('Kundenansicht konnte nicht geladen werden:',e);}}
+function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
+})();</script>
 </body>
 </html>
