@@ -1181,7 +1181,7 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
   const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
   const actions=el('div','pk-customer-nav-action-row');
   const logout=el('button','pk-customer-sidebar-logout','Abmelden');logout.type='button';logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Abmeldung läuft ...';try{const c=window.__pkUnifiedSupabase;if(c)await c.auth.signOut();sessionStorage.removeItem('pk-customer-auth');location.replace('login.html');}catch(e){logout.disabled=false;logout.textContent='Erneut abmelden';console.error(e);}});
-  const back=el('a','pk-customer-sidebar-back','Zurück');back.href='index.html';back.addEventListener('click',e=>{if(history.length>1){e.preventDefault();history.back();}});actions.append(logout,back);nav.append(actions);
+  actions.append(logout);nav.append(actions);
   const links=[['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],['?','Fragen & Hilfe','fragen-hilfe.html']];
   links.forEach(([icon,label,url])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));nav.append(a);});
   const customerLink=el('a','pk-customer-area-link');customerLink.href='customer.html';customerLink.setAttribute('aria-current','page');customerLink.append(el('span','','▣'),document.createTextNode('Mein Kundenbereich'));nav.append(customerLink);
