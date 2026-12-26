@@ -15,7 +15,13 @@
   if(document.body.dataset.pkUnifiedCustomerShell==='1')return;
   const body=document.body;
   const isStartPage=/\/(?:index\.html)?$/i.test(location.pathname);
-  if(isStartPage)body.classList.add('pk-partner-start-page');
+
+  if(isStartPage){
+   body.classList.add('pk-partner-start-page');
+   const oldHeader=body.querySelector(':scope > header:not(.pk-partner-top)');
+   if(oldHeader)oldHeader.remove();
+   body.querySelectorAll(':scope > #customerSectionNav, :scope > .pk-partner-section-bar').forEach(n=>n.remove());
+  }
 
   const sidebar=el('aside','pk-partner-sidebar');
   sidebar.setAttribute('aria-label','Kundenbereich-Navigation');
@@ -117,7 +123,6 @@
   top.append(toggle,title,spacer);
 
   const overlay=el('div','pk-partner-overlay');
-
   const close=()=>{
    body.classList.remove('pk-partner-menu-open');
    toggle.setAttribute('aria-expanded','false');
@@ -127,7 +132,6 @@
    const open=body.classList.toggle('pk-partner-menu-open');
    toggle.setAttribute('aria-expanded',String(open));
   });
-
   overlay.addEventListener('click',close);
 
   body.prepend(sidebar,top,overlay);
@@ -138,11 +142,9 @@
  async function start(){
   if(location.pathname.toLowerCase().endsWith('/customer.html') ||
      location.pathname.toLowerCase()==='customer.html')return;
-
   if(!window.supabase)return;
 
   let client;
-
   try{
    client=window.supabase.createClient(URL,KEY,{
     auth:{
@@ -173,9 +175,7 @@
     .maybeSingle();
 
    if(error||!customer||customer.status!=='active')return;
-
    buildShell();
-
   }catch(e){
    console.error('Kundenstatus konnte nicht geprüft werden:',e);
   }
@@ -186,13 +186,11 @@
    start();
    return;
   }
-
   const existing=document.querySelector('script[data-pk-supabase-loader]');
   if(existing){
    existing.addEventListener('load',start,{once:true});
    return;
   }
-
   const s=document.createElement('script');
   s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
   s.dataset.pkSupabaseLoader='1';
