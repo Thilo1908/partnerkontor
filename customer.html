@@ -2278,19 +2278,36 @@ document.addEventListener("DOMContentLoaded",function(){
     }
     closeCustomerSections();
 
-    let session = null;
-    let sessionError = null;
-    const { data: refreshedSession, error: refreshError } =
-      await supabaseClient.auth.refreshSession();
+    // Zuerst die vorhandene Anmeldung lesen. Ein fehlgeschlagener Refresh
+    // darf eine weiterhin gültige gespeicherte Sitzung nicht verwerfen.
+    let { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
 
-    if (!refreshError && refreshedSession?.session) {
-      session = refreshedSession.session;
-    } else {
-      // Falls kein Refresh-Token vorhanden ist, die vorhandene Session prüfen.
-      const { data: currentSession, error: currentSessionError } =
-        await supabaseClient.auth.getSession();
-      session = currentSession?.session || null;
-      sessionError = currentSessionError || refreshError;
+    let session = sessionData?.session || null;
+
+    if (!sessionError && session) {
+      let { data: verifiedData, error: verifiedError } =
+        await supabaseClient.auth.getUser();
+
+      // Nur wenn die Serverprüfung fehlschlägt, die Sitzung erneuern.
+      if (verifiedError || !verifiedData?.user) {
+        const { data: refreshedData, error: refreshError } =
+          await supabaseClient.auth.refreshSession();
+
+        if (!refreshError && refreshedData?.session) {
+          session = refreshedData.session;
+          const verification = await supabaseClient.auth.getUser();
+          verifiedData = verification.data;
+          verifiedError = verification.error;
+        }
+      }
+
+      if (verifiedError || !verifiedData?.user) {
+        session = null;
+        sessionError = verifiedError;
+      } else {
+        session = { ...session, user: verifiedData.user };
+      }
     }
 
     if (sessionError || !session) {
