@@ -34,7 +34,7 @@ body > header {
 }
 body > header nav {
   display:flex; flex:1 1 auto; min-width:0; align-items:center; justify-content:center;
-  flex-wrap:nowrap; gap:clamp(5px,1vw,15px);
+  flex-wrap:nowrap; gap:clamp(3px,.7vw,10px);
 }
 body > header nav a, .pk-header-help, .pk-header-login {
   display:inline-flex; align-items:center; justify-content:center;
@@ -270,7 +270,7 @@ body > footer .footer-links a:hover { color:#b99045; }
   body > header .pk-header-help { order:0; }
   body > header .logo { order:1; font-size:22px; }
   body > header .pk-header-login { order:2; }
-  body > header nav { order:3; flex:1 1 100%; width:100%; flex-wrap:wrap; gap:5px 8px; }
+  body > header nav { order:3; flex:1 1 100%; width:100%; flex-wrap:wrap; gap:4px 6px; }
   body > header nav a { min-height:32px; padding:6px 9px; font-size:12px; }
   body > main#pk-main-kachel { width:calc(100% - 28px); padding:12px 10px; border-radius:18px; }
   body > footer { height:68px; min-height:68px; }
