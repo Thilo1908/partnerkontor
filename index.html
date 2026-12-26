@@ -2,10 +2,6 @@
 
 <html lang="de">
 <head>
-<link rel="icon" type="image/png" sizes="256x256" href="partnerkontor-favicon.png?v=4" />
-<link rel="apple-touch-icon" href="partnerkontor-favicon.png?v=4" />
-
-<script>try{localStorage.removeItem("sb-gzcsqwnkusvbngljqxbd-auth-token");}catch(_){}</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="PARTNERKONTOR – Die Plattform der offenen Möglichkeiten. Verbindungen schaffen. Chancen nutzen." name="description"/>
@@ -1381,7 +1377,6 @@ body>header .logo{position:relative!important;display:flex!important;flex:0 0 va
 body>header .logo::after{content:""!important;position:absolute!important;left:-12px!important;right:-12px!important;bottom:0!important;height:0!important;border-bottom:1px solid rgba(255,255,255,.92)!important;display:block!important;pointer-events:none!important}
 /* Identische Markenlinie und Trennkante wie in partner.html. */
 body>header .logo>span{color:#d8b66d!important}
-body>header .logo>.pk-header-logo{display:block!important;width:66px!important;height:66px!important;max-width:100%!important;object-fit:contain!important;margin:0 auto!important;border:0!important;box-shadow:none!important}
 body>header .logo>.pk-logo-swoosh{position:absolute!important;left:10%!important;right:10%!important;bottom:9px!important;display:block!important;width:80%!important;height:3px!important;margin:0!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#d8b66d,transparent)!important;box-shadow:none!important;transform:skewX(-30deg)!important;transform-origin:center!important}
 body>header nav#pk-main-navigation{position:static!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:14px 0!important;gap:3px!important;overflow:visible!important;transform:none!important;transition:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
 body>header nav#pk-main-navigation>a,body>header nav#pk-main-navigation>a.pk-member-link,body>header nav#pk-main-navigation>a.pk-header-login{position:static!important;inset:auto!important;display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-start!important;box-sizing:border-box!important;width:100%!important;min-height:42px!important;height:auto!important;margin:3px 0!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;color:var(--pk-text)!important;box-shadow:none!important;font:600 14px Arial,sans-serif!important;text-align:left!important;text-decoration:none!important;transform:none!important;transition:background .15s ease,border-color .15s ease!important}
@@ -1542,16 +1537,13 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body><header>
-<div class="logo" aria-label="PARTNERKONTOR">
-  <span style="color:#ffffff;font-weight:600;">PARTNER</span><span style="color:#d5ad68;font-weight:600;">KONTOR</span>
-  <span class="pk-logo-swoosh" aria-hidden="true"></span>
-</div>
+<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
 <nav id="pk-main-navigation" aria-label="Seitennavigation">
 <div class="pk-login-back-row">
-<a class="pk-header-login" href="login.html">Login</a>
+<a class="pk-header-login" id="pkHeaderLogin" href="login.html">Login</a>
 <a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
 </div>
 <a aria-current="page" href="index.html">Start</a>
@@ -1562,7 +1554,18 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <a href="produkte.html">Produkte</a>
 <a href="chat.html">Öffentlicher Chat</a>
 <a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
+<a id="pkCustomerAreaLink" href="customer.html" hidden>Mein Kundenbereich</a>
+<div id="pkCustomerSubmenu" class="pk-customer-submenu" hidden aria-label="Kundenbereich-Untermenü">
+<a href="customer.html?bereich=produkte">Produkte ansehen</a>
+<a href="customer.html?bereich=kontostand">Mein Kontostand</a>
+<a href="customer.html?bereich=angebote">Angebote ansehen</a>
+<a href="customer.html?bereich=hilfe">Hilfe oder Leistung suchen</a>
+<a href="customer.html?bereich=anfrage">Angebot anfragen</a>
+<a href="customer.html?bereich=vorschlag">Neuen Bereich vorschlagen</a>
+<a href="customer.html?bereich=nachrichten">Meine Anfragen und Nachrichten</a>
+</div>
 </nav>
+<div class="pk-header-auth"><button id="pkHeaderLogout" type="button" hidden>Abmelden</button></div>
 
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><div class="pk-compact-steps pk-steps-top">
@@ -1861,68 +1864,49 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
   document.body.insertBefore(topbar, header);
 })();
 </script>
-<style id="pk-session-nav-style">
-#pkCustomerAreaLink[hidden],#pkLogoutAction[hidden],.pk-member-link[hidden]{display:none!important}
-#pkCustomerAreaLink{white-space:nowrap}
-</style>
-<script id="pk-session-nav-script">
-(async function pkSyncPublicNavigation(){
-  const nav=document.getElementById('pk-main-navigation');
-  if(!nav || !window.supabase) return;
-  const login=nav.querySelector('.pk-login-back-row .pk-header-login, .pk-login-back-row a[href="login.html"]');
-  if(!login) return;
-  const row=login.closest('.pk-login-back-row');
-  if(!row) return;
-  const memberLink=nav.querySelector('.pk-member-link');
-  let areaLink=nav.querySelector('#pkCustomerAreaLink');
-  if(!areaLink){
-    areaLink=document.createElement('a');
-    areaLink.id='pkCustomerAreaLink';
-    areaLink.hidden=true;
-    areaLink.href='customer.html';
-    areaLink.textContent='Mein Kundenbereich';
-    const chat=Array.from(nav.querySelectorAll('a')).find(a=>/Öffentlicher Chat/i.test(a.textContent));
-    if(chat) chat.insertAdjacentElement('afterend',areaLink); else row.insertAdjacentElement('afterend',areaLink);
+
+<script id="pk-customer-session-navigation">
+(function(){
+  const URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
+  const KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+  const login = document.getElementById("pkHeaderLogin");
+  const logout = document.getElementById("pkHeaderLogout");
+  const customerLink = document.getElementById("pkCustomerAreaLink");
+  const submenu = document.getElementById("pkCustomerSubmenu");
+  const memberLinks = document.querySelectorAll(".pk-member-link");
+  if (!window.supabase || !login || !logout || !customerLink || !submenu) return;
+  const client = window.supabase.createClient(URL, KEY, {auth:{persistSession:true, storage:window.sessionStorage, autoRefreshToken:true, detectSessionInUrl:true}});
+  function showCustomer(){
+    memberLinks.forEach(a=>{a.hidden=true; a.style.setProperty("display","none","important");});
+    customerLink.hidden=false; customerLink.style.display="flex"; customerLink.setAttribute("aria-current","page");
+    submenu.hidden=false; submenu.style.display="flex";
+    login.hidden=true; login.style.display="none";
+    logout.hidden=false; logout.style.display="inline-flex";
   }
-  const client=window.supabase.createClient(
-    'https://gzcsqwnkusvbngljqxbd.supabase.co',
-    'sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I',
-    {auth:{persistSession: true, storage: window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}}
-  );
-  try{
-    const {data:{session},error:sessionError}=await client.auth.getSession();
-    if(sessionError || !session) return;
-    nav.querySelectorAll(".pk-member-link").forEach(link=>{link.hidden=true;});
-    const {data:{user},error:userError}=await client.auth.getUser();
-    if(userError || !user) return;
-    let target=null;
-    const {data:isAdmin,error:adminError}=await client.rpc('is_app_admin');
-    if(!adminError && isAdmin===true){ target={href:'admin.html',label:'Administration'}; }
-    if(!target){
-      const {data:partner,error}=await client.from('partners').select('status').eq('auth_user_id',user.id).maybeSingle();
-      if(!error && partner && partner.status==='approved') target={href:'partner.html',label:'Mein Partnerbereich'};
-    }
-    if(!target){
-      const {data:customer,error}=await client.from('customers').select('status').eq('auth_user_id',user.id).maybeSingle();
-      if(!error && customer && customer.status==='active') target={href:'customer.html',label:'Mein Kundenbereich'};
-    }
-    if(!target) return;
-    areaLink.href=target.href;
-    areaLink.textContent=target.label;
-    areaLink.hidden=false;
-    login.textContent='Abmelden';
-    login.href='#';
-    login.setAttribute('aria-label','Von PARTNERKONTOR abmelden');
-    login.addEventListener('click',async function(ev){
-      ev.preventDefault();
-      login.textContent='Abmeldung ...';
-      login.setAttribute('aria-disabled','true');
-      const {error}=await client.auth.signOut();
-      if(error){login.textContent='Abmelden';login.removeAttribute('aria-disabled');return;}
-      window.location.href='index.html';
-    },{once:true});
-  }catch(error){console.error('Anmeldestatus konnte nicht geladen werden:',error);}
+  function showPublic(){
+    memberLinks.forEach(a=>{a.hidden=false; a.style.removeProperty("display");});
+    customerLink.hidden=true; customerLink.style.display="none"; customerLink.removeAttribute("aria-current");
+    submenu.hidden=true; submenu.style.display="none";
+    login.hidden=false; login.style.removeProperty("display");
+    logout.hidden=true; logout.style.display="none";
+  }
+  client.auth.getSession().then(async ({data,error})=>{
+    if(error || !data.session){showPublic();return;}
+    const user=data.session.user;
+    const {data:customer,error:customerError}=await client.from("customers").select("id,status").eq("auth_user_id",user.id).maybeSingle();
+    if(customerError || !customer || (customer.status && !["active","approved","aktiv","freigeschaltet"].includes(String(customer.status).toLowerCase()))){showPublic();return;}
+    showCustomer();
+  }).catch(()=>showPublic());
+  logout.addEventListener("click",async()=>{logout.disabled=true;logout.textContent="Abmeldung läuft ...";const {error}=await client.auth.signOut();if(error){logout.disabled=false;logout.textContent="Abmelden";return;}window.location.replace("login.html");});
 })();
 </script>
+<style id="pk-customer-submenu-style">
+#pkCustomerSubmenu{flex-direction:column;gap:3px;margin:2px 0 8px 14px;padding:5px 0 5px 10px;border-left:2px solid #c5a15b}
+#pkCustomerSubmenu[hidden],#pkCustomerAreaLink[hidden],#pkHeaderLogout[hidden]{display:none!important}
+#pkCustomerSubmenu a{display:flex;align-items:center;min-height:32px;padding:6px 10px;border-radius:8px;color:inherit;text-decoration:none;font-size:12px}
+#pkCustomerSubmenu a:hover,#pkCustomerSubmenu a:focus-visible{background:#e5f1f7;border:1px solid #c5a15b}
+#pkCustomerAreaLink[aria-current="page"]{background:#e5f1f7!important;border:1px solid #c5a15b!important;color:#203746!important;box-shadow:0 0 0 1px #c5a15b33!important}
+</style>
+
 </body>
 </html>
