@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="256x256" href="partnerkontor-favicon.png?v=4" />
 <link rel="apple-touch-icon" href="partnerkontor-favicon.png?v=4" />
 
-<script>try{localStorage.removeItem("sb-gzcsqwnkusvbngljqxbd-auth-token");}catch(_){}</script>
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PARTNERKONTOR – Kundenbereich</title>
@@ -2047,7 +2047,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
-    { auth: { persistSession: true, storage: window.sessionStorage, autoRefreshToken: true } }
+    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.localStorage, autoRefreshToken: true } }
   );
 
   let currentCustomer = null;
