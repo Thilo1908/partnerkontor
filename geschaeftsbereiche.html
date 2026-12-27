@@ -1375,11 +1375,8 @@ async function build(customer,user,client){
  const e=node('p','','');e.id='welcomeEmail';e.append(node('strong','','E-Mail: '),document.createTextNode(email));
  const n=node('p','','');n.id='customerNumber';n.append(node('strong','','Kundennummer: '),document.createTextNode(number));
  row.append(w,e,n);top.append(toggle,title,row);
- const overlay=node('div','pk-partner-overlay');
- const close=()=>{b.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
  toggle.addEventListener('click',()=>{const open=b.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});
- overlay.addEventListener('click',close);
- b.prepend(side,top,overlay);b.classList.add('pk-partner-shell-active');b.dataset.pkCustomerView='1';
+ b.prepend(side,top);b.classList.add('pk-partner-shell-active');b.dataset.pkCustomerView='1';
 }
 async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnifiedSupabase;if(!c){c=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=c;}const {data:{session}}=await c.auth.getSession();if(!session)return;const {data:{user}}=await c.auth.getUser();if(!user)return;const {data:customer,error}=await c.from('customers').select('*').eq('auth_user_id',user.id).maybeSingle();if(error||!customer||!['active','approved'].includes(customer.status))return;await build(customer,user,c);}catch(e){console.error('Kundenansicht konnte nicht geladen werden:',e);}}
 function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
@@ -1461,6 +1458,28 @@ body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-settings:b
 body.pk-partner-shell-active .pk-partner-sidebar .pk-partner-nav-separator{
  box-sizing:border-box!important;width:calc(100% - 8px)!important;margin:8px 4px!important;
 }
+</style>
+
+<style id="pk-customer-layout-single-offset">
+/* Die Seitenleiste wird genau einmal berücksichtigt; kein zusätzlicher Versatz am Hauptinhalt. */
+body.pk-partner-shell-active{padding-left:287px!important}
+body.pk-partner-shell-active>main#pk-main-kachel{
+ position:relative!important;left:auto!important;right:auto!important;
+ width:100%!important;max-width:none!important;margin:0!important;
+ box-sizing:border-box!important;padding:96px 18px 24px!important;
+}
+body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% - 287px)!important}
+@media(max-width:900px){
+ body.pk-partner-shell-active{padding-left:240px!important}
+ body.pk-partner-shell-active>main#pk-main-kachel{padding:96px 14px 24px!important}
+ body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}
+}
+@media(max-width:700px){
+ body.pk-partner-shell-active{padding:62px 0 0!important}
+ body.pk-partner-shell-active>main#pk-main-kachel{width:100%!important;margin:0!important;padding:76px 8px 24px!important}
+ body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}
+}
+.pk-partner-overlay{display:none!important}
 </style>
 
 </body>
