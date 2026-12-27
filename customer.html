@@ -2045,6 +2045,35 @@ document.addEventListener("DOMContentLoaded",function(){
 
   let currentCustomer = null;
   let currentUser = null;
+  let customerProductAccess = new Map();
+
+  async function loadCustomerProductAccess() {
+    customerProductAccess = new Map();
+    if (!currentCustomer?.id) return;
+    const { data, error } = await supabaseClient
+      .from("customer_product_access")
+      .select("product_id, status, starts_at, expires_at")
+      .eq("customer_id", currentCustomer.id);
+    if (error) {
+      console.error("Produktfreischaltungen konnten nicht geladen werden:", error);
+      return;
+    }
+    const now = Date.now();
+    (data || []).forEach(row => {
+      const active = row.status === "active"
+        && new Date(row.starts_at).getTime() <= now
+        && (!row.expires_at || new Date(row.expires_at).getTime() > now);
+      customerProductAccess.set(row.product_id, { active, status: row.status });
+    });
+  }
+
+  function customerProductAccessLabel(productId) {
+    const access = customerProductAccess.get(productId);
+    if (access?.active) return "Für dein Kundenkonto freigeschaltet";
+    if (access) return "Derzeit nicht freigeschaltet";
+    return "Noch keine Freischaltung hinterlegt";
+  }
+
 
   async function loadCustomerSettings() {
     const toggle = document.getElementById("customerReadReceiptsToggle");
@@ -2420,6 +2449,7 @@ const user = session.user;
       if (partnerReasonWrap) partnerReasonWrap.hidden = true;
     }
 
+    await loadCustomerProductAccess();
     await loadCustomerSettings();
 
     welcome.textContent =
@@ -2501,7 +2531,10 @@ const user = session.user;
     provider.textContent = providerName
       ? "Anbieter: " + providerName
       : "Anbieter: geprüfter PARTNERKONTOR-Partner";
-    content.append(area, price, availability, descriptionHeading, description, provider);
+    const accessStatus = document.createElement("p");
+    accessStatus.className = "product-catalog-meta";
+    accessStatus.textContent = "Freischaltung: " + customerProductAccessLabel(product.id);
+    content.append(area, price, availability, descriptionHeading, description, provider, accessStatus);
 
     const inquiryBox = document.createElement("div");
     inquiryBox.className = "product-inquiry-box";
@@ -2646,7 +2679,10 @@ const user = session.user;
       const description = document.createElement("p");
       description.className = "product-catalog-description";
       description.textContent = product.description || "Keine Beschreibung vorhanden.";
-      card.append(title, meta, price, availability, description);
+      const access = document.createElement("p");
+      access.className = "product-catalog-meta";
+      access.textContent = "Freischaltung: " + customerProductAccessLabel(product.id);
+      card.append(title, meta, price, availability, description, access);
       const detailButton = document.createElement("button");
       detailButton.type = "button";
       detailButton.className = "product-detail-button";
