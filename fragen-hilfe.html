@@ -2998,6 +2998,13 @@ body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{disp
 @media(max-width:700px){body.pk-partner-shell-active .pk-partner-top{gap:7px!important;flex-wrap:wrap!important}body.pk-partner-shell-active .pk-partner-top-slogan{font-size:24px!important}body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;gap:4px 10px!important;margin:0!important}body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{font-size:13px!important;white-space:normal!important}}
 </style>
 
+
+<style id="pk-customer-function-links-style">
+.pk-customer-function-links{display:flex;flex-direction:column;gap:2px;margin:10px 0 0;padding:9px 0 0;border-top:1px solid #ffffff80}
+.pk-customer-function-links a{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:2px 0;padding:9px 13px;border:1px solid transparent;border-radius:10px;color:#17364b;text-decoration:none;text-align:left;font:500 13px Arial,sans-serif}
+.pk-customer-function-links a:hover,.pk-customer-function-links a:focus-visible{background:#e5f1f7;border-color:#c5a15b}
+@media(max-width:700px){.pk-customer-function-links{margin-top:8px}.pk-customer-function-links a{padding:8px 11px}}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -4065,7 +4072,16 @@ const nav=node('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Kunden
 const actions=node('div','pk-customer-nav-action-row');const logout=node('button','pk-customer-sidebar-logout','Abmelden');logout.type='button';logout.addEventListener('click',async()=>{logout.disabled=true;logout.textContent='Abmeldung läuft ...';try{await client.rpc('clear_current_app_session');await client.auth.signOut({scope:'local'});sessionStorage.removeItem('pk-customer-auth');location.replace('login.html');}catch(e){logout.disabled=false;logout.textContent='Abmelden';console.error(e);}});actions.append(logout);nav.append(actions);
 const current=location.pathname.split('/').pop()||'index.html';sharedLinks.forEach(([ico,label,url])=>{const a=node('a');a.href=url;a.append(node('span','',ico),document.createTextNode(label));if(url===current)a.setAttribute('aria-current','page');nav.append(a);});
 const active=node('a','pk-customer-area-link');active.href='customer.html';active.setAttribute('aria-current','page');active.append(node('span','','▣'),document.createTextNode('Mein Kundenbereich'));nav.append(active);
-const settings=node('a','pk-customer-sidebar-settings','Einstellungen');settings.href='customer.html?einstellungen=1';nav.append(settings);side.append(nav);
+const settings=node('a','pk-customer-sidebar-settings','Einstellungen');settings.href='customer.html?einstellungen=1';nav.append(settings);
+const functionGroup=node('div','pk-customer-function-links');functionGroup.setAttribute('aria-label','Kundenfunktionen');
+{const a=node('a');a.href='customer.html?bereich=productCatalogCard';a.append(node('span','','▦'),document.createTextNode('Produkte ansehen'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=walletCard';a.append(node('span','','€'),document.createTextNode('Mein Kontostand'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=approvedOffersCard';a.append(node('span','','◇'),document.createTextNode('Angebote ansehen'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=generalRequestCard';a.append(node('span','','?'),document.createTextNode('Hilfe oder Leistung suchen'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=newRequestCard';a.append(node('span','','✉'),document.createTextNode('Angebot anfragen'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=businessSuggestionCard';a.append(node('span','','＋'),document.createTextNode('Neuen Bereich vorschlagen'));functionGroup.append(a);}
+{const a=node('a');a.href='customer.html?bereich=requestsCard';a.append(node('span','','▤'),document.createTextNode('Meine Anfragen und Nachrichten'));functionGroup.append(a);}
+nav.append(functionGroup);side.append(nav);
 const top=node('header','pk-partner-top');const toggle=node('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');const title=node('div','pk-partner-top-slogan','Mein Kundenkonto');
 const row=node('div','pk-customer-top-account-row');const name=customer.full_name||customer.name||customer.first_name||user.email||'Kunde';const email=customer.email||user.email||'';const number=customer.customer_number||customer.customer_no||customer.kundennummer||'';
 const w=node('p','','');w.id='welcome';w.append(node('strong','','Willkommen '),document.createTextNode(name));const e=node('p','','');e.id='welcomeEmail';e.append(node('strong','','E-Mail: '),document.createTextNode(email));const n=node('p','','');n.id='customerNumber';n.append(node('strong','','Kundennummer: '),document.createTextNode(number));row.append(w,e,n);top.append(toggle,title,row);
