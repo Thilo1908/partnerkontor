@@ -2340,8 +2340,15 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       }
 
       if (verifiedError || !verifiedData?.user) {
-        await supabaseClient.auth.signOut();
         window.location.href = "login.html";
+        return;
+      }
+
+      const { data: isCurrentSession, error: sessionCheckError } =
+        await supabaseClient.rpc("is_current_app_session");
+      if (sessionCheckError || isCurrentSession !== true) {
+        await supabaseClient.auth.signOut({ scope: "local" });
+        window.location.replace("login.html");
         return;
       }
 
@@ -2420,7 +2427,9 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
       );
       if (auditError) console.error("Logout-Protokollierung fehlgeschlagen:", auditError);
 
-      const { error: logoutError } = await supabaseClient.auth.signOut();
+      const { error: clearError } = await supabaseClient.rpc("clear_current_app_session");
+      if (clearError) console.error("Sitzung konnte nicht freigegeben werden:", clearError);
+      const { error: logoutError } = await supabaseClient.auth.signOut({ scope: "local" });
       if (logoutError) {
         status.textContent = "Abmeldung fehlgeschlagen: " + logoutError.message;
         button.disabled = false;
