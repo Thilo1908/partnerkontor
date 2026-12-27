@@ -43,6 +43,57 @@
     loadDeclaredNavigations();
   }
 
+  function applyCustomerNavigation(nav, client) {
+    if (!nav || nav.dataset.pkCustomerNavApplied === "true") return;
+    nav.dataset.pkCustomerNavApplied = "true";
+
+    const login = nav.querySelector('[data-nav-auth="login"], .pk-header-login');
+    if (login) {
+      login.textContent = "Abmelden";
+      login.href = "#abmelden";
+      login.setAttribute("aria-label", "Vom Kundenkonto abmelden");
+      login.addEventListener("click", async function (event) {
+        event.preventDefault();
+        login.setAttribute("aria-busy", "true");
+        const { error } = await client.auth.signOut({ scope: "local" });
+        if (error) {
+          login.removeAttribute("aria-busy");
+          console.error("PARTNERKONTOR: Abmeldung fehlgeschlagen.", error);
+          return;
+        }
+        window.location.href = "index.html";
+      });
+    }
+
+    const member = nav.querySelector(".pk-member-link");
+    if (member) {
+      member.href = "customer.html";
+      member.textContent = "Mein Kundenbereich";
+      member.classList.remove("pk-member-link");
+      member.setAttribute("data-nav-icon", "▣");
+    }
+
+    if (location.pathname.split("/").pop() === "customer.html") return;
+
+    fetch("kunden-navigation.html", { cache: "no-cache" })
+      .then(response => {
+        if (!response.ok) throw new Error("Kunden-Navigation nicht erreichbar.");
+        return response.text();
+      })
+      .then(markup => {
+        const template = document.createElement("template");
+        template.innerHTML = markup;
+        template.content.querySelectorAll('a[href]').forEach(link => {
+          if (link.getAttribute("href") === "customer.html") return;
+          const href = link.getAttribute("href");
+          if (nav.querySelector('a[href="' + CSS.escape(href) + '"]')) return;
+          link.removeAttribute("data-role-current");
+          nav.appendChild(link);
+        });
+      })
+      .catch(error => console.error("PARTNERKONTOR: Kundenlinks konnten nicht ergänzt werden.", error));
+  }
+
   async function initPartnerKontorNavigation() {
     const supabaseUrl = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const supabaseKey = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
@@ -115,6 +166,9 @@
       }
 
       document.documentElement.classList.add("pk-customer-logged-in");
+      document.querySelectorAll('[data-pk-navigation-file="oeffentliche-navigation.html"]').forEach(nav => {
+        applyCustomerNavigation(nav, client);
+      });
 
       window.dispatchEvent(
         new CustomEvent("pk:customer-navigation-ready", {
