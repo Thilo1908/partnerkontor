@@ -1304,6 +1304,13 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 })();
 </script>
 
+<style id="pk-customer-topbar-shared-data">
+html.pk-customer-logged-in .pk-index-partner-topbar{justify-content:space-between;gap:18px}
+.pk-customer-top-account-row{display:flex;align-items:center;justify-content:flex-end;gap:18px;min-width:0;color:#17364b;font:13px Arial,sans-serif;white-space:nowrap}
+.pk-customer-top-account-row .pk-top-account-name{font-weight:700}
+@media(max-width:760px){.pk-customer-top-account-row{display:none!important}}
+</style>
+
 <script id="pk-index-partner-topbar-script">
 (() => {
   const header = document.querySelector('body > header');
