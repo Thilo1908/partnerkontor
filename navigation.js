@@ -90,6 +90,11 @@
           const href = link.getAttribute("href");
           if (nav.querySelector('a[href="' + CSS.escape(href) + '"]')) return;
           link.removeAttribute("data-role-current");
+          if (href && href.split("#")[0] === location.pathname.split("/").pop()) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
           nav.appendChild(link);
         });
       })
