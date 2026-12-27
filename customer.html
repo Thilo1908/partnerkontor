@@ -2047,7 +2047,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
-    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.localStorage, autoRefreshToken: true } }
+    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.sessionStorage, autoRefreshToken: true } }
   );
 
   let currentCustomer = null;
