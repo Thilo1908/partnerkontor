@@ -2488,20 +2488,18 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
 
 <script id="pk-partner-sidebar-navigation">
 (function(){
-  function init(){
+  async function init(){
     const body=document.body;
     if(!body || !body.hasAttribute('data-pk-partner-shell') || body.dataset.pkPartnerShellReady==='1') return;
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
     const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Partnerbereich-Navigation');
     const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
     const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
-    const links=[
-      ['⌂','Start','index.html'],['▱','Über uns','ueber-uns.html'],['▦','Geschäftsbereiche','geschaeftsbereiche.html'],
-      ['✉','Kontakt','kontakt.html'],['▣','Marktplatz','marktplatz.html'],['◇','Produkte','produkte.html'],
-      ['▢','Öffentlicher Chat','chat.html'],['♧','Mitglieder-Chat','mitglieder-chat.html'],['▤','Büro & Speicher','buero-speicher.html'],
-      ['?','Fragen & Hilfe','fragen-hilfe.html'],['▣','Mein Partnerbereich','partner.html','current']
-    ];
-    links.forEach(([icon,label,url,current])=>{const a=el('a');a.href=url;a.append(el('span','',icon),document.createTextNode(label));if(current)a.setAttribute('aria-current','page');nav.append(a);});
+    const response=await fetch('partner-navigation.html',{cache:'no-cache'});
+    if(!response.ok)throw new Error('Partner-Navigation konnte nicht geladen werden.');
+    const template=document.createElement('template');template.innerHTML=await response.text();
+    template.content.querySelectorAll('a').forEach(a=>{const icon=a.getAttribute('data-nav-icon');if(icon){a.insertBefore(el('span','',icon),a.firstChild);a.removeAttribute('data-nav-icon');}a.removeAttribute('data-role-current');if(a.getAttribute('href')==='partner.html')a.setAttribute('aria-current','page');});
+    nav.append(template.content);
     nav.append(el('div','pk-partner-nav-separator'));
     sidebar.append(nav);
     const top=el('header','pk-partner-top');
