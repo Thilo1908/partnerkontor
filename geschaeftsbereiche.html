@@ -1261,28 +1261,67 @@ body.pk-partner-shell-active>main#pk-main-kachel{
 </style>
 
 <style id="pk-geschaeftsbereiche-footer-match-customer">
-/* Fußzeile identisch zur Musterseite customer.html */
+/* Dieselbe Fußzeilen-Geometrie und Typografie wie in customer.html. */
 body.pk-partner-shell-active>footer{
- position:relative!important;z-index:2;inset:auto!important;
- flex:0 0 auto!important;display:flex!important;align-items:center!important;
- width:100%!important;min-height:24px!important;height:24px!important;
- margin:auto 0 0!important;padding:0 16px!important;box-sizing:border-box!important;
- border:0!important;border-top:1px solid #c5a15b!important;
- border-radius:0!important;background:#fff!important;
+ position:relative!important;inset:auto!important;flex:0 0 auto!important;
+ box-sizing:border-box!important;width:calc(100% - 276px)!important;
+ min-height:22px!important;height:auto!important;margin:0 0 0 276px!important;
+ padding:0 16px!important;border:0!important;border-top:1px solid #c5a15b70!important;
+ border-radius:0!important;background:#fff!important;z-index:2!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ color:#172b3b!important;font:12px Arial,sans-serif!important;
 }
 body.pk-partner-shell-active>footer .footer-row{
- display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
- align-items:center!important;gap:12px!important;width:100%!important;max-width:none!important;min-height:24px!important;
+ display:grid!important;grid-template-columns:max-content minmax(0,1fr) max-content!important;
+ align-items:center!important;column-gap:16px!important;width:100%!important;
+ max-width:1500px!important;margin:0 auto!important;
 }
-body.pk-partner-shell-active>footer .footer-tagline{justify-self:start!important;white-space:nowrap!important}
-body.pk-partner-shell-active>footer .footer-status{position:static!important;transform:none!important;justify-self:center!important;white-space:nowrap!important}
-body.pk-partner-shell-active>footer .footer-links{justify-self:end!important;display:flex!important;gap:16px!important;white-space:nowrap!important}
+body.pk-partner-shell-active>footer .footer-tagline,
+body.pk-partner-shell-active>footer .footer-status{
+ margin:0!important;color:#55585e!important;white-space:nowrap!important;
+ font:12px Arial,sans-serif!important;
+}
+body.pk-partner-shell-active>footer .footer-status{
+ position:absolute!important;left:50%!important;transform:translateX(-50%)!important;
+}
+body.pk-partner-shell-active>footer .footer-links{
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ gap:16px!important;margin-left:auto!important;white-space:nowrap!important;
+}
 body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
-@media(max-width:700px){
- body.pk-partner-shell-active>footer{width:100%!important;height:auto!important;min-height:48px!important;padding:5px 8px!important}
- body.pk-partner-shell-active>footer .footer-row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 12px!important;text-align:center!important}
- body.pk-partner-shell-active>footer .footer-tagline,body.pk-partner-shell-active>footer .footer-status{white-space:normal!important}
- body.pk-partner-shell-active>footer .footer-links{justify-content:center!important;margin:0!important}
+body.pk-partner-shell-active>footer .footer-links a{
+ color:#263b4b!important;font:12px Arial,sans-serif!important;text-decoration:none!important;
+}
+body.pk-partner-shell-active>footer .footer-links a:hover{color:#b99045!important}
+@media(max-width:1100px){
+ body.pk-partner-shell-active>footer{height:68px!important;min-height:68px!important}
+ body.pk-partner-shell-active>footer .footer-row{
+  display:flex!important;flex-wrap:wrap!important;justify-content:center!important;
+  gap:3px 12px!important;text-align:center!important
+ }
+ body.pk-partner-shell-active>footer .footer-tagline,
+ body.pk-partner-shell-active>footer .footer-status{
+  position:static!important;transform:none!important;font-size:10px!important
+ }
+ body.pk-partner-shell-active>footer .footer-links{
+  width:100%!important;justify-content:center!important;gap:16px!important;margin:0!important
+ }
+ body.pk-partner-shell-active>footer .footer-links a{font-size:11px!important}
+}
+@media(max-width:760px){
+ body.pk-partner-shell-active>footer{
+  display:block!important;position:relative!important;inset:auto!important;float:none!important;
+  clear:both!important;width:100%!important;height:auto!important;min-height:68px!important;
+  margin:16px 0 0!important;padding:10px 12px!important
+ }
+ body.pk-partner-shell-active>footer .footer-row{
+  display:grid!important;grid-template-columns:1fr 1fr!important;
+  grid-template-areas:"brand tagline" "status links"!important;
+  align-items:center!important;justify-items:center!important;gap:5px 8px!important;text-align:center!important
+ }
+ body.pk-partner-shell-active>footer .footer-tagline{font-size:9px!important;white-space:normal!important;line-height:1.2!important}
+ body.pk-partner-shell-active>footer .footer-status{font-size:9px!important;white-space:nowrap!important}
+ body.pk-partner-shell-active>footer .footer-links{width:auto!important;justify-content:center!important;gap:10px!important;margin:0!important}
 }
 </style>
 </body>
