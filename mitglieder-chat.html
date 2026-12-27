@@ -1186,7 +1186,7 @@ body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% 
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Seitennavigation">
+<nav id="pk-main-navigation" aria-label="Seitennavigation" data-pk-navigation-file="oeffentliche-navigation.html">
 <div class="pk-login-back-row">
 <a class="pk-header-login" href="login.html">Login</a>
 <a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
@@ -1404,5 +1404,6 @@ b.prepend(side,top,overlay);b.classList.add('pk-partner-shell-active');b.dataset
 async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnifiedSupabase;if(!c){c=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=c;}const {data:{session}}=await c.auth.getSession();if(!session)return;const {data:{user}}=await c.auth.getUser();if(!user)return;const {data:customer,error}=await c.from('customers').select('*').eq('auth_user_id',user.id).maybeSingle();if(error||!customer||!['active','approved'].includes(customer.status))return;build(customer,user,c);}catch(e){console.error('Kundenansicht konnte nicht geladen werden:',e);}}
 function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 })();</script>
+<script src="navigation.js" defer></script>
 </body>
 </html>
