@@ -1809,13 +1809,13 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <p aria-live="polite" class="muted" id="customerSettingsMessage">Einstellungen werden geladen ...</p>
 </section>
 <nav aria-label="Kundenbereich" class="customer-section-nav" id="customerSectionNav">
-<button class="customer-section-button" data-section="productCatalogCard" type="button">Produkte ansehen</button>
-<button class="customer-section-button" data-section="walletCard" type="button">Mein Kontostand</button>
-<button class="customer-section-button" data-section="approvedOffersCard" type="button">Angebote ansehen</button>
-<button class="customer-section-button" data-section="generalRequestCard" type="button">Hilfe oder Leistung suchen</button>
-<button class="customer-section-button" data-section="newRequestCard" type="button">Angebot anfragen</button>
-<button class="customer-section-button" data-section="businessSuggestionCard" type="button">Neuen Bereich vorschlagen</button>
-<button class="customer-section-button" data-section="requestsCard" type="button">Meine Anfragen und Nachrichten</button>
+<button aria-controls="productCatalogCard" aria-expanded="false" class="customer-section-button" data-section="productCatalogCard" type="button">Produkte ansehen</button>
+<button aria-controls="walletCard" aria-expanded="false" class="customer-section-button" data-section="walletCard" type="button">Mein Kontostand</button>
+<button aria-controls="approvedOffersCard" aria-expanded="false" class="customer-section-button" data-section="approvedOffersCard" type="button">Angebote ansehen</button>
+<button aria-controls="generalRequestCard" aria-expanded="false" class="customer-section-button" data-section="generalRequestCard" type="button">Hilfe oder Leistung suchen</button>
+<button aria-controls="newRequestCard" aria-expanded="false" class="customer-section-button" data-section="newRequestCard" type="button">Angebot anfragen</button>
+<button aria-controls="businessSuggestionCard" aria-expanded="false" class="customer-section-button" data-section="businessSuggestionCard" type="button">Neuen Bereich vorschlagen</button>
+<button aria-controls="requestsCard" aria-expanded="false" class="customer-section-button" data-section="requestsCard" type="button">Meine Anfragen und Nachrichten</button>
 </nav>
 <section class="customer-wallet-inline" hidden="" id="walletCard">
 <h2>Mein Guthaben</h2>
@@ -2177,7 +2177,10 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   function closeCustomerSections() {
     customerSectionIds.forEach(id => { const el = document.getElementById(id); if (el) el.hidden = true; });
-    document.querySelectorAll(".customer-section-button").forEach(button => button.setAttribute("aria-expanded", "false"));
+    document.querySelectorAll(".customer-section-button").forEach(button => {
+      button.setAttribute("aria-expanded", "false");
+      button.removeAttribute("aria-current");
+    });
   }
   function showCustomerSection(sectionId, scroll = true) {
     if (!customerSectionIds.includes(sectionId)) return;
@@ -2197,7 +2200,10 @@ document.addEventListener("DOMContentLoaded",function(){
     if (target && !wasOpen) {
       target.hidden = false;
       const button = document.querySelector('.customer-section-button[data-section="' + sectionId + '"]');
-      if (button) button.setAttribute("aria-expanded", "true");
+      if (button) {
+        button.setAttribute("aria-expanded", "true");
+        button.setAttribute("aria-current", "page");
+      }
       if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     updateCustomerReturnGreeting();
