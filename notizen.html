@@ -285,7 +285,8 @@ const SUPABASE_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_KEY,
+  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storage: window.sessionStorage } }
 );
 
 let editingId = null;
@@ -493,6 +494,14 @@ async function pruefeZugang() {
     return;
   }
 
+  const { data: isCurrentSession, error: sessionCheckError } =
+    await supabaseClient.rpc("is_current_app_session");
+  if (sessionCheckError || isCurrentSession !== true) {
+    document.getElementById("accessMessage").textContent =
+      "Diese Anmeldung ist nicht mehr die aktuelle Sitzung. Bitte melde dich erneut an.";
+    return;
+  }
+
   const { data: isAdmin, error } =
     await supabaseClient.rpc("is_app_admin");
 
@@ -500,7 +509,6 @@ async function pruefeZugang() {
     document.getElementById("accessMessage").textContent =
       "Zugriff verweigert. Nur Administratoren dürfen diese Seite öffnen.";
 
-    await supabaseClient.auth.signOut();
     return;
   }
 
