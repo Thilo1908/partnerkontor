@@ -373,7 +373,7 @@ render();
       ev.preventDefault();
       login.textContent='Abmeldung ...';
       login.setAttribute('aria-disabled','true');
-      const {error}=await client.auth.signOut();
+      const {error:clearError}=await client.rpc('clear_current_app_session');if(clearError)console.error(clearError);const {error}=await client.auth.signOut({scope:'local'});
       if(error){login.textContent='Abmelden';login.removeAttribute('aria-disabled');return;}
       window.location.href='index.html';
     },{once:true});
