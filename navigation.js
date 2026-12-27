@@ -95,6 +95,7 @@
   }
 
   async function initPartnerKontorNavigation() {
+    await loadDeclaredNavigations();
     const supabaseUrl = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const supabaseKey = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
