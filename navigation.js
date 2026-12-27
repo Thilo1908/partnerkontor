@@ -94,8 +94,38 @@
       .catch(error => console.error("PARTNERKONTOR: Kundenlinks konnten nicht ergänzt werden.", error));
   }
 
+  async function ensureSupabaseLibrary() {
+    if (window.supabase && window.supabase.createClient) return true;
+    if (window.__pkSupabaseLibraryLoading) return window.__pkSupabaseLibraryLoading;
+
+    window.__pkSupabaseLibraryLoading = new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[data-pk-supabase-library]');
+      if (existing) {
+        existing.addEventListener("load", () => resolve(true), { once: true });
+        existing.addEventListener("error", () => reject(new Error("Supabase-Bibliothek konnte nicht geladen werden.")), { once: true });
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+      script.async = true;
+      script.dataset.pkSupabaseLibrary = "true";
+      script.onload = () => resolve(true);
+      script.onerror = () => reject(new Error("Supabase-Bibliothek konnte nicht geladen werden."));
+      document.head.appendChild(script);
+    });
+
+    return window.__pkSupabaseLibraryLoading;
+  }
+
   async function initPartnerKontorNavigation() {
     await loadDeclaredNavigations();
+    try {
+      await ensureSupabaseLibrary();
+    } catch (error) {
+      console.error("PARTNERKONTOR: Supabase-Bibliothek wurde nicht geladen.", error);
+      return;
+    }
     const supabaseUrl = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const supabaseKey = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 
