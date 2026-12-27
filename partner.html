@@ -2397,9 +2397,12 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
         };
         window.__pkPartnerSessionMonitor =
           window.setInterval(pruefeAktuellePartnerSitzung, 10000);
-        document.addEventListener("visibilitychange", () => {
+        const pruefeBeimZurueckkehren = () => {
           if (document.visibilityState === "visible") pruefeAktuellePartnerSitzung();
-        });
+        };
+        document.addEventListener("visibilitychange", pruefeBeimZurueckkehren);
+        window.addEventListener("focus", pruefeAktuellePartnerSitzung);
+        window.addEventListener("pageshow", pruefeAktuellePartnerSitzung);
       }
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
