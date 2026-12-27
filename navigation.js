@@ -194,6 +194,25 @@
       }
 
       document.documentElement.classList.add("pk-customer-logged-in");
+
+      // Kundenkopf wie auf customer.html: auf der Startseite dauerhaft sichtbar.
+      const topbar = document.querySelector(".pk-index-partner-topbar");
+      if (topbar) {
+        const slogan = topbar.querySelector(".pk-index-partner-topbar-slogan");
+        if (slogan) slogan.textContent = "Mein Kundenkonto";
+
+        let account = topbar.querySelector(".pk-customer-top-account-row");
+        if (!account) {
+          account = document.createElement("div");
+          account.className = "pk-customer-top-account-row";
+          account.innerHTML = '<span class="pk-top-account-name"></span><span class="pk-top-account-email"></span><span class="pk-top-account-number"></span>';
+          topbar.appendChild(account);
+        }
+        account.querySelector(".pk-top-account-name").textContent =
+          "Willkommen " + (customer.display_name || [customer.first_name, customer.last_name].filter(Boolean).join(" "));
+        account.querySelector(".pk-top-account-email").textContent = "E-Mail: " + (user.email || customer.email || "");
+        account.querySelector(".pk-top-account-number").textContent = "Kundennummer: " + (customer.customer_number || "");
+      }
       document.querySelectorAll('[data-pk-navigation-file="oeffentliche-navigation.html"]').forEach(nav => {
         applyCustomerNavigation(nav, client);
       });
