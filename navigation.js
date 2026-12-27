@@ -70,7 +70,9 @@
       member.href = "customer.html";
       member.textContent = "Mein Kundenbereich";
       member.classList.remove("pk-member-link");
+      member.classList.add("pk-customer-area-entry");
       member.setAttribute("data-nav-icon", "▣");
+      member.setAttribute("data-role-current", "customer");
     }
 
     if (location.pathname.split("/").pop() === "customer.html") return;
