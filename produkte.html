@@ -827,6 +827,13 @@ body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% 
 @media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-sidebar{width:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-top{left:0!important}.pk-customer-top-account-row{flex-wrap:wrap!important;gap:4px 10px!important}.pk-customer-top-account-row p{white-space:normal!important}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
 </style>
+
+<style id="pk-customer-frame-match">
+/* Inhaltsrahmen wie customer.html: ohne zusätzliche Außenkachel, mit natürlichem Seiten-Scrollen. */
+body.pk-partner-shell-active>main#pk-main-kachel{position:relative!important;inset:auto!important;flex:1 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width,0px))!important;max-width:none!important;height:auto!important;min-height:calc(100dvh - var(--pk-topbar-height,64px) - 48px)!important;margin:0 0 0 var(--pk-sidebar-width,0px)!important;padding:calc(var(--pk-topbar-height,64px) + 18px) 22px 24px!important;overflow-x:hidden!important;overflow-y:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+body.pk-partner-shell-active>footer{position:relative!important;flex:0 0 auto!important;width:calc(100% - var(--pk-sidebar-width,0px))!important;margin:0 0 0 var(--pk-sidebar-width,0px)!important}
+@media(max-width:760px){body.pk-partner-shell-active>main#pk-main-kachel{width:100%!important;min-height:calc(100dvh - 112px)!important;margin:0!important;padding:76px 12px 24px!important}body.pk-partner-shell-active>footer{width:100%!important;margin:0!important}}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
