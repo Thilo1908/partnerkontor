@@ -2371,6 +2371,36 @@ body.pk-partner-shell-active>.pk-site-footer{width:100%;margin-left:0;box-sizing
 
       currentUserId = user.id;
       currentPartnerId = partner.id;
+
+      // Ersetzte Partner-Sitzungen auch bei bereits geöffneter Seite erkennen.
+      if (!window.__pkPartnerSessionMonitorStarted) {
+        window.__pkPartnerSessionMonitorStarted = true;
+        let partnerSessionCheckRunning = false;
+        const pruefeAktuellePartnerSitzung = async () => {
+          if (partnerSessionCheckRunning || document.visibilityState === "hidden") return;
+          partnerSessionCheckRunning = true;
+          try {
+            const { data: current, error: checkError } =
+              await supabaseClient.rpc("is_current_app_session");
+            if (checkError || current !== true) {
+              window.clearInterval(window.__pkPartnerSessionMonitor);
+              const partnerInfo = document.getElementById("partnerInfo");
+              if (partnerInfo) partnerInfo.classList.add("hidden");
+              await supabaseClient.auth.signOut({ scope: "local" });
+              window.location.replace("login.html");
+            }
+          } catch (checkError) {
+            console.error("Partner-Sitzungsprüfung fehlgeschlagen:", checkError);
+          } finally {
+            partnerSessionCheckRunning = false;
+          }
+        };
+        window.__pkPartnerSessionMonitor =
+          window.setInterval(pruefeAktuellePartnerSitzung, 10000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") pruefeAktuellePartnerSitzung();
+        });
+      }
       const partnerProfileEmail = document.getElementById("partnerProfileEmail");
       if (partnerProfileEmail) partnerProfileEmail.value = user.email || "";
       const partnerEmailInfo = document.getElementById("partnerEmailInfo");
