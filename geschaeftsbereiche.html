@@ -830,9 +830,6 @@ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{
  min-width:0!important;margin:0!important;padding:0!important;color:#17344d!important;
  font:14px Arial,sans-serif!important;line-height:1.35!important;white-space:nowrap!important;
 }
-body.pk-partner-shell-active>.pk-partner-top #welcome::before{content:"Willkommen ";font-weight:700!important}
-body.pk-partner-shell-active>.pk-partner-top #welcomeEmail::before{content:"E-Mail: ";font-weight:700!important}
-body.pk-partner-shell-active>.pk-partner-top #customerNumber::before{content:"Kundennummer: ";font-weight:700!important}
 body.pk-partner-shell-active>.pk-partner-top .pk-partner-menu-toggle{display:none!important}
 body.pk-partner-shell-active .pk-partner-sidebar{top:0!important;bottom:0!important;width:276px!important;z-index:10050!important;background:linear-gradient(180deg,#b8d8e8,#91bad0)!important}
 body.pk-partner-shell-active .pk-partner-sidenav{display:flex!important;flex-direction:column!important;gap:0!important;padding:0 13px 18px!important}
@@ -1387,5 +1384,18 @@ async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnified
 function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 })();</script>
 <script src="navigation.js" defer></script>
+<style id="pk-customer-header-active-fix">
+/* Kopfzeilen-Bezeichnungen kommen nur aus den echten HTML-Elementen – keine doppelten CSS-Pseudotexte. */
+body.pk-partner-shell-active>.pk-partner-top #welcome::before,
+body.pk-partner-shell-active>.pk-partner-top #welcomeEmail::before,
+body.pk-partner-shell-active>.pk-partner-top #customerNumber::before{content:none!important;display:none!important}
+/* Der Kundenbereich bleibt zusätzlich zum aktuellen öffentlichen Menüpunkt markiert. */
+body.pk-partner-shell-active .pk-partner-sidebar .pk-partner-sidenav>a.pk-customer-area-link{
+ background:linear-gradient(110deg,#eaf7fc,#d8edf7,#f3fbfe)!important;
+ border:1px solid #c5a15b!important;border-radius:10px!important;
+ color:#17364b!important;box-shadow:inset 0 0 10px #ffffff80!important;
+}
+</style>
+
 </body>
 </html>
