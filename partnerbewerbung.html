@@ -1327,16 +1327,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
-<a href="index.html">Start</a>
-<a href="ueber-uns.html">Über uns</a>
-<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-<a href="kontakt.html">Kontakt</a>
-<a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html">Produkte</a>
-<a href="chat.html">Öffentlicher Chat</a>
-<a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
-</nav>
+<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="partnerbewerbung.html"></nav>
 </header><main id="pk-main-kachel">
 <section class="page-intro">
 <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
@@ -1910,5 +1901,6 @@ applicationForm.addEventListener(
   window.addEventListener("pageshow", restoreFormState);
   document.addEventListener("DOMContentLoaded", restoreFormState);
 })();
-</script></body>
+</script><script src="navigation.js" defer></script>
+</body>
 </html>
