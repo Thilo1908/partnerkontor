@@ -910,7 +910,7 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
+<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
 <a href="index.html">Start</a>
 <a aria-current="page" href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -1244,5 +1244,6 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
 </script>
+<script src="navigation.js" defer></script>
 </body>
 </html>
