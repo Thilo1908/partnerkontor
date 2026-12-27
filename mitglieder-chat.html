@@ -1180,6 +1180,7 @@ body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% 
 @media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-sidebar{width:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-top{left:0!important}.pk-customer-top-account-row{flex-wrap:wrap!important;gap:4px 10px!important}.pk-customer-top-account-row p{white-space:normal!important}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
@@ -1384,5 +1385,56 @@ body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% 
 </script>
 
 <script src="navigation.js" defer></script>
+<script id="pk-customer-identical-shell">
+(function(){
+"use strict";
+const URL="https://gzcsqwnkusvbngljqxbd.supabase.co";
+const KEY="sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+const links=[["⌂","Start","index.html"],["▱","Über uns","ueber-uns.html"],["▦","Geschäftsbereiche","geschaeftsbereiche.html"],["✉","Kontakt","kontakt.html"],["▣","Marktplatz","marktplatz.html"],["◇","Produkte","produkte.html"],["▢","Öffentlicher Chat","chat.html"],["♧","Mitglieder-Chat","mitglieder-chat.html"],["▤","Büro & Speicher","buero-speicher.html"],["?","Fragen & Hilfe","fragen-hilfe.html"]];
+function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;}
+function build(customer,user,client){
+ const b=document.body;if(b.dataset.pkCustomerShellReady==="1")return;
+ const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Kundenbereich-Navigation");
+ const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
+ const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Kunden-Navigation");
+ const actions=el("div","pk-customer-nav-action-row");
+ const logout=el("button","pk-customer-sidebar-logout","Abmelden");logout.type="button";
+ logout.addEventListener("click",async()=>{logout.disabled=true;logout.textContent="Abmeldung läuft ...";try{await client.rpc("clear_current_app_session");await client.auth.signOut({scope:"local"});sessionStorage.removeItem("pk-customer-auth");location.replace("login.html");}catch(err){logout.disabled=false;logout.textContent="Abmelden";console.error("PARTNERKONTOR: Abmeldung fehlgeschlagen.",err);}});
+ actions.append(logout);nav.append(actions);
+ const current=location.pathname.split("/").pop()||"index.html";
+ links.forEach(([icon,label,href])=>{const a=el("a");a.href=href;a.append(el("span","",icon),document.createTextNode(label));if(href===current)a.setAttribute("aria-current","page");nav.append(a);});
+ const member=el("a","pk-customer-area-link");member.href="customer.html";member.append(el("span","","▣"),document.createTextNode("Mein Kundenbereich"));member.setAttribute("aria-current","page");nav.append(member);
+ const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";if(current==="customer.html"&&location.search.includes("einstellungen"))settings.setAttribute("aria-current","page");nav.append(settings);
+ side.append(nav);
+ const top=el("header","pk-partner-top");const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");
+ const row=el("div","pk-customer-top-account-row");
+ const name=customer.display_name||[customer.first_name,customer.last_name].filter(Boolean).join(" ")||customer.full_name||user.email||"Kunde";
+ const email=user.email||customer.email||"";const number=customer.customer_number||"";
+ const w=el("span","pk-top-account-name","Willkommen "+name);
+ const e=el("span","pk-top-account-email","E-Mail: "+email);
+ const n=el("span","pk-top-account-number","Kundennummer: "+number);
+ row.append(w,e,n);top.append(title,row);
+ const overlay=el("div","pk-partner-overlay");
+ const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");top.prepend(toggle);
+ const close=()=>{b.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
+ toggle.addEventListener("click",()=>{const open=b.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});overlay.addEventListener("click",close);
+ b.prepend(side,top,overlay);b.classList.add("pk-partner-shell-active");if(current==="index.html")b.classList.add("pk-partner-start-page");b.dataset.pkCustomerShellReady="1";
+}
+async function start(){
+ try{
+  if(!window.supabase){const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";s.onload=start;document.head.appendChild(s);return;}
+  let client=window.__pkUnifiedSupabase;
+  if(!client){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=client;}
+  const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError||!session)return;
+  const {data:{user},error:userError}=await client.auth.getUser();if(userError||!user)return;
+  const {data:isCurrentSession,error:checkError}=await client.rpc("is_current_app_session");if(checkError||isCurrentSession!==true)return;
+  const {data:customer,error}=await client.from("customers").select("id,first_name,last_name,display_name,customer_number,status,email").eq("auth_user_id",user.id).maybeSingle();
+  if(error||!customer||customer.status!=="active")return;
+  build(customer,user,client);
+ }catch(err){console.error("PARTNERKONTOR: Einheitliche Kundennavigation konnte nicht geladen werden.",err);}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
+</script>
 </body>
 </html>
