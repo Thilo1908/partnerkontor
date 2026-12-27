@@ -453,54 +453,40 @@ body>main#pk-main-kachel{position:relative!important;inset:auto!important;flex:1
 @media(max-width:760px){:root{--pk-sidebar-width:0px;--pk-topbar-height:64px}body{min-height:100vh!important;min-height:100dvh!important}body>.pk-index-partner-topbar{display:none!important}body>header{inset:0 0 auto 0!important;width:100%!important;height:64px!important;min-height:64px!important;max-height:64px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:0 12px!important;overflow:visible!important;border-bottom:1px solid var(--pk-gold)!important;box-shadow:0 2px 10px #173b5712!important}body>header .logo{display:flex!important;flex:0 0 auto!important;width:auto!important;height:64px!important;min-height:64px!important;margin:0!important;padding:0 0 5px!important;border:0!important;font-size:19px!important}body>header .logo{border-bottom:0!important} body>header .logo::after{display:none!important}body>header .logo>.pk-logo-swoosh{left:0!important;bottom:7px!important;width:100%!important}body>header .pk-mobile-menu-toggle{display:inline-flex!important;position:relative!important;z-index:10060!important}body>header nav#pk-main-navigation{position:fixed!important;z-index:10050!important;top:64px!important;left:0!important;right:auto!important;bottom:0!important;width:min(290px,84vw)!important;height:auto!important;max-height:none!important;margin:0!important;padding:14px 12px!important;overflow-y:auto!important;transform:translateX(-105%)!important;transition:transform .22s ease!important;background:linear-gradient(180deg,var(--pk-ice) 0%,var(--pk-ice-dark) 100%)!important;box-shadow:3px 0 14px #102e4426!important}body>header.pk-mobile-menu-open nav#pk-main-navigation{transform:translateX(0)!important}body>header nav#pk-main-navigation>a,body>header nav#pk-main-navigation>a.pk-member-link,body>header nav#pk-main-navigation>a.pk-header-login{min-height:42px!important;margin:3px 0!important}body>main#pk-main-kachel{width:100%!important;min-height:0!important;margin:64px 0 0!important;padding:12px 8px 24px!important}}
 @media(prefers-reduced-motion:reduce){body>header nav#pk-main-navigation{transition:none!important}}@media(max-width:760px){}
 
-/* Fußzeile im normalen Seitenfluss: unten bei kurzem Inhalt, darunter bei langem Inhalt. */
-body > footer {
-  position: relative !important;
-  inset: auto !important;
-  left: auto !important;
-  right: auto !important;
-  bottom: auto !important;
-  z-index: 2 !important;
-  display: flex !important;
-  flex: 0 0 22px !important;
-  align-items: center !important;
-  box-sizing: border-box !important;
-  width: calc(100% - var(--pk-sidebar-width, 276px)) !important;
-  height: 22px !important;
-  min-height: 22px !important;
-  max-height: 22px !important;
-  margin: 0 0 0 var(--pk-sidebar-width, 276px) !important;
-  padding: 0 16px !important;
-  overflow: hidden !important;
-  border: 0 !important;
-  border-top: 1px solid rgba(189,152,79,.45) !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  box-shadow: none !important;
-  transform: none !important;
+/* Fußzeile: bündig am linken Rand des Inhaltsbereichs, ohne zusätzliche Seitenverschiebung. */
+body > footer{
+ position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+ z-index:2!important;display:flex!important;align-items:center!important;box-sizing:border-box!important;
+ width:100%!important;height:22px!important;min-height:22px!important;max-height:22px!important;
+ margin:0!important;padding:0 16px!important;overflow:hidden!important;
+ border-top:1px solid rgba(189,152,79,.45)!important;background:#fff!important;
 }
-body > footer .footer-row {
-  position: relative !important; display: flex !important; align-items: center !important;
-  justify-content: space-between !important; gap: 12px !important; width: 100% !important;
-  height: 100% !important; margin: 0 !important; padding: 0 !important;
-  box-sizing: border-box !important; font: 12px Arial,sans-serif !important;
+body > footer .footer-row{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:12px!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;
+ box-sizing:border-box!important;font:12px Arial,sans-serif!important;
 }
-body > footer .footer-tagline, body > footer .footer-status {
-  margin: 0 !important; color: #55585e !important; font: 12px Arial,sans-serif !important;
-  white-space: nowrap !important;
+body > footer .footer-tagline{
+ flex:0 1 auto!important;margin:0!important;padding:0!important;text-align:left!important;
+ color:#55585e!important;font:12px Arial,sans-serif!important;white-space:nowrap!important;
 }
-body > footer .footer-status { position: absolute !important; left: 50% !important; transform: translateX(-50%) !important; }
-body > footer .footer-links { display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:16px !important; margin-left:auto !important; white-space:nowrap !important; }
-body > footer .footer-links p { margin:0 !important; }
-body > footer .footer-links p:first-child, body > footer .footer-links p:last-child { transform: translateX(-16px) !important; }
-body > footer .footer-links a { color:#263b4b !important; font:12px Arial,sans-serif !important; text-decoration:none !important; }
-body > footer .footer-links a:hover { color:#b99045 !important; }
-@media(max-width:760px) {
-  body > footer { width:100% !important; margin:0 !important; padding:0 8px !important; }
-  body > footer .footer-row { gap:6px !important; }
-  body > footer .footer-tagline, body > footer .footer-status, body > footer .footer-links a { font-size:10px !important; }
+body > footer .footer-status{
+ position:static!important;left:auto!important;transform:none!important;flex:0 0 auto!important;
+ margin:0 auto!important;padding:0!important;color:#55585e!important;font:12px Arial,sans-serif!important;
+ white-space:nowrap!important;
 }
-</style>
+body > footer .footer-links{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:flex-end!important;
+ gap:16px!important;margin:0!important;padding:0!important;white-space:nowrap!important;
+}
+body > footer .footer-links p{margin:0!important;padding:0!important;transform:none!important}
+body > footer .footer-links a{color:#263b4b!important;font:12px Arial,sans-serif!important;text-decoration:none!important}
+body > footer .footer-links a:hover{color:#b99045!important}
+@media(max-width:760px){
+ body > footer{width:100%!important;margin:0!important;padding:0 8px!important}
+ body > footer .footer-row{gap:6px!important}
+ body > footer .footer-tagline,body > footer .footer-status,body > footer .footer-links a{font-size:10px!important}
+}</style>
 <style>
 /* Einheitliche Login-/Zurück-Zeile wie auf index.html */
 body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
@@ -1176,7 +1162,10 @@ body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-settings{
  min-height:34px!important;justify-content:flex-start!important;text-align:left!important;gap:10px!important;
 }
 body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-settings:before{
- flex:0 0 16px!important;width:16px!important;min-width:16px!important;margin:0!important;
+ content:"⚙"!important;display:inline-flex!important;flex:0 0 16px!important;
+ width:16px!important;min-width:16px!important;height:16px!important;
+ align-items:center!important;justify-content:center!important;margin:0 10px 0 0!important;
+ color:#17364b!important;font:16px/1 Arial,sans-serif!important;
 }
 body.pk-partner-shell-active .pk-partner-sidebar .pk-partner-nav-separator{
  box-sizing:border-box!important;width:calc(100% - 8px)!important;margin:8px 4px!important;
