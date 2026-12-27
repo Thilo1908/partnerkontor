@@ -3484,6 +3484,18 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 // Gemeinsame Weiterleitung nach Passwort-Login oder sicherem E-Mail-Link.
 async function weiterNachAnmeldung(user) {
   showMessage("Anmeldung erfolgreich. Zugang wird geprüft ...");
+
+  // Die neue Anmeldung wird serverseitig als einzige aktive Anwendungssitzung registriert.
+  const { data: sessionRegistered, error: sessionRegisterError } =
+    await supabaseClient.rpc("register_current_app_session");
+
+  if (sessionRegisterError || sessionRegistered !== true) {
+    console.error("Sitzungsregistrierung fehlgeschlagen:", sessionRegisterError);
+    await supabaseClient.auth.signOut({ scope: "local" });
+    showMessage("Die Anmeldung konnte nicht als aktuelle Sitzung bestätigt werden. Bitte melde dich erneut an.");
+    return;
+  }
+
   const { error: auditError } = await supabaseClient.rpc("log_my_auth_event", { p_event_type: "login" });
   if (auditError) console.error("Login-Protokollierung fehlgeschlagen:", auditError);
 
