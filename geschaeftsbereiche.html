@@ -1469,14 +1469,16 @@ body.pk-partner-shell-active>main#pk-main-kachel{
  box-sizing:border-box!important;padding:96px 18px 24px!important;
 }
 body.pk-partner-shell-active>footer{
- margin:0!important;width:100%!important;max-width:100%!important;
- position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;
- transform:none!important;box-sizing:border-box!important;flex:0 0 22px!important;
+ /* body reserviert links Platz für die feste Navigation; Fußzeile muss diesen Innenabstand ausgleichen. */
+ display:block!important;position:relative!important;
+ margin:0 0 0 -287px!important;width:calc(100% + 287px)!important;max-width:none!important;
+ left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;
+ box-sizing:border-box!important;flex:0 0 22px!important;
 }
 @media(max-width:900px){
  body.pk-partner-shell-active{padding-left:240px!important}
  body.pk-partner-shell-active>main#pk-main-kachel{padding:96px 14px 24px!important}
- body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}
+ body.pk-partner-shell-active>footer{margin:0 0 0 -240px!important;width:calc(100% + 240px)!important}
 }
 @media(max-width:700px){
  body.pk-partner-shell-active{padding:62px 0 0!important}
