@@ -3906,7 +3906,8 @@ async function pruefeZugang() {
         const { data: current, error } = await supabaseClient.rpc("is_current_app_session");
         if (error || current !== true) {
           window.clearInterval(window.__pkAdminSessionMonitor);
-          status.textContent = "Diese Anmeldung wurde durch eine neuere Anmeldung ersetzt. Du wirst abgemeldet.";
+          const statusElement = document.getElementById("status");
+          if (statusElement) statusElement.textContent = "Diese Anmeldung wurde durch eine neuere Anmeldung ersetzt. Du wirst abgemeldet.";
           document.getElementById("dashboard")?.classList.add("hidden");
           await supabaseClient.auth.signOut({ scope: "local" });
           window.location.replace("login.html");
