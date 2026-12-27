@@ -1006,7 +1006,7 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Seitennavigation">
+<nav id="pk-main-navigation" aria-label="Seitennavigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="index.html">
 <div class="pk-login-back-row">
 <a class="pk-header-login" href="login.html">Login</a>
 <a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
@@ -1318,5 +1318,6 @@ body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!impor
   document.body.insertBefore(topbar, header);
 })();
 </script>
+<script src="navigation.js" defer></script>
 </body>
 </html>
