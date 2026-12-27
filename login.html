@@ -3691,7 +3691,7 @@ passwordSetupForm.addEventListener("submit", async function(event) {
     loginForm.style.display = "block";
     recoveryMode = false;
     recoveryReady = false;
-    await supabaseClient.auth.signOut();
+    await supabaseClient.auth.signOut({ scope: "local" });
     showMessage("Dein neues Passwort wurde erfolgreich gespeichert. Du kannst dich jetzt mit deiner E-Mail-Adresse und dem neuen Passwort anmelden.");
   } catch (error) {
     showMessage("Beim Speichern ist ein Fehler aufgetreten: " + error.message);
