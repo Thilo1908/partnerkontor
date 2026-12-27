@@ -1,6 +1,48 @@
 (function () {
   "use strict";
 
+
+  async function loadExternalNavigation(target, file, activeHref) {
+    if (!target || !file) return false;
+    try {
+      const response = await fetch(file, { cache: "no-cache" });
+      if (!response.ok) throw new Error("Navigation nicht erreichbar: " + file);
+      target.innerHTML = await response.text();
+      target.querySelectorAll("a[href]").forEach(link => {
+        const href = link.getAttribute("href");
+        if (href && activeHref && href.split("#")[0] === activeHref) {
+          link.setAttribute("aria-current", "page");
+        } else if (link.getAttribute("aria-current") === "page") {
+          link.removeAttribute("aria-current");
+        }
+      });
+      target.dispatchEvent(new CustomEvent("pk:navigation-loaded", { bubbles: true, detail: { file } }));
+      return true;
+    } catch (error) {
+      console.error("PARTNERKONTOR: Externe Navigation konnte nicht geladen werden.", error);
+      return false;
+    }
+  }
+
+  window.pkLoadExternalNavigation = loadExternalNavigation;
+
+  async function loadDeclaredNavigations() {
+    const targets = document.querySelectorAll("[data-pk-navigation-file]");
+    for (const target of targets) {
+      await loadExternalNavigation(
+        target,
+        target.getAttribute("data-pk-navigation-file"),
+        target.getAttribute("data-pk-active-href") || location.pathname.split("/").pop()
+      );
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadDeclaredNavigations, { once: true });
+  } else {
+    loadDeclaredNavigations();
+  }
+
   async function initPartnerKontorNavigation() {
     const supabaseUrl = "https://gzcsqwnkusvbngljqxbd.supabase.co";
     const supabaseKey = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
