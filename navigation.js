@@ -180,19 +180,16 @@
 
       const { data: customer, error: customerError } = await client
         .from("customers")
-        .select("*")
+        .select("id, first_name, last_name, display_name, customer_number, status, email, phone, postal_code")
         .eq("auth_user_id", user.id)
         .maybeSingle();
 
-      if (customerError || !customer) {
+      if (customerError) {
+        console.error("PARTNERKONTOR: Kundenkonto konnte auf dieser Seite nicht geprüft werden.", customerError);
         return;
       }
-
-      if (
-        customer.status &&
-        customer.status !== "active" &&
-        customer.status !== "approved"
-      ) {
+      if (!customer || customer.status !== "active") {
+        console.warn("PARTNERKONTOR: Kein aktives Kundenkonto für die Navigation erkannt.");
         return;
       }
 
