@@ -833,7 +833,7 @@ body.pk-partner-shell-active>footer{margin-left:287px!important;width:calc(100% 
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
+<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
 <a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
@@ -979,5 +979,6 @@ b.prepend(side,top,overlay);b.classList.add('pk-partner-shell-active');b.dataset
 async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnifiedSupabase;if(!c){c=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=c;}const {data:{session}}=await c.auth.getSession();if(!session)return;const {data:{user}}=await c.auth.getUser();if(!user)return;const {data:customer,error}=await c.from('customers').select('*').eq('auth_user_id',user.id).maybeSingle();if(error||!customer||!['active','approved'].includes(customer.status))return;build(customer,user,c);}catch(e){console.error('Kundenansicht konnte nicht geladen werden:',e);}}
 function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 })();</script>
+<script src="navigation.js" defer></script>
 </body>
 </html>
