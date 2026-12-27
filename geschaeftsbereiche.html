@@ -1146,7 +1146,7 @@ body.pk-partner-shell-active .pk-partner-sidebar .pk-partner-nav-separator{
 :root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746}
 html,body{min-height:100%;height:auto!important;margin:0!important;overflow-x:hidden!important;overflow-y:auto!important}
 body.pk-partner-shell-active{
- display:block!important;min-height:100vh!important;min-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;min-height:100vh!important;min-height:100dvh!important;
  padding:78px 0 0 276px!important;box-sizing:border-box!important;
  background:#e7f4fa!important;color:#203746!important;overflow:visible!important
 }
@@ -1238,8 +1238,8 @@ body.pk-partner-shell-active .pk-customer-sidebar-sections a{
  font:400 13px Arial,sans-serif!important;line-height:1.2!important;text-decoration:none!important
 }
 body.pk-partner-shell-active>main#pk-main-kachel{
- position:relative!important;inset:auto!important;display:block!important;box-sizing:border-box!important;
- width:auto!important;max-width:none!important;min-width:0!important;min-height:calc(100vh - 100px)!important;
+ position:relative!important;inset:auto!important;display:block!important;flex:1 0 auto!important;box-sizing:border-box!important;
+ width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;
  margin:0!important;padding:24px!important;overflow:visible!important;left:auto!important;right:auto!important;
  background:transparent!important;border:0!important;box-shadow:none!important
 }
@@ -1266,7 +1266,7 @@ body.pk-partner-shell-active>footer{
  position:relative!important;z-index:2;inset:auto!important;
  flex:0 0 auto!important;display:flex!important;align-items:center!important;
  width:100%!important;min-height:24px!important;height:24px!important;
- margin:0!important;padding:0 16px!important;box-sizing:border-box!important;
+ margin:auto 0 0!important;padding:0 16px!important;box-sizing:border-box!important;
  border:0!important;border-top:1px solid #c5a15b!important;
  border-radius:0!important;background:#fff!important;
 }
