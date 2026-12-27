@@ -1042,7 +1042,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 <button class="pk-mobile-menu-toggle" type="button" aria-label="Menü öffnen" aria-controls="pk-main-navigation" aria-expanded="false">
   <span></span><span></span><span></span>
 </button>
-<nav id="pk-main-navigation" aria-label="Seitennavigation">
+<nav id="pk-main-navigation" aria-label="Seitennavigation" data-pk-navigation-file="oeffentliche-navigation.html">
 <div class="pk-login-back-row">
 <a class="pk-header-login" href="login.html">Login</a>
 <a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
@@ -1405,5 +1405,6 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
   }
 </style>
 
+<script src="navigation.js" defer></script>
 </body>
 </html>
