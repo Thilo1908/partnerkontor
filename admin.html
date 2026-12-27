@@ -2582,6 +2582,32 @@ Abbrechen
 </table>
 </div>
 </div>
+<div class="panel" style="margin-top:22px" id="customerProductAccessPanel">
+  <div class="toolbar"><h2>Einzelne Produkte freischalten</h2><button class="secondary" id="reloadCustomerProductAccess" type="button">Liste aktualisieren</button></div>
+  <p>Hier wird ein bestimmtes veröffentlichtes Produkt für einen einzelnen Kunden freigeschaltet oder gesperrt. Der öffentliche Produktkatalog bleibt davon unberührt.</p>
+  <div class="form-grid">
+    <label>Kunde
+      <select id="accessCustomerSelect"><option value="">Kunde auswählen</option></select>
+    </label>
+    <label>Veröffentlichtes Produkt
+      <select id="accessProductSelect"><option value="">Produkt auswählen</option></select>
+    </label>
+    <label>Freischaltung gültig bis (optional)
+      <input id="accessExpiresAt" type="date"/>
+    </label>
+    <label>Interne Notiz (optional)
+      <input id="accessNotes" type="text" maxlength="500" placeholder="z. B. Produktbuchung"/>
+    </label>
+  </div>
+  <div class="toolbar" style="margin-top:12px">
+    <button class="primary" id="grantCustomerProductAccess" type="button">Produkt freischalten</button>
+    <button class="secondary" id="revokeCustomerProductAccess" type="button">Freischaltung sperren</button>
+  </div>
+  <div class="message" id="customerProductAccessMessage" aria-live="polite">Kunden und Produkte werden geladen ...</div>
+  <div class="table-wrap">
+    <table><thead><tr><th>Kunde</th><th>Produkt</th><th>Status</th><th>Gültig ab</th><th>Gültig bis</th></tr></thead><tbody id="customerProductAccessTable"></tbody></table>
+  </div>
+</div>
 </section>
 <section class="hidden" id="subscriptionSection">
 <div class="toolbar">
@@ -3080,6 +3106,7 @@ const notebookSection = document.getElementById("notebookSection");
   if (page === "customers") {
     customerSection.classList.remove("hidden");
     await Promise.all([ladeKunden(), ladeKundenarchiv(), ladeKontoloeschantraege()]);
+    await ladeProduktfreischaltungen();
   }
 
   if (page === "offers") {
@@ -4507,6 +4534,82 @@ document.getElementById("logout")
   });
 
 
+let customerProductAccessRows = [];
+let accessProducts = [];
+
+function kundenLabel(customer) {
+  const name = customer.full_name || [customer.first_name, customer.last_name].filter(Boolean).join(" ") || customer.name || "Kunde";
+  return (customer.customer_number || customer.customer_no || "Ohne Kundennummer") + " – " + name;
+}
+
+async function ladeProduktfreischaltungen() {
+  const message = document.getElementById("customerProductAccessMessage");
+  const customerSelect = document.getElementById("accessCustomerSelect");
+  const productSelect = document.getElementById("accessProductSelect");
+  if (!message || !customerSelect || !productSelect) return;
+  message.textContent = "Kunden, Produkte und Freischaltungen werden geladen ...";
+  const [{data: products,error: productError},{data: accessRows,error: accessError}] = await Promise.all([
+    supabaseClient.from("partner_products").select("id,title,status").eq("status","published").order("title"),
+    supabaseClient.from("customer_product_access").select("id,customer_id,product_id,status,starts_at,expires_at,notes").order("created_at",{ascending:false})
+  ]);
+  if (productError || accessError) {
+    message.textContent = "Daten konnten nicht geladen werden: " + (productError?.message || accessError?.message);
+    return;
+  }
+  accessProducts = products || [];
+  customerSelect.replaceChildren(new Option("Kunde auswählen",""));
+  customers.forEach(customer => customerSelect.add(new Option(kundenLabel(customer),customer.id)));
+  productSelect.replaceChildren(new Option("Produkt auswählen",""));
+  accessProducts.forEach(product => productSelect.add(new Option(product.title || "Produkt",product.id)));
+  customerProductAccessRows = accessRows || [];
+  const productNames = new Map(accessProducts.map(product => [product.id,product.title]));
+  const customerNames = new Map(customers.map(customer => [customer.id,kundenLabel(customer)]));
+  const table = document.getElementById("customerProductAccessTable");
+  table.innerHTML = customerProductAccessRows.map(row => {
+    const status = row.status === "active" ? "Aktiv" : row.status === "revoked" ? "Gesperrt" : "Abgelaufen";
+    const date = value => value ? new Date(value).toLocaleDateString("de-DE") : "Unbegrenzt";
+    return "<tr><td>"+escapeHTML(customerNames.get(row.customer_id) || row.customer_id)+"</td><td>"+escapeHTML(productNames.get(row.product_id) || row.product_id)+"</td><td>"+status+"</td><td>"+date(row.starts_at)+"</td><td>"+date(row.expires_at)+"</td></tr>";
+  }).join("");
+  message.textContent = customerProductAccessRows.length + " gespeicherte Produktfreischaltung(en).";
+}
+
+async function speichereProduktfreischaltung(revoke = false) {
+  const message = document.getElementById("customerProductAccessMessage");
+  const customerId = document.getElementById("accessCustomerSelect").value;
+  const productId = document.getElementById("accessProductSelect").value;
+  if (!customerId || !productId) {
+    message.textContent = "Bitte zuerst einen Kunden und ein Produkt auswählen.";
+    return;
+  }
+  const existing = customerProductAccessRows.find(row => row.customer_id === customerId && row.product_id === productId);
+  const now = new Date().toISOString();
+  let payload;
+  if (revoke) {
+    if (!existing) {
+      message.textContent = "Für diese Kombination besteht noch keine Freischaltung.";
+      return;
+    }
+    payload = {status:"revoked",revoked_at:now,revoked_by:currentAdminUser?.id || null,updated_at:now};
+  } else {
+    const expiry = document.getElementById("accessExpiresAt").value;
+    payload = {
+      customer_id:customerId,product_id:productId,status:"active",
+      starts_at:now,expires_at:expiry ? new Date(expiry+"T23:59:59").toISOString() : null,
+      granted_by:currentAdminUser?.id || null,revoked_at:null,revoked_by:null,
+      notes:document.getElementById("accessNotes").value.trim() || null,updated_at:now
+    };
+  }
+  message.textContent = revoke ? "Freischaltung wird gesperrt ..." : "Produkt wird freigeschaltet ...";
+  const {error} = await supabaseClient.from("customer_product_access")
+    .upsert(existing ? {...payload,customer_id:customerId,product_id:productId} : payload,{onConflict:"customer_id,product_id"});
+  if (error) {
+    message.textContent = "Speichern fehlgeschlagen: " + error.message;
+    return;
+  }
+  message.textContent = revoke ? "Produktfreischaltung wurde gesperrt." : "Produkt wurde für diesen Kunden freigeschaltet.";
+  await ladeProduktfreischaltungen();
+}
+
 async function ladeKunden() {
   const message = document.getElementById("customersMessage");
   const table = document.getElementById("customersTable");
@@ -4837,6 +4940,9 @@ document.getElementById("customersTable").addEventListener("click", event => {
   if (button) archiviereKunde(button.dataset.customerArchive);
 });
 document.getElementById("reloadCustomerArchive").addEventListener("click", ladeKundenarchiv);
+document.getElementById("reloadCustomerProductAccess")?.addEventListener("click", ladeProduktfreischaltungen);
+document.getElementById("grantCustomerProductAccess")?.addEventListener("click", () => speichereProduktfreischaltung(false));
+document.getElementById("revokeCustomerProductAccess")?.addEventListener("click", () => speichereProduktfreischaltung(true));
 document.getElementById("customerArchiveTable").addEventListener("click", event => {
   const review = event.target.closest("[data-archive-review]");
   const approve = event.target.closest("[data-archive-approve]");
