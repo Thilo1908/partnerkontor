@@ -50,11 +50,14 @@
       }
 
       const user = userData.user;
+      const { data: isCurrentSession, error: sessionCheckError } =
+        await client.rpc("is_current_app_session");
+      if (sessionCheckError || isCurrentSession !== true) return;
 
       const { data: customer, error: customerError } = await client
         .from("customers")
         .select("*")
-        .eq("user_id", user.id)
+        .eq("auth_user_id", user.id)
         .maybeSingle();
 
       if (customerError || !customer) {
