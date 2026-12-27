@@ -3894,6 +3894,34 @@ async function pruefeZugang() {
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
   await aktualisiereAdminZaehler();
+
+  // Eine auf einem anderen Gerät ersetzte Sitzung auch bei geöffneter Admin-Seite erkennen.
+  if (!window.__pkAdminSessionMonitorStarted) {
+    window.__pkAdminSessionMonitorStarted = true;
+    let sessionCheckRunning = false;
+    const pruefeAktuelleAdminSitzung = async () => {
+      if (sessionCheckRunning || document.visibilityState === "hidden") return;
+      sessionCheckRunning = true;
+      try {
+        const { data: current, error } = await supabaseClient.rpc("is_current_app_session");
+        if (error || current !== true) {
+          window.clearInterval(window.__pkAdminSessionMonitor);
+          status.textContent = "Diese Anmeldung wurde durch eine neuere Anmeldung ersetzt. Du wirst abgemeldet.";
+          document.getElementById("dashboard")?.classList.add("hidden");
+          await supabaseClient.auth.signOut({ scope: "local" });
+          window.location.replace("login.html");
+        }
+      } catch (error) {
+        console.error("Sitzungsprüfung fehlgeschlagen:", error);
+      } finally {
+        sessionCheckRunning = false;
+      }
+    };
+    window.__pkAdminSessionMonitor = window.setInterval(pruefeAktuelleAdminSitzung, 10000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") pruefeAktuelleAdminSitzung();
+    });
+  }
 }
 
 async function ladeSuchradius() {
