@@ -3849,6 +3849,15 @@ async function pruefeZugang() {
     return;
   }
 
+  const { data: isCurrentSession, error: sessionCheckError } =
+    await supabaseClient.rpc("is_current_app_session");
+  if (sessionCheckError || isCurrentSession !== true) {
+    status.textContent = "Diese Anmeldung ist nicht mehr die aktuelle Sitzung. Bitte melde dich erneut an.";
+    await supabaseClient.auth.signOut({ scope: "local" });
+    window.location.replace("login.html");
+    return;
+  }
+
   const { data: admin, error: adminError } =
     await supabaseClient.rpc("is_app_admin");
 
@@ -4453,8 +4462,10 @@ document.getElementById("logout")
     }
 
     // Danach die Sitzung beenden.
+    const { error: clearError } = await supabaseClient.rpc("clear_current_app_session");
+    if (clearError) console.error("Sitzung konnte nicht freigegeben werden:", clearError);
     const { error: logoutError } =
-      await supabaseClient.auth.signOut();
+      await supabaseClient.auth.signOut({ scope: "local" });
 
     if (logoutError) {
       alert("Abmeldung fehlgeschlagen: " + logoutError.message);
