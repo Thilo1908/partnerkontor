@@ -3574,7 +3574,9 @@ function checkoutMeldung(text, type="") {
     try {
       // Die Abmeldung darf nicht davon abhängen, ob die optionale
       // Protokollierung erreichbar ist.
-      const { error: logoutError } = await supabaseClient.auth.signOut();
+      const { error: clearError } = await supabaseClient.rpc("clear_current_app_session");
+      if (clearError) console.error("Sitzung konnte nicht freigegeben werden:", clearError);
+      const { error: logoutError } = await supabaseClient.auth.signOut({ scope: "local" });
 
       if (logoutError) {
         throw logoutError;
