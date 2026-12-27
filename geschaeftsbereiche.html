@@ -805,70 +805,101 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-top{left:0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
 </style>
 <style id="pk-customer-layout-parity">
-/* Kopfzeile wie in customer.html: Titel und Kundendaten in EINER Zeile */
+/* Identische Maße, Typografie und Abstände wie customer.html */
+:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746}
+body.pk-partner-shell-active{padding:78px 0 0 276px!important;background:#e7f4fa!important;color:#203746!important;min-height:100vh!important;box-sizing:border-box!important}
 body.pk-partner-shell-active>.pk-partner-top{
- position:fixed!important;top:0!important;left:287px!important;right:0!important;
- width:auto!important;height:78px!important;min-height:78px!important;
- box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;
- align-items:center!important;gap:18px!important;padding:10px 24px!important;
- margin:0!important;background:#fff!important;border-bottom:1px solid #c5a15b!important;
- box-shadow:0 2px 10px #173b5712!important;z-index:10040!important;
+ position:fixed!important;top:0!important;left:276px!important;right:0!important;width:auto!important;
+ height:78px!important;min-height:78px!important;box-sizing:border-box!important;
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:14px!important;
+ padding:10px 24px!important;margin:0!important;background:#fff!important;
+ border-bottom:1px solid #c5a15b!important;box-shadow:0 2px 10px #173b5712!important;z-index:10040!important;
 }
 body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{
  display:block!important;flex:0 0 auto!important;margin:0!important;
- color:#17364b!important;font:700 28px Arial,sans-serif!important;
- line-height:1.15!important;white-space:nowrap!important;
+ color:#17364b!important;font:700 32px Arial,sans-serif!important;line-height:1.1!important;white-space:nowrap!important;
 }
 body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{
- position:static!important;display:flex!important;flex:1 1 auto!important;
- flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;
- gap:8px 18px!important;width:auto!important;min-width:0!important;height:auto!important;
- margin:0 4px 0 auto!important;padding:0!important;float:none!important;
- background:transparent!important;border:0!important;box-shadow:none!important;
+ position:static!important;display:flex!important;flex:1 1 auto!important;flex-flow:row nowrap!important;
+ align-items:center!important;justify-content:flex-end!important;gap:8px 18px!important;
+ width:auto!important;min-width:0!important;height:auto!important;margin:0 20px 0 auto!important;
+ padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
 body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{
- display:block!important;position:static!important;flex:0 1 auto!important;
- width:auto!important;margin:0!important;padding:0!important;
- color:#17344d!important;font:14px Arial,sans-serif!important;
- line-height:1.35!important;white-space:nowrap!important;
+ display:block!important;position:static!important;flex:0 1 auto!important;width:auto!important;
+ min-width:0!important;margin:0!important;padding:0!important;color:#17344d!important;
+ font:14px Arial,sans-serif!important;line-height:1.35!important;white-space:nowrap!important;
 }
+body.pk-partner-shell-active>.pk-partner-top #welcome::before{content:"Willkommen ";font-weight:700!important}
+body.pk-partner-shell-active>.pk-partner-top #welcomeEmail::before{content:"E-Mail: ";font-weight:700!important}
+body.pk-partner-shell-active>.pk-partner-top #customerNumber::before{content:"Kundennummer: ";font-weight:700!important}
 body.pk-partner-shell-active>.pk-partner-top .pk-partner-menu-toggle{display:none!important}
-body.pk-partner-shell-active .pk-partner-sidebar{top:0!important;bottom:0!important;z-index:10050!important}
-body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-settings{
- position:relative!important;display:flex!important;align-items:center!important;
- gap:9px!important;margin:3px 13px 8px!important;width:calc(100% - 26px)!important;
- min-height:38px!important;padding:8px 11px!important;
+body.pk-partner-shell-active .pk-partner-sidebar{top:0!important;bottom:0!important;width:276px!important;z-index:10050!important;background:linear-gradient(180deg,#b8d8e8,#91bad0)!important}
+body.pk-partner-shell-active .pk-partner-sidenav{display:flex!important;flex-direction:column!important;gap:0!important;padding:0 13px 18px!important}
+body.pk-partner-shell-active .pk-partner-sidenav>a,
+body.pk-partner-shell-active .pk-partner-sidenav>button{
+ display:flex!important;align-items:center!important;gap:10px!important;box-sizing:border-box!important;
+ width:100%!important;min-height:34px!important;margin:1px 0!important;padding:7px 11px!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#17364b!important;text-decoration:none!important;font:600 14px Arial,sans-serif!important;
+ line-height:1.2!important;text-align:left!important;cursor:pointer!important;
 }
-body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-settings:before{
- content:"";display:inline-block;flex:0 0 16px;width:16px;height:16px;margin-right:10px;
- background-color:#29495b;
+body.pk-partner-shell-active .pk-partner-sidenav>a:hover,
+body.pk-partner-shell-active .pk-partner-sidenav>button:hover,
+body.pk-partner-shell-active .pk-partner-sidenav>a[aria-current="page"]{
+ background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important;
+}
+body.pk-partner-shell-active .pk-partner-sidenav>a.pk-customer-area-link[aria-current="page"]{
+ background:linear-gradient(110deg,#eaf7fc,#d8edf7,#f3fbfe)!important;border-color:#c5a15b!important;color:#17364b!important;
+}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-nav-action-row{display:flex!important;flex-direction:row!important;gap:6px!important;width:100%!important;margin:1px 0 5px!important;padding:0!important}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout{
+ display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;min-width:0!important;min-height:30px!important;margin:0!important;padding:5px 7px!important;
+ border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;
+ color:#203746!important;font:600 12px Arial,sans-serif!important;line-height:1.25!important;text-align:center!important;
+ white-space:nowrap!important;box-shadow:none!important;transform:none!important;
+}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-settings{
+ display:flex!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;
+ min-height:34px!important;margin:1px 0 5px!important;padding:7px 11px!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#17364b!important;font:600 14px Arial,sans-serif!important;text-align:left!important;cursor:pointer!important;
+}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-settings:before{
+ content:"";display:inline-block;flex:0 0 16px;width:16px;height:16px;margin-right:10px;background-color:#29495b;
  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z%27/%3E%3Cpath d=%27m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z%27/%3E%3C/svg%3E") center/16px 16px no-repeat;
- mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z%27/%3E%3Cpath d=%27m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z%27/%3E%3C/svg%3E") center/16px 16px no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27black%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z%27/%3E%3Cpath d=%27m19.4 15 .1.1a1.7 1.7 0 0 1-2.4 2.4l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a1.7 1.7 0 0 1-3.4 0v-.2a1.7 1.7 0 0 0-2.9-1.2l-.1.1a1.7 1.7 0 0 1-2.4-2.4l-.1-.1a1.7 1.7 0 0 0-1.2-2.9H4a1.7 1.7 0 0 1 0-3.4h.2a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a1.7 1.7 0 0 1 2.4-2.4l.1.1a1.7 1.7 0 0 0 2.9-1.2V2a1.7 1.7 0 0 1 3.4 0v.2a1.7 1.7 0 0 0 2.9 1.2l.1-.1a1.7 1.7 0 0 1 2.4 2.4l.1.1a1.7 1.7 0 0 0 1.2 2.9h.2a1.7 1.7 0 0 1 0 3.4h-.2a1.7 1.7 0 0 0-1.2 2.9Z%27/%3E%3C/svg%3E") center/16px 16px no-repeat;
 }
-body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-sections{
- display:flex!important;flex-direction:column!important;gap:0!important;
- margin:5px 13px 12px 24px!important;padding:8px 0 8px 0!important;
- border:0!important;border-top:0!important;
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-settings:hover{background:#e5f1f7!important;border-color:#c5a15b!important}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-sections{
+ display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;
+ margin:8px 0 0!important;padding:0!important;border:0!important;background:transparent!important;
 }
-body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-sections a{
- display:flex!important;align-items:center!important;min-height:36px!important;
- padding:7px 10px!important;color:#29495b!important;text-decoration:none!important;
- font:400 13px Arial,sans-serif!important;border:0!important;border-radius:0!important;
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-sections a{
+ display:flex!important;align-items:center!important;box-sizing:border-box!important;width:100%!important;
+ min-height:31px!important;margin:0!important;padding:6px 10px!important;border:1px solid transparent!important;
+ border-radius:10px!important;background:transparent!important;color:#29495b!important;
+ text-decoration:none!important;font:400 13px Arial,sans-serif!important;line-height:1.2!important;
 }
-body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-sections a:hover{
- color:#17364b!important;background:#e5f1f7!important;
-}
+body.pk-partner-shell-active .pk-partner-sidenav .pk-customer-sidebar-sections a:hover{background:#e5f1f7!important;color:#17364b!important}
+body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% - 276px)!important;box-sizing:border-box!important}
 @media(max-width:900px){
- body.pk-partner-shell-active>.pk-partner-top{left:240px!important;padding:8px 14px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{font-size:23px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{gap:5px 9px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:12px!important}
+ body.pk-partner-shell-active{padding-left:240px!important}
+ body.pk-partner-shell-active .pk-partner-sidebar{width:240px!important}
+ body.pk-partner-shell-active>.pk-partner-top{left:240px!important}
+ body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}
 }
 @media(max-width:700px){
+ body.pk-partner-shell-active{padding:62px 0 0!important}
+ body.pk-partner-shell-active .pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}
+ body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}
  body.pk-partner-shell-active>.pk-partner-top{left:0!important;height:auto!important;min-height:62px!important;flex-flow:row wrap!important;padding:8px 12px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{font-size:22px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;margin:0!important;gap:4px 10px!important}
- body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:12px!important;white-space:normal!important}
+ body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{font-size:24px!important}
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;flex-flow:row wrap!important;justify-content:flex-start!important;gap:4px 10px!important;margin:0!important}
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:15px!important;white-space:normal!important}
+ body.pk-partner-shell-active>main{padding:14px!important}
+ body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}
 }
 </style>
 <style id="pk-customer-view-overrides">
