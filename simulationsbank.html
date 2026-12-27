@@ -45,7 +45,7 @@
 <script>
 const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+const supabaseClient = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:true,persistSession:true,autoRefreshToken:true,storage:window.sessionStorage}});
 const sender=document.getElementById('sender'), senderEmail=document.getElementById('senderEmail'), message=document.getElementById('message'), submit=document.getElementById('submit');
 let currentUserId=null, currentEmail='';
 function euro(cents){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100)}
@@ -56,7 +56,9 @@ async function init(){
   if(sessionError||!sessionData.session){location.href='login.html';return}
   let {data:verifiedData,error:verifiedError}=await supabaseClient.auth.getUser();
   if(verifiedError||!verifiedData?.user){const refreshed=await supabaseClient.auth.refreshSession();if(!refreshed.error&&refreshed.data?.session){const check=await supabaseClient.auth.getUser();verifiedData=check.data;verifiedError=check.error}}
-  if(verifiedError||!verifiedData?.user){await supabaseClient.auth.signOut();location.href='login.html';return}
+  if(verifiedError||!verifiedData?.user){location.href='login.html';return}
+  const {data:isCurrentSession,error:sessionCheckError}=await supabaseClient.rpc('is_current_app_session');
+  if(sessionCheckError||isCurrentSession!==true){await supabaseClient.auth.signOut({scope:'local'});location.replace('login.html');return}
   const user=verifiedData.user;
   const {data:partner,error}=await supabaseClient.from('partners').select('id,partner_number,company_name,first_name,last_name,display_name,status').eq('auth_user_id',user.id).maybeSingle();
   if(error||!partner||partner.status!=='approved'){setMessage('Kein freigegebener Partnerzugang gefunden.','error');return}
