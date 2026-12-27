@@ -1065,7 +1065,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 <body>
 <header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
+<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
 <a aria-label="Zurück zur Startseite" class="pk-registration-back-link" href="index.html">Zurück</a>
 <a href="index.html">Start</a>
 <a href="ueber-uns.html">Über uns</a>
@@ -1119,5 +1119,6 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
   document.body.insertBefore(topbar, header);
 })();
 </script>
+<script src="navigation.js" defer></script>
 </body>
 
