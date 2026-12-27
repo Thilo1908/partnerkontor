@@ -2327,6 +2327,39 @@ document.addEventListener("DOMContentLoaded",function(){
       return;
     }
 
+    // Ersetzte Kundensitzungen wie im Partnerbereich laufend erkennen.
+    if (!window.__pkCustomerSessionMonitorStarted) {
+      window.__pkCustomerSessionMonitorStarted = true;
+      let customerSessionCheckRunning = false;
+      const pruefeAktuelleKundensitzung = async () => {
+        if (customerSessionCheckRunning || document.visibilityState === "hidden") return;
+        customerSessionCheckRunning = true;
+        try {
+          const { data: current, error: checkError } =
+            await supabaseClient.rpc("is_current_app_session");
+          if (checkError || current !== true) {
+            window.clearInterval(window.__pkCustomerSessionMonitor);
+            const customerShell = document.querySelector(".customer-shell");
+            if (customerShell) customerShell.hidden = true;
+            await supabaseClient.auth.signOut({ scope: "local" });
+            window.location.replace("login.html");
+          }
+        } catch (checkError) {
+          console.error("Kunden-Sitzungsprüfung fehlgeschlagen:", checkError);
+        } finally {
+          customerSessionCheckRunning = false;
+        }
+      };
+      window.__pkCustomerSessionMonitor =
+        window.setInterval(pruefeAktuelleKundensitzung, 10000);
+      const pruefeBeimZurueckkehren = () => {
+        if (document.visibilityState === "visible") pruefeAktuelleKundensitzung();
+      };
+      document.addEventListener("visibilitychange", pruefeBeimZurueckkehren);
+      window.addEventListener("focus", pruefeAktuelleKundensitzung);
+      window.addEventListener("pageshow", pruefeAktuelleKundensitzung);
+    }
+
     const headerLoginLink = document.getElementById("headerLoginLink");
     const headerLogoutButton = document.getElementById("logoutButton");
     if (headerLoginLink) headerLoginLink.style.display = "none";
@@ -2365,38 +2398,6 @@ const user = session.user;
     currentCustomer = customer;
     currentUser = user;
 
-    // Ersetzte Kundensitzungen wie im Partnerbereich laufend erkennen.
-    if (!window.__pkCustomerSessionMonitorStarted) {
-      window.__pkCustomerSessionMonitorStarted = true;
-      let customerSessionCheckRunning = false;
-      const pruefeAktuelleKundensitzung = async () => {
-        if (customerSessionCheckRunning || document.visibilityState === "hidden") return;
-        customerSessionCheckRunning = true;
-        try {
-          const { data: current, error: checkError } =
-            await supabaseClient.rpc("is_current_app_session");
-          if (checkError || current !== true) {
-            window.clearInterval(window.__pkCustomerSessionMonitor);
-            const customerShell = document.querySelector(".customer-shell");
-            if (customerShell) customerShell.hidden = true;
-            await supabaseClient.auth.signOut({ scope: "local" });
-            window.location.replace("login.html");
-          }
-        } catch (checkError) {
-          console.error("Kunden-Sitzungsprüfung fehlgeschlagen:", checkError);
-        } finally {
-          customerSessionCheckRunning = false;
-        }
-      };
-      window.__pkCustomerSessionMonitor =
-        window.setInterval(pruefeAktuelleKundensitzung, 10000);
-      const pruefeBeimZurueckkehren = () => {
-        if (document.visibilityState === "visible") pruefeAktuelleKundensitzung();
-      };
-      document.addEventListener("visibilitychange", pruefeBeimZurueckkehren);
-      window.addEventListener("focus", pruefeAktuelleKundensitzung);
-      window.addEventListener("pageshow", pruefeAktuelleKundensitzung);
-    }
 
     // Nur tatsächlich vorhandene Partnerkonten zur Auswahl anbieten.
     const partnerChoiceLabel = document.getElementById("delPartnerChoiceLabel");
