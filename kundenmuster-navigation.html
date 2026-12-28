@@ -3564,6 +3564,14 @@ function checkoutMeldung(text, type="") {
   const response=await fetch('kunden-navigation.html',{cache:'no-cache'});
   if(!response.ok)throw new Error('Kunden-Navigation konnte nicht geladen werden.');
   const template=document.createElement('template');template.innerHTML=await response.text();
+  const memberChatLink=template.content.querySelector('a[href="mitglieder-chat.html"]');
+  if(memberChatLink&&!template.content.querySelector('a[href="produkte.html"]')){
+    const productLink=el('a','','Produkte');
+    productLink.href='produkte.html';
+    productLink.setAttribute('data-nav-icon','◇');
+    productLink.setAttribute('data-pk-product-link','');
+    memberChatLink.after(productLink);
+  }
   const customerLink=template.content.querySelector('[data-role-current="customer"]');
   const currentPath=window.location.pathname.split('/').pop()||'index.html';
   template.content.querySelectorAll('a').forEach(a=>{const icon=a.getAttribute('data-nav-icon');if(icon){const span=el('span','',icon);if(icon==='✉'){span.textContent='✉︎';span.style.color='#000000';span.style.fontFamily='Arial,sans-serif';}a.insertBefore(span,a.firstChild);a.removeAttribute('data-nav-icon');}a.removeAttribute('data-role-current');const target=(a.getAttribute('href')||'').split(/[?#]/)[0];if(target===currentPath||target==='customer.html'){a.setAttribute('aria-current','page');}else{a.removeAttribute('aria-current');}});
