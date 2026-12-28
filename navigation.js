@@ -26,29 +26,6 @@
 
   window.pkLoadExternalNavigation = loadExternalNavigation;
 
-  /* Einheitliche Darstellung der zentralen Kundennavigation auf allen Kundenseiten. */
-  function ensureCustomerNavigationStyles() {
-    const existing = document.querySelector('link[data-pk-customer-navigation-styles], link[href^="navigation.css"]');
-    if (existing) {
-      if (existing.sheet) return Promise.resolve(true);
-      return new Promise(resolve => {
-        existing.addEventListener("load", () => resolve(true), { once: true });
-        existing.addEventListener("error", () => resolve(false), { once: true });
-      });
-    }
-    return new Promise(resolve => {
-      const stylesheet = document.createElement("link");
-      stylesheet.rel = "stylesheet";
-      stylesheet.href = "navigation.css?v=20261228-central-customer-nav";
-      stylesheet.dataset.pkCustomerNavigationStyles = "true";
-      stylesheet.onload = () => resolve(true);
-      stylesheet.onerror = () => {
-        console.error("PARTNERKONTOR: Einheitliche Kundennavigation konnte nicht gestaltet werden.");
-        resolve(false);
-      };
-      document.head.appendChild(stylesheet);
-    });
-  }
 
   async function loadDeclaredNavigations() {
     const targets = document.querySelectorAll("[data-pk-navigation-file]");
@@ -285,7 +262,6 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-customer-area-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","16");s.setAttribute("height","16");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#17364b");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const h=document.createElementNS("http://www.w3.org/2000/svg","circle");h.setAttribute("cx","12");h.setAttribute("cy","8");h.setAttribute("r","3.2");const b=document.createElementNS("http://www.w3.org/2000/svg","path");b.setAttribute("d","M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3");s.append(h,b);return s;}
 async function initCustomerShell(){
  const body=document.body;if(!body||body.dataset.pkCustomerView==="1")return;
- await ensureCustomerNavigationStyles();
  let client=window.__pkUnifiedSupabase;
  if(!client){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=client;}
  const {data:{session},error:se}=await client.auth.getSession();if(se||!session)return;
