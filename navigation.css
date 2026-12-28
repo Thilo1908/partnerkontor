@@ -195,3 +195,55 @@ body.pk-partner-start-page>footer{
   filter:none!important;
   opacity:1!important;
 }
+
+
+/* Kundenkopf: Titel und Kontodaten vollständig innerhalb der verfügbaren Breite halten. */
+body.pk-partner-shell-active > .pk-partner-top{
+  box-sizing:border-box!important;
+  min-width:0!important;
+  overflow:hidden!important;
+}
+.pk-partner-top > .pk-partner-top-slogan{
+  flex:0 0 auto!important;
+  min-width:0!important;
+  max-width:34%!important;
+}
+.pk-partner-top > .pk-customer-top-account-row{
+  display:grid!important;
+  flex:1 1 0!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  align-items:center!important;
+  gap:6px 16px!important;
+  min-width:0!important;
+  width:0!important;
+  margin-left:auto!important;
+}
+.pk-partner-top .pk-customer-top-account-row > p{
+  display:block!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0!important;
+  overflow-wrap:anywhere!important;
+  word-break:normal!important;
+  white-space:normal!important;
+  color:#17344d!important;
+  font:600 14px/1.25 Arial,sans-serif!important;
+}
+.pk-partner-top .pk-customer-top-account-row > p strong{
+  font-weight:700!important;
+}
+@media(max-width:1100px){
+  .pk-partner-top{gap:10px!important;padding-left:16px!important;padding-right:16px!important}
+  .pk-partner-top > .pk-partner-top-slogan{font-size:22px!important;max-width:29%!important}
+  .pk-partner-top > .pk-customer-top-account-row{gap:5px 9px!important}
+  .pk-partner-top .pk-customer-top-account-row > p{font-size:12px!important}
+}
+@media(max-width:700px){
+  .pk-partner-top{height:auto!important;min-height:var(--pk-topbar)!important;flex-wrap:wrap!important;align-content:center!important;overflow:visible!important}
+  .pk-partner-top > .pk-partner-top-slogan{max-width:none!important;font-size:19px!important}
+  .pk-partner-top > .pk-customer-top-account-row{
+    flex:1 1 100%!important;width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    margin:0!important;gap:3px 7px!important
+  }
+  .pk-partner-top .pk-customer-top-account-row > p{font-size:10px!important}
+}
