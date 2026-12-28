@@ -4943,5 +4943,55 @@ body.pk-partner-shell-active>.pk-partner-top{
 }
 </style>
 
+
+<style id="pk-index-layout-repair-20261228">
+/* Startseite: Kundenrahmen sauber neben dem Inhalt statt darüber. */
+:root{--pk-sidebar:276px!important;--pk-topbar:78px!important}
+body.pk-partner-shell-active{
+  display:block!important;
+  padding-top:var(--pk-topbar)!important;
+  padding-right:0!important;
+  padding-bottom:0!important;
+  padding-left:var(--pk-sidebar)!important;
+  overflow-x:hidden!important;
+}
+body.pk-partner-shell-active>.pk-partner-sidebar{
+  position:fixed!important;top:0!important;left:0!important;bottom:0!important;
+  width:var(--pk-sidebar)!important;max-width:var(--pk-sidebar)!important;
+  z-index:10030!important;transform:none!important;
+}
+body.pk-partner-shell-active>.pk-partner-top{
+  position:fixed!important;top:0!important;left:var(--pk-sidebar)!important;
+  right:0!important;width:auto!important;height:var(--pk-topbar)!important;
+  z-index:10020!important;
+}
+body.pk-partner-shell-active>main#pk-main-kachel,
+body.pk-partner-shell-active>main.customer-shell{
+  position:relative!important;left:auto!important;right:auto!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;box-sizing:border-box!important;
+}
+body.pk-partner-shell-active .pk-partner-sidebar .pk-partner-top-slogan,
+body.pk-partner-shell-active .pk-partner-sidebar .customer-account-details{
+  max-width:100%!important;
+}
+body.pk-partner-shell-active .pk-partner-sidebar .customer-account-details.account-data-row{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:5px!important;width:100%!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:700px){
+  :root{--pk-sidebar:0px!important;--pk-topbar:62px!important}
+  body.pk-partner-shell-active{padding-left:0!important}
+  body.pk-partner-shell-active>.pk-partner-sidebar{
+    width:min(290px,84vw)!important;max-width:min(290px,84vw)!important;
+    transform:translateX(-105%)!important;
+  }
+  body.pk-partner-shell-active.pk-partner-menu-open>.pk-partner-sidebar{
+    transform:translateX(0)!important;
+  }
+  body.pk-partner-shell-active>.pk-partner-top{left:0!important}
+}
+</style>
+
 </body>
 </html>
