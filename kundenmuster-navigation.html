@@ -1854,6 +1854,8 @@ document.addEventListener("DOMContentLoaded",function(){
       .eq("customer_id", currentCustomer.id);
     if (error) {
       console.error("Produktfreischaltungen konnten nicht geladen werden:", error);
+      syncCustomerProductNavigation();
+      publishCustomerAccessState();
       return;
     }
     const now = Date.now();
@@ -1905,7 +1907,10 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 
   document.addEventListener("pk:navigation-loaded", event => {
-    if (event.detail?.file === "kunden-navigation.html") syncCustomerProductNavigation();
+    if (event.detail?.file === "kunden-navigation.html") {
+      syncCustomerProductNavigation();
+      publishCustomerAccessState();
+    }
   });
 
   function customerProductAccessLabel(productId) {
