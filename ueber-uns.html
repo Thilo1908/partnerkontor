@@ -906,6 +906,20 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 @media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}.pk-partner-top{left:240px!important}body.pk-partner-shell-active>footer{margin-left:240px!important;width:calc(100% - 240px)!important}}
 @media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}.pk-partner-top{left:0!important}.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%)}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}body.pk-partner-shell-active>main{padding:14px!important}body.pk-partner-shell-active>footer{margin:0!important;width:100%!important}}
 </style>
+
+<style id="pk-ueber-uns-header-overlap-fix">
+/* Kopfzeile bei schmaler Browserbreite/Zoom ohne überlagerte Kundendaten */
+@media (max-width: 1100px){
+ body.pk-partner-shell-active>.pk-partner-top{gap:8px!important;padding-left:12px!important;padding-right:12px!important;}
+ body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{display:none!important;}
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{display:flex!important;flex:1 1 0!important;min-width:0!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-content:center!important;gap:2px 14px!important;overflow:hidden!important;}
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{flex:0 1 auto!important;min-width:0!important;max-width:100%!important;font-size:12px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+}
+@media (max-width:700px){
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{gap:1px 8px!important;}
+ body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:10px!important;}
+}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
