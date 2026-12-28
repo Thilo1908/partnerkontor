@@ -3093,71 +3093,7 @@ body > footer {
   }
 }
 </style>
-<div aria-hidden="true" hidden="" id="pk-registration-modal">
-<main aria-labelledby="pk-registration-title" aria-modal="true" class="registration-card" role="dialog">
-<h1 id="pk-registration-title">Wie möchten Sie sich registrieren?</h1>
-<p class="intro">Wählen Sie den passenden Registrierungsweg bei
-      <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>.
-    </p>
-<div class="choices">
-<section class="choice">
-<h2>KUNDENREGISTRIERUNG</h2>
-<p>Suchen Sie einen passenden Anbieter oder möchten Sie eine Anfrage stellen? Registrieren Sie sich für Ihren persönlichen Zugang.</p>
-<a class="gold-button" href="kundenregistrierung.html">Kundenkonto erstellen</a>
-</section>
-<section class="choice">
-<h2>Partnerregistrierung</h2>
-<p>Möchten Sie Ihr Unternehmen vorstellen und Partner bei <span class="pk-brand-inline">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span> werden? Stellen Sie Ihr Unternehmen vor und wählen Sie Ihre Branchen und Leistungen aus.</p>
-<a class="gold-button" href="partnerbewerbung.html">Partnerkonto erstellen</a>
-</section>
-</div>
-<a class="back" href="#seitenende" onclick="pkSchliesseRegistrierung(true, event);">← Zurück zur Startseite</a>
-</main>
-</div><script id="pk-registration-modal-script">
-let pkRegistrierungsScrollPosition = 0;
-function pkOeffneRegistrierung(event) {
-  if (event) event.preventDefault();
-  pkRegistrierungsScrollPosition = window.scrollY || window.pageYOffset || 0;
-  const modal = document.getElementById("pk-registration-modal");
-  if (!modal) return;
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden", "false");
-  document.body.classList.add("pk-registration-open");
-  document.body.style.overflow = "hidden";
-}
-function pkSchliesseRegistrierung(zumSeitenende = false, event) {
-  if (event) event.preventDefault();
-  const modal = document.getElementById("pk-registration-modal");
-  if (!modal) return;
-  modal.hidden = true;
-  modal.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("pk-registration-open");
-  document.body.style.overflow = "";
-  if (zumSeitenende) {
-    // Der Zurück-Button schließt die Kachel und führt zum Anfang der Startseite.
-    requestAnimationFrame(() => {
-      const scrollbereich = document.querySelector("body > main");
-      if (scrollbereich) scrollbereich.scrollTo({ top: 0, behavior: "smooth" });
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-  } else {
-    // Das X schließt nur das Fenster und lässt die bisherige Seitenposition bestehen.
-    requestAnimationFrame(() => window.scrollTo(0, pkRegistrierungsScrollPosition));
-  }
-}
-document.addEventListener("keydown", function(event) {
-  if (event.key === "Escape") pkSchliesseRegistrierung();
-});
-document.addEventListener("click", function(event) {
-  const modal = document.getElementById("pk-registration-modal");
-  if (modal && event.target === modal) pkSchliesseRegistrierung();
-});
-</script><script id="pk-start-scroll-reset">
-document.addEventListener("DOMContentLoaded", function () {
-  const main = document.querySelector("body > main#pk-main-kachel");
-  if (main) main.scrollTop = 0;
-});
-</script>
+
 <style id="pk-final-page-scroll-fix">
 /* Gesamte Seite scrollt; der Inhaltsbereich ist kein eigener Scrollcontainer. */
 html, body {
@@ -3965,46 +3901,7 @@ body > footer {
   pointer-events:none !important;
 }
 </style>
-<script id="pk-help-search-script">
-(() => {
-  const input = document.getElementById('pk-help-search');
-  const grid = document.querySelector('#pk-help-page .pk-help-grid');
-  if (!input || !grid) return;
-  const cards = Array.from(grid.querySelectorAll('.pk-help-card'));
-  const empty = document.createElement('div');
-  empty.className = 'pk-help-no-results';
-  empty.id = 'pk-help-no-results';
-  empty.textContent = 'Zu diesem Suchbegriff wurde keine passende Erklärung gefunden. Versuchen Sie ein anderes Stichwort oder nehmen Sie Kontakt mit uns auf.';
-  grid.insertAdjacentElement('afterend', empty);
 
-  const normalize = value => value.toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const runSearch = () => {
-    const query = normalize(input.value.trim());
-    let visibleCards = 0;
-    cards.forEach(card => {
-      const details = Array.from(card.querySelectorAll('details'));
-      const heading = normalize(card.querySelector('h2')?.textContent || '');
-      if (!query || heading.includes(query)) {
-        card.classList.remove('pk-help-hidden');
-        details.forEach(item => item.classList.remove('pk-help-hidden'));
-        visibleCards++;
-        return;
-      }
-      let visibleDetails = 0;
-      details.forEach(item => {
-        const match = normalize(item.textContent).includes(query);
-        item.classList.toggle('pk-help-hidden', !match);
-        if (match) visibleDetails++;
-      });
-      const showCard = visibleDetails > 0;
-      card.classList.toggle('pk-help-hidden', !showCard);
-      if (showCard) visibleCards++;
-    });
-    empty.style.display = query && visibleCards === 0 ? 'block' : 'none';
-  };
-  input.addEventListener('input', runSearch);
-})();
-</script>
 
 <script id="pk-unified-customer-view">(function(){
  if(window.__pkCentralCustomerNavigation)return;
