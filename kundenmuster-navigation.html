@@ -3538,6 +3538,26 @@ function checkoutMeldung(text, type="") {
     sectionNav.classList.remove('pk-partner-section-bar');
     sectionNav.classList.add('pk-customer-sidebar-sections');
     nav.append(sectionNav);
+  }else{
+    /* Die sieben Kunden-Unterbereiche aus customer.html bleiben auch auf dieser Inhaltsseite erreichbar. */
+    const customerSections=[
+      ['▦','Produkte ansehen','productCatalogCard'],
+      ['€','Mein Kontostand','walletCard'],
+      ['◇','Angebote ansehen','approvedOffersCard'],
+      ['?','Hilfe oder Leistung suchen','generalRequestCard'],
+      ['✉','Angebot anfragen','newRequestCard'],
+      ['＋','Neuen Bereich vorschlagen','businessSuggestionCard'],
+      ['▤','Meine Anfragen und Nachrichten','requestsCard']
+    ];
+    const sectionLinks=el('div','pk-customer-sidebar-sections');
+    sectionLinks.setAttribute('aria-label','Kundenbereich');
+    customerSections.forEach(([icon,label,id])=>{
+      const link=el('a','pk-customer-sidebar-section-link');
+      link.href='customer.html?bereich='+encodeURIComponent(id);
+      link.append(el('span','',icon),document.createTextNode(label));
+      sectionLinks.append(link);
+    });
+    nav.append(sectionLinks);
   }
   sidebar.append(nav);
   const top=el('header','pk-partner-top');
@@ -3807,5 +3827,22 @@ body.pk-partner-shell-active #customerSectionNav.pk-customer-sidebar-sections .c
 .pk-partner-nav-separator{margin:8px 4px!important}
 </style>
 
+<style id="pk-customer-sidebar-section-links">
+.pk-partner-sidenav .pk-customer-sidebar-section-link{
+  display:flex!important;width:100%!important;min-height:34px!important;
+  align-items:center!important;gap:10px!important;margin:1px 0!important;
+  padding:7px 11px!important;border:1px solid transparent!important;
+  border-radius:10px!important;background:transparent!important;
+  color:#17364b!important;text-decoration:none!important;
+  text-align:left!important;font:400 13px Arial,sans-serif!important;
+  line-height:1.2!important;
+}
+.pk-partner-sidenav .pk-customer-sidebar-section-link>span:first-child{
+  display:inline-flex;flex:0 0 16px;width:16px;align-items:center;justify-content:center;
+}
+.pk-partner-sidenav .pk-customer-sidebar-section-link:hover{
+  background:#e5f1f7!important;border-color:#c5a15b!important;
+}
+</style>
 </body>
 </html>
