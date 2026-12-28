@@ -910,15 +910,7 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
 </button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
-<a href="index.html">Start</a>
-<a aria-current="page" href="ueber-uns.html">Über uns</a>
-<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-<a href="kontakt.html">Kontakt</a>
-<a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html">Produkte</a>
-<a href="chat.html">Öffentlicher Chat</a>
-</nav>
+<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html"></nav>
 </header><main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><section class="pk-about pk-milestone-about" id="ueber-uns">
 <div class="pk-milestone-shell">
@@ -1019,6 +1011,26 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
   const toggle = document.querySelector(".pk-mobile-menu-toggle");
   const navigation = document.getElementById("pk-main-navigation");
   if (!header || !toggle || !navigation) return;
+
+  /* Die öffentliche Navigation kommt zentral aus oeffentliche-navigation.html.
+     Der Zurück-Link bleibt eine seitenbezogene Ergänzung und wird nach dem Laden ergänzt. */
+  navigation.addEventListener("pk:navigation-loaded", () => {
+    const login = navigation.querySelector(".pk-header-login");
+    if (!login || navigation.querySelector(".pk-login-back-row")) return;
+    const row = document.createElement("div");
+    row.className = "pk-login-back-row";
+    row.appendChild(login);
+    const back = document.createElement("a");
+    back.className = "pk-back-link";
+    back.href = "index.html";
+    back.textContent = "Zurück";
+    back.setAttribute("aria-label", "Zur vorherigen Seite zurück");
+    back.addEventListener("click", event => {
+      if (window.history.length > 1) { event.preventDefault(); window.history.back(); }
+    });
+    row.appendChild(back);
+    navigation.prepend(row);
+  });
 
   function setMenuOpen(open) {
     header.classList.toggle("pk-mobile-menu-open", open);
