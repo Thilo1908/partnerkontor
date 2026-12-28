@@ -279,7 +279,7 @@ async function initCustomerShell(){
  actions.append(logout);nav.append(actions);
  const response=await fetch("kunden-navigation.html",{cache:"no-cache"});if(!response.ok)throw new Error("Kundennavigation nicht erreichbar.");
  const template=document.createElement("template");template.innerHTML=await response.text();
- template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=icon==="✉"?mailIcon():el("span","pk-nav-icon",icon);a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=icon==="✉"?mailIcon():el("span","pk-nav-icon",icon);a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current||href==="customer.html")a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const navigationLink=template.content.querySelector('a[href="kundenmuster-navigation.html"]');if(navigationLink)navigationLink.remove();
  nav.append(template.content);
  /* Doppelte unverbundene Überschrift entfernen; den verlinkten Symbol-Button beibehalten. */
