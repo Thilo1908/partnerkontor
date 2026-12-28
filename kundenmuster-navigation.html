@@ -1701,6 +1701,76 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 #customerCard { background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 </style>
   <link rel="stylesheet" href="navigation.css?v=20261228-nav-icons-aligned">
+
+<style id="pk-help-content-layout">
+/* Seiteninhalt klar unterhalb der fixierten Kopfzeile und rechts neben der Navigation platzieren. */
+body.pk-partner-shell-active > main#pk-main-kachel{
+  position:relative!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:calc(100vh - var(--pk-topbar,94px))!important;
+  height:auto!important;
+  margin:var(--pk-topbar,94px) 0 0 var(--pk-sidebar,308px)!important;
+  padding:22px 26px 48px!important;
+  overflow:visible!important;
+  background:#eaf4fb!important;
+}
+body.pk-partner-shell-active #pk-page-content{
+  display:block!important;
+  width:100%!important;
+  max-width:1440px!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  padding:0!important;
+}
+#pk-help-page{width:100%;margin:0 auto;color:#20364a}
+#pk-help-page .pk-help-hero{
+  margin:0 0 22px!important;padding:22px 26px!important;
+  background:#fff!important;border:1px solid #d5e5ef!important;
+  border-top:3px solid #c9a65b!important;border-radius:12px!important;
+  box-shadow:0 3px 12px rgba(23,54,75,.07)!important;
+}
+#pk-help-page .pk-help-eyebrow{
+  margin:0 0 8px!important;color:#60798b!important;
+  font-size:12px!important;font-weight:700!important;letter-spacing:.08em!important;
+}
+#pk-help-page h1{margin:0 0 12px!important;color:#17364b!important;font-size:30px!important;line-height:1.2!important}
+#pk-help-page .pk-help-hero>p:not(.pk-help-eyebrow){margin:0 0 16px!important;line-height:1.55!important}
+#pk-help-page .pk-help-search-wrap{display:grid;grid-template-columns:1fr;gap:7px;margin:16px 0 12px!important}
+#pk-help-page .pk-help-search-label{font-weight:700;color:#17364b}
+#pk-help-page #pk-help-search{width:100%;min-height:44px;padding:10px 13px;border:1px solid #c7d9e5;border-radius:7px;background:#fbfdff;font:15px Arial,sans-serif}
+#pk-help-page .pk-help-search-hint{margin:4px 0 0!important;color:#60798b;font-size:13px;line-height:1.4}
+#pk-help-page .pk-help-button{
+ display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 17px;
+ border:1px solid #b99650;border-radius:7px;background:#edf6fb;color:#17364b;
+ font-weight:700;text-decoration:none;
+}
+#pk-help-page .pk-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 20px!important}
+#pk-help-page .pk-help-card,#pk-help-page .pk-help-assistant{
+ min-width:0;padding:18px 20px;background:#fff;border:1px solid #d5e5ef;
+ border-left:3px solid #c9a65b;border-radius:10px;box-shadow:0 2px 9px rgba(23,54,75,.05)
+}
+#pk-help-page .pk-help-card h2,#pk-help-page .pk-help-assistant h2{margin:0 0 12px;color:#17364b;font-size:21px}
+#pk-help-page .pk-help-card details{border-top:1px solid #e5edf2;padding:10px 0}
+#pk-help-page .pk-help-card summary{cursor:pointer;color:#29495b;font-weight:600;line-height:1.4}
+#pk-help-page .pk-help-card details p{margin:8px 0 2px;color:#526b7c;line-height:1.5}
+#pk-help-page .pk-help-assistant{margin-top:0}
+#pk-help-page .pk-help-assistant p{line-height:1.5}
+@media(max-width:900px){
+ body.pk-partner-shell-active > main#pk-main-kachel{padding:16px 14px 36px!important}
+ #pk-help-page .pk-help-grid{grid-template-columns:1fr}
+ #pk-help-page .pk-help-hero{padding:18px}
+ #pk-help-page h1{font-size:25px!important}
+}
+@media(max-width:700px){
+ body.pk-partner-shell-active > main#pk-main-kachel{
+  margin:var(--pk-topbar,94px) 0 0 0!important;padding:14px 10px 30px!important;
+ }
+ #pk-help-page .pk-help-card{padding:15px}
+}
+</style>
 </head>
 <body data-pk-partner-shell="">
 <header class="pk-site-header">
