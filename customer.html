@@ -2065,7 +2065,19 @@ document.addEventListener("DOMContentLoaded",function(){
         && (!row.expires_at || new Date(row.expires_at).getTime() > now);
       customerProductAccess.set(row.product_id, { active, status: row.status });
     });
+    syncCustomerProductNavigation();
   }
+
+  function syncCustomerProductNavigation() {
+    const hasActiveProductAccess = [...customerProductAccess.values()].some(access => access.active);
+    document.querySelectorAll('[data-pk-product-link]').forEach(link => {
+      link.hidden = !hasActiveProductAccess;
+    });
+  }
+
+  document.addEventListener("pk:navigation-loaded", event => {
+    if (event.detail?.file === "kunden-navigation.html") syncCustomerProductNavigation();
+  });
 
   function customerProductAccessLabel(productId) {
     const access = customerProductAccess.get(productId);
