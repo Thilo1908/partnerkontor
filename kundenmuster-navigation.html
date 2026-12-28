@@ -3522,12 +3522,28 @@ function checkoutMeldung(text, type="") {
       settingsTile.type='button';
       settingsTile.setAttribute('aria-expanded','false');
       settingsTile.addEventListener('click',()=>{
-        original.click();
-        const isOpen=original.getAttribute('aria-expanded')==='true';
-        settingsTile.setAttribute('aria-expanded',String(isOpen));
-        settingsTile.classList.toggle('is-active',isOpen);
-        if(isOpen){settingsTile.setAttribute('aria-current','page');}
-        else{settingsTile.removeAttribute('aria-current');current.setAttribute('aria-current','page');}
+        const panel=document.getElementById('customerSettingsPanel');
+        if(!panel)return;
+        const isOpen=!panel.hidden;
+        panel.hidden=isOpen;
+        const expanded=String(!isOpen);
+        original.setAttribute('aria-expanded',expanded);
+        original.textContent=isOpen?'Einstellungen':'Einstellungen schließen';
+        settingsTile.setAttribute('aria-expanded',expanded);
+        settingsTile.classList.toggle('is-active',!isOpen);
+        if(!isOpen){
+          settingsTile.setAttribute('aria-current','page');
+          current.removeAttribute('aria-current');
+        }else{
+          settingsTile.removeAttribute('aria-current');
+          current.setAttribute('aria-current','page');
+        }
+        const greeting=document.getElementById('customerReturnGreeting');
+        if(greeting){
+          const anotherSectionOpen=['productCatalogCard','walletCard','approvedOffersCard','generalRequestCard','newRequestCard','businessSuggestionCard','requestsCard']
+            .some(id=>{const section=document.getElementById(id);return !!(section&&!section.hidden);});
+          greeting.hidden=!isOpen||anotherSectionOpen;
+        }
       });
     }
   }
