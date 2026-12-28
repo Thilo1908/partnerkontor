@@ -1250,5 +1250,36 @@ body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-logout:foc
  body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}
 }
 </style>
+<style id="pk-customer-shell-layout-correction">
+/* Über uns: doppelte alte Seitenverschiebung deaktivieren.
+   Die zentrale Kundennavigation aus navigation.js liefert Sidebar und Kopfzeile. */
+body.pk-partner-shell-active{
+  display:flex!important;flex-direction:column!important;
+  width:100%!important;min-height:100vh!important;min-height:100dvh!important;
+  padding:var(--pk-topbar,78px) 0 0 0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+body.pk-partner-shell-active>main#pk-main-kachel{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  flex:1 0 auto!important;box-sizing:border-box!important;
+  width:calc(100% - var(--pk-sidebar,276px))!important;max-width:none!important;
+  min-width:0!important;min-height:calc(100dvh - var(--pk-topbar,78px))!important;height:auto!important;
+  margin:0 0 0 var(--pk-sidebar,276px)!important;
+  padding:18px!important;overflow:visible!important;
+}
+body.pk-partner-shell-active>footer{
+  position:relative!important;inset:auto!important;flex:0 0 auto!important;
+  width:calc(100% - var(--pk-sidebar,276px))!important;
+  margin:0 0 0 var(--pk-sidebar,276px)!important;
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active{padding:64px 0 0!important}
+  body.pk-partner-shell-active>main#pk-main-kachel{
+    width:100%!important;min-height:calc(100dvh - 64px)!important;
+    margin:0!important;padding:12px 8px 24px!important;
+  }
+  body.pk-partner-shell-active>footer{width:100%!important;margin:0!important}
+}
+</style>
 </body>
 </html>
