@@ -3824,5 +3824,29 @@ body.pk-partner-shell-active #customerSectionNav.pk-customer-sidebar-sections .c
   background:#e5f1f7!important;border-color:#c5a15b!important;
 }
 </style>
+
+<script id="pk-settings-first-tile">
+/* Nur auf dieser Kundenmusterseite: Einstellungen als erste Kachel anzeigen.
+   Der vorhandene Link bleibt erhalten und öffnet die bestehende Einstellungsfunktion
+   im Kundenbereich über kunden.html?einstellungen=1. */
+(function () {
+  "use strict";
+  function placeSettingsFirst() {
+    const settings = document.querySelector(".pk-partner-sidenav .pk-customer-sidebar-settings");
+    const tiles = document.querySelector(".pk-partner-sidenav .pk-customer-function-links");
+    if (!settings || !tiles) return false;
+    if (tiles.firstElementChild !== settings) tiles.insertBefore(settings, tiles.firstElementChild);
+    settings.setAttribute("aria-label", "Einstellungen öffnen");
+    settings.title = "Einstellungen öffnen";
+    return true;
+  }
+  if (placeSettingsFirst()) return;
+  const observer = new MutationObserver(() => {
+    if (placeSettingsFirst()) observer.disconnect();
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener("load", placeSettingsFirst, { once: true });
+})();
+</script>
 </body>
 </html>
