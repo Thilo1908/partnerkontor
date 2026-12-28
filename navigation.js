@@ -279,9 +279,10 @@ async function initCustomerShell(){
  template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");if(href==="customer.html")return;const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=el("span","",icon==="✉"?"✉︎":icon);if(icon==="✉"){iconNode.style.color="#000000";iconNode.style.fontFamily="Arial,sans-serif";}a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  nav.append(template.content);
  const customerLink=el("a","pk-customer-area-link");customerLink.href="customer.html";customerLink.append(el("span","","▣"),document.createTextNode("Mein Kundenbereich"));if(current==="customer.html")customerLink.setAttribute("aria-current","page");nav.append(customerLink);
- const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";nav.append(settings);
+ 
  nav.append(el("div","pk-partner-nav-separator"));
  const functionGroup=el("div","pk-customer-function-links");functionGroup.setAttribute("aria-label","Kundenfunktionen");
+ const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";settings.setAttribute("aria-label","Einstellungen öffnen");functionGroup.append(settings);
  sections.forEach(([icon,label,id])=>{const a=el("a");a.href="customer.html?bereich="+encodeURIComponent(id);a.append(el("span","",icon),document.createTextNode(label));functionGroup.append(a);});nav.append(functionGroup);side.append(nav);
  const top=el("header","pk-partner-top");const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
  const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");const row=el("div","pk-customer-top-account-row");
