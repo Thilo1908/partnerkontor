@@ -1735,279 +1735,59 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <nav aria-label="Kundennavigation" id="pk-main-navigation" data-pk-navigation-file="kunden-navigation.html" data-pk-active-href="customer.html"></nav>
 <div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
 </header>
-<main class="customer-shell">
-<div class="card" id="customerCard">
-<div class="customer-account-details account-data-row">
-<p class="account-data-part" id="welcome">Kundenkonto wird geladen ...</p>
-<p class="account-data-part" id="welcomeEmail"></p>
-<p class="account-data-part" id="customerNumber"></p>
-<p class="muted" hidden="" id="customerEmail"></p>
-</div>
-<div id="customerReturnGreeting" class="customer-return-greeting" role="status" aria-live="polite">
-  <span class="greeting-main">Schön, dass du wieder da bist.</span>
-  <span class="greeting-sub">Dein Kundenbereich ist bereit – für neue Möglichkeiten, starke Angebote und gute Entscheidungen.</span>
-  <span class="greeting-signature">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span>
-</div>
-<section class="customer-settings-panel" hidden="" id="customerSettingsPanel">
-<h3>Kontoeinstellungen</h3>
-<div class="customer-setting-row" style="display:block;margin-bottom:16px">
-<strong>Mein Profil</strong>
-<div class="form-field" style="margin-top:10px">
-<label for="customerProfileEmail">Meine E-Mail-Adresse</label>
-<input aria-readonly="true" autocomplete="email" id="customerProfileEmail" readonly="" type="email"/>
-</div>
-<p class="muted">Diese Adresse ist nur für dich in deinen Profileinstellungen sichtbar.</p>
-</div>
-<div class="customer-setting-row" style="display:block;margin-bottom:16px">
-<strong>Mein Anzeigename</strong>
-<p class="muted">Dieser Name wird anderen Nutzern angezeigt. Deine E-Mail-Adresse bleibt intern.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-<input autocomplete="name" id="customerDisplayName" maxlength="80" placeholder="Dein angezeigter Name" style="flex:1 1 220px;min-width:0;padding:10px;border:1px solid #c9d9e5;border-radius:9px" type="text"/>
-<button id="saveCustomerDisplayName" type="button">Anzeigename speichern</button>
-</div>
-<p aria-live="polite" class="muted" id="customerDisplayNameMessage"></p>
-</div>
-<div class="customer-setting-row">
-<div>
-<strong>Lesebestätigungen senden</strong>
-<p class="muted">Andere dürfen sehen, wann du ihre Nachrichten gelesen hast.</p>
-</div>
-<label class="customer-switch">
-<input checked="" id="customerReadReceiptsToggle" type="checkbox"/>
-<span aria-hidden="true" class="customer-switch-track"></span>
-<span class="customer-switch-label" id="customerReadReceiptsLabel">Ein</span>
-</label>
-</div>
-<div aria-label="Weitere Kontoeinstellungen" class="customer-settings-list">
-<h4>Kontoverwaltung</h4>
-<ul>
-<li>Kundendaten bearbeiten <span>In Vorbereitung</span></li>
-<li>Adresse ändern <span>In Vorbereitung</span></li>
-<li>E-Mail-Adresse ändern <span>In Vorbereitung</span></li>
-<li>Telefonnummer ändern <span>In Vorbereitung</span></li>
-<li>Bedingungen einsehen und Änderungen verwalten <span>In Vorbereitung</span></li>
-<li>Tarifübersicht <span>In Vorbereitung</span></li>
-</ul>
-</div>
-<div class="customer-settings-list" id="customerDeletionPanel" style="margin-top:18px;border:1px solid #b78b3b;border-radius:10px;padding:14px;background:#fff">
-<h4>Konto löschen lassen</h4>
-<p>Du kannst die Löschung deines Kundenkontos, deines Partnerkontos oder beider Konten beantragen. Der Antrag führt nicht zur sofortigen Löschung. Der Admin prüft ihn gesondert.</p>
-<label><input checked="" id="delCustomerChoice" type="checkbox"/> Kundenkonto</label>
-<label id="delPartnerChoiceLabel" style="display:none;margin-top:6px"><input id="delPartnerChoice" type="checkbox"/> Partnerkonto</label>
-<label for="delCustomerReason" style="display:block;margin-top:10px">Grund für die Löschung des Kundenkontos</label>
-<select id="delCustomerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
-<textarea id="delCustomerReasonText" placeholder="Weitere Erläuterung (optional)" rows="2" style="width:100%;margin-top:6px"></textarea>
-<div hidden="" id="delPartnerReasonWrap">
-<label for="delPartnerReason" style="display:block;margin-top:10px">Grund für die Löschung des Partnerkontos</label>
-<select id="delPartnerReason"><option value="">Bitte auswählen</option><option value="no_longer_use">Ich nutze PARTNERKONTOR nicht mehr</option><option value="created_by_mistake">Konto versehentlich erstellt</option><option value="no_longer_needed">Ich benötige das Konto nicht mehr</option><option value="other">Anderer Grund</option></select>
-<textarea id="delPartnerReasonText" placeholder="Weitere Erläuterung (optional)" rows="2" style="width:100%;margin-top:6px"></textarea>
-</div>
-<label style="display:block;margin-top:10px"><input id="delConfirm" type="checkbox"/> Ich bestätige ausdrücklich, dass ich für die ausgewählten Konten einen Löschantrag stellen möchte.</label>
-<button id="submitCustomerDeletionRequest" style="margin-top:10px" type="button">Löschantrag absenden</button>
-<p aria-live="polite" class="muted" id="customerDeletionMessage"></p>
-</div>
-<p aria-live="polite" class="muted" id="customerSettingsMessage">Einstellungen werden geladen ...</p>
-</section>
-<nav aria-label="Kundenbereich" class="customer-section-nav" id="customerSectionNav">
-<button aria-controls="productCatalogCard" aria-expanded="false" class="customer-section-button" data-section="productCatalogCard" type="button">Produkte ansehen</button>
-<button aria-controls="walletCard" aria-expanded="false" class="customer-section-button" data-section="walletCard" type="button">Mein Kontostand</button>
-<button aria-controls="approvedOffersCard" aria-expanded="false" class="customer-section-button" data-section="approvedOffersCard" type="button">Angebote ansehen</button>
-<button aria-controls="generalRequestCard" aria-expanded="false" class="customer-section-button" data-section="generalRequestCard" type="button">Hilfe oder Leistung suchen</button>
-<button aria-controls="newRequestCard" aria-expanded="false" class="customer-section-button" data-section="newRequestCard" type="button">Angebot anfragen</button>
-<button aria-controls="businessSuggestionCard" aria-expanded="false" class="customer-section-button" data-section="businessSuggestionCard" type="button">Neuen Bereich vorschlagen</button>
-<button aria-controls="requestsCard" aria-expanded="false" class="customer-section-button" data-section="requestsCard" type="button">Meine Anfragen und Nachrichten</button>
-</nav>
-<section class="customer-wallet-inline" hidden="" id="walletCard">
-<h2>Mein Guthaben</h2>
-<p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
-<div class="wallet-balance" id="walletBalance">Guthaben wird geladen ...</div>
-<div class="customer-tariff-area" id="subscriptionCard">
-<h3>Meine Tarife</h3>
-<p class="muted">Verfügbare Kundentarife aus der Tarifverwaltung. BASIC, PRO und PREMIUM werden angezeigt, sofern sie dort als aktive Kundentarife hinterlegt sind.</p>
-<div class="form-note" id="currentSubscription">Aktueller Tarif wird geladen ...</div>
-<div class="form-field" style="margin-top:14px">
-<label for="customerPlanSelect">Verfügbarer Tarif</label>
-<select id="customerPlanSelect"><option value="">Tarife werden geladen ...</option></select>
-</div>
-<div aria-live="polite" class="form-note" id="customerPlanDetails">Tarifdetails werden geladen ...</div>
-<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
-<button id="purchaseCustomerPlanButton" type="button">Tarif mit Wallet kaufen</button>
-<button id="reloadCustomerPlansButton" type="button">Tarife aktualisieren</button>
-</div>
-<p aria-live="polite" id="customerPlanMessage"></p>
-</div>
-<h3 class="wallet-history-heading">Meine Wallet-Buchungen</h3>
-<div class="request-list" id="walletTransactions">
-<select aria-label="Wallet-Buchung auswählen" id="walletTransactionSelector" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
-<option value="">Bitte Buchung auswählen</option>
-</select>
-<div class="entry-detail-body" hidden="" id="walletTransactionDetails"></div>
-</div>
-<p aria-live="polite" id="walletMessage"></p>
-<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px;margin:10px 0">
-<button id="reloadWalletButton" type="button">Guthaben aktualisieren</button>
-<button id="walletTopupButton" type="button">Guthaben aufladen</button>
-</div>
-<div hidden="" id="walletCheckoutCard" style="margin-top:16px;padding:16px;border:1px solid #c8ddeb;border-radius:10px;background:#fff">
-<h3>Guthaben aufladen – Testzahlung</h3>
-<p class="muted">Wähle einen Betrag und simuliere anschließend einen Zahlungsablauf. Diese Testumgebung bewegt kein echtes Geld.</p>
-<div class="form-grid">
-<div class="form-field">
-<label for="walletTopupAmount">Aufladebetrag</label>
-<select id="walletTopupAmount">
-<option value="1000">10,00 €</option>
-<option value="2500">25,00 €</option>
-<option value="5000">50,00 €</option>
-<option value="10000">100,00 €</option>
-</select>
-</div>
-<div class="form-field">
-<label for="walletPaymentScenario">Zahlungsverlauf simulieren</label>
-<select id="walletPaymentScenario">
-<option value="success">Zahlung erfolgreich</option>
-<option value="declined">Zahlung abgelehnt</option>
-<option value="cancel">Zahlung abgebrochen</option>
-</select>
-</div>
-</div>
-<p class="muted">Testreferenz: <span id="walletCheckoutReference">wird erstellt</span></p>
-<div class="wallet-actions" style="display:flex;flex-wrap:wrap;gap:10px">
-<button id="walletPayButton" type="button">Testzahlung durchführen</button>
-<button id="walletCancelButton" type="button">Zurück</button>
-</div>
-<p aria-live="polite" id="walletCheckoutStatus"></p>
-<p class="muted">Interne Zahlungssimulation – kein echtes Geld. Es werden keine Kartendaten verarbeitet und keine Zahlung an Stripe gesendet.</p>
-</div>
-</section>
-</div>
-<section class="card customer-section-card" hidden="" id="productCatalogCard">
-<h2>Produktangebote unserer Partner</h2>
-<p class="muted">Hier findest du veröffentlichte Produkte unserer Partner. Die Produktangebote sind getrennt von den freigegebenen Vermittlungsangeboten.</p>
-<div class="product-catalog-tools">
-<input aria-label="Produkte suchen" id="productSearch" placeholder="Produkt oder Beschreibung suchen ..." type="search"/>
-<select aria-label="Nach Kategorie filtern" id="productCategoryFilter"><option value="">Alle Geschäftsbereiche</option></select>
-</div>
-<p aria-live="polite" class="muted" id="productCatalogMessage">Produkte werden geladen ...</p>
-<div class="product-catalog-grid" id="productCatalogList"></div>
-<section aria-live="polite" class="product-detail-panel" hidden="" id="productDetailPanel">
-<div class="product-detail-heading">
-<h3 id="productDetailTitle">Produktdetails</h3>
-<button id="closeProductDetailButton" type="button">Schließen</button>
-</div>
-<div class="product-detail-gallery" id="productDetailGallery"></div>
-<div id="productDetailContent"></div>
-</section>
-<button id="reloadProductCatalogButton" type="button">Produkte aktualisieren</button>
-</section>
-<section class="card customer-section-card" hidden="" id="approvedOffersCard">
-<h2>Freigegebene Partnerangebote</h2>
-<p class="muted">Hier findest du Angebote, die von PARTNERKONTOR geprüft und freigegeben wurden.</p>
-<div class="request-list" id="approvedOffersList">
-<select aria-label="Partnerangebot auswählen" id="approvedOfferSelector" style="width:100%;padding:12px;border:1px solid #c9dce9;border-radius:8px;background:#fff;color:#17344d;font:inherit">
-<option value="">Bitte Partnerangebot auswählen</option>
-</select>
-<div class="entry-detail-body" hidden="" id="approvedOfferDetails"></div>
-</div>
-<p aria-live="polite" id="approvedOffersMessage"></p>
-<button id="reloadApprovedOffersButton" type="button">Angebote aktualisieren</button>
-</section>
-<section class="card customer-section-card" hidden="" id="generalRequestCard">
-<h2>Allgemeine Vermittlungsanfrage</h2>
-<p class="muted">Beschreibe dein Anliegen und wähle den passenden Geschäftsbereich. PARTNERKONTOR leitet die Anfrage an freigegebene Partner weiter, die diesem Geschäftsbereich zugeordnet sind.</p>
-<form id="generalRequestForm">
-<div class="form-grid">
-<div class="form-field full">
-<label for="generalRequestBusinessArea">Geschäftsbereich *</label>
-<select id="generalRequestBusinessArea" required=""><option value="">Geschäftsbereiche werden geladen ...</option></select>
-</div>
-<div class="form-field full">
-<label for="generalRequestSubject">Betreff *</label>
-<input id="generalRequestSubject" maxlength="160" placeholder="Worum geht es?" required=""/>
-</div>
-<div class="form-field full">
-<label for="generalRequestDescription">Beschreibung deines Anliegens *</label>
-<textarea id="generalRequestDescription" maxlength="5000" placeholder="Beschreibe möglichst genau, welche Leistung du suchst." required=""></textarea>
-</div>
-<div class="form-field full">
-<div class="form-note"><strong>So geht es weiter:</strong><p>Deine Anfrage ist noch kein verbindlicher Auftrag. Sie wird passenden, freigegebenen Partnern im ausgewählten Geschäftsbereich angezeigt. Angebote und weitere Kommunikation erfolgen zunächst über PARTNERKONTOR.</p></div>
-</div>
-<div class="form-field full">
-<label class="checkbox-line"><input id="generalRequestConsent" required="" type="checkbox"/><span>Ich bin einverstanden, dass meine Anfrage zur Vermittlung an passende Partner im ausgewählten Geschäftsbereich weitergeleitet wird. Mir ist bekannt, dass daraus noch kein verbindlicher Auftrag entsteht. *</span></label>
-</div>
-</div>
-<p aria-live="polite" id="generalRequestMessage"></p>
-<button class="gold-button" id="submitGeneralRequestButton" type="submit">Vermittlungsanfrage absenden</button>
-</form>
-</section>
-<section class="card customer-section-card" hidden="" id="newRequestCard">
-<h2>Anfrage zu einem Partnerangebot</h2>
-<p class="muted">Wähle zuerst das Angebot und den gewünschten Partner aus. Deine Anfrage wird deinem Kundenkonto und genau diesem Angebot zugeordnet.</p>
-<form id="requestForm">
-<div class="form-grid">
-<div class="form-field full">
-<label for="requestOffer">Partnerangebot auswählen *</label>
-<select id="requestOffer" name="offer_id" required="">
-<option value="">Bitte zuerst ein freigegebenes Angebot auswählen</option>
-</select>
-<p class="muted" id="selectedOfferInfo">Wähle ein Angebot aus der Liste oben oder hier im Formular.</p>
-</div>
-<div class="form-field full" hidden="" id="priceProposalField">
-<label for="requestPriceProposal">Dein Preisvorschlag in Euro</label>
-<input id="requestPriceProposal" min="0.01" name="price_proposal" placeholder="z. B. 250,00" step="0.01" type="number"/>
-</div>
-<div class="form-field full">
-<label for="requestSubject">Betreff *</label>
-<input id="requestSubject" maxlength="160" name="subject" placeholder="Worum geht es?" required=""/>
-</div>
-<div class="form-field full">
-<label for="requestDescription">Beschreibung / gewünschter Leistungsumfang *</label>
-<textarea id="requestDescription" maxlength="5000" name="description" placeholder="Beschreibe dein Anliegen möglichst genau." required=""></textarea>
-</div>
-<div class="form-field full">
-<div class="form-note">
-<strong>So geht es weiter:</strong>
-<p>Deine Anfrage ist noch kein verbindlicher Auftrag. Die weitere Kommunikation und Preisverhandlung erfolgen zunächst anonym über PARTNERKONTOR. Deine Kontaktdaten werden erst sichtbar, wenn du und der Partner dasselbe endgültige Angebot verbindlich bestätigt habt.</p>
-</div>
-</div>
-<div class="form-field full">
-<label class="checkbox-line">
-<input id="requestPrivacyConsent" required="" type="checkbox"/>
-<span>Ich bestätige, dass meine Anfrage zur Bearbeitung an den ausgewählten Partner über PARTNERKONTOR weitergeleitet werden darf. Mir ist bekannt, dass die Anfrage noch keinen verbindlichen Auftrag darstellt. *</span>
-</label>
-</div>
-</div>
-<p aria-live="polite" id="requestFormMessage"></p>
-<button class="gold-button" id="submitRequestButton" type="submit">Anfrage absenden</button>
-</form>
-</section>
-<section class="card customer-section-card" hidden="" id="businessSuggestionCard">
-<h2>Neuen Geschäftsbereich vorschlagen</h2>
-<p class="muted">Fehlt ein Geschäftsbereich auf PARTNERKONTOR? Teile uns deinen Vorschlag mit. Nach einer Prüfung durch die Administration kann er in die Plattform aufgenommen werden.</p>
-<form id="businessSuggestionForm">
-<div class="form-grid">
-<div class="form-field full">
-<label for="suggestionName">Name des Geschäftsbereichs *</label>
-<input id="suggestionName" maxlength="100" name="proposed_name" placeholder="z. B. Garten- und Landschaftsbau" required=""/>
-</div>
-<div class="form-field full">
-<label for="suggestionDescription">Beschreibung *</label>
-<textarea id="suggestionDescription" maxlength="2000" name="description" placeholder="Beschreibe kurz, welche Leistungen zu diesem Geschäftsbereich gehören." required=""></textarea>
-</div>
-</div>
-<p aria-live="polite" id="businessSuggestionMessage"></p>
-<button class="gold-button" id="submitBusinessSuggestionButton" type="submit">Vorschlag einreichen</button>
-</form>
-</section>
-<section class="card customer-section-card" hidden="" id="requestsCard">
-<h2>Meine Anfragen</h2>
-<p class="muted">Hier siehst du den aktuellen Stand deiner Anfragen.</p>
-<div class="request-list" id="requestList">
-<p class="empty-state">Anfragen werden geladen ...</p>
-</div>
-<p aria-live="polite" id="requestListMessage"></p>
-<button id="reloadRequestsButton" type="button">Anfragen aktualisieren</button>
-</section>
-<p id="status"></p>
+<main id="pk-main-kachel">
+  <div class="pk-page-content" id="pk-page-content">
+    <section id="pk-help-page" aria-labelledby="pk-help-title">
+      <div class="pk-help-hero">
+        <p class="pk-help-eyebrow">PARTNERKONTOR · SERVICE</p>
+        <h1 id="pk-help-title">Fragen &amp; Hilfe</h1>
+        <p>Hier finden Sie Antworten zur Nutzung von PARTNERKONTOR. Wenn Ihre Frage nicht beantwortet wird, können Sie uns über den Kontaktbereich erreichen.</p>
+
+        <div class="pk-help-search-wrap">
+          <label class="pk-help-search-label" for="pk-help-search">Was möchten Sie wissen?</label>
+          <input id="pk-help-search" type="search" placeholder="Frage oder Stichwort eingeben …" autocomplete="off" aria-describedby="pk-help-search-hint">
+          <p id="pk-help-search-hint" class="pk-help-search-hint">Durchsucht die Erklärungen für Kunden und Partner sowie die Plattform-Hinweise.</p>
+        </div>
+        <a class="pk-help-button" href="kontakt.html">Kontakt aufnehmen</a>
+      </div>
+
+      <div class="pk-help-grid">
+        <article class="pk-help-card">
+          <h2>Für Kunden</h2>
+          <details><summary>Wie finde ich einen passenden Anbieter?</summary><p>Wählen Sie den passenden Geschäftsbereich oder nutzen Sie die Suche. Je nach Angebot können Sie direkt Kontakt aufnehmen oder eine Anfrage einstellen.</p></details>
+          <details><summary>Wie funktioniert eine Vermittlung?</summary><p>PARTNERKONTOR stellt den Kontakt zwischen Interessenten und Anbietern her. Angebot, Vertrag und Leistung werden direkt zwischen den Beteiligten vereinbart.</p></details>
+          <details><summary>Wer ist mein Vertragspartner?</summary><p>Bei einer Vermittlung ist grundsätzlich der jeweilige Anbieter Ihr Vertragspartner. PARTNERKONTOR wird nicht selbst Verkäufer oder Leistungserbringer.</p></details>
+        </article>
+
+        <article class="pk-help-card">
+          <h2>Für Partner</h2>
+          <details><summary>Wie werde ich Partner?</summary><p>Sie können sich über den Registrierungsbereich bewerben. Je nach Geschäftsbereich und Tätigkeit können Nachweise erforderlich sein. Die Freigabe erfolgt nach Prüfung durch die Administration.</p></details>
+          <details><summary>Kann ich Produkte anbieten?</summary><p>Freigegebene Partner können – soweit die jeweilige Funktion bereitgestellt ist – eigene Produkte und Angebote einstellen. Für externe Partnerangebote ist zusätzlich eine technische Anbindung und eine Vermittlungsvereinbarung erforderlich.</p></details>
+          <details><summary>Wie werden externe Verkäufe vermittelt?</summary><p>Der externe Anbieter bleibt Verkäufer und wickelt den Kauf selbst ab. PARTNERKONTOR kann Produktdaten anzeigen, Interessenten weiterleiten und erfolgreiche Vermittlungen erfassen, sofern die externe Plattform eine technische Rückmeldung ermöglicht.</p></details>
+        </article>
+
+        <article class="pk-help-card">
+          <h2>Marktplatz &amp; externe Angebote</h2>
+          <details><summary>Wer verkauft ein Produkt auf dem Marktplatz?</summary><p>Bei eigenen Partnerangeboten verkauft der jeweilige Partner. Bei externen Angeboten verkauft der externe Anbieter über seine eigene Plattform. PARTNERKONTOR vermittelt lediglich den Kontakt.</p></details>
+          <details><summary>Wer übernimmt Zahlung, Versand und Rückgabe?</summary><p>Bei externen Angeboten übernimmt dies ausschließlich der externe Anbieter nach seinen dort geltenden Bedingungen. PARTNERKONTOR nimmt den Kaufpreis nicht entgegen.</p></details>
+          <details><summary>Werden externe Produkte automatisch aktualisiert?</summary><p>Das ist möglich, wenn der Anbieter eine geeignete Schnittstelle, einen Produktdatenexport oder eine andere vereinbarte Datenübertragung bereitstellt. Ohne diese Anbindung können Verfügbarkeit und Preis nicht zuverlässig automatisch synchronisiert werden.</p></details>
+        </article>
+
+        <article class="pk-help-card">
+          <h2>Konto &amp; Sicherheit</h2>
+          <details><summary>Wie werden Partner geprüft?</summary><p>Die Administration prüft die für Rechtsform und Geschäftsbereich erforderlichen Unternehmens- und Tätigkeitsnachweise. Nicht jeder Nachweis ist für jede Rechtsform oder Tätigkeit erforderlich.</p></details>
+          <details><summary>Was bedeutet „geprüfter Partner“?</summary><p>Der Prüfstatus zeigt, dass die eingereichten Nachweise geprüft wurden. Er ist keine Garantie für den Erfolg eines Auftrags und ersetzt keine eigene Prüfung des Angebots.</p></details>
+          <details><summary>Wie kann ich Hilfe zu meinem Konto erhalten?</summary><p>Nutzen Sie den Kontaktbereich und beschreiben Sie möglichst genau, welche Seite oder Funktion betroffen ist. Geben Sie niemals Ihr Passwort weiter.</p></details>
+        </article>
+      </div>
+
+      <div class="pk-help-assistant">
+        <h2>PARTNERKONTOR-Assistent</h2>
+        <p>Ein KI-gestützter Assistent kann später ergänzend Fragen zur Bedienung der Plattform beantworten. Er wird als digitaler Helfer gekennzeichnet und ersetzt keine verbindliche Rechts-, Steuer- oder Fachberatung.</p>
+        <p class="pk-help-hint">Der Assistent ist in dieser ersten Ausbaustufe noch nicht aktiv. Die Antworten auf dieser Seite stehen bereits zur Verfügung.</p>
+      </div>
+    </section>
+  </div>
 </main>
 <footer>
 <div class="footer-row">
