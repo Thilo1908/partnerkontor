@@ -281,6 +281,9 @@ async function initCustomerShell(){
  template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");if(href==="customer.html")return;const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=icon==="✉"?mailIcon():el("span","pk-nav-icon",icon);a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  const navigationLink=template.content.querySelector('a[href="kundenmuster-navigation.html"]');if(navigationLink)navigationLink.remove();
  nav.append(template.content);
+ /* Doppelte unverbundene Überschrift entfernen; den verlinkten Symbol-Button beibehalten. */
+ nav.querySelectorAll("*").forEach(node=>{if(node.children.length===0&&node.textContent.trim()==="Mein Kundenbereich"&&!node.closest("a")){const parent=node.parentElement;if(parent&&parent.textContent.trim()==="Mein Kundenbereich"&&!parent.querySelector("svg,.pk-nav-icon"))parent.remove();}});
+ nav.querySelectorAll("a.pk-customer-area-entry").forEach(a=>a.remove());
  const customerLink=el("a","pk-customer-area-link");customerLink.href="customer.html";customerLink.append(customerAreaIcon(),document.createTextNode("Mein Kundenbereich"));if(current==="customer.html")customerLink.setAttribute("aria-current","page");nav.append(customerLink);
  if(navigationLink){navigationLink.removeAttribute("data-nav-icon");navigationLink.removeAttribute("data-role-current");nav.append(navigationLink);}
  nav.append(el("div","pk-partner-nav-separator"));
