@@ -274,17 +274,9 @@ async function initCustomerShell(){
  const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
  const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Kunden-Navigation");
  const actions=el("div","pk-customer-nav-action-row");
- const settingsButton=el("button","pk-customer-sidebar-settings","Einstellungen");settingsButton.type="button";
- settingsButton.addEventListener("click",()=>{const original=document.getElementById("settingsToggleButton");if(original){original.click();}});
- const messagesButton=el("button","pk-customer-sidebar-messages","Neue Nachrichten");messagesButton.type="button";
- const unreadOriginal=document.getElementById("pkUnreadCircle");
- if(unreadOriginal){const count=document.getElementById("pkUnreadCount");if(count)messagesButton.append(el("span","pk-nav-unread-count",count.textContent));messagesButton.addEventListener("click",()=>unreadOriginal.click());}
- else messagesButton.disabled=true;
- const backButton=el("button","pk-customer-sidebar-back","Zurück");backButton.type="button";
- backButton.addEventListener("click",()=>{if(history.length>1)history.back();else location.href="index.html";});
  const logout=el("button","pk-customer-sidebar-logout","Abmelden");logout.type="button";
  logout.addEventListener("click",async()=>{logout.disabled=true;logout.textContent="Abmeldung läuft ...";await client.rpc("clear_current_app_session");const {error}=await client.auth.signOut({scope:"local"});if(!error){sessionStorage.removeItem("pk-customer-auth");location.replace("login.html");}else{logout.disabled=false;logout.textContent="Abmelden";}});
- actions.append(settingsButton,messagesButton,backButton,logout);nav.append(actions);
+ actions.append(logout);nav.append(actions);
  const response=await fetch("kunden-navigation.html",{cache:"no-cache"});if(!response.ok)throw new Error("Kundennavigation nicht erreichbar.");
  const template=document.createElement("template");template.innerHTML=await response.text();
  template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=icon==="✉"?mailIcon():el("span","pk-nav-icon",icon);a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
