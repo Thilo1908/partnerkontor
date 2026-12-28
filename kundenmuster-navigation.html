@@ -1864,6 +1864,7 @@ document.addEventListener("DOMContentLoaded",function(){
       customerProductAccess.set(row.product_id, { active, status: row.status });
     });
     syncCustomerProductNavigation();
+    publishCustomerAccessState();
   }
 
   function syncCustomerProductNavigation() {
@@ -1871,6 +1872,36 @@ document.addEventListener("DOMContentLoaded",function(){
     document.querySelectorAll('[data-pk-product-link]').forEach(link => {
       link.hidden = !hasActiveProductAccess;
     });
+  }
+
+  /* Zentrale Rechte-API der Kundenmusterseite. */
+  function publishCustomerAccessState() {
+    const customerIsActive = Boolean(currentCustomer && currentCustomer.id && currentCustomer.status === "active");
+    const hasProduct = productId => Boolean(
+      customerIsActive && productId && customerProductAccess.get(String(productId))?.active === true
+    );
+    const canAccess = requirement => {
+      if (!customerIsActive) return false;
+      if (!requirement || requirement === "customer") return true;
+      if (requirement === "any-product") return [...customerProductAccess.values()].some(access => access.active);
+      return hasProduct(requirement);
+    };
+    const apply = root => {
+      const scope = root || document;
+      scope.querySelectorAll("[data-pk-required-product]").forEach(element => {
+        const allowed = hasProduct(element.getAttribute("data-pk-required-product"));
+        element.hidden = !allowed;
+        element.setAttribute("aria-hidden", String(!allowed));
+      });
+      scope.querySelectorAll("[data-pk-required-access]").forEach(element => {
+        const allowed = canAccess(element.getAttribute("data-pk-required-access"));
+        element.hidden = !allowed;
+        element.setAttribute("aria-hidden", String(!allowed));
+      });
+    };
+    window.PKCustomerAccess = Object.freeze({ isCustomerActive: () => customerIsActive, hasProduct, canAccess, apply });
+    apply(document);
+    document.dispatchEvent(new CustomEvent("pk:customer-access-ready", { detail: { customerActive: customerIsActive } }));
   }
 
   document.addEventListener("pk:navigation-loaded", event => {
