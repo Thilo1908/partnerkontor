@@ -1722,19 +1722,11 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
   <link rel="stylesheet" href="navigation.css?v=20261228-nav-icons-aligned">
 </head>
 <body data-pk-partner-shell="">
-<header class="pk-site-header">
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="pk-header-account-actions"><button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button><button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button></div>
-<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
-<div class="pk-login-back-row">
-<a class="pk-header-login" href="login.html">Login</a>
-<a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
+<div id="pk-legacy-action-hooks" hidden aria-hidden="true" style="display:none!important;visibility:hidden!important;position:absolute!important;width:0!important;height:0!important;overflow:hidden!important;">
+<button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button>
+<button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button>
+<button id="logoutButton" type="button">Abmelden</button>
 </div>
-<nav aria-label="Kundennavigation" id="pk-main-navigation" data-pk-navigation-file="kunden-navigation.html" data-pk-active-href="customer.html"></nav>
-<div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
-</header>
 <main class="customer-shell">
 <div class="card" id="customerCard">
 <div class="customer-account-details account-data-row">
@@ -2019,6 +2011,10 @@ body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;mi
 <p><a href="impressum.html" id="impressum-oeffnen">Impressum</a></p>
 </div>
 </div>
+
+
+
+
 </footer>
 <script id="pk-customer-mobile-navigation">
 document.addEventListener("DOMContentLoaded",function(){
