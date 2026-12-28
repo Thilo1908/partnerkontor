@@ -247,3 +247,54 @@
     initPartnerKontorNavigation();
   }
 })();
+
+
+/* Zentrale Kundenseiten-Navigation: einziger Aufbau fuer alle angemeldeten Kunden. */
+(function(){
+"use strict";
+const URL="https://gzcsqwnkusvbngljqxbd.supabase.co";
+const KEY="sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
+const sections=[["▦","Produkte ansehen","productCatalogCard"],["€","Mein Kontostand","walletCard"],["◇","Angebote ansehen","approvedOffersCard"],["?","Hilfe oder Leistung suchen","generalRequestCard"],["✉","Angebot anfragen","newRequestCard"],["＋","Neuen Bereich vorschlagen","businessSuggestionCard"],["▤","Meine Anfragen und Nachrichten","requestsCard"]];
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
+async function initCustomerShell(){
+ const body=document.body;if(!body||body.dataset.pkCustomerView==="1")return;
+ let client=window.__pkUnifiedSupabase;
+ if(!client){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=client;}
+ const {data:{session},error:se}=await client.auth.getSession();if(se||!session)return;
+ const {data:{user},error:ue}=await client.auth.getUser();if(ue||!user)return;
+ const {data:valid,error:ve}=await client.rpc("is_current_app_session");if(ve||valid!==true)return;
+ const {data:customer,error:ce}=await client.from("customers").select("id,first_name,last_name,display_name,customer_number,status,email").eq("auth_user_id",user.id).maybeSingle();
+ if(ce||!customer||customer.status!=="active")return;
+ const current=location.pathname.split("/").pop()||"index.html";
+ const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Kundenbereich-Navigation");
+ const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
+ const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Kunden-Navigation");
+ const actions=el("div","pk-customer-nav-action-row");
+ const logout=el("button","pk-customer-sidebar-logout","Abmelden");logout.type="button";
+ logout.addEventListener("click",async()=>{logout.disabled=true;logout.textContent="Abmeldung läuft ...";await client.rpc("clear_current_app_session");const {error}=await client.auth.signOut({scope:"local"});if(!error){sessionStorage.removeItem("pk-customer-auth");location.replace("login.html");}else{logout.disabled=false;logout.textContent="Abmelden";}});
+ actions.append(logout);nav.append(actions);
+ const response=await fetch("kunden-navigation.html",{cache:"no-cache"});if(!response.ok)throw new Error("Kundennavigation nicht erreichbar.");
+ const template=document.createElement("template");template.innerHTML=await response.text();
+ template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");if(href==="customer.html")return;const icon=a.getAttribute("data-nav-icon");if(icon)a.insertBefore(el("span","",icon),a.firstChild);a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ nav.append(template.content);
+ const customerLink=el("a","pk-customer-area-link");customerLink.href="customer.html";customerLink.append(el("span","","▣"),document.createTextNode("Mein Kundenbereich"));if(current==="customer.html")customerLink.setAttribute("aria-current","page");nav.append(customerLink);
+ const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";nav.append(settings);
+ nav.append(el("div","pk-partner-nav-separator"));
+ const functionGroup=el("div","pk-customer-function-links");functionGroup.setAttribute("aria-label","Kundenfunktionen");
+ sections.forEach(([icon,label,id])=>{const a=el("a");a.href="customer.html?bereich="+encodeURIComponent(id);a.append(el("span","",icon),document.createTextNode(label));functionGroup.append(a);});nav.append(functionGroup);side.append(nav);
+ const top=el("header","pk-partner-top");const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
+ const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");const row=el("div","pk-customer-top-account-row");
+ const name=customer.display_name||[customer.first_name,customer.last_name].filter(Boolean).join(" ")||"Kunde";
+ const p1=el("p","","");p1.id="welcome";p1.append(el("strong","","Willkommen "),document.createTextNode(name));
+ const p2=el("p","","");p2.id="welcomeEmail";p2.append(el("strong","","E-Mail: "),document.createTextNode(user.email||customer.email||""));
+ const p3=el("p","","");p3.id="customerNumber";p3.append(el("strong","","Kundennummer: "),document.createTextNode(customer.customer_number||""));
+ row.append(p1,p2,p3);top.append(toggle,title,row);
+ const overlay=el("div","pk-partner-overlay");const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
+ toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});overlay.addEventListener("click",close);
+ body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkCustomerView="1";
+ const product=nav.querySelector('a[data-pk-product-link]');
+ if(product){const {data,error}=await client.from("customer_product_access").select("product_id,status,starts_at,expires_at").eq("customer_id",customer.id);const now=Date.now();const active=!error&&(data||[]).some(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&(!x.expires_at||new Date(x.expires_at).getTime()>now));product.hidden=!active;}
+}
+function start(){if(!window.supabase||!window.supabase.createClient)return;initCustomerShell().catch(e=>console.error("Zentrale Kundennavigation:",e));}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+})();
