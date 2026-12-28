@@ -282,7 +282,7 @@ async function initCustomerShell(){
  
  nav.append(el("div","pk-partner-nav-separator"));
  const functionGroup=el("div","pk-customer-function-links");functionGroup.setAttribute("aria-label","Kundenfunktionen");
- const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";settings.setAttribute("aria-label","Einstellungen öffnen");functionGroup.append(settings);
+ const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";settings.setAttribute("aria-label","Einstellungen öffnen");settings.setAttribute("data-customer-settings-tile","first");functionGroup.prepend(settings);
  sections.forEach(([icon,label,id])=>{const a=el("a");a.href="customer.html?bereich="+encodeURIComponent(id);a.append(el("span","",icon),document.createTextNode(label));functionGroup.append(a);});nav.append(functionGroup);side.append(nav);
  const top=el("header","pk-partner-top");const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
  const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");const row=el("div","pk-customer-top-account-row");
