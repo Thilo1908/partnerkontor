@@ -1429,5 +1429,13 @@ async function start(){if(!window.supabase)return;let c;try{c=window.__pkUnified
 function load(){if(window.supabase){start();return;}const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=start;document.head.append(s);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();
 })();</script>
 
+
+<style id="pk-buero-empty-page-fix">
+/* Büro & Speicher bleibt als leere, verlinkbare Seite bestehen. */
+body.pk-partner-shell-active .pk-partner-top-slogan,
+body.pk-partner-shell-active .pk-partner-top > .pk-partner-top-slogan,
+body.pk-partner-shell-active .pk-partner-top h1 {display:none!important;visibility:hidden!important;width:0!important;margin:0!important;padding:0!important;}
+body.pk-partner-shell-active #pk-main-kachel:empty::before{content:none!important;display:none!important;}
+</style>
 </body>
 </html>
