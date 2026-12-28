@@ -1742,25 +1742,15 @@ body.pk-partner-shell-active #pk-page-content{
 @media(max-width:900px){body.pk-partner-shell-active>main#pk-main-kachel{padding:16px 14px 36px!important}#pk-help-page .pk-help-grid{grid-template-columns:1fr}#pk-help-page .pk-help-hero{padding:18px}#pk-help-page h1{font-size:25px!important}}
 @media(max-width:700px){body.pk-partner-shell-active>main#pk-main-kachel{padding:14px 10px 30px!important}}
 </style>
-<style id="pk-remove-legacy-horizontal-navigation">
-/* Alte horizontale Navigation dauerhaft ausblenden; die linke Kunden-Seitenleiste ist die einzige Navigation. */
-body>header.pk-site-header{display:none!important}
-</style>
 </head>
 <body data-pk-partner-shell="">
-<header class="pk-site-header">
-<a class="pk-header-help" href="fragen-hilfe.html">Fragen &amp; Hilfe</a>
-<div class="pk-header-account-actions"><button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button><button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button></div>
-<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
-<div class="pk-login-back-row">
-<a class="pk-header-login" href="login.html">Login</a>
-<a class="pk-back-link" href="index.html" onclick="if (window.history.length > 1) { event.preventDefault(); window.history.back(); }" aria-label="Zur vorherigen Seite zurück">Zurück</a>
+<!-- Funktionsanker für die vorhandenen Einstellungen-, Nachrichten- und Abmeldeabläufe.
+     Die sichtbare alte horizontale Navigation wurde entfernt. -->
+<div id="pk-legacy-action-hooks" hidden aria-hidden="true">
+<button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button>
+<button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button>
+<button id="logoutButton" type="button">Abmelden</button>
 </div>
-<nav aria-label="Kundennavigation" id="pk-main-navigation" data-pk-navigation-file="kunden-navigation.html" data-pk-active-href="kundenmuster-navigation.html"></nav>
-<div class="pk-header-auth"><button id="logoutButton" type="button">Abmelden</button></div>
-</header>
 <main id="pk-main-kachel">
   <div class="pk-page-content" id="pk-page-content">
     <section id="pk-help-page" aria-labelledby="pk-help-title">
@@ -1821,19 +1811,7 @@ body>header.pk-site-header{display:none!important}
 </div>
 </div>
 </footer>
-<script id="pk-customer-mobile-navigation">
-document.addEventListener("DOMContentLoaded",function(){
- const header=document.querySelector("body > header.pk-site-header");
- const toggle=header&&header.querySelector(".pk-mobile-menu-toggle");
- const nav=header&&header.querySelector("#pk-main-navigation");
- if(!toggle||!nav)return;
- function closeMenu(){nav.classList.remove("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Menü öffnen");}
- toggle.addEventListener("click",function(){const open=toggle.getAttribute("aria-expanded")==="true";if(open){closeMenu();}else{nav.classList.add("pk-mobile-menu-open");toggle.setAttribute("aria-expanded","true");toggle.setAttribute("aria-label","Menü schließen");}});
- nav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",closeMenu);});
- document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenu();});
- window.addEventListener("resize",function(){if(window.innerWidth>700)closeMenu();});
-});
-</script>
+
 <script> 
 
   const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
