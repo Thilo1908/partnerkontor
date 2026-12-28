@@ -297,6 +297,6 @@ async function initCustomerShell(){
  const product=nav.querySelector('a[data-pk-product-link]');
  if(product){const {data,error}=await client.from("customer_product_access").select("product_id,status,starts_at,expires_at").eq("customer_id",customer.id);const now=Date.now();const active=!error&&(data||[]).some(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&(!x.expires_at||new Date(x.expires_at).getTime()>now));product.hidden=!active;}
 }
-function start(){if(!window.supabase||!window.supabase.createClient)return;initCustomerShell().catch(e=>console.error("Zentrale Kundennavigation:",e));}
+async function start(){try{await ensureSupabaseLibrary();await initCustomerShell();}catch(e){console.error("Zentrale Kundennavigation:",e);}}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
