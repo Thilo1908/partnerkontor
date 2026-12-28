@@ -184,3 +184,14 @@ body.pk-partner-start-page>footer{
   padding:5px 9px!important;
   font:400 12px/1.2 Arial,sans-serif!important;
 }
+
+
+/* Briefsymbole: echte schwarze Textzeichen statt weißer Emoji-Darstellung. */
+.pk-partner-sidenav .pk-mail-icon{
+  color:#000000!important;
+  -webkit-text-fill-color:#000000!important;
+  font-family:Arial,sans-serif!important;
+  font-variant-emoji:text!important;
+  filter:none!important;
+  opacity:1!important;
+}
