@@ -250,6 +250,7 @@
 
 
 /* Zentrale Kundenseiten-Navigation: einziger Aufbau fuer alle angemeldeten Kunden. */
+window.__pkCentralCustomerNavigation = true;
 (function(){
 "use strict";
 const URL="https://gzcsqwnkusvbngljqxbd.supabase.co";
