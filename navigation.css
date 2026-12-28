@@ -247,3 +247,18 @@ body.pk-partner-shell-active > .pk-partner-top{
   }
   .pk-partner-top .pk-customer-top-account-row > p{font-size:10px!important}
 }
+
+
+/* Symbol in der Kachel „Angebot anfragen“ ausdrücklich schwarz darstellen. */
+.pk-customer-function-links>a .pk-mail-icon,
+.pk-partner-sidenav .pk-mail-icon{
+  color:#000!important;
+  -webkit-text-fill-color:#000!important;
+  fill:#000!important;
+  background:none!important;
+  filter:none!important;
+  opacity:1!important;
+  font-family:Arial,sans-serif!important;
+  font-variant-emoji:text!important;
+  text-shadow:none!important;
+}
