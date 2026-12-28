@@ -262,3 +262,16 @@ body.pk-partner-shell-active > .pk-partner-top{
   font-variant-emoji:text!important;
   text-shadow:none!important;
 }
+
+/* Einheitliche Icon-Spalte: alle Navigationstexte beginnen exakt auf einer Linie. */
+.pk-partner-sidenav>a,.pk-partner-sidenav>button{gap:10px!important;text-align:left!important}
+.pk-partner-sidenav>a>.pk-nav-icon,.pk-partner-sidenav>button>.pk-nav-icon,
+.pk-customer-function-links>a>.pk-nav-icon{
+ display:inline-flex!important;flex:0 0 18px!important;width:18px!important;min-width:18px!important;height:18px!important;
+ align-items:center!important;justify-content:center!important;box-sizing:border-box!important;margin:0!important;text-align:center!important;
+}
+.pk-partner-sidenav>a>svg.pk-nav-icon,.pk-customer-function-links>a>svg.pk-nav-icon{
+ display:block!important;flex:0 0 18px!important;width:18px!important;height:18px!important;padding:1px!important;
+ box-sizing:border-box!important;margin:0!important;
+}
+.pk-partner-sidenav>a>.pk-nav-icon,.pk-customer-function-links>a>.pk-nav-icon{color:#17364b!important;-webkit-text-fill-color:#17364b!important}
