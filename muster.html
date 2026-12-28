@@ -1742,6 +1742,121 @@ body.pk-partner-shell-active #pk-page-content{
 @media(max-width:900px){body.pk-partner-shell-active>main#pk-main-kachel{padding:16px 14px 36px!important}#pk-help-page .pk-help-grid{grid-template-columns:1fr}#pk-help-page .pk-help-hero{padding:18px}#pk-help-page h1{font-size:25px!important}}
 @media(max-width:700px){body.pk-partner-shell-active>main#pk-main-kachel{padding:14px 10px 30px!important}}
 </style>
+
+
+<!-- Marktplatz-Gestaltung aus marktplatz.html -->
+<style id="pk-branding-final">
+/* PARTNERKONTOR-Wortmarken: ein Wort, KONTOR gold, genau ein Schweif */
+.logo, .footer-logo, .pk-inline-brand, .pk-brand-inline {
+  position: relative !important;
+  display: inline-block !important;
+  white-space: nowrap !important;
+  word-spacing: 0 !important;
+  overflow: visible !important;
+}
+.logo > span, .footer-logo > span,
+.pk-inline-brand > .pk-inline-kontor, .pk-brand-inline > span {
+  display: inline !important;
+  white-space: nowrap !important;
+}
+.pk-inline-brand { padding-bottom: .28em !important; }
+.pk-inline-brand::after { content: none !important; display: none !important; }
+.pk-inline-brand > .pk-logo-swoosh {
+  display: block !important;
+  visibility: visible !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: .04em !important;
+  width: 96% !important;
+  height: 2px !important;
+  opacity: 1 !important;
+  border: 0 !important;
+  border-radius: 100% 12% 100% 12% !important;
+  background: linear-gradient(90deg,#bd9144 0%,#f2d48a 58%,rgba(242,212,138,0) 100%) !important;
+  transform: skewX(-27deg) rotate(-1.5deg) !important;
+  transform-origin: left center !important;
+  pointer-events: none !important;
+}
+
+
+/* Einheitlicher, zierlicher Goldrand für sichtbare Umrandungen */
+body * {
+  border-color: rgba(190, 155, 78, 0.52) !important;
+  border-width: 1px !important;
+}
+
+/* Feiner Goldrand fuer die drei Hinweisfelder im Vertrauensbereich */
+.pk-market-trust-points > p {
+  border: 1px solid rgba(198, 166, 104, 0.72) !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+}
+</style>
+
+<style id="pk-marketplace-content-clean">
+#pk-marketplace{width:100%;max-width:1180px;margin:0 auto;color:#26364a}
+#pk-marketplace .pk-market-hero{padding:clamp(24px,4vw,48px) clamp(18px,4vw,42px);border:1px solid rgba(190,157,91,.58);border-radius:22px;background:linear-gradient(125deg,rgba(226,243,250,.97),rgba(255,255,255,.97) 58%,rgba(239,247,251,.98));box-shadow:0 8px 24px rgba(34,75,100,.09);text-align:center}
+#pk-marketplace .pk-market-eyebrow,#pk-marketplace .pk-market-section-heading span,#pk-marketplace .pk-market-trust span,#pk-marketplace .pk-market-suggest span{display:block;color:#a27c38;font-size:11px;font-weight:700;letter-spacing:2px}
+#pk-marketplace .pk-market-hero h1{margin:10px 0;color:#173b57;font-size:clamp(27px,4vw,42px);line-height:1.15}
+#pk-marketplace .pk-market-hero>p:not(.pk-market-eyebrow){max-width:760px;margin:0 auto;color:#40576a;font-size:16px;line-height:1.65}
+#pk-marketplace .pk-market-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:24px}
+#pk-marketplace .pk-market-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 20px;border-radius:24px;text-decoration:none;font-weight:700;transition:box-shadow .2s,transform .2s}
+#pk-marketplace .pk-market-button:hover{transform:translateY(-1px);box-shadow:0 4px 13px rgba(35,67,91,.15)}
+#pk-marketplace .pk-market-button-gold{border:1px solid #b8944d;background:linear-gradient(110deg,#f6e8c8,#e8cf98);color:#29394a}
+#pk-marketplace .pk-market-button-light{border:1px solid #a9c8d9;background:#fff;color:#23455f}
+#pk-marketplace .pk-market-search{margin:22px 0 34px;padding:18px 20px;border:1px solid #c9dce7;border-radius:16px;background:#f4f9fc}
+#pk-marketplace .pk-market-search label{display:block;margin-bottom:8px;color:#173b57;font-weight:700}
+#pk-marketplace .pk-market-search input{width:100%;min-height:46px;padding:11px 14px;border:1px solid #b8cfdd;border-radius:10px;background:#fff;color:#26364a;font:inherit}
+#pk-marketplace .pk-market-search p{margin:7px 0 0;color:#64798a;font-size:12px}
+#pk-marketplace .pk-market-section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 2px 16px}
+#pk-marketplace .pk-market-section-heading h2,#pk-marketplace .pk-market-trust h2,#pk-marketplace .pk-market-suggest h2{margin:5px 0 0;color:#173b57;font-size:clamp(21px,3vw,28px)}
+#pk-marketplace .pk-market-section-heading>p{max-width:340px;margin:0;color:#64798a;font-size:13px;line-height:1.5}
+#pk-marketplace .pk-market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#pk-marketplace .pk-market-card{display:flex;flex-direction:column;min-width:0;min-height:218px;padding:18px;border:1px solid rgba(185,151,84,.45);border-radius:16px;background:linear-gradient(145deg,#fff,#f0f8fc);box-shadow:0 3px 12px rgba(36,77,102,.06)}
+#pk-marketplace .pk-market-icon{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid #d5bd8a;border-radius:10px;background:#fbf6e9;color:#947334;font-size:12px;font-weight:700}
+#pk-marketplace .pk-market-card h3{margin:13px 0 7px;color:#80652f;font-size:17px}
+#pk-marketplace .pk-market-card p{flex:1;margin:0 0 14px;color:#40576a;font-size:13px;line-height:1.55}
+#pk-marketplace .pk-market-card a{align-self:flex-start;color:#1c567a;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #9ebdce;padding-bottom:3px}
+#pk-marketplace .pk-market-card a:hover{color:#987536}
+#pk-marketplace .pk-market-no-results{margin-top:14px;padding:18px;border:1px dashed #b9cfdd;border-radius:12px;text-align:center;color:#64798a}
+#pk-marketplace .pk-market-trust{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin-top:34px;padding:24px;border:1px solid #c7dce7;border-radius:18px;background:linear-gradient(120deg,#eaf5fa,#fff)}
+#pk-marketplace .pk-market-trust>div:first-child>p,#pk-marketplace .pk-market-suggest p{color:#40576a;font-size:14px;line-height:1.65}
+#pk-marketplace .pk-market-trust-points{display:grid;gap:9px}
+#pk-marketplace .pk-market-trust-points p{margin:0;padding:11px 13px;border-left:3px solid #c5a15e;border-radius:5px;background:rgba(255,255,255,.8);color:#526779;font-size:13px;line-height:1.5}
+#pk-marketplace .pk-market-trust-points strong{color:#24465f}
+#pk-marketplace .pk-market-suggest{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:18px;padding:22px 24px;border:1px solid rgba(190,157,91,.55);border-radius:18px;background:#fff}
+#pk-marketplace .pk-market-suggest p{max-width:720px;margin-bottom:0}
+#pk-marketplace .pk-market-note{margin:18px 4px 4px;color:#718391;font-size:11px;line-height:1.5;text-align:center}
+@media (max-width:900px){
+#pk-marketplace .pk-market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+#pk-marketplace .pk-market-section-heading{display:block}
+#pk-marketplace .pk-market-section-heading>p{margin-top:8px}
+#pk-marketplace .pk-market-grid{grid-template-columns:1fr;gap:10px}
+#pk-marketplace .pk-market-card{min-height:0;padding:16px}
+#pk-marketplace .pk-market-trust{grid-template-columns:1fr;gap:15px;padding:18px}
+#pk-marketplace .pk-market-suggest{align-items:flex-start;flex-direction:column;padding:18px}
+#pk-marketplace .pk-market-actions{flex-direction:column}
+#pk-marketplace .pk-market-button{width:100%}
+}
+.pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
+.pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
+.pk-market-external h2{color:#9a773c;margin:8px 0 12px}
+.pk-market-external p{line-height:1.65}
+.pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
+@media (max-width:640px){
+.pk-market-external .pk-market-trust{padding:18px 16px}
+}
+.pk-market-external{margin:28px auto 8px;max-width:1120px;padding:0 12px}
+.pk-market-external .pk-market-trust{background:rgba(225,241,249,.88);border:1px solid rgba(198,166,104,.58);border-radius:18px;padding:24px 28px;color:#24364a}
+.pk-market-external h2{color:#9a773c;margin:8px 0 12px}
+.pk-market-external p{line-height:1.65}
+.pk-market-external .pk-market-note{font-size:.92rem;color:#526477}
+@media (max-width:640px){
+.pk-market-external .pk-market-trust{padding:18px 16px}
+}
+</style>
 </head>
 <body data-pk-partner-shell="">
 <main id="pk-main-kachel">
