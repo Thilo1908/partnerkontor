@@ -280,10 +280,10 @@ async function initCustomerShell(){
  const navigationLink=template.content.querySelector('a[href="kundenmuster-navigation.html"]');if(navigationLink)navigationLink.remove();
  nav.append(template.content);
  const customerLink=el("a","pk-customer-area-link");customerLink.href="customer.html";customerLink.append(el("span","","▣"),document.createTextNode("Mein Kundenbereich"));if(current==="customer.html")customerLink.setAttribute("aria-current","page");nav.append(customerLink);
- const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";settings.setAttribute("aria-label","Einstellungen öffnen");settings.setAttribute("data-customer-settings-tile","first");nav.append(settings);
  if(navigationLink){navigationLink.removeAttribute("data-nav-icon");navigationLink.removeAttribute("data-role-current");nav.append(navigationLink);}
  nav.append(el("div","pk-partner-nav-separator"));
  const functionGroup=el("div","pk-customer-function-links");functionGroup.setAttribute("aria-label","Kundenfunktionen");
+ const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";settings.setAttribute("aria-label","Einstellungen öffnen");settings.setAttribute("data-customer-settings-tile","first");functionGroup.append(settings);
  sections.forEach(([icon,label,id])=>{const a=el("a");a.href="customer.html?bereich="+encodeURIComponent(id);a.append(el("span","",icon),document.createTextNode(label));functionGroup.append(a);});nav.append(functionGroup);side.append(nav);
  const top=el("header","pk-partner-top");const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
  const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");const row=el("div","pk-customer-top-account-row");
