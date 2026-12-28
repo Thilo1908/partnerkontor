@@ -297,6 +297,20 @@ async function initCustomerShell(){
  const product=nav.querySelector('a[data-pk-product-link]');
  if(product){const {data,error}=await client.from("customer_product_access").select("product_id,status,starts_at,expires_at").eq("customer_id",customer.id);const now=Date.now();const active=!error&&(data||[]).some(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&(!x.expires_at||new Date(x.expires_at).getTime()>now));product.hidden=!active;}
 }
-async function start(){try{await ensureSupabaseLibrary();await initCustomerShell();}catch(e){console.error("Zentrale Kundennavigation:",e);}}
+async function start(){
+ try{
+  if(!window.supabase||!window.supabase.createClient){
+   if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
+   else{
+    await new Promise((resolve,reject)=>{
+     const existing=document.querySelector('script[data-pk-supabase-library]');
+     if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});}
+     else{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";script.async=true;script.dataset.pkSupabaseLibrary="true";script.onload=resolve;script.onerror=reject;document.head.appendChild(script);}
+    });
+   }
+  }
+  await initCustomerShell();
+ }catch(e){console.error("Zentrale Kundennavigation:",e);}
+}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
