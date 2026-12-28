@@ -125,3 +125,12 @@ body.pk-partner-start-page>footer{
   body.pk-partner-start-page>footer{width:100%!important;margin-left:0!important}
 }
 @media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
+
+
+/* Navigationssymbole, insbesondere Briefumschläge, immer dunkel darstellen. */
+.pk-partner-sidenav a > span:first-child,
+.pk-partner-sidenav button > span:first-child{
+  color:#17364b!important;
+  -webkit-text-fill-color:#17364b!important;
+  opacity:1!important;
+}
