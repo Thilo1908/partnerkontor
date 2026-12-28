@@ -1251,33 +1251,76 @@ body.pk-partner-shell-active .pk-partner-sidebar .pk-customer-sidebar-logout:foc
 }
 </style>
 <style id="pk-customer-shell-layout-correction">
-/* Über uns: doppelte alte Seitenverschiebung deaktivieren.
-   Die zentrale Kundennavigation aus navigation.js liefert Sidebar und Kopfzeile. */
+/* Über uns an die Kunden-Musterseite angleichen: eine Sidebar, eine horizontale Kopfzeile. */
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
 body.pk-partner-shell-active{
-  display:flex!important;flex-direction:column!important;
+  display:block!important;box-sizing:border-box!important;
   width:100%!important;min-height:100vh!important;min-height:100dvh!important;
-  padding:var(--pk-topbar,78px) 0 0 0!important;
+  padding:78px 0 0 0!important;margin:0!important;
   overflow-x:hidden!important;overflow-y:auto!important;
+  background:#e7f4fa!important;
+}
+body.pk-partner-shell-active>.pk-partner-sidebar{
+  position:fixed!important;inset:0 auto 0 0!important;
+  width:276px!important;max-width:276px!important;height:100vh!important;
+  z-index:10030!important;
+}
+body.pk-partner-shell-active>.pk-partner-top{
+  position:fixed!important;z-index:10040!important;
+  top:0!important;left:276px!important;right:0!important;
+  width:auto!important;height:78px!important;min-height:78px!important;
+  box-sizing:border-box!important;margin:0!important;padding:8px 18px!important;
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  align-items:center!important;gap:18px!important;
+  background:#fff!important;border-bottom:1px solid #c5a15b!important;
+}
+body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{
+  display:block!important;flex:0 0 auto!important;width:auto!important;
+  max-width:none!important;min-width:0!important;margin:0!important;
+  font-size:26px!important;font-weight:700!important;white-space:nowrap!important;
+}
+body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{
+  position:static!important;inset:auto!important;transform:none!important;
+  display:flex!important;flex:1 1 auto!important;flex-direction:row!important;
+  flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;width:auto!important;height:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;background:transparent!important;
+  border:0!important;box-shadow:none!important;
+}
+body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{
+  display:block!important;flex:0 1 auto!important;margin:0!important;padding:0!important;
+  font-size:14px!important;line-height:1.35!important;white-space:nowrap!important;
+  color:#203746!important;
 }
 body.pk-partner-shell-active>main#pk-main-kachel{
-  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
-  flex:1 0 auto!important;box-sizing:border-box!important;
-  width:calc(100% - var(--pk-sidebar,276px))!important;max-width:none!important;
-  min-width:0!important;min-height:calc(100dvh - var(--pk-topbar,78px))!important;height:auto!important;
-  margin:0 0 0 var(--pk-sidebar,276px)!important;
-  padding:18px!important;overflow:visible!important;
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  display:block!important;box-sizing:border-box!important;
+  width:calc(100% - 276px)!important;max-width:none!important;min-width:0!important;
+  min-height:calc(100vh - 78px)!important;min-height:calc(100dvh - 78px)!important;
+  height:auto!important;margin:0 0 0 276px!important;padding:18px!important;
+  overflow:visible!important;
 }
+body.pk-partner-shell-active #pk-page-content{width:100%!important;max-width:none!important;margin:0!important}
 body.pk-partner-shell-active>footer{
-  position:relative!important;inset:auto!important;flex:0 0 auto!important;
-  width:calc(100% - var(--pk-sidebar,276px))!important;
-  margin:0 0 0 var(--pk-sidebar,276px)!important;
+  position:relative!important;inset:auto!important;box-sizing:border-box!important;
+  width:calc(100% - 276px)!important;margin:0 0 0 276px!important;
+}
+@media(max-width:900px){
+  body.pk-partner-shell-active>.pk-partner-sidebar{width:240px!important;max-width:240px!important}
+  body.pk-partner-shell-active>.pk-partner-top{left:240px!important}
+  body.pk-partner-shell-active>main#pk-main-kachel{width:calc(100% - 240px)!important;margin-left:240px!important}
+  body.pk-partner-shell-active>footer{width:calc(100% - 240px)!important;margin-left:240px!important}
+  body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:12px!important}
 }
 @media(max-width:700px){
-  body.pk-partner-shell-active{padding:64px 0 0!important}
-  body.pk-partner-shell-active>main#pk-main-kachel{
-    width:100%!important;min-height:calc(100dvh - 64px)!important;
-    margin:0!important;padding:12px 8px 24px!important;
-  }
+  body.pk-partner-shell-active{padding:62px 0 0!important}
+  body.pk-partner-shell-active>.pk-partner-sidebar{width:min(290px,84vw)!important;max-width:none!important;transform:translateX(-105%)!important}
+  body.pk-partner-menu-open>.pk-partner-sidebar{transform:translateX(0)!important}
+  body.pk-partner-shell-active>.pk-partner-top{left:0!important;right:0!important;height:62px!important;min-height:62px!important;padding:6px 10px!important}
+  body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{display:none!important}
+  body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row{flex-wrap:wrap!important;gap:2px 8px!important}
+  body.pk-partner-shell-active>.pk-partner-top .pk-customer-top-account-row p{font-size:10px!important;white-space:normal!important}
+  body.pk-partner-shell-active>main#pk-main-kachel{width:100%!important;margin:0!important;padding:12px 8px 24px!important;min-height:calc(100dvh - 62px)!important}
   body.pk-partner-shell-active>footer{width:100%!important;margin:0!important}
 }
 </style>
