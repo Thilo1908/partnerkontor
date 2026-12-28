@@ -276,7 +276,7 @@ async function initCustomerShell(){
  actions.append(logout);nav.append(actions);
  const response=await fetch("kunden-navigation.html",{cache:"no-cache"});if(!response.ok)throw new Error("Kundennavigation nicht erreichbar.");
  const template=document.createElement("template");template.innerHTML=await response.text();
- template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");if(href==="customer.html")return;const icon=a.getAttribute("data-nav-icon");if(icon)a.insertBefore(el("span","",icon),a.firstChild);a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+ template.content.querySelectorAll("a[href]").forEach(a=>{const href=a.getAttribute("href");if(href==="customer.html")return;const icon=a.getAttribute("data-nav-icon");if(icon){const iconNode=el("span","",icon==="✉"?"✉︎":icon);if(icon==="✉"){iconNode.style.color="#000000";iconNode.style.fontFamily="Arial,sans-serif";}a.insertBefore(iconNode,a.firstChild);}a.removeAttribute("data-nav-icon");a.removeAttribute("data-role-current");if(href===current)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
  nav.append(template.content);
  const customerLink=el("a","pk-customer-area-link");customerLink.href="customer.html";customerLink.append(el("span","","▣"),document.createTextNode("Mein Kundenbereich"));if(current==="customer.html")customerLink.setAttribute("aria-current","page");nav.append(customerLink);
  const settings=el("a","pk-customer-sidebar-settings","Einstellungen");settings.href="customer.html?einstellungen=1";nav.append(settings);
