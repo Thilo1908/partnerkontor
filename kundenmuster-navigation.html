@@ -1386,23 +1386,7 @@ body > header.pk-site-header nav.pk-mobile-menu-open { display:flex !important; 
 html,body{min-height:100%;margin:0}
 
 
-body.pk-partner-shell-active{padding:calc(var(--pk-topbar) + 52px) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
-
-
-/* Partner-Schaltflächen als randlose Leiste direkt unter dem Kopfbereich */
-
-
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{position:fixed;z-index:10021;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;box-sizing:border-box;display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:52px;margin:0;padding:7px 16px;overflow-x:auto;overflow-y:hidden;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));border:0;border-radius:0;box-shadow:0 2px 6px #173b5718;scrollbar-width:thin}
-
-
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar[hidden]{display:none!important}
-
-
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{flex:0 0 auto;min-height:38px;padding:8px 14px;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#17364b!important;font:600 14px Arial,sans-serif;box-shadow:none!important}
-
-
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button:hover,
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button[aria-expanded="true"]{background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important}
+body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
 
 
 body.pk-partner-shell-active>.pk-site-header{display:none!important}
@@ -1455,7 +1439,6 @@ body.pk-partner-shell-active .customer-shell{width:calc(100% - 36px);max-width:1
 @media (max-width:700px){
 :root{--pk-sidebar:0px;--pk-topbar:62px}
 body.pk-partner-shell-active{padding-left:0}
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{left:0;right:0}
 .pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}
 .pk-partner-top-brand{display:none!important}
 .pk-partner-menu-toggle{display:inline-flex}
@@ -1465,8 +1448,6 @@ body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{left:0;r
 body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}
 .pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}
 body.pk-partner-menu-open .pk-partner-overlay{display:block}
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{gap:2px;padding:6px 8px}
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{padding:7px 10px;font-size:12px}
 body.pk-partner-shell-active .customer-shell{width:calc(100% - 16px);margin:8px auto;padding:18px 12px 32px}
 body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left:0}
 }
@@ -3536,7 +3517,6 @@ function checkoutMeldung(text, type="") {
   nav.append(el('div','pk-partner-nav-separator'));
   const sectionNav=document.getElementById('customerSectionNav');
   if(sectionNav){
-    sectionNav.classList.remove('pk-partner-section-bar');
     sectionNav.classList.add('pk-customer-sidebar-sections');
     nav.append(sectionNav);
   }else{
