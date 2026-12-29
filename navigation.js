@@ -232,7 +232,6 @@
   }
 
   async function initPartnerKontorNavigation() {
-    await loadDeclaredNavigations();
     try {
       await ensureSupabaseLibrary();
     } catch (error) {
