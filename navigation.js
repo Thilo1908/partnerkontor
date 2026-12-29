@@ -7,7 +7,16 @@
     try {
       const response = await fetch(file, { cache: "no-cache" });
       if (!response.ok) throw new Error("Navigation nicht erreichbar: " + file);
-      target.innerHTML = await response.text();
+      const markup = await response.text();
+      const template = document.createElement("template");
+      template.innerHTML = markup;
+      const sharedNav = template.content.querySelector(".pk-partner-sidenav");
+      if (sharedNav) {
+        // index.html already has its own complete page frame; import links only.
+        target.replaceChildren(...Array.from(sharedNav.childNodes).map(node => node.cloneNode(true)));
+      } else {
+        target.innerHTML = markup;
+      }
       target.querySelectorAll("a[href]").forEach(link => {
         const icon = link.getAttribute("data-nav-icon");
         if (icon && !link.querySelector(".pk-nav-icon")) {
