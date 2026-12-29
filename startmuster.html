@@ -2473,9 +2473,62 @@ body.pk-partner-shell-active>.pk-partner-top{
   <div class="pk-partner-top-spacer"></div>
 </header>
 <main id="pk-main-kachel">
-  <div class="pk-page-content" id="pk-page-content">
-    <h1>Startmuster</h1>
-  </div>
+<div class="pk-page-content" id="pk-page-content">
+<div class="brandline">Vertrauen · Verbindung · Zusammenarbeit</div>
+<div class="login-box">
+<h1>Willkommen</h1>
+<p class="subtitle">
+      Ihr persönlicher Zugang zum <span class="subtitle-logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></span>
+</p>
+<form autocomplete="on" id="loginForm">
+<label for="email">E-Mail-Adresse</label>
+<input autocomplete="username" id="email" name="email" placeholder="Ihre E-Mail-Adresse" required="" type="email"/>
+<label for="password">Passwort</label>
+<div class="password-field">
+<input autocomplete="current-password" id="password" name="password" placeholder="Ihr Passwort" required="" type="password"/>
+<button aria-label="Passwort anzeigen" aria-pressed="false" class="password-toggle" id="togglePassword" type="button">
+          👁
+        </button>
+</div>
+<div class="cf-turnstile" data-callback="pkTurnstileSuccess" data-error-callback="pkTurnstileExpired" data-expired-callback="pkTurnstileExpired" data-sitekey="0x4AAAAAAG5Kj_jPZFYkbKsQ"></div>
+<button type="submit">
+        Sicher anmelden
+      </button>
+<a class="forgot-password-link" href="#" id="forgotPassword">
+        Passwort vergessen?
+      </a>
+</form>
+<section hidden="" id="roleChoice" style="margin-top:20px;padding:18px;border:1px solid #c49b55;border-radius:12px;background:#f7fbfd;text-align:center">
+<h2 style="margin:0 0 8px;color:#102943;font-size:20px">Zugang auswählen</h2>
+<p style="margin:0 0 16px;color:#555">Wähle den Bereich, den du öffnen möchtest. Der Abo-Status wird dir direkt angezeigt.</p>
+<div style="display:grid;grid-template-columns:1fr;gap:6px">
+<button id="openCustomerArea" type="button">Kundenbereich öffnen</button>
+<p aria-live="polite" class="role-subscription-info" id="customerSubscriptionInfo"></p>
+<button id="openPartnerArea" type="button">Partnerbereich öffnen</button>
+<p aria-live="polite" class="role-subscription-info" id="partnerSubscriptionInfo"></p>
+</div>
+</section>
+<!-- PASSWORT FÜR EINGELADENE PARTNER FESTLEGEN -->
+<div id="passwordSetup" style="display:none; margin-top:20px;">
+<h2>Passwort festlegen</h2>
+<p>Willkommen bei PARTNERKONTOR. Bitte lege dein persönliches Passwort fest.</p>
+<form id="passwordSetupForm">
+<label for="newPassword">Neues Passwort</label>
+<div class="password-field">
+<input autocomplete="new-password" id="newPassword" minlength="8" placeholder="Mindestens 8 Zeichen" required="" type="password"/>
+<button aria-label="Passwort anzeigen" class="password-toggle" onclick="toggleSetupPassword('newPassword', this)" type="button">👁</button>
+</div>
+<label for="confirmPassword">Passwort wiederholen</label>
+<div class="password-field">
+<input autocomplete="new-password" id="confirmPassword" minlength="8" placeholder="Passwort erneut eingeben" required="" type="password"/>
+<button aria-label="Passwort anzeigen" class="password-toggle" onclick="toggleSetupPassword('confirmPassword', this)" type="button">👁</button>
+</div>
+<button type="submit">Passwort speichern</button>
+</form>
+</div>
+<div class="message" id="message"></div>
+</div>
+</div>
 </main>
 <footer>
 <div class="footer-row">
