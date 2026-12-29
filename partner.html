@@ -2035,7 +2035,8 @@ body.pk-partner-shell-active #customerSectionNav.pk-customer-sidebar-sections .c
 }
 .pk-partner-sidenav .pk-customer-sidebar-back{color:#17364b!important;border-color:transparent!important;background:transparent!important}
 .pk-partner-sidenav .pk-customer-sidebar-logout:hover,.pk-partner-sidenav .pk-customer-sidebar-back:hover{background:#e5f1f7!important;border-color:#c5a15b!important}
-/* Der nicht mehr verwendete waagerechte Eisblau-Balken ist entfernt. */
+/* Der eisblaue horizontale Seitenstreifen unter der weißen Kopfzeile bleibt erhalten. */
+body.pk-partner-shell-active::before{content:"";position:fixed;z-index:0;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;height:28px;pointer-events:none;background:linear-gradient(110deg,#b8d8e8 0%,#a9cfe2 55%,#c4e2f0 100%)}
 /* Seitenaufbau: linke Navigation, weißer Kopf, eisblauer Streifen und Fußzeile unten. */
 html,body{min-height:100%;height:100%}
 body.pk-partner-shell-active{
@@ -2071,7 +2072,7 @@ body.pk-partner-shell-active>footer .footer-links{justify-self:end!important;dis
 body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
 @media(max-width:700px){
   body.pk-partner-shell-active{padding-left:0!important}
-  
+  body.pk-partner-shell-active::before{left:0!important;height:42px!important}
   body.pk-partner-shell-active>main.customer-shell{width:100%!important;margin:8px 0 0!important;padding:18px 12px 24px!important;min-height:calc(100dvh - var(--pk-topbar) - 48px)!important}
   body.pk-partner-shell-active>footer{width:100%!important;height:auto!important;min-height:48px!important;padding:5px 8px!important}
   body.pk-partner-shell-active>footer .footer-row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 12px!important;text-align:center!important}
@@ -2310,9 +2311,9 @@ body.pk-partner-shell-active>main#pk-main-kachel,
 body.pk-partner-shell-active>main.customer-shell{
   position:relative!important;
   inset:auto!important;
-  flex:1 1 auto!important;
+  flex:1 0 auto!important;
   height:auto!important;
-  min-height:0!important;
+  min-height:calc(100dvh - var(--pk-topbar,78px) - 24px)!important;
   max-height:none!important;
   margin:0!important;
   overflow:visible!important;
@@ -2343,6 +2344,32 @@ body.pk-partner-shell-active>.pk-partner-top{
     padding-bottom:32px!important;
   }
 }
+</style>
+<style id="pk-partner-customer-nav-typography">
+/* Exakte Schrift- und Symbolformatierung der freigegebenen Kundennavigation. */
+.pk-partner-sidenav a,
+.pk-partner-sidenav button{
+  font-family:Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  color:#17364b!important;
+}
+.pk-partner-sidenav>a>span:first-child{
+  display:inline-flex!important;
+  flex:0 0 16px!important;
+  width:16px!important;
+  min-width:16px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  font-family:Arial,sans-serif!important;
+  font-size:14px!important;
+  font-weight:600!important;
+  line-height:1!important;
+  color:#17364b!important;
+}
+.pk-partner-sidenav a[aria-current="page"]{font-weight:700!important;}
 </style>
 </head>
 <body class="pk-partner-shell-active" data-pk-partner-shell="">
