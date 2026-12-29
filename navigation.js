@@ -9,6 +9,15 @@
       if (!response.ok) throw new Error("Navigation nicht erreichbar: " + file);
       target.innerHTML = await response.text();
       target.querySelectorAll("a[href]").forEach(link => {
+        const icon = link.getAttribute("data-nav-icon");
+        if (icon && !link.querySelector(".pk-nav-icon")) {
+          const iconNode = document.createElement("span");
+          iconNode.className = "pk-nav-icon";
+          iconNode.setAttribute("aria-hidden", "true");
+          iconNode.textContent = icon;
+          link.insertBefore(iconNode, link.firstChild);
+        }
+        link.removeAttribute("data-nav-icon");
         const href = link.getAttribute("href");
         if (href && activeHref && href.split("#")[0] === activeHref) {
           link.setAttribute("aria-current", "page");
