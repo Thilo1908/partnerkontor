@@ -2433,6 +2433,24 @@ body.pk-partner-shell-active>.pk-partner-top{
 .pk-partner-sidenav #partnerSectionNav .partner-section-button[aria-expanded="true"]{font-weight:700!important}
 .pk-partner-sidenav .pk-customer-function-links .account-unread-button{gap:8px!important}
 </style>
+<style id="pk-partner-message-tile-match">
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-section-link{
+ display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;
+ min-height:34px!important;box-sizing:border-box!important;margin:1px 0!important;padding:7px 10px!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#29495b!important;font:400 13px/1.2 Arial,sans-serif!important;text-align:left!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-section-link>.pk-nav-icon{
+ display:inline-flex!important;flex:0 0 18px!important;width:18px!important;height:18px!important;
+ align-items:center!important;justify-content:center!important;color:#17364b!important;font:400 14px/1 Arial,sans-serif!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-section-link:hover{
+ background:#e5f1f7!important;border-color:#c5a15b!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-section-link .partner-message-dot{
+ flex:0 0 7px!important;width:7px!important;height:7px!important;margin-left:auto!important;
+}
+</style>
 </head>
 <body class="pk-partner-shell-active" data-pk-partner-shell="">
 <aside class="pk-partner-sidebar" aria-label="Partnerbereich-Navigation">
@@ -2445,7 +2463,7 @@ body.pk-partner-shell-active>.pk-partner-top{
     <div class="pk-partner-nav-separator"></div>
     <div class="pk-customer-function-links" aria-label="Partnerfunktionen">
       <button id="partnerSettingsButton" class="pk-customer-sidebar-settings" type="button" aria-expanded="false">Einstellungen</button>
-      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-settings" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="partner-message-dot" aria-hidden="true"></span><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-section-link" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="pk-nav-icon" aria-hidden="true">✉</span><span>Neue Nachrichten</span><span class="partner-message-dot" aria-hidden="true"></span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
       <nav id="partnerSectionNav" class="partner-section-nav pk-customer-sidebar-sections" aria-label="Partnerbereich" hidden>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="subscriptionSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Meine Tarife</span></button>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="walletSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Mein Kontostand</span></button>
