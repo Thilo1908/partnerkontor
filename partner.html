@@ -2598,6 +2598,10 @@ body {
 .partner-title-row .partner-account-actions,
 .partner-title-row #logoutButton { display:none !important; }
 
+
+.partner-message-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#c49a43;box-shadow:0 0 0 3px rgba(196,154,67,.16)}
+.partner-message-count{flex:0 0 27px;width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #c9b47e;border-radius:50%;background:#fff;color:#80652f;font-size:12px;font-weight:700;line-height:1}
+.partner-message-count[hidden]{display:none!important}
 </style>
 </head>
 <body data-pk-partner-shell="">
@@ -2611,7 +2615,7 @@ body {
 </div>
 <main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
-<div id="partnerReturnGreeting" class="partner-return-greeting" role="status" aria-live="polite" hidden>
+<div id="partnerReturnGreeting" class="customer-return-greeting" role="status" aria-live="polite" hidden>
         <span class="greeting-main">Schön, dass du wieder da bist.</span>
         <span class="greeting-sub">Dein Partnerbereich ist bereit – für neue Möglichkeiten, starke Partnerschaften und gemeinsame Erfolge.</span>
         <span class="greeting-signature">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span>
