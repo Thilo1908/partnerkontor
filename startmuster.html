@@ -2601,5 +2601,12 @@ body.pk-partner-shell-active #pk-page-content{
  });
 })();
 </script>
+<script>
+/* Cloudflare Turnstile callbacks wie auf login.html */
+window.pkTurnstileToken = "";
+window.pkTurnstileSuccess = function(token){ window.pkTurnstileToken = token || ""; };
+window.pkTurnstileExpired = function(){ window.pkTurnstileToken = ""; };
+</script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
