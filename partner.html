@@ -1998,12 +1998,12 @@ textarea {
 <aside class="pk-partner-sidebar" aria-label="Partnerbereich-Navigation">
   <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
   <nav class="pk-partner-sidenav" aria-label="Partner-Navigation">
-    <button id="logoutButton" class="pk-customer-sidebar-logout" type="button"><span class="pk-nav-icon" aria-hidden="true">↪</span><span>Abmelden</span></button>
+    <button id="logoutButton" class="pk-customer-sidebar-logout" type="button">Abmelden</button>
     <div id="partnerPublicNavigation" data-pk-navigation-file="partner-navigation.html" data-pk-active-href="partner.html"></div>
     <div class="pk-partner-nav-separator"></div>
     <div class="pk-customer-function-links">
-      <button id="partnerSettingsButton" class="pk-customer-sidebar-settings" type="button" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">⚙</span><span>Einstellungen</span></button>
-      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-settings" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="pk-nav-icon" aria-hidden="true">✉</span><span class="partner-message-dot" aria-hidden="true"></span><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+      <button id="partnerSettingsButton" class="pk-customer-sidebar-settings" type="button" aria-expanded="false">Einstellungen</button>
+      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-settings" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="partner-message-dot" aria-hidden="true"></span><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
     </div>
     <nav id="partnerSectionNav" class="partner-section-nav pk-customer-sidebar-sections" aria-label="Partnerbereich" hidden>
       <button type="button" class="partner-section-button" data-section="subscriptionSection" aria-expanded="false">Meine Tarife</button>
@@ -3711,12 +3711,15 @@ textarea {
  if(!target)return;
  target.addEventListener("pk:navigation-loaded",function(){
   target.querySelectorAll("a[data-nav-icon]").forEach(function(link){
-   const symbol=link.getAttribute("data-nav-icon");
-   const icon=document.createElement("span");
-   icon.className="pk-nav-icon";
-   icon.setAttribute("aria-hidden","true");
-   icon.textContent=symbol==="✉"?"✉︎":symbol;
-   link.insertBefore(icon,link.firstChild);
+   const icon=link.getAttribute("data-nav-icon");
+   const span=document.createElement("span");
+   span.textContent=icon;
+   if(icon==="✉"){
+    span.textContent="✉︎";
+    span.style.color="#000000";
+    span.style.fontFamily="Arial,sans-serif";
+   }
+   link.insertBefore(span,link.firstChild);
    link.removeAttribute("data-nav-icon");
   });
  });
