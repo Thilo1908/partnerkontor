@@ -12,10 +12,32 @@
         const icon = link.getAttribute("data-nav-icon");
         if (icon && !link.querySelector(".pk-nav-icon")) {
           const iconNode = document.createElement("span");
-          iconNode.className = "pk-nav-icon";
-          iconNode.setAttribute("aria-hidden", "true");
-          iconNode.textContent = icon;
-          link.insertBefore(iconNode, link.firstChild);
+          if (icon === "✉") {
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("class", "pk-nav-icon pk-mail-icon");
+            svg.setAttribute("viewBox", "0 0 48 36");
+            svg.setAttribute("width", "16");
+            svg.setAttribute("height", "12");
+            svg.setAttribute("aria-hidden", "true");
+            svg.setAttribute("fill", "none");
+            svg.setAttribute("stroke", "#000");
+            svg.setAttribute("stroke-width", "3");
+            svg.setAttribute("stroke-linecap", "round");
+            svg.setAttribute("stroke-linejoin", "round");
+            const outline = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            outline.setAttribute("x", "3"); outline.setAttribute("y", "4");
+            outline.setAttribute("width", "42"); outline.setAttribute("height", "28");
+            outline.setAttribute("rx", "2");
+            const flap = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            flap.setAttribute("d", "M4 6 L24 21 L44 6");
+            svg.append(outline, flap);
+            link.insertBefore(svg, link.firstChild);
+          } else {
+            iconNode.className = "pk-nav-icon";
+            iconNode.setAttribute("aria-hidden", "true");
+            iconNode.textContent = icon;
+            link.insertBefore(iconNode, link.firstChild);
+          }
         }
         link.removeAttribute("data-nav-icon");
         const href = link.getAttribute("href");
