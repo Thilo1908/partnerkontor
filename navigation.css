@@ -275,3 +275,83 @@ body.pk-partner-shell-active > .pk-partner-top{
  box-sizing:border-box!important;margin:0!important;
 }
 .pk-partner-sidenav>a>.pk-nav-icon,.pk-customer-function-links>a>.pk-nav-icon{color:#17364b!important;-webkit-text-fill-color:#17364b!important}
+
+
+/* Zentrale PARTNERKONTOR-Shell: Partnerbereich verwendet dieselbe Grundgestaltung wie der Kundenbereich. */
+body.pk-partner-shell-active{
+  display:flex!important;flex-direction:column!important;
+  min-height:100vh!important;min-height:100dvh!important;height:auto!important;
+  padding:var(--pk-topbar) 0 0 var(--pk-sidebar)!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  background:#e7f4fa!important;color:#203746!important;
+}
+body.pk-partner-shell-active>.pk-partner-top{
+  position:fixed!important;z-index:10020!important;top:0!important;left:var(--pk-sidebar)!important;right:0!important;
+  display:flex!important;align-items:center!important;box-sizing:border-box!important;
+  height:var(--pk-topbar)!important;min-height:var(--pk-topbar)!important;
+  gap:14px!important;padding:10px 24px!important;
+  background:#fff!important;border:0!important;border-bottom:1px solid var(--pk-gold)!important;
+  border-radius:0!important;box-shadow:0 2px 10px #173b5712!important;
+}
+body.pk-partner-shell-active .pk-partner-top-slogan{
+  display:block!important;flex:0 1 auto!important;min-width:0!important;max-width:45%!important;
+  margin:0!important;color:#17364b!important;font:700 26px/1.1 Arial,sans-serif!important;white-space:nowrap!important;
+}
+body.pk-partner-shell-active .pk-partner-top-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;margin-left:auto!important;min-width:0!important;
+}
+body.pk-partner-shell-active .pk-partner-top-actions button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:38px!important;margin:0!important;padding:8px 13px!important;
+  border:1px solid #d9c99f!important;border-radius:24px!important;background:#eaf4fb!important;
+  color:#203746!important;font:600 14px Arial,sans-serif!important;white-space:nowrap!important;
+  box-shadow:none!important;
+}
+body.pk-partner-shell-active .partner-shell{
+  flex:1 0 auto!important;box-sizing:border-box!important;
+  width:100%!important;max-width:none!important;min-height:calc(100dvh - var(--pk-topbar) - 48px)!important;
+  height:auto!important;margin:0!important;padding:18px 22px 24px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.pk-partner-shell-active .partner-shell>main{
+  width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body.pk-partner-shell-active .partner-shell>main>.card{
+  background:#f7fbfe!important;border:1px solid var(--pk-gold)!important;border-radius:12px!important;
+  box-shadow:none!important;
+}
+body.pk-partner-shell-active>.pk-partner-sidebar{z-index:10030!important}
+body.pk-partner-shell-active>.pk-partner-overlay{z-index:10025!important}
+body.pk-partner-shell-active>footer{
+  position:relative!important;z-index:2!important;inset:auto!important;flex:0 0 auto!important;
+  display:flex!important;align-items:center!important;box-sizing:border-box!important;
+  width:100%!important;min-height:48px!important;height:48px!important;margin:0!important;padding:4px 16px!important;
+  border:0!important;border-top:1px solid var(--pk-gold)!important;border-radius:0!important;
+  background:#fff!important;
+}
+body.pk-partner-shell-active>footer .footer-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;gap:12px!important;width:100%!important;max-width:none!important;
+}
+body.pk-partner-shell-active>footer .footer-tagline{justify-self:start!important;white-space:nowrap!important}
+body.pk-partner-shell-active>footer .footer-status{position:static!important;transform:none!important;justify-self:center!important;white-space:nowrap!important}
+body.pk-partner-shell-active>footer .footer-links{justify-self:end!important;display:flex!important;gap:16px!important;white-space:nowrap!important}
+body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
+@media(max-width:900px){
+  body.pk-partner-shell-active{--pk-sidebar:240px!important}
+  body.pk-partner-shell-active .pk-partner-top-slogan{font-size:22px!important;max-width:34%!important}
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active{--pk-sidebar:0px!important;--pk-topbar:62px!important;padding:var(--pk-topbar) 0 0!important}
+  body.pk-partner-shell-active>.pk-partner-top{left:0!important;padding:8px 12px!important}
+  body.pk-partner-shell-active .pk-partner-top-slogan{font-size:19px!important;max-width:none!important}
+  body.pk-partner-shell-active .pk-partner-top-actions{gap:5px!important}
+  body.pk-partner-shell-active .pk-partner-top-actions button{min-height:34px!important;padding:6px 8px!important;font-size:11px!important}
+  body.pk-partner-shell-active .partner-shell{width:100%!important;min-height:calc(100dvh - var(--pk-topbar) - 48px)!important;padding:14px 12px 24px!important}
+  body.pk-partner-shell-active>footer{width:100%!important;height:auto!important;min-height:48px!important;padding:5px 8px!important}
+  body.pk-partner-shell-active>footer .footer-row{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:3px 12px!important;text-align:center!important}
+  body.pk-partner-shell-active>footer .footer-tagline,body.pk-partner-shell-active>footer .footer-status{white-space:normal!important}
+  body.pk-partner-shell-active>footer .footer-links{justify-content:center!important;margin:0!important}
+}
