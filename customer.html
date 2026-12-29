@@ -651,6 +651,17 @@ button:disabled { opacity: .6; cursor: wait; }
 }
 
 
+.customer-section-icon {
+  display:inline-block;
+  min-width:20px;
+  margin-right:7px;
+  color:#80652f;
+  font-size:16px;
+  font-weight:400;
+  line-height:1;
+  vertical-align:-1px;
+}
+
 .customer-section-button {
   flex:0 1 auto; width:auto; min-width:0; min-height:36px;
   padding:7px 13px; border:1px solid #c9b47e !important;
@@ -1859,13 +1870,13 @@ body.pk-partner-shell-active #pk-page-content{
 <p aria-live="polite" class="muted" id="customerSettingsMessage">Einstellungen werden geladen ...</p>
 </section>
 <nav aria-label="Kundenbereich" class="customer-section-nav" id="customerSectionNav">
-<button aria-controls="productCatalogCard" aria-expanded="false" class="customer-section-button" data-section="productCatalogCard" type="button">Produkte ansehen</button>
-<button aria-controls="walletCard" aria-expanded="false" class="customer-section-button" data-section="walletCard" type="button">Mein Kontostand</button>
-<button aria-controls="approvedOffersCard" aria-expanded="false" class="customer-section-button" data-section="approvedOffersCard" type="button">Angebote ansehen</button>
-<button aria-controls="generalRequestCard" aria-expanded="false" class="customer-section-button" data-section="generalRequestCard" type="button">Hilfe oder Leistung suchen</button>
-<button aria-controls="newRequestCard" aria-expanded="false" class="customer-section-button" data-section="newRequestCard" type="button">Angebot anfragen</button>
-<button aria-controls="businessSuggestionCard" aria-expanded="false" class="customer-section-button" data-section="businessSuggestionCard" type="button">Neuen Bereich vorschlagen</button>
-<button aria-controls="requestsCard" aria-expanded="false" class="customer-section-button" data-section="requestsCard" type="button">Meine Anfragen und Nachrichten</button>
+<button aria-controls="productCatalogCard" aria-expanded="false" class="customer-section-button" data-section="productCatalogCard" type="button"><span class="customer-section-icon" aria-hidden="true">▦</span>Produkte ansehen</button>
+<button aria-controls="walletCard" aria-expanded="false" class="customer-section-button" data-section="walletCard" type="button"><span class="customer-section-icon" aria-hidden="true">€</span>Mein Kontostand</button>
+<button aria-controls="approvedOffersCard" aria-expanded="false" class="customer-section-button" data-section="approvedOffersCard" type="button"><span class="customer-section-icon" aria-hidden="true">◇</span>Angebote ansehen</button>
+<button aria-controls="generalRequestCard" aria-expanded="false" class="customer-section-button" data-section="generalRequestCard" type="button"><span class="customer-section-icon" aria-hidden="true">?</span>Hilfe oder Leistung suchen</button>
+<button aria-controls="newRequestCard" aria-expanded="false" class="customer-section-button" data-section="newRequestCard" type="button"><span class="customer-section-icon" aria-hidden="true">✉</span>Angebot anfragen</button>
+<button aria-controls="businessSuggestionCard" aria-expanded="false" class="customer-section-button" data-section="businessSuggestionCard" type="button"><span class="customer-section-icon" aria-hidden="true">＋</span>Neuen Bereich vorschlagen</button>
+<button aria-controls="requestsCard" aria-expanded="false" class="customer-section-button" data-section="requestsCard" type="button"><span class="customer-section-icon" aria-hidden="true">▤</span>Meine Anfragen und Nachrichten</button>
 
 </nav>
 <section class="customer-wallet-inline" hidden="" id="walletCard">
