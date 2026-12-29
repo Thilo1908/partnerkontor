@@ -2371,26 +2371,90 @@ body.pk-partner-shell-active>.pk-partner-top{
 }
 .pk-partner-sidenav a[aria-current="page"]{font-weight:700!important;}
 </style>
+<style id="pk-partner-sidebar-customer-match">
+/* Partneraktionen und Funktionskacheln wie in der freigegebenen Kundennavigation. */
+.pk-partner-sidenav .pk-customer-nav-action-row{
+  display:flex!important;flex-direction:row!important;align-items:stretch!important;
+  gap:6px!important;width:100%!important;margin:2px 0 7px!important;padding:0!important;
+}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout{
+  display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:34px!important;
+  margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;
+  border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:#172b3b!important;
+  font:600 12px/1.25 Arial,sans-serif!important;text-align:center!important;white-space:nowrap!important;
+  box-shadow:none!important;transform:none!important;transition:background .15s ease,border-color .15s ease!important;
+}
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout:hover,
+.pk-partner-sidenav .pk-customer-nav-action-row>.pk-customer-sidebar-logout:focus-visible{
+  background:#e5f1f7!important;border-color:#c5a15b!important;color:#172b3b!important;outline:none!important;
+}
+.pk-partner-sidenav .pk-customer-function-links{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  margin:6px 0 0 14px!important;padding:0 0 0 10px!important;
+  border-left:2px solid #c5a15b!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-settings{
+  display:flex!important;align-items:center!important;box-sizing:border-box!important;
+  width:100%!important;min-height:30px!important;margin:0 0 3px!important;padding:5px 9px!important;
+  border:1px solid transparent!important;border-radius:7px!important;background:transparent!important;
+  color:#29495b!important;font:400 12px/1.2 Arial,sans-serif!important;text-align:left!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-settings:hover,
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-settings.is-active{
+  background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important;
+}
+.pk-partner-sidenav .pk-customer-function-links>.pk-customer-sidebar-settings::before{
+  flex:0 0 12px!important;width:12px!important;height:12px!important;margin-right:6px!important;
+}
+.pk-partner-sidenav #partnerSectionNav.pk-customer-sidebar-sections{
+  position:static!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:0!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+  overflow:visible!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+.pk-partner-sidenav #partnerSectionNav[hidden]{display:none!important}
+.pk-partner-sidenav #partnerSectionNav .partner-section-button{
+  display:flex!important;flex:0 0 auto!important;align-items:center!important;gap:10px!important;
+  width:100%!important;min-height:36px!important;box-sizing:border-box!important;margin:0!important;
+  padding:7px 10px!important;border:1px solid transparent!important;border-radius:10px!important;
+  background:transparent!important;color:#29495b!important;text-align:left!important;
+  white-space:normal!important;font:400 13px/1.2 Arial,sans-serif!important;box-shadow:none!important;
+  transition:background .15s ease,border-color .15s ease!important;
+}
+.pk-partner-sidenav #partnerSectionNav .partner-section-button>.pk-nav-icon{
+  display:inline-flex!important;flex:0 0 18px!important;width:18px!important;min-width:18px!important;height:18px!important;
+  align-items:center!important;justify-content:center!important;margin:0!important;color:#17364b!important;
+  font:400 14px/1 Arial,sans-serif!important;text-align:center!important;
+}
+.pk-partner-sidenav #partnerSectionNav .partner-section-button:hover,
+.pk-partner-sidenav #partnerSectionNav .partner-section-button[aria-expanded="true"]{
+  background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important;
+}
+.pk-partner-sidenav #partnerSectionNav .partner-section-button[aria-expanded="true"]{font-weight:700!important}
+.pk-partner-sidenav .pk-customer-function-links .account-unread-button{gap:8px!important}
+</style>
 </head>
 <body class="pk-partner-shell-active" data-pk-partner-shell="">
 <aside class="pk-partner-sidebar" aria-label="Partnerbereich-Navigation">
   <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
   <nav class="pk-partner-sidenav" aria-label="Partner-Navigation">
-    <button id="logoutButton" class="pk-customer-sidebar-logout" type="button">Abmelden</button>
+    <div class="pk-customer-nav-action-row">
+      <button id="logoutButton" class="pk-customer-sidebar-logout" type="button">Abmelden</button>
+    </div>
     <div id="partnerPublicNavigation" data-pk-navigation-file="partner-navigation.html" data-pk-active-href="partner.html"></div>
     <div class="pk-partner-nav-separator"></div>
-    <div class="pk-customer-function-links">
+    <div class="pk-customer-function-links" aria-label="Partnerfunktionen">
       <button id="partnerSettingsButton" class="pk-customer-sidebar-settings" type="button" aria-expanded="false">Einstellungen</button>
       <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-settings" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="partner-message-dot" aria-hidden="true"></span><span>Neue Nachrichten</span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+      <nav id="partnerSectionNav" class="partner-section-nav pk-customer-sidebar-sections" aria-label="Partnerbereich" hidden>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="subscriptionSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Meine Tarife</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="walletSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Mein Kontostand</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="businessAreasSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">▦</span><span>Meine Bereiche</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="ownOffersSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">◇</span><span>Meine Leistungen</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="productSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">▦</span><span>Meine Produkte</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="offersSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">✉</span><span>Kundenanfragen</span></button>
+      </nav>
     </div>
-    <nav id="partnerSectionNav" class="partner-section-nav pk-customer-sidebar-sections" aria-label="Partnerbereich" hidden>
-      <button type="button" class="partner-section-button" data-section="subscriptionSection" aria-expanded="false">Meine Tarife</button>
-      <button type="button" class="partner-section-button" data-section="walletSection" aria-expanded="false">Mein Kontostand</button>
-      <button type="button" class="partner-section-button" data-section="businessAreasSection" aria-expanded="false">Meine Bereiche</button>
-      <button type="button" class="partner-section-button" data-section="ownOffersSection" aria-expanded="false">Meine Leistungen</button>
-      <button type="button" class="partner-section-button" data-section="productSection" aria-expanded="false">Meine Produkte</button>
-      <button type="button" class="partner-section-button" data-section="offersSection" aria-expanded="false">Kundenanfragen</button>
-    </nav>
   </nav>
 </aside>
 <header class="pk-partner-top">
