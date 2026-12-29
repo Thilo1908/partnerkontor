@@ -1,3 +1,12 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARTNERKONTOR – Startmuster</title>
+<link rel="icon" type="image/png" href="partnerkontor-favicon.png">
+</head>
+<body class="pk-public-page">
 <style id="pk-public-navigation-shell">
 /* Originale Gestaltung aus partner.html / Partnernavigation */
 :root{
@@ -159,3 +168,35 @@ body.pk-public-page>footer .footer-links a:hover{color:#b99045}
     </div>
   </div>
 </footer>
+<main id="pk-main-kachel" aria-label="Seiteninhalt">
+  <div style="max-width:900px;margin:30px auto;padding:24px;text-align:center;color:#203746">
+    <h1 style="margin:0 0 10px;font-size:28px">Startmuster</h1>
+    <p style="margin:0">Vorschau des öffentlichen Seitenrahmens</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  const body=document.body;
+  const toggle=document.getElementById("partnerMenuToggle");
+  const overlay=document.getElementById("pkPartnerOverlay");
+  function closeMenu(){body.classList.remove("pk-public-menu-open");toggle?.setAttribute("aria-expanded","false");}
+  toggle?.addEventListener("click",function(){
+    const open=body.classList.toggle("pk-public-menu-open");
+    toggle.setAttribute("aria-expanded",String(open));
+  });
+  overlay?.addEventListener("click",closeMenu);
+  document.querySelectorAll(".pk-partner-sidenav a[data-nav-icon]").forEach(function(link){
+    const icon=link.getAttribute("data-nav-icon");
+    const span=document.createElement("span");
+    span.className="pk-nav-icon";
+    if(icon==="✉"){
+      span.innerHTML='<svg class="pk-black-envelope" viewBox="0 0 48 36" aria-hidden="true"><rect x="3" y="4" width="42" height="28" rx="2" fill="none" stroke="#000" stroke-width="3"/><path d="M4 6 L24 21 L44 6" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>';
+    }else{span.textContent=icon;}
+    link.insertBefore(span,link.firstChild);
+    link.removeAttribute("data-nav-icon");
+  });
+})();
+</script>
+</body>
+</html>
