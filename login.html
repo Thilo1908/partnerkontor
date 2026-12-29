@@ -3084,23 +3084,33 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 }
 
 </style>
+<style id="pk-public-partner-shell-final">
+:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-gold:#c5a15b;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-text:#203746}
+html,body{width:100%;height:100%;min-height:0;margin:0;overflow:hidden!important}
+body.pk-partner-shell-active{height:100vh;height:100dvh;padding:var(--pk-topbar) 0 0 var(--pk-sidebar)!important;box-sizing:border-box;background:#e7f4fa!important;color:var(--pk-text)}
+body.pk-partner-shell-active>header:not(.pk-partner-top){display:none!important}
+.pk-partner-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#17364b;box-shadow:3px 0 14px #102e4426}
+.pk-partner-sidebrand{height:var(--pk-topbar);box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;padding:0 12px 8px;border-bottom:1px solid #ffffff80;text-decoration:none;color:#17364b;font-size:20px;font-weight:800;white-space:nowrap}
+.pk-partner-sidebrand span{color:#d8b66d}.pk-partner-sidebrand i{position:absolute;left:10%;right:10%;bottom:9px;height:3px;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
+.pk-partner-sidenav{padding:14px 12px}.pk-partner-sidenav a,.pk-partner-sidenav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#17364b;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer;box-sizing:border-box}
+.pk-partner-sidenav>a>span:first-child{display:inline-flex;flex:0 0 16px;width:16px;min-width:16px;align-items:center;justify-content:center}
+.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,.pk-partner-sidenav a[aria-current=page]{background:#e5f1f7;border-color:#c5a15b;color:#17364b}
+.pk-partner-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:18px;padding:10px 24px;box-sizing:border-box;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
+.pk-partner-top-slogan{color:#526b7c;font-size:14px;white-space:nowrap}.pk-partner-top-spacer{flex:1}
+.pk-partner-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}
+body.pk-partner-shell-active>main#pk-main-kachel{position:fixed!important;top:var(--pk-topbar)!important;right:0!important;bottom:48px!important;left:var(--pk-sidebar)!important;width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;padding:20px!important;overflow-x:hidden!important;overflow-y:auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%)!important;box-sizing:border-box!important}
+body.pk-partner-shell-active>footer{position:fixed!important;left:var(--pk-sidebar)!important;right:0!important;bottom:0!important;width:auto!important;min-height:48px!important;margin:0!important;padding:4px 16px!important;box-sizing:border-box!important;background:#fff!important;border:0!important;border-top:1px solid #c5a15b!important;z-index:10010!important}
+@media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0!important}.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%);transition:transform .22s ease}body.pk-partner-menu-open .pk-partner-sidebar{transform:translateX(0)}.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}.pk-partner-menu-toggle{display:inline-flex}.pk-partner-overlay{position:fixed;z-index:10025;inset:var(--pk-topbar) 0 0;background:#102e4448}.pk-partner-overlay[hidden]{display:none!important}body.pk-partner-shell-active>main#pk-main-kachel{top:var(--pk-topbar)!important;left:0!important;bottom:48px!important;padding:12px 8px!important}body.pk-partner-shell-active>footer{left:0!important;padding:4px 8px!important}}
+</style>
 </head>
-<body><header>
-<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation"><div class="pk-login-back-row"><a class="pk-header-login" href="login.html">Login</a><a aria-label="Zur vorherigen Seite zurück" class="pk-back-link" href="index.html" onclick="if (window.history.length &gt; 1) { event.preventDefault(); window.history.back(); }">Zurück</a></div>
-<a href="index.html">Start</a>
-<a href="ueber-uns.html">Über uns</a>
-<a href="geschaeftsbereiche.html">Geschäftsbereiche</a>
-<a href="kontakt.html">Kontakt</a>
-<a href="marktplatz.html">Marktplatz</a>
-<a href="produkte.html">Produkte</a>
-<a href="chat.html">Öffentlicher Chat</a>
-<a class="pk-member-link" href="registrierung.html">Mitglied werden</a>
-</nav>
-</header><main id="pk-main-kachel">
+<body class="pk-partner-shell-active"><div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
+<aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
+<a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
+<nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation"><div id="partnerPublicNavigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="login.html"></div></nav>
+</aside>
+<header class="pk-partner-top"><button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button><div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div><div class="pk-partner-top-spacer"></div></header>
+<script id="pk-public-shell-menu">(function(){const b=document.getElementById("partnerMenuToggle"),o=document.getElementById("pkPartnerOverlay");if(!b||!o)return;function c(){document.body.classList.remove("pk-partner-menu-open");b.setAttribute("aria-expanded","false");o.hidden=true;}b.addEventListener("click",function(){const x=document.body.classList.toggle("pk-partner-menu-open");b.setAttribute("aria-expanded",String(x));o.hidden=!x;});o.addEventListener("click",c);document.addEventListener("keydown",e=>{if(e.key==="Escape")c();});})();</script>
+<main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
 <div class="brandline">Vertrauen · Verbindung · Zusammenarbeit</div>
 <div class="login-box">
@@ -3167,40 +3177,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 </div>
 </div>
 </footer>
-<script id="pk-mobile-menu-script">
-(() => {
-  const header = document.querySelector("body > header");
-  const toggle = document.querySelector(".pk-mobile-menu-toggle");
-  const navigation = document.getElementById("pk-main-navigation");
-  if (!header || !toggle || !navigation) return;
 
-  function setMenuOpen(open) {
-    header.classList.toggle("pk-mobile-menu-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
-  }
-
-  toggle.addEventListener("click", () => {
-    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  navigation.addEventListener("click", event => {
-    if (event.target.closest("a")) setMenuOpen(false);
-  });
-
-  document.addEventListener("click", event => {
-    if (!header.contains(event.target)) setMenuOpen(false);
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setMenuOpen(false);
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) setMenuOpen(false);
-  });
-})();
-</script>
 <script id="pk-industries-hamburger-mobile-script">
 (() => {
   const button = document.querySelector(".pk-industries-menu-toggle");
@@ -3298,20 +3275,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 
 })();
 </script>
-<script id="pk-index-partner-topbar-script">
-(() => {
-  const header = document.querySelector('body > header');
-  if (!header || document.querySelector('.pk-index-partner-topbar')) return;
-  const topbar = document.createElement('div');
-  topbar.className = 'pk-index-partner-topbar';
-  topbar.setAttribute('role', 'banner');
-  const slogan = document.createElement('span');
-  slogan.className = 'pk-index-partner-topbar-slogan';
-  slogan.textContent = 'Die Plattform der offenen Möglichkeiten';
-  topbar.appendChild(slogan);
-  document.body.insertBefore(topbar, header);
-})();
-</script>
+
 <script>
 /* Beim Öffnen immer am Seitenanfang starten – nicht die alte Scrollposition wiederherstellen. */
 if ("scrollRestoration" in history) {
