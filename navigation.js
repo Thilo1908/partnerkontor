@@ -56,6 +56,29 @@
           link.removeAttribute("aria-current");
         }
       });
+      if (file === "partner-navigation.html" && !target.dataset.pkLogoutBound) {
+        target.dataset.pkLogoutBound = "true";
+        target.addEventListener("click", async function(event) {
+          const button = event.target.closest("#logoutButton");
+          if (!button) return;
+          const client = window.__pkUnifiedSupabase;
+          const status = document.getElementById("status");
+          if (!client) { console.error("PARTNERKONTOR: Abmeldung nicht möglich; Supabase-Client fehlt."); return; }
+          button.disabled = true;
+          if (status) status.textContent = "Abmeldung wird durchgeführt ...";
+          const { error: auditError } = await client.rpc("log_my_auth_event", { p_event_type: "logout" });
+          if (auditError) console.error("Logout-Protokollierung fehlgeschlagen:", auditError);
+          const { error: clearError } = await client.rpc("clear_current_app_session");
+          if (clearError) console.error("Sitzung konnte nicht freigegeben werden:", clearError);
+          const { error: logoutError } = await client.auth.signOut({ scope: "local" });
+          if (logoutError) {
+            if (status) status.textContent = "Abmeldung fehlgeschlagen: " + logoutError.message;
+            button.disabled = false;
+            return;
+          }
+          window.location.href = "login.html";
+        });
+      }
       target.dispatchEvent(new CustomEvent("pk:navigation-loaded", { bubbles: true, detail: { file } }));
       return true;
     } catch (error) {
