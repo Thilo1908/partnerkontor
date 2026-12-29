@@ -6,31 +6,32 @@
 <meta name="description" content="PARTNERKONTOR – Die Plattform der offenen Möglichkeiten.">
 <title>PARTNERKONTOR – Login</title>
 <link rel="icon" type="image/png" sizes="256x256" href="partnerkontor-favicon.png?v=4">
-<style id="pk-login-page-style">
-#pk-main-kachel{background:transparent}
-#pk-page-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;padding:12px 10px}
-.brandline{margin:0;color:#b99045;text-align:center;font-size:14px;font-weight:700;letter-spacing:.3px}
-.login-box{width:min(394px,100%);padding:30px;border:1px solid #c49b55;border-radius:18px;background:#e6f4fb;box-shadow:0 4px 14px rgba(35,75,100,.12);text-align:left}
-.login-box h1{margin:0 0 8px;color:#102943;text-align:center;font-size:29px}
-.login-box .subtitle{margin:0 0 22px;color:#70808c;text-align:center;font-size:13px}
-.subtitle-logo{position:relative;display:inline-block;padding-bottom:7px;color:#203746;font-weight:700}
-.subtitle-logo span{color:#c5a15b}
-.subtitle-logo .pk-logo-swoosh{position:absolute;left:1px;bottom:1px;width:92%;height:2px;background:linear-gradient(90deg,transparent,#c5a15b,transparent);transform:skewX(-28deg)}
-.login-box form{display:flex;flex-direction:column;gap:8px}
-.login-box label{margin-top:3px;color:#203746;font-size:13px;font-weight:700}
-.login-box input{width:100%;min-height:41px;padding:9px 12px;border:1px solid #cbd9e1;border-radius:7px;background:#fff;color:#203746;font:14px Arial,sans-serif}
-.password-field{position:relative;display:flex}
-.password-field input{padding-right:46px}
-.password-toggle{position:absolute;right:5px;top:3px;width:36px;height:35px;border:0;background:transparent;cursor:pointer}
-.login-box form>button[type=submit],#passwordSetupForm button[type=submit],#roleChoice button{min-height:42px;border:1px solid #a9cddd;border-radius:8px;background:#d9edf7;color:#17384a;font-weight:700;cursor:pointer}
-.login-box form>button[type=submit]{margin-top:2px}
-.forgot-password-link{align-self:center;margin-top:8px;color:#203746;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#c5a15b;text-underline-offset:4px}
-#roleChoice,#passwordSetup{width:100%;color:#203746}
-#roleChoice p,#passwordSetup p{font-size:13px;line-height:1.5}
-#passwordSetup form{display:flex;flex-direction:column;gap:8px}
-#passwordSetup input{width:100%;min-height:40px;padding:9px;border:1px solid #cbd9e1;border-radius:7px}
-.cf-turnstile{max-width:100%;overflow:hidden}
-.message{margin-top:12px;color:#203746;font-size:13px;line-height:1.45}
+<style id="pk-login-content-style">
+/* Nur Gestaltung des Login-Inhalts. Kopf, Navigation, Seitenrahmen und Fuß kommen ausschließlich aus oeffentliche-navigation.html. */
+#pk-main-kachel > #pk-page-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;min-height:calc(100dvh - var(--pk-topbar,78px) - 48px);padding:24px 10px 72px}
+#pk-main-kachel .brandline{margin:0;color:#b99045;text-align:center;font-size:14px;font-weight:700;letter-spacing:.3px}
+#pk-main-kachel .login-box{width:min(394px,100%);padding:30px;border:1px solid #c49b55;border-radius:18px;background:#e6f4fb;box-shadow:0 4px 14px rgba(35,75,100,.12);text-align:left}
+#pk-main-kachel .login-box h1{margin:0 0 8px;color:#102943;text-align:center;font-size:29px}
+#pk-main-kachel .login-box .subtitle{margin:0 0 22px;color:#70808c;text-align:center;font-size:13px}
+#pk-main-kachel .subtitle-logo{position:relative;display:inline-block;padding-bottom:7px;color:#203746;font-weight:700}
+#pk-main-kachel .subtitle-logo span{color:#c5a15b}
+#pk-main-kachel .subtitle-logo .pk-logo-swoosh{position:absolute;left:1px;bottom:1px;width:92%;height:2px;background:linear-gradient(90deg,transparent,#c5a15b,transparent);transform:skewX(-28deg)}
+#pk-main-kachel .login-box form{display:flex;flex-direction:column;gap:8px}
+#pk-main-kachel .login-box label{margin-top:3px;color:#203746;font-size:13px;font-weight:700}
+#pk-main-kachel .login-box input{width:100%;min-height:41px;padding:9px 12px;border:1px solid #cbd9e1;border-radius:7px;background:#fff;color:#203746;font:14px Arial,sans-serif}
+#pk-main-kachel .password-field{position:relative;display:flex}
+#pk-main-kachel .password-field input{padding-right:46px}
+#pk-main-kachel .password-toggle{position:absolute;right:5px;top:3px;width:36px;height:35px;border:0;background:transparent;cursor:pointer}
+#pk-main-kachel .login-box form>button[type=submit],#pk-main-kachel #passwordSetupForm button[type=submit],#pk-main-kachel #roleChoice button{min-height:42px;border:1px solid #a9cddd;border-radius:8px;background:#d9edf7;color:#17384a;font-weight:700;cursor:pointer}
+#pk-main-kachel .login-box form>button[type=submit]{margin-top:2px}
+#pk-main-kachel .forgot-password-link{align-self:center;margin-top:8px;color:#203746;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:#c5a15b;text-underline-offset:4px}
+#pk-main-kachel #roleChoice,#pk-main-kachel #passwordSetup{width:100%;color:#203746}
+#pk-main-kachel #roleChoice p,#pk-main-kachel #passwordSetup p{font-size:13px;line-height:1.5}
+#pk-main-kachel #passwordSetup form{display:flex;flex-direction:column;gap:8px}
+#pk-main-kachel #passwordSetup input{width:100%;min-height:40px;padding:9px;border:1px solid #cbd9e1;border-radius:7px}
+#pk-main-kachel .cf-turnstile{max-width:100%;overflow:hidden}
+#pk-main-kachel .message{margin-top:12px;color:#203746;font-size:13px;line-height:1.45}
+@media(max-width:700px){#pk-main-kachel > #pk-page-content{min-height:calc(100dvh - var(--pk-topbar,62px) - 48px);padding:18px 10px 72px}#pk-main-kachel .login-box{padding:22px 18px}}
 </style>
 </head>
 <body>
