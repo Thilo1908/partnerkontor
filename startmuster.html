@@ -2494,26 +2494,10 @@ body.pk-partner-shell-active #pk-page-content{
 }
 </style>
 </head>
-<body class="pk-partner-shell-active" data-pk-partner-shell="">
-<aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
-  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
-  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
-    <div class="pk-customer-nav-action-row"><a class="pk-customer-sidebar-logout" href="login.html">Login</a></div>
-    <a href="index.html"><span class="pk-nav-icon" aria-hidden="true">⌂</span><span>Start</span></a>
-    <a href="ueber-uns.html"><span class="pk-nav-icon" aria-hidden="true">▱</span><span>Über uns</span></a>
-    <a href="geschaeftsbereiche.html"><span class="pk-nav-icon" aria-hidden="true">▦</span><span>Geschäftsbereiche</span></a>
-    <a href="kontakt.html"><span class="pk-nav-icon" aria-hidden="true"><svg class="pk-black-envelope" viewBox="0 0 48 36" aria-hidden="true" focusable="false"><rect x="3" y="4" width="42" height="28" rx="2" fill="none" stroke="#000" stroke-width="3"/><path d="M4 6 L24 21 L44 6" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg></span><span>Kontakt</span></a>
-    <a href="marktplatz.html"><span class="pk-nav-icon" aria-hidden="true">▣</span><span>Marktplatz</span></a>
-    <a href="produkte.html"><span class="pk-nav-icon" aria-hidden="true">◇</span><span>Produkte</span></a>
-    <a href="chat.html"><span class="pk-nav-icon" aria-hidden="true">▢</span><span>Öffentlicher Chat</span></a>
-    <a href="registrierung.html"><span class="pk-nav-icon" aria-hidden="true">＋</span><span>Mitglied werden</span></a>
-  </nav>
-</aside>
-<header class="pk-partner-top">
-  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
-  <div class="pk-partner-top-slogan" style="white-space:nowrap!important;flex:0 0 auto!important;width:max-content!important;min-width:max-content!important;max-width:none!important">Die Plattform der offenen Möglichkeiten</div>
-  <div class="pk-partner-top-spacer"></div>
-</header>
+<body>
+<div id="pk-public-shell" data-pk-public-shell-file="oeffentliche-navigation.html" data-pk-active-href="startmuster.html"></div>
+
+
 <main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content">
 <div class="brandline">Vertrauen · Verbindung · Zusammenarbeit</div>
@@ -2572,35 +2556,8 @@ body.pk-partner-shell-active #pk-page-content{
 </div>
 </div>
 </main>
-<footer>
-<div class="footer-row">
-<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a href="datenschutz.html" id="datenschutz-oeffnen">Datenschutz</a></p>
-<p><a href="impressum.html" id="impressum-oeffnen">Impressum</a></p>
-</div>
-</div>
+<div id="pk-public-footer" data-pk-public-footer></div>
 
-
-
-
-</footer>
-<script>
-(function(){
- const button=document.getElementById("partnerMenuToggle");
- if(!button)return;
- button.addEventListener("click",function(){
-  const open=document.body.classList.toggle("pk-partner-menu-open");
-  button.setAttribute("aria-expanded",String(open));
- });
- const overlay=document.querySelector(".pk-partner-overlay");
- overlay?.addEventListener("click",function(){
-  document.body.classList.remove("pk-partner-menu-open");
-  button.setAttribute("aria-expanded","false");
- });
-})();
-</script>
 <script>
 /* Cloudflare Turnstile callbacks wie auf login.html */
 window.pkTurnstileToken = "";
@@ -2608,5 +2565,6 @@ window.pkTurnstileSuccess = function(token){ window.pkTurnstileToken = token || 
 window.pkTurnstileExpired = function(){ window.pkTurnstileToken = ""; };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="navigation.js?v=20261229-public-shell" defer></script>
 </body>
 </html>
