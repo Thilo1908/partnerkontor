@@ -10,16 +10,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PARTNERKONTOR – Geschäftsbereiche</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>*{ box-sizing: border-box; }[hidden]{ display: none !important; }.customer-shell{
-  width: min(920px, calc(100% - 32px));
-  min-height: calc(100vh - 24px);
-  margin: 12px auto;
-  padding: 32px 18px 48px;
-  border: 1.5px solid #c9a65b;
-  border-radius: 18px;
-  background: rgba(247, 251, 254, 0.42);
-  box-shadow: 0 0 0 1px rgba(201,166,91,.12), 0 3px 14px rgba(23,52,77,.06);
-}.customer-heading{
+<style>*{ box-sizing: border-box; }[hidden]{ display: none !important; }.customer-heading{
   text-align: center;
   margin: 0 0 24px;
 }.customer-heading h1{
@@ -128,12 +119,7 @@
 
 
 
-@media (max-width: 600px){.customer-shell{
-    width: calc(100% - 16px);
-    margin: 8px auto;
-    padding: 22px 10px 32px;
-    border-radius: 14px;
-  }.card{ padding: 17px; }.form-grid{ grid-template-columns: 1fr; }.form-field.full{ grid-column: auto; }
+@media (max-width: 600px){.card{ padding: 17px; }.form-grid{ grid-template-columns: 1fr; }.form-field.full{ grid-column: auto; }
 
 
 }.customer-account-details{
@@ -182,13 +168,6 @@
 
 @media (max-width:600px){.product-catalog-tools{ grid-template-columns:1fr; }.product-catalog-image{ height:150px; }.product-detail-gallery{ grid-template-columns:repeat(2,minmax(0,1fr)); }.product-detail-gallery img{ height:145px; }
  
-}/* Konsolidiertes Kundenbereich-Layout – gleiche Anordnung wie im Partnerbereich. */
-
-
-.customer-shell{
-  width:min(1600px, calc(100% - 160px)); max-width:none;
-  min-height:calc(100vh - 24px); margin:12px auto;
-  padding:28px 22px 48px; box-sizing:border-box;
 }#customerCard{ width:100%; margin:0 0 18px; padding:22px; }.customer-title-row{
   display:grid; grid-template-columns:minmax(0,1fr) auto;
   align-items:center; gap:16px; width:100%; margin-bottom:12px;
@@ -209,7 +188,7 @@
 }.customer-section-card[hidden], .customer-wallet-inline[hidden]{ display:none !important; }
 
 
-@media (max-width:700px){.customer-shell{ width:calc(100% - 16px); margin:8px auto; padding:22px 12px 32px; }#customerCard{ padding:17px; }.customer-title-row{ grid-template-columns:1fr auto; row-gap:12px; }.customer-title-row h2{ grid-column:1; grid-row:1; }.customer-account-actions{ grid-column:1 / -1; grid-row:2; justify-content:center; }.customer-section-nav{ gap:7px; padding:8px; }.customer-section-button{ flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
+@media (max-width:700px){#customerCard{ padding:17px; }.customer-title-row{ grid-template-columns:1fr auto; row-gap:12px; }.customer-title-row h2{ grid-column:1; grid-row:1; }.customer-account-actions{ grid-column:1 / -1; grid-row:2; justify-content:center; }.customer-section-nav{ gap:7px; padding:8px; }.customer-section-button{ flex:1 1 calc(50% - 7px); white-space:normal; padding:7px 8px; }
 
 
 }/* Kundenkonto: Begruessung, E-Mail und Kundennummer dauerhaft in drei Spalten */
@@ -240,80 +219,7 @@
 }
 
 </style>
-<style id="pk-customer-startpage-shell">
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width:1100px){
-
-
-}
-
-
-@media (max-width:760px){
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-  
-
-
-}
-
-
-@media (max-width:390px){
-
-
-}
-
-
-@media (prefers-reduced-motion:reduce){
-
-  
-
-
-}.partner-title-row .partner-account-actions, .customer-title-row .customer-account-actions{ display:none !important; }
-
-
-@media (max-width:1100px){
-
-
-}
-
-
-@media (max-width:760px){
-
-
-}
+<style id="pk-customer-startpage-shell">.partner-title-row .partner-account-actions, .customer-title-row .customer-account-actions{ display:none !important; }
 
 </style>
 <style id="pk-unified-header-button-shapes">/* Kopfbereich wie auf der Startseite: identische Pillen und automatisch gleiche Zwischenräume */
@@ -329,12 +235,6 @@
 
   
 
-
-
-}
-
-
-@media (max-width:760px){
 
 
 }
@@ -397,28 +297,8 @@
 
 }
 
-
-@media (max-width:760px){
-
-
-}
-
 </style>
-<style>
-
-
-
-
-@media (max-width:900px){
-}
-
-
-@media (max-width:700px){
-}
-
-
-@media (prefers-reduced-motion:reduce){
-}/* Kundenbereich: Partner-Layout, Kundeninhalte bleiben unverändert */
+<style>/* Kundenbereich: Partner-Layout, Kundeninhalte bleiben unverändert */
 
 
 
@@ -484,23 +364,7 @@
 }
 
 </style>
-<style id="pk-index-footer-style">
-@media (max-width:1100px){
-}
-@media (max-width:760px){
-}
-@media (max-width:700px){
-}
-@media (max-width:760px){
-}
-@media (max-width:760px){
-}
-@media (min-width:761px){
-}
-@media (max-width:760px){
-}
-@media (max-width:760px){
-}</style><style id="pk-customer-empty-main-card-cleanup">/* Der leere Rahmen um den Kundenbereich wird entfernt; Inhalte/Funktionen bleiben erhalten. */
+<style id="pk-index-footer-style"></style><style id="pk-customer-empty-main-card-cleanup">/* Der leere Rahmen um den Kundenbereich wird entfernt; Inhalte/Funktionen bleiben erhalten. */
 #customerCard{ background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
 </style>
   <link rel="stylesheet" href="navigation.css?v=20261228-nav-icons-aligned">
@@ -516,7 +380,6 @@
   border-radius:10px;box-shadow:0 2px 9px rgba(23,54,75,.05)
 }#pk-help-page .pk-help-card h2{margin:0 0 12px;color:#17364b;font-size:21px}#pk-help-page .pk-help-card details{border-top:1px solid #e5edf2;padding:10px 0}#pk-help-page .pk-help-card summary{cursor:pointer;color:#29495b;font-weight:600;line-height:1.4}#pk-help-page .pk-help-card details p{margin:8px 0 2px;color:#526b7c;line-height:1.5}
 @media(max-width:900px){#pk-help-page .pk-help-grid{grid-template-columns:1fr}#pk-help-page .pk-help-hero{padding:18px}#pk-help-page h1{font-size:25px!important}}
-@media(max-width:700px){}
 </style>
 
 
@@ -2680,8 +2543,6 @@ function checkoutMeldung(text, type="") {
 @media(max-width:700px){.customer-return-greeting{margin:14px 0 2px;padding:16px 12px}.customer-return-greeting .greeting-main{font-size:18px}.customer-return-greeting .greeting-sub{font-size:13px}}
 </style>
 <style id="pk-customer-footer-match-index">
-@media(max-width:700px){
-}
 </style>
 
 <style id="pk-customer-active-navigation-bold">/* Geöffnete Kundenformulare beginnen unterhalb des eisblauen Querbalkens. */
