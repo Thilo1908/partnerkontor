@@ -58,7 +58,72 @@
   window.pkLoadExternalNavigation = loadExternalNavigation;
 
 
+  async function loadPublicShell(target, file, activeHref) {
+    if (!target || !file) return false;
+    try {
+      const response = await fetch(file, { cache: "no-cache" });
+      if (!response.ok) throw new Error("Öffentliche Navigation nicht erreichbar: " + file);
+      const template = document.createElement("template");
+      template.innerHTML = await response.text();
+      const style = template.content.querySelector("style");
+      const sidebar = template.content.querySelector(".pk-partner-sidebar");
+      const topbar = template.content.querySelector(".pk-partner-top");
+      const overlay = template.content.querySelector(".pk-partner-overlay");
+      const footer = template.content.querySelector("footer");
+      if (!sidebar || !topbar || !footer) throw new Error("Öffentliche Navigation unvollständig.");
+      if (style) document.head.appendChild(style);
+      target.replaceChildren();
+      if (overlay) target.appendChild(overlay);
+      target.appendChild(sidebar);
+      target.appendChild(topbar);
+      const footerTarget = document.querySelector("[data-pk-public-footer]");
+      if (footerTarget) footerTarget.replaceWith(footer);
+      target.querySelectorAll("a[href]").forEach(link => {
+        const icon = link.getAttribute("data-nav-icon");
+        if (icon === "✉") {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "pk-nav-icon pk-mail-icon");
+          svg.setAttribute("viewBox", "0 0 48 36");
+          svg.setAttribute("aria-hidden", "true");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("stroke", "#000");
+          svg.setAttribute("stroke-width", "3");
+          const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          rect.setAttribute("x","3"); rect.setAttribute("y","4");
+          rect.setAttribute("width","42"); rect.setAttribute("height","28"); rect.setAttribute("rx","2");
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d","M4 6 L24 21 L44 6");
+          svg.append(rect,path); link.insertBefore(svg,link.firstChild);
+        } else if (icon) {
+          const span=document.createElement("span");
+          span.className="pk-nav-icon"; span.setAttribute("aria-hidden","true");
+          span.textContent=icon; link.insertBefore(span,link.firstChild);
+        }
+        link.removeAttribute("data-nav-icon");
+        if (link.getAttribute("href") === activeHref) link.setAttribute("aria-current","page");
+      });
+      const button=target.querySelector("#partnerMenuToggle");
+      const shade=target.querySelector("#pkPartnerOverlay");
+      if (button && shade) {
+        const close=()=>{document.body.classList.remove("pk-public-menu-open");button.setAttribute("aria-expanded","false");shade.hidden=true;};
+        button.addEventListener("click",()=>{const open=document.body.classList.toggle("pk-public-menu-open");button.setAttribute("aria-expanded",String(open));shade.hidden=!open;});
+        shade.addEventListener("click",close);
+        document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
+      }
+      document.body.classList.add("pk-public-page");
+      return true;
+    } catch (error) {
+      console.error("PARTNERKONTOR: Öffentliche Navigation konnte nicht geladen werden.", error);
+      return false;
+    }
+  }
+
   async function loadDeclaredNavigations() {
+    const publicShells = document.querySelectorAll("[data-pk-public-shell-file]");
+    for (const target of publicShells) {
+      await loadPublicShell(target, target.getAttribute("data-pk-public-shell-file"),
+        target.getAttribute("data-pk-active-href") || location.pathname.split("/").pop());
+    }
     const targets = document.querySelectorAll("[data-pk-navigation-file]");
     for (const target of targets) {
       await loadExternalNavigation(
