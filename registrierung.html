@@ -1803,14 +1803,111 @@ body.pk-partner-shell-active>footer .footer-links{display:flex!important;align-i
 @media(max-width:900px){:root{--pk-sidebar:240px}body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{font-size:20px!important}}
 @media(max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px;--pk-footer-h:58px}body.pk-partner-shell-active>.pk-partner-sidebar{width:min(290px,84vw)!important;transform:translateX(-105%);transition:transform .22s ease}body.pk-partner-menu-open>.pk-partner-sidebar{transform:translateX(0)}body.pk-partner-shell-active>.pk-partner-top{left:0!important;height:var(--pk-topbar)!important;padding:8px 12px!important}body.pk-partner-shell-active>.pk-partner-top .pk-partner-menu-toggle{display:inline-flex!important;margin-right:12px!important}body.pk-partner-shell-active>.pk-partner-top .pk-partner-top-slogan{font-size:17px!important}body.pk-partner-shell-active>main#pk-main-kachel{width:100%!important;min-height:calc(100dvh - var(--pk-topbar) - var(--pk-footer-h))!important;margin:var(--pk-topbar) 0 0!important;padding:16px 10px!important}body.pk-partner-shell-active>.pk-partner-overlay{position:fixed!important;z-index:10025!important;inset:var(--pk-topbar) 0 0!important;background:#102e4448!important}body.pk-partner-shell-active>.pk-partner-overlay[hidden]{display:none!important}body.pk-partner-shell-active>footer{left:0!important;height:var(--pk-footer-h)!important;min-height:var(--pk-footer-h)!important;padding:4px 8px!important}body.pk-partner-shell-active>footer .footer-row{grid-template-columns:1fr 1fr!important;gap:2px 8px!important}body.pk-partner-shell-active>footer .footer-tagline,body.pk-partner-shell-active>footer .footer-status{position:static!important;transform:none!important;font-size:9px!important}body.pk-partner-shell-active>footer .footer-links{gap:8px!important}}
 </style>
+<style id="pk-index-shell-exact">
+
+/* Einheitliches Scrollverhalten: nur das Dokument scrollt, keine verschachtelten Scrollflächen. */
+html{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+}
+body.pk-partner-shell-active{
+  display:flex!important;
+  flex-direction:column!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+}
+body.pk-partner-shell-active>main#pk-main-kachel,
+body.pk-partner-shell-active>main.customer-shell{
+  position:relative!important;
+  inset:auto!important;
+  flex:1 1 auto!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0!important;
+  overflow:visible!important;
+  overscroll-behavior:auto!important;
+  -webkit-overflow-scrolling:auto!important;
+}
+body.pk-partner-shell-active>footer{
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 auto!important;
+  z-index:2!important;
+}
+body.pk-partner-shell-active .pk-partner-sidebar{
+  position:fixed!important;
+  top:0!important;bottom:0!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body.pk-partner-shell-active>.pk-partner-top{
+  position:fixed!important;top:0!important;
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active>main#pk-main-kachel,
+  body.pk-partner-shell-active>main.customer-shell{
+    min-height:calc(100dvh - var(--pk-topbar,62px) - 48px)!important;
+    width:100%!important;
+    padding-bottom:32px!important;
+  }
+}
+
+</style>
 </head>
-<body class="pk-partner-shell-active" data-pk-partner-shell=""><div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
+<body class="pk-partner-shell-active" data-pk-partner-shell="">
+<div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
 <aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
-<a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
-<nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation"><div id="partnerPublicNavigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="registrierung.html"></div></nav>
+  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
+  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
+    <div id="partnerPublicNavigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="registrierung.html"></div>
+  </nav>
 </aside>
-<header class="pk-partner-top"><button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button><div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div><div class="pk-partner-top-spacer"></div></header>
-<script id="pk-public-shell-menu">(function(){const b=document.getElementById("partnerMenuToggle"),o=document.getElementById("pkPartnerOverlay");if(!b||!o)return;function close(){document.body.classList.remove("pk-partner-menu-open");b.setAttribute("aria-expanded","false");o.hidden=true;}b.addEventListener("click",function(){const open=document.body.classList.toggle("pk-partner-menu-open");b.setAttribute("aria-expanded",String(open));o.hidden=!open;});o.addEventListener("click",close);document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>
+<header class="pk-partner-top">
+  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
+  <div class="pk-partner-top-spacer"></div>
+</header>
+<script>
+(function(){
+ const button=document.getElementById("partnerMenuToggle");
+ const overlay=document.getElementById("pkPartnerOverlay");
+ if(!button||!overlay)return;
+ function close(){document.body.classList.remove("pk-partner-menu-open");button.setAttribute("aria-expanded","false");overlay.hidden=true;}
+ button.addEventListener("click",function(){
+  const open=document.body.classList.toggle("pk-partner-menu-open");
+  button.setAttribute("aria-expanded",String(open));overlay.hidden=!open;
+ });
+ overlay.addEventListener("click",close);
+ document.addEventListener("keydown",function(event){if(event.key==="Escape")close();});
+})();
+</script>
+
+
+
+
+<!-- Funktionsanker für die vorhandenen Einstellungen-, Nachrichten- und Abmeldeabläufe.
+     Die sichtbare alte horizontale Navigation wurde entfernt. -->
+<div id="pk-legacy-action-hooks" hidden aria-hidden="true" style="display:none!important;visibility:hidden!important;position:absolute!important;width:0!important;height:0!important;overflow:hidden!important;">
+<button aria-controls="customerSettingsPanel" aria-expanded="false" id="settingsToggleButton" type="button">Einstellungen</button>
+<button aria-label="Ungelesene Nachrichten anzeigen" class="account-unread-button" id="pkUnreadCircle" type="button"><span>Neue Nachrichten</span><span class="unread-count-circle" id="pkUnreadCount">0</span></button>
+<button id="logoutButton" type="button">Abmelden</button>
+</div>
+
+
+
+
+
+
+
 <main id="pk-main-kachel">
 <section aria-labelledby="registration-title" class="registration-card">
 <h1 id="registration-title">Wie möchten Sie sich registrieren?</h1>
