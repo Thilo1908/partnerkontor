@@ -923,29 +923,8 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 <style id="pk-public-shell-normalize">body.pk-partner-shell-active>main#pk-main-kachel{min-width:0;min-height:calc(100vh - var(--pk-topbar,76px));overflow-y:auto;box-sizing:border-box}body.pk-partner-shell-active>footer{position:relative;z-index:2}.pk-partner-sidenav .pk-mail-icon{display:block!important;flex:0 0 16px!important;width:16px!important;height:12px!important;overflow:visible!important;color:#000!important}.pk-partner-sidenav .pk-mail-icon path{stroke:#000!important}</style>
 <style id="pk-public-shell-normalize">body.pk-partner-shell-active>main#pk-main-kachel{min-width:0;min-height:calc(100vh - var(--pk-topbar,76px));overflow-y:auto;box-sizing:border-box}body.pk-partner-shell-active>footer{position:relative;z-index:2}.pk-partner-sidenav .pk-mail-icon{display:block!important;flex:0 0 16px!important;width:16px!important;height:12px!important;overflow:visible!important;color:#000!important}.pk-partner-sidenav .pk-mail-icon path{stroke:#000!important}</style>
 </head>
-<body data-pk-partner-shell="" class="pk-partner-shell-active"><div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
-<aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
-  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
-  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
-    <div id="partnerPublicNavigation" data-pk-navigation-file="oeffentliche-navigation.html"></div>
-  </nav>
-</aside>
-<header class="pk-partner-top">
-  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
-  <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
-  <div class="pk-partner-top-spacer"></div>
-</header>
-<script>
-(function(){
- const button=document.getElementById("partnerMenuToggle");
- const overlay=document.getElementById("pkPartnerOverlay");
- if(!button||!overlay)return;
- function close(){document.body.classList.remove("pk-partner-menu-open");button.setAttribute("aria-expanded","false");overlay.hidden=true;}
- button.addEventListener("click",function(){const open=document.body.classList.toggle("pk-partner-menu-open");button.setAttribute("aria-expanded",String(open));overlay.hidden=!open;});
- overlay.addEventListener("click",close);
- document.addEventListener("keydown",function(event){if(event.key==="Escape")close();});
-})();
-</script>
+<body data-pk-partner-shell=""><div id="pk-public-shell" data-pk-public-shell-file="oeffentliche-navigation.html" data-pk-active-href="ueber-uns.html"></div>
+
 <main id="pk-main-kachel">
 <div class="pk-page-content" id="pk-page-content"><section class="pk-about pk-milestone-about" id="ueber-uns">
 <div class="pk-milestone-shell">
@@ -1030,16 +1009,7 @@ body.pk-partner-shell-active>footer{margin-left:276px!important;width:calc(100% 
 </section>
 </div>
 </section></div>
-</main><footer>
-<div class="footer-row">
-<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a href="datenschutz.html">Datenschutz</a></p>
-<p><a href="impressum.html">Impressum</a></p>
-</div>
-</div>
-</footer>
+</main><div id="pk-public-footer" data-pk-public-footer></div>
 <script id="pk-mobile-menu-script">
 (() => {
   const header = document.querySelector("body > header");
