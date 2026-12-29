@@ -1,139 +1,276 @@
 <style id="pk-public-navigation-shell">
-:root{
- --pk-sidebar:276px;--pk-topbar:78px;--pk-footer:48px;
- --pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746;
-}
-*{box-sizing:border-box}
+
+/* PARTNERKONTOR – öffentliche Navigation: direkt aus dem Partner-Seitenrahmen übernommen */
+
+
+:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746}
+
+
 html,body{min-height:100%;margin:0}
-body.pk-public-page{
- min-height:100vh;min-height:100dvh;
- padding:var(--pk-topbar) 0 0 var(--pk-sidebar);
- background:#e7f4fa;color:var(--pk-text);
- font-family:Arial,sans-serif;overflow-x:hidden;
-}
-.pk-partner-sidebar{
- position:fixed;z-index:10030;inset:0 auto 0 0;
- width:var(--pk-sidebar);overflow-y:auto;
- background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));
- color:#17364b;box-shadow:3px 0 14px #102e4426;
- transition:transform .22s ease;
-}
-.pk-partner-sidebrand{
- height:var(--pk-topbar);box-sizing:border-box;position:relative;
- display:flex;align-items:center;justify-content:center;
- padding:0 12px 8px;border-bottom:1px solid #ffffff80;
- color:#17364b;text-decoration:none;font-size:20px;font-weight:800;
- letter-spacing:.2px;white-space:nowrap;line-height:1.15;
-}
+
+
+body.pk-public-page{padding:var(--pk-topbar) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}
+
+
+
+
+
+.pk-partner-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);height:var(--pk-topbar);display:flex;align-items:center;gap:18px;padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
+
+
+.pk-partner-top-brand{display:none!important}
+
+
+.pk-partner-top-slogan{color:#526b7c;font-size:14px;white-space:nowrap}
+.pk-partner-top-spacer{flex:1}
+
+
+.pk-partner-top-actions{display:flex;align-items:center;gap:8px}
+.pk-partner-top-actions button{padding:8px 13px!important;border-radius:22px!important;font-size:13px!important}
+
+
+.pk-partner-sidebar{position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));color:#17364b;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease}
+
+
+.pk-partner-sidebrand{height:var(--pk-topbar);box-sizing:border-box;position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;padding:0 12px 8px;border-bottom:1px solid #ffffff80;text-align:center;text-decoration:none;color:#17364b;font-size:20px;font-weight:800;letter-spacing:.2px;white-space:nowrap;line-height:1.15}
 .pk-partner-sidebrand span{color:#d8b66d}
-.pk-partner-sidebrand i{
- position:absolute;left:10%;right:10%;bottom:9px;height:3px;width:80%;
- margin:0 auto;background:linear-gradient(90deg,transparent,#d8b66d,transparent);
- transform:skewX(-30deg);
-}
+.pk-partner-sidebrand i{position:absolute;left:10%;right:10%;bottom:9px;display:block;height:3px;width:80%;margin:0 auto;background:linear-gradient(90deg,transparent,#d8b66d,transparent);transform:skewX(-30deg)}
+
+
 .pk-partner-sidenav{padding:14px 12px}
-.pk-partner-sidenav a{
- display:flex;width:100%;min-height:40px;align-items:center;gap:12px;
- margin:3px 0;padding:11px 13px;border:1px solid transparent;
- border-radius:10px;background:transparent;color:#17364b;
- text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;
-}
-.pk-partner-sidenav a:hover,
-.pk-partner-sidenav a[aria-current=page]{
- background:#e5f1f7;border-color:var(--pk-gold);color:#17364b;
-}
-.pk-partner-sidenav a.pk-header-login{
- justify-content:center;min-height:38px;margin:2px 0 9px;
- border-color:#c5a15b;background:#e5f1f7;
-}
-.pk-partner-sidenav a.pk-member-link{margin-top:5px}
-.pk-nav-icon{
- display:inline-flex;flex:0 0 16px;width:16px;min-width:16px;
- align-items:center;justify-content:center;text-align:center;
- color:#17364b;line-height:1;
-}
-.pk-mail-icon{display:block;width:16px;height:12px;flex:0 0 16px}
-.pk-partner-top{
- position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);
- height:var(--pk-topbar);display:flex;align-items:center;gap:18px;
- padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);
- box-shadow:0 2px 10px #173b5712;
-}
-.pk-partner-top-slogan{color:#203746;font-size:25px;font-weight:700;white-space:nowrap}
-.pk-partner-menu-toggle{
- display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;
- color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer;
-}
+.pk-partner-sidenav a,.pk-partner-sidenav button{display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#17364b;text-decoration:none;text-align:left;font:600 14px Arial,sans-serif;cursor:pointer}
+.pk-partner-sidenav>a>span:first-child{display:inline-flex;flex:0 0 16px;width:16px;min-width:16px;align-items:center;justify-content:center;text-align:center;line-height:1;}
+.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,.pk-partner-sidenav a[aria-current=page]{background:#e5f1f7;border-color:#c5a15b;color:#17364b}
+
+
+.pk-partner-nav-separator{height:1px;margin:12px 4px;background:#ffffffa8}
+.pk-partner-menu-toggle{display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer}
 .pk-partner-overlay{display:none}
-body.pk-public-page>main#pk-main-kachel{
- position:relative;display:flex;align-items:center;justify-content:center;
- box-sizing:border-box;width:100%;min-width:0;min-height:calc(100vh - var(--pk-topbar) - var(--pk-footer));
- margin:0;padding:22px 26px 48px;overflow:visible;background:#eaf4fb;
+
+
+@media (max-width:900px){
+:root{--pk-sidebar:240px}
+.pk-partner-top-slogan{display:none}
+}
+
+
+@media (max-width:700px){
+:root{--pk-sidebar:0px;--pk-topbar:62px}
+body.pk-public-page{padding-left:0}
+.pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}
+.pk-partner-top-brand{display:none!important}
+.pk-partner-menu-toggle{display:inline-flex}
+.pk-partner-top-actions{margin-left:auto}
+.pk-partner-top-actions button{padding:7px 9px!important;font-size:12px!important}
+.pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}
+body.pk-public-menu-open .pk-partner-sidebar{transform:translateX(0)}
+.pk-partner-overlay{position:fixed;z-index:10025;inset:0;background:#061b2a80}
+body.pk-public-menu-open .pk-partner-overlay{display:block}
+body.pk-public-page .customer-shell{width:calc(100% - 16px);margin:8px auto;padding:18px 12px 32px}
+body.pk-public-page main > .partner-welcome-card{width:100%;margin-left:0}
+}
+
+
+@media (prefers-reduced-motion:reduce){
+.pk-partner-sidebar{transition:none}
+}
+
+
+
+/* Kundenbereich: Partner-Layout, Kundeninhalte bleiben unverändert */
+
+
+html,body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}
+
+
+body.pk-public-page{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}
+
+
+@media (max-width:700px){
+body.pk-public-page>main.customer-shell{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}
+}
+
+
+body > footer {
+  position:fixed; inset:auto 0 0; z-index:10000; height:var(--pk-footer-h); min-height:var(--pk-footer-h);
+  display:flex; align-items:center; justify-content:center; padding:6px 2vw;
+  border-top:1px solid var(--pk-gold); background:#fff; color:#172b3b; font-size:12px;
+}
+body > footer .footer-row {
+  display:grid; grid-template-columns:max-content minmax(0,1fr) max-content; align-items:center;
+  column-gap:16px; width:100%; max-width:1500px; margin:0 auto;
+}
+body > footer .footer-logo { font-size:16px; letter-spacing:1px; }
+body > footer .footer-tagline, body > footer .footer-status { margin:0; color:#55585e; white-space:nowrap; }
+body > footer .footer-status { position:absolute; left:50%; transform:translateX(-50%); }
+body > footer .footer-links { display:flex; align-items:center; justify-content:flex-end; gap:16px; margin-left:auto; white-space:nowrap; }
+body > footer .footer-links p { margin:0; }
+body > footer .footer-links a { color:#263b4b; font-size:12px; text-decoration:none; }
+body > footer .footer-links a:hover { color:#b99045; }
+@media (max-width:1100px){
+body > footer { height:68px; min-height:68px; }
+body > footer .footer-row { display:flex; flex-wrap:wrap; justify-content:center; gap:3px 12px; text-align:center; }
+body > footer .footer-logo { font-size:14px; }
+body > footer .footer-tagline, body > footer .footer-status { position:static; transform:none; font-size:10px; }
+body > footer .footer-links { width:100%; justify-content:center; gap:16px; margin:0; }
+body > footer .footer-links a { font-size:11px; }
+}
+@media (max-width:760px){
+body > footer {
+    display:block; position:static; inset:auto; float:none; clear:both;
+    width:100%; height:auto; min-height:68px;
+    margin:16px 0 0; padding:10px 12px;
+  }
+body > footer .footer-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:
+      "brand tagline"
+      "status links";
+    align-items:center;
+    justify-items:center;
+    gap:5px 8px;
+    text-align:center;
+  }
+body > footer .footer-logo { grid-area:brand; font-size:13px; }
+body > footer .footer-tagline { grid-area:tagline; font-size:9px; white-space:normal; line-height:1.2; }
+body > footer .footer-status { grid-area:status; font-size:9px; white-space:nowrap; }
+body > footer .footer-links { grid-area:links; width:auto; justify-content:center; gap:10px; margin:0; }
+body > footer .footer-links a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:27px;
+    padding:4px 11px;
+    border:1px solid #c5a15b;
+    border-radius:7px;
+    background:rgba(222,239,248,.92);
+    color:#182b3a;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.2px;
+    text-decoration:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.10);
+  }
+body > footer .footer-links a:hover,
+  body > footer .footer-links a:focus-visible {
+    background:#f7edda;
+    color:#76551b;
+    outline:2px solid rgba(197,161,91,.28);
+    outline-offset:2px;
+  }
+}
+@media (max-width:700px){
+body > footer .footer-links a {
+    display:inline-flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    min-height:27px !important;
+    padding:5px 12px !important;
+    border:1px solid #c49b55 !important;
+    border-radius:18px !important;
+    background:linear-gradient(110deg,#eaf7fc,#fff) !important;
+    color:#263b4b !important;
+    font-size:11px !important;
+    font-weight:700 !important;
+    letter-spacing:.2px !important;
+    text-decoration:none !important;
+    box-shadow:0 1px 5px rgba(145,190,215,.22) !important;
+  }
+body > footer .footer-links a:active,
+  body > footer .footer-links a:focus-visible {
+    background:#dff3fc !important;
+    border-color:#98712d !important;
+    color:#80652f !important;
+    outline:none !important;
+  }
+}
+@media (max-width:760px){
+body > footer .footer-row {
+    grid-template-areas:
+      "brand tagline"
+      "status links" !important;
+  }
+body > footer .footer-logo {
+    grid-area:brand !important;
+    justify-self:start !important;
+    text-align:left !important;
+  }
+body > footer .footer-tagline {
+    grid-area:tagline !important;
+    width:auto;
+    justify-self:start !important;
+    text-align:left !important;
+    line-height:1.25 !important;
+  }
+body > footer .footer-tagline > span { display:block; }
+body > footer .footer-tagline .footer-tagline-second {
+    margin-top:1px;
+    margin-left:8.1em !important;
+    font-weight:400 !important;
+  }
+}
+body > footer { position:fixed; z-index:10035; left:var(--pk-sidebar-width); right:0; bottom:0; height:var(--pk-footer-height); }
+@media (max-width:760px){
+body > footer { left:0; right:0; height:var(--pk-footer-height); }
+}
+@media (min-width:761px){
+body > footer {
+    position:fixed !important; left:var(--pk-sidebar-width) !important; right:0 !important; bottom:0 !important;
+    height:var(--pk-footer-height) !important; min-height:var(--pk-footer-height) !important;
+  }
+}
+@media (max-width:760px){
+body > footer { left:0 !important; right:0 !important; bottom:0 !important; height:48px !important; }
+}
+body>footer{position:relative!important;inset:auto!important;flex:0 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width))!important;height:auto!important;min-height:22px!important;margin:0 0 0 var(--pk-sidebar-width)!important;padding:0 16px!important;border:0!important;border-top:1px solid #c5a15b70!important;border-radius:0!important;background:#fff!important;z-index:2!important}
+@media (max-width:760px){
+body>footer{width:100%!important;margin:0!important;padding:3px 8px!important;min-height:48px!important}
 }
 body.pk-public-page>footer{
- position:relative;z-index:2;display:flex;align-items:center;
- box-sizing:border-box;width:100%;min-height:var(--pk-footer);
- margin:0;padding:5px 16px;background:#fff;border-top:1px solid #c5a15b70;color:#52606b;
+ position:relative!important;inset:auto!important;display:flex!important;align-items:center!important;
+ width:calc(100% - var(--pk-sidebar))!important;min-height:48px!important;height:auto!important;
+ margin:0 0 0 var(--pk-sidebar)!important;padding:6px 16px!important;
+ border-top:1px solid var(--pk-gold)!important;background:#fff!important;z-index:2!important;
 }
-.pk-public-footer-row{
- display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
- gap:12px;width:100%;font-size:11px;
-}
-.pk-public-footer-status{margin:0;text-align:center}
-.pk-public-footer-links{display:flex;justify-content:flex-end;gap:16px}
-.pk-public-footer-links a{color:#263b4b;font-size:12px;text-decoration:none}
-.pk-public-footer-links a:hover{color:#b99045}
-@media(max-width:900px) and (min-width:701px){
- :root{--pk-sidebar:240px}
- .pk-partner-top-slogan{font-size:22px}
+body.pk-public-page>main#pk-main-kachel{
+ box-sizing:border-box;width:100%;min-width:0;min-height:calc(100vh - var(--pk-topbar) - 48px);
+ margin:0;padding:22px 26px 48px;overflow:visible;background:#eaf4fb;
 }
 @media(max-width:700px){
- :root{--pk-sidebar:0px;--pk-topbar:62px;--pk-footer:48px}
- body.pk-public-page{padding:var(--pk-topbar) 0 0;display:flex;flex-direction:column}
- .pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}
- body.pk-public-menu-open .pk-partner-sidebar{transform:translateX(0)}
- .pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}
- .pk-partner-top-slogan{display:none}
- .pk-partner-menu-toggle{display:inline-flex}
- .pk-partner-overlay{
-  display:block;position:fixed;z-index:10025;inset:var(--pk-topbar) 0 0;
-  background:#061b2a80;
- }
- .pk-partner-overlay[hidden]{display:none!important}
- body.pk-public-page>main#pk-main-kachel{
-  flex:1 0 auto;min-height:calc(100dvh - var(--pk-topbar) - var(--pk-footer));
-  padding:18px 10px 30px;
- }
- body.pk-public-page>footer{min-height:var(--pk-footer);padding:5px 8px}
- .pk-public-footer-row{grid-template-columns:1fr 1fr;gap:4px 8px;font-size:10px}
- .pk-public-footer-status{text-align:right}
- .pk-public-footer-links{grid-column:1/-1;justify-content:center;gap:16px}
- .pk-public-footer-links a{font-size:11px}
+ body.pk-public-page{padding-left:0!important}
+ body.pk-public-page>.pk-partner-top{left:0!important}
+ body.pk-public-page>main#pk-main-kachel{min-height:calc(100dvh - var(--pk-topbar) - 48px);padding:18px 10px 30px}
+ body.pk-public-page>footer{width:100%!important;margin:0!important;min-height:48px!important;padding:5px 8px!important}
 }
+
 </style>
 <div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
 <aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
- <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
- <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
-  <a class="pk-header-login" href="login.html" data-nav-auth="login">Login</a>
-  <a href="index.html" data-nav-icon="⌂">Start</a>
-  <a href="ueber-uns.html" data-nav-icon="▱">Über uns</a>
-  <a href="geschaeftsbereiche.html" data-nav-icon="▦">Geschäftsbereiche</a>
-  <a href="kontakt.html" data-nav-icon="✉">Kontakt</a>
-  <a href="marktplatz.html" data-nav-icon="▣">Marktplatz</a>
-  <a href="produkte.html" data-nav-icon="◇">Produkte</a>
-  <a href="chat.html" data-nav-icon="▢">Öffentlicher Chat</a>
-  <a class="pk-member-link" href="registrierung.html" data-nav-icon="＋">Mitglied werden</a>
- </nav>
+  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
+  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
+    <a class="pk-header-login" href="login.html" data-nav-auth="login">Login</a>
+    <a href="index.html" data-nav-icon="⌂">Start</a>
+    <a href="ueber-uns.html" data-nav-icon="▱">Über uns</a>
+    <a href="geschaeftsbereiche.html" data-nav-icon="▦">Geschäftsbereiche</a>
+    <a href="kontakt.html" data-nav-icon="✉">Kontakt</a>
+    <a href="marktplatz.html" data-nav-icon="▣">Marktplatz</a>
+    <a href="produkte.html" data-nav-icon="◇">Produkte</a>
+    <a href="chat.html" data-nav-icon="▢">Öffentlicher Chat</a>
+    <a class="pk-member-link" href="registrierung.html" data-nav-icon="＋">Mitglied werden</a>
+  </nav>
 </aside>
 <header class="pk-partner-top">
- <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
- <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
+  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
 </header>
 <footer>
- <div class="pk-public-footer-row">
-  <div>Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-  <p class="pk-public-footer-status">Website im Aufbau</p>
-  <div class="pk-public-footer-links"><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div>
- </div>
+  <div class="footer-row">
+    <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
+    <p class="footer-status">Website im Aufbau</p>
+    <div class="footer-links">
+      <p><a href="datenschutz.html">Datenschutz</a></p>
+      <p><a href="impressum.html">Impressum</a></p>
+    </div>
+  </div>
 </footer>
