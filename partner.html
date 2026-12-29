@@ -826,6 +826,63 @@ body.pk-partner-shell-active .partner-shell{width:100%!important;max-width:none!
 </style>
 
   <link rel="stylesheet" href="navigation.css?v=20261229-shell">
+
+<style id="pk-partner-header-match-customer">
+/* Partnerkopf und Seitenleiste entsprechen der freigegebenen Kundenansicht. */
+body.pk-partner-shell-active>.pk-partner-top{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:36px!important;
+ box-sizing:border-box!important;width:auto!important;max-width:100%!important;padding:10px 20px!important;overflow:hidden!important;
+}
+body.pk-partner-shell-active .pk-partner-top-slogan{
+ display:block!important;flex:0 0 28%!important;min-width:210px!important;max-width:28%!important;
+ margin:0!important;color:#17364b!important;font:700 32px/1.1 Arial,sans-serif!important;white-space:normal!important;
+}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{
+ display:grid!important;flex:1 1 0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:center!important;gap:8px 14px!important;min-width:0!important;width:0!important;margin:0!important;padding:0!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;
+}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{
+ display:block!important;justify-self:end!important;min-width:0!important;max-width:100%!important;margin:0!important;
+ color:#17344d!important;font-size:14px!important;line-height:1.3!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p strong{font-weight:700!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo{font-weight:400!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo::before{content:"Willkommen ";font-weight:700!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo{font-size:0!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo .partner-info-value{font-size:14px!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerEmailInfo::before{content:"";display:none!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerNumberInfo{font-weight:400!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerNumberInfo::before{content:"Partnernummer: ";font-weight:700!important}
+body.pk-partner-shell-active .pk-partner-side-logout{
+ display:flex!important;align-items:center!important;justify-content:center!important;width:calc(100% - 30px)!important;
+ min-height:34px!important;margin:14px 15px 8px!important;padding:7px 12px!important;
+ border:1px solid #d5e2e9!important;border-radius:10px!important;background:#d9edf7!important;
+ color:#17364b!important;font:600 13px Arial,sans-serif!important;cursor:pointer!important;
+}
+body.pk-partner-shell-active .pk-partner-side-tools{display:flex;flex-direction:column;gap:4px;padding:0 12px 8px}
+body.pk-partner-shell-active .pk-partner-side-tools button{
+ display:flex;align-items:center;width:100%;min-height:34px;padding:7px 12px;border:1px solid transparent;
+ border-radius:9px;background:transparent;color:#17364b;text-align:left;font:400 13px Arial,sans-serif;cursor:pointer;
+}
+body.pk-partner-shell-active .pk-partner-side-tools button:hover{background:#e5f1f7;border-color:#c5a15b}
+body.pk-partner-shell-active .partner-welcome-card #partnerInfo,
+body.pk-partner-shell-active .partner-welcome-card #partnerNumberInfo,
+body.pk-partner-shell-active .partner-welcome-card .partner-email-info{display:none!important}
+@media(max-width:1100px){
+ body.pk-partner-shell-active>.pk-partner-top{gap:22px!important;padding:10px 14px!important}
+ body.pk-partner-shell-active .pk-partner-top-slogan{flex-basis:30%!important;max-width:30%!important;min-width:175px!important;font-size:25px!important}
+ body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{gap:6px 8px!important}
+ body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{font-size:12px!important}
+}
+@media(max-width:700px){
+ body.pk-partner-shell-active>.pk-partner-top{height:auto!important;min-height:var(--pk-topbar)!important;flex-wrap:wrap!important;align-content:center!important;overflow:visible!important;padding:7px 10px!important}
+ body.pk-partner-shell-active .pk-partner-top-slogan{flex:1 1 100%!important;max-width:100%!important;min-width:0!important;font-size:21px!important}
+ body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 8px!important}
+ body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{font-size:11px!important}
+}
+</style>
+
 </head>
 <body data-pk-partner-shell>
 <div class="partner-shell">
@@ -2530,6 +2587,10 @@ body.pk-partner-shell-active .partner-shell{width:100%!important;max-width:none!
     const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
     const sidebar=el('aside','pk-partner-sidebar');sidebar.setAttribute('aria-label','Partnerbereich-Navigation');
     const brand=el('a','pk-partner-sidebrand');brand.href='index.html';brand.append(document.createTextNode('PARTNER'),el('span','','KONTOR'),el('i'));sidebar.append(brand);
+    const sideLogout=el('button','pk-partner-side-logout','Abmelden');sideLogout.type='button';sideLogout.addEventListener('click',()=>document.getElementById('logoutButton')?.click());sidebar.append(sideLogout);
+    const sideTools=el('div','pk-partner-side-tools');
+    [['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());sideTools.append(b);});
+    sidebar.append(sideTools);
     const nav=el('nav','pk-partner-sidenav');nav.setAttribute('aria-label','Hauptnavigation');
     const response=await fetch('partner-navigation.html',{cache:'no-cache'});
     if(!response.ok)throw new Error('Partner-Navigation konnte nicht geladen werden.');
@@ -2540,11 +2601,15 @@ body.pk-partner-shell-active .partner-shell{width:100%!important;max-width:none!
     sidebar.append(nav);
     const top=el('header','pk-partner-top');
     const toggle=el('button','pk-partner-menu-toggle','☰');toggle.type='button';toggle.setAttribute('aria-label','Menü öffnen');toggle.setAttribute('aria-expanded','false');
-    const slogan=el('div','pk-partner-top-slogan','Die Plattform der offenen Möglichkeiten');
-    const spacer=el('div','pk-partner-top-spacer');
-    const quick=el('div','pk-partner-top-actions');
-    [['Einstellungen','partnerSettingsButton'],['Neue Nachrichten','partnerNewMessagesButton'],['Abmelden','logoutButton']].forEach(([label,id])=>{const original=document.getElementById(id);if(!original)return;const b=el('button','',label);b.type='button';b.addEventListener('click',()=>original.click());quick.append(b);});
-    top.append(toggle,slogan,spacer,quick);
+    const title=el('div','pk-partner-top-slogan','Mein Partnerkonto');
+    const account=el('div','pk-customer-top-account-row');
+    const partnerWelcome=document.getElementById('partnerInfo');
+    const partnerEmail=document.getElementById('partnerEmailInfo');
+    const partnerNumber=document.getElementById('partnerNumberInfo');
+    if(partnerWelcome)account.append(partnerWelcome);
+    if(partnerEmail)account.append(partnerEmail);
+    if(partnerNumber)account.append(partnerNumber);
+    top.append(toggle,title,account);
     const overlay=el('div','pk-partner-overlay');
     const close=()=>{body.classList.remove('pk-partner-menu-open');toggle.setAttribute('aria-expanded','false');};
     toggle.addEventListener('click',()=>{const open=body.classList.toggle('pk-partner-menu-open');toggle.setAttribute('aria-expanded',String(open));});
