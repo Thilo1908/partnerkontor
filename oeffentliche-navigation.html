@@ -39,6 +39,35 @@ body.pk-public-page>footer{position:relative;z-index:2;display:flex;align-items:
  .pk-public-footer-status{text-align:right}
  .pk-public-footer-links{grid-column:1/-1;justify-content:center;gap:18px}
 }
+
+/* Gemeinsamer Seitenrahmen wie auf ueber-uns.html */
+:root{--pk-sidebar:276px;--pk-topbar:78px}
+body.pk-public-page{padding:78px 0 0 276px!important;display:block!important;min-height:100vh!important;min-height:100dvh!important;overflow-x:hidden!important;overflow-y:auto!important}
+body.pk-public-page>.pk-partner-sidebar{width:276px!important;max-width:276px!important;inset:0 auto 0 0!important}
+body.pk-public-page>.pk-partner-top{left:276px!important;right:0!important;height:78px!important;min-height:78px!important;padding:8px 18px!important}
+body.pk-public-page>.pk-partner-top>.pk-partner-menu-toggle{display:none!important}
+body.pk-public-page>.pk-partner-top>.pk-partner-top-slogan{display:block!important;flex:0 0 auto!important;max-width:none!important;min-width:0!important;font-size:26px!important;white-space:nowrap!important;color:#17364b!important}
+body.pk-public-page>main#pk-main-kachel{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:calc(100vh - 78px - 44px)!important;min-height:calc(100dvh - 78px - 44px)!important;margin:0!important;padding:24px!important;overflow:visible!important}
+body.pk-public-page>footer{width:100%!important;margin:0!important;min-height:44px!important}
+@media(max-width:900px) and (min-width:701px){
+ :root{--pk-sidebar:240px;--pk-topbar:78px}
+ body.pk-public-page{padding-left:240px!important}
+ body.pk-public-page>.pk-partner-sidebar{width:240px!important;max-width:240px!important}
+ body.pk-public-page>.pk-partner-top{left:240px!important}
+ body.pk-public-page>.pk-partner-top>.pk-partner-top-slogan{font-size:22px!important}
+}
+@media(max-width:700px){
+ :root{--pk-sidebar:0px;--pk-topbar:62px;--pk-footer:48px}
+ body.pk-public-page{padding:62px 0 0!important;display:flex!important;flex-direction:column!important;min-height:100vh!important;min-height:100dvh!important}
+ body.pk-public-page>.pk-partner-sidebar{width:min(290px,84vw)!important;max-width:none!important;transform:translateX(-105%)!important}
+ body.pk-public-page.pk-public-menu-open>.pk-partner-sidebar{transform:translateX(0)!important}
+ body.pk-public-page>.pk-partner-top{left:0!important;right:0!important;height:62px!important;min-height:62px!important;padding:6px 10px!important}
+ body.pk-public-page>.pk-partner-top>.pk-partner-menu-toggle{display:inline-flex!important}
+ body.pk-public-page>.pk-partner-top>.pk-partner-top-slogan{display:none!important}
+ body.pk-public-page>main#pk-main-kachel{flex:1 0 auto!important;width:100%!important;min-height:calc(100dvh - 62px - 48px)!important;padding:16px 10px!important}
+ body.pk-public-page>footer{min-height:48px!important;width:100%!important}
+}
+
 </style>
 <div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
 <aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
