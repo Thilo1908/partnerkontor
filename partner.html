@@ -2454,7 +2454,9 @@ body.pk-partner-shell-active>.pk-partner-top{
 </style>
 <style id="pk-partner-black-envelope-icons">
 .pk-partner-sidenav a[data-nav-icon="✉"]>span,
-.pk-partner-sidenav .pk-nav-icon{color:#000!important;-webkit-text-fill-color:#000!important;font-family:Arial,sans-serif!important;font-variant-emoji:text!important}
+.pk-partner-sidenav .pk-nav-icon,
+#partnerNewMessagesButton .pk-nav-icon,
+#partnerSectionNav .pk-nav-icon{color:#000!important;-webkit-text-fill-color:#000!important;font-family:Arial,sans-serif!important;font-variant-emoji:text!important;text-shadow:none!important;filter:none!important}
 </style>
 </head>
 <body class="pk-partner-shell-active" data-pk-partner-shell="">
@@ -2468,14 +2470,14 @@ body.pk-partner-shell-active>.pk-partner-top{
     <div class="pk-partner-nav-separator"></div>
     <div class="pk-customer-function-links" aria-label="Partnerfunktionen">
       <button id="partnerSettingsButton" class="pk-customer-sidebar-settings" type="button" aria-expanded="false">Einstellungen</button>
-      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-section-link" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="pk-nav-icon" aria-hidden="true" style="color:#000000!important;font-family:Arial,sans-serif">✉︎</span><span>Neue Nachrichten</span><span class="partner-message-dot" aria-hidden="true"></span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
+      <button id="partnerNewMessagesButton" class="account-unread-button pk-customer-sidebar-section-link" type="button" aria-label="Ungelesene Nachrichten anzeigen"><span class="pk-nav-icon" aria-hidden="true" style="color:#000000!important;font-family:Arial,sans-serif">✉</span><span>Neue Nachrichten</span><span class="partner-message-dot" aria-hidden="true"></span><span id="partnerNewMessagesCount" class="partner-message-count" hidden>0</span></button>
       <nav id="partnerSectionNav" class="partner-section-nav pk-customer-sidebar-sections" aria-label="Partnerbereich" hidden>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="subscriptionSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Meine Tarife</span></button>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="walletSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">€</span><span>Mein Kontostand</span></button>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="businessAreasSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">▦</span><span>Meine Bereiche</span></button>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="ownOffersSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">◇</span><span>Meine Leistungen</span></button>
         <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="productSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true">▦</span><span>Meine Produkte</span></button>
-        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="offersSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true" style="color:#000000!important;font-family:Arial,sans-serif">✉︎</span><span>Kundenanfragen</span></button>
+        <button type="button" class="partner-section-button pk-customer-sidebar-section-link" data-section="offersSection" aria-expanded="false"><span class="pk-nav-icon" aria-hidden="true" style="color:#000000!important;font-family:Arial,sans-serif">✉</span><span>Kundenanfragen</span></button>
       </nav>
     </div>
   </nav>
@@ -4180,7 +4182,7 @@ body.pk-partner-shell-active>.pk-partner-top{
    const span=document.createElement("span");
    span.textContent=icon;
    if(icon==="✉"){
-    span.textContent="✉︎";
+    span.textContent="✉";
     span.style.setProperty("color","#000000","important");
     span.style.fontFamily="Arial,sans-serif";
    }
