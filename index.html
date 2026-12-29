@@ -1972,7 +1972,35 @@ body.pk-partner-shell-active #pk-page-content{
 }
 </style>
 </head>
-<body data-pk-partner-shell="">
+<body class="pk-partner-shell-active" data-pk-partner-shell="">
+<div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
+<aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
+  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
+  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
+    <div id="partnerPublicNavigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="index.html"></div>
+  </nav>
+</aside>
+<header class="pk-partner-top">
+  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
+  <div class="pk-partner-top-spacer"></div>
+</header>
+<script>
+(function(){
+ const button=document.getElementById("partnerMenuToggle");
+ const overlay=document.getElementById("pkPartnerOverlay");
+ if(!button||!overlay)return;
+ function close(){document.body.classList.remove("pk-partner-menu-open");button.setAttribute("aria-expanded","false");overlay.hidden=true;}
+ button.addEventListener("click",function(){
+  const open=document.body.classList.toggle("pk-partner-menu-open");
+  button.setAttribute("aria-expanded",String(open));overlay.hidden=!open;
+ });
+ overlay.addEventListener("click",close);
+ document.addEventListener("keydown",function(event){if(event.key==="Escape")close();});
+})();
+</script>
+
+
 
 
 <!-- Funktionsanker für die vorhandenen Einstellungen-, Nachrichten- und Abmeldeabläufe.
