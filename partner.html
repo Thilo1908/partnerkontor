@@ -2464,9 +2464,6 @@ body.pk-partner-shell-active>.pk-partner-top{
 <aside class="pk-partner-sidebar" aria-label="Partnerbereich-Navigation">
   <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
   <nav class="pk-partner-sidenav" aria-label="Partner-Navigation">
-    <div class="pk-customer-nav-action-row">
-      <button id="logoutButton" class="pk-customer-sidebar-logout" type="button">Abmelden</button>
-    </div>
     <div id="partnerPublicNavigation" data-pk-navigation-file="partner-navigation.html" data-pk-active-href="partner.html"></div>
     <div class="pk-partner-nav-separator"></div>
     <div class="pk-customer-function-links" aria-label="Partnerfunktionen">
@@ -4147,29 +4144,6 @@ body.pk-partner-shell-active>.pk-partner-top{
         document.getElementById("subscriptionSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
-
-    document.getElementById("logoutButton").addEventListener("click", async () => {
-      const button = document.getElementById("logoutButton");
-      const status = document.getElementById("status");
-      button.disabled = true;
-      status.textContent = "Abmeldung wird durchgeführt ...";
-
-      const { error: auditError } = await supabaseClient.rpc(
-        "log_my_auth_event",
-        { p_event_type: "logout" }
-      );
-      if (auditError) console.error("Logout-Protokollierung fehlgeschlagen:", auditError);
-
-      const { error: clearError } = await supabaseClient.rpc("clear_current_app_session");
-      if (clearError) console.error("Sitzung konnte nicht freigegeben werden:", clearError);
-      const { error: logoutError } = await supabaseClient.auth.signOut({ scope: "local" });
-      if (logoutError) {
-        status.textContent = "Abmeldung fehlgeschlagen: " + logoutError.message;
-        button.disabled = false;
-        return;
-      }
-      window.location.href = "login.html";
-    });
 
     pruefePartner();
   </script>
