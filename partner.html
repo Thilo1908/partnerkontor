@@ -881,6 +881,23 @@ body.pk-partner-shell-active .partner-welcome-card .partner-email-info{display:n
  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row{flex:1 1 100%!important;width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px 8px!important}
  body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row p{font-size:11px!important}
 }
+
+/* Partnerdaten enthalten ihre Beschriftung bereits im HTML. */
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo,
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerNumberInfo{font-size:14px!important}
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerInfo::before,
+body.pk-partner-shell-active .pk-partner-top .pk-customer-top-account-row #partnerNumberInfo::before{content:none!important;display:none!important}
+body.pk-partner-shell-active .partner-welcome-card{
+ display:block!important;width:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body.pk-partner-shell-active .partner-welcome-card .partner-title-row h1{display:none!important}
+body.pk-partner-shell-active .partner-welcome-card #status{margin:0!important}
+body.pk-partner-shell-active .partner-return-greeting{
+ margin:18px 0 2px!important;padding:20px 24px 18px!important;border:0!important;border-radius:12px!important;
+ background:transparent!important;box-shadow:none!important;
+}
+
 </style>
 
 </head>
