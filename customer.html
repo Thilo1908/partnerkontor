@@ -2568,18 +2568,26 @@ const user = session.user;
     await loadApprovedOffers();
     await loadPublishedProducts();
     closeCustomerSections();
-    const requestedSection = new URLSearchParams(window.location.search).get("open");
+    // Angeforderte Kundenfunktion erst nach dem vollständigen Laden öffnen.
+    // loadCustomer schließt die Bereiche während des Ladens; deshalb darf die URL-Auswahl
+    // nicht vorher ausgewertet werden.
+    const customerParams = new URLSearchParams(window.location.search);
+    const requestedSection = customerParams.get("bereich") || customerParams.get("open");
     if (requestedSection === "tarife") {
       showCustomerSection("walletCard", false);
       document.getElementById("subscriptionCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else if (customerSectionIds.includes(requestedSection)) {
+      showCustomerSection(requestedSection, false);
     }
 
     // Einstellungen erst nach dem Laden des Kundenkontos öffnen.
-    // loadCustomer blendet das Panel zu Beginn zurück; ein früher Klick würde verloren gehen.
-    if (new URLSearchParams(window.location.search).get("einstellungen") === "1") {
+    if (customerParams.get("einstellungen") === "1") {
       const settingsButton = document.getElementById("settingsToggleButton");
-      if (settingsButton && settingsButton.getAttribute("aria-expanded") !== "true") {
-        settingsButton.click();
+      if (settingsButton && settingsButton.getAttribute("aria-expanded") !== "true") settingsButton.click();
+      const sidebarSettings = document.querySelector(".pk-partner-sidenav .pk-customer-sidebar-settings");
+      if (sidebarSettings) {
+        sidebarSettings.classList.add("is-active");
+        sidebarSettings.setAttribute("aria-current", "page");
       }
     }
   }
