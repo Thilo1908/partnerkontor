@@ -10,6 +10,8 @@
 
 html,body{min-height:100%;margin:0}
 body.pk-partner-shell-active{
+  display:flex;flex-direction:column;
+  min-height:100vh;min-height:100dvh;
   box-sizing:border-box;
   min-height:100vh;
   padding:var(--pk-topbar) 0 0 0!important;
@@ -359,7 +361,7 @@ body.pk-partner-shell-active>footer .footer-links p{margin:0!important}
 
 /* Gemeinsamer Fußbereich auch im eingeloggten Kunden-Shell anzeigen. */
 body.pk-partner-shell-active .pk-customer-footer{
-  position:fixed!important;z-index:10040!important;left:var(--pk-sidebar)!important;right:0!important;bottom:0!important;
+  position:relative!important;z-index:10040!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 24px!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
   box-sizing:border-box!important;width:auto!important;height:24px!important;min-height:24px!important;max-height:24px!important;
   margin:0!important;padding:0 16px!important;border:0!important;border-top:1px solid var(--pk-gold)!important;
@@ -376,7 +378,7 @@ body.pk-partner-shell-active .pk-customer-footer .footer-links{display:flex!impo
 body.pk-partner-shell-active .pk-customer-footer .footer-links p{margin:0!important}
 body.pk-partner-shell-active .pk-customer-footer .footer-links a{color:#263b4b!important;font-size:12px!important;text-decoration:none!important}
 @media(max-width:700px){
- body.pk-partner-shell-active .pk-customer-footer{left:0!important;right:0!important;width:auto!important;height:48px!important;min-height:48px!important;max-height:48px!important;padding:5px 8px!important}
+ body.pk-partner-shell-active .pk-customer-footer{left:auto!important;right:auto!important;width:100%!important;height:48px!important;flex-basis:48px!important;min-height:48px!important;max-height:48px!important;padding:5px 8px!important}
  body.pk-partner-shell-active .pk-customer-footer .footer-row{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-areas:"tagline status" "links links"!important;gap:4px 8px!important;text-align:center!important}
  body.pk-partner-shell-active .pk-customer-footer .footer-tagline{grid-area:tagline!important;font-size:10px!important;white-space:normal!important}
  body.pk-partner-shell-active .pk-customer-footer .footer-status{position:static!important;grid-area:status!important;transform:none!important;font-size:10px!important}
