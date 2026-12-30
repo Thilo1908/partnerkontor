@@ -10,6 +10,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PARTNERKONTOR – Partnerbereich</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
 
 * { box-sizing: border-box; }
@@ -2783,15 +2784,8 @@ body.pk-partner-shell-active>.pk-partner-top{
     });
   </script>
 <script>
-    const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-    // Gleiche dauerhafte Sitzungseinstellungen wie auf login.html.
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY,
-      { auth: { storage: window.sessionStorage, detectSessionInUrl: true, persistSession: true, autoRefreshToken: true } }
-    );
+    const supabaseClient = window.__pkUnifiedSupabase;
+if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
 
     const info = document.getElementById("partnerInfo");
     const offersSection = document.getElementById("offersSection");
