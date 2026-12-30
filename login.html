@@ -781,7 +781,14 @@ body.pk-partner-shell-active #pk-page-content{
 /* Cloudflare Turnstile callbacks wie auf login.html */
 window.pkTurnstileToken = "";
 window.pkTurnstileSuccess = function(token){ window.pkTurnstileToken = token || ""; };
-window.pkTurnstileExpired = function(){ window.pkTurnstileToken = ""; };
+window.pkTurnstileExpired = function(errorCode){
+  window.pkTurnstileToken = "";
+  if (errorCode) {
+    console.error("Cloudflare Turnstile Fehlercode:", errorCode);
+    const message = document.getElementById("message");
+    if (message) message.textContent = "Die Sicherheitsprüfung ist fehlgeschlagen (Code: " + errorCode + "). Bitte lade die Seite neu.";
+  }
+};
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
