@@ -804,13 +804,11 @@ const openCustomerArea = document.getElementById("openCustomerArea");
 const openPartnerArea = document.getElementById("openPartnerArea");
 let recoveryMode = false;
 let recoveryReady = false;
-let pkTurnstileToken = "";
 
-// Cloudflare Turnstile liefert ein kurzlebiges Einmal-Token.
-window.pkTurnstileSuccess = function(token) { pkTurnstileToken = token || ""; };
-window.pkTurnstileExpired = function() { pkTurnstileToken = ""; };
+// Cloudflare Turnstile verwendet ein einziges globales Token.
+// Die Callbacks sind bereits vor dem Laden des Turnstile-Skripts definiert.
 function resetPkTurnstile() {
-  pkTurnstileToken = "";
+  window.pkTurnstileToken = "";
   if (window.turnstile) {
     try { window.turnstile.reset(); } catch (error) { console.warn("Turnstile konnte nicht zurückgesetzt werden:", error); }
   }
@@ -1037,14 +1035,14 @@ loginForm.addEventListener("submit", async function(event) {
   showMessage("Anmeldung wird geprüft ...");
   const email = document.getElementById("email").value.trim();
   const password = passwordInput.value;
-  if (!pkTurnstileToken) {
+  if (!window.pkTurnstileToken) {
     if (submitButton) submitButton.disabled = false;
     showMessage("Bitte warte, bis die Sicherheitsprüfung abgeschlossen ist.");
     return;
   }
   try {
     const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email, password, options: { captchaToken: pkTurnstileToken }
+      email, password, options: { captchaToken: window.pkTurnstileToken }
     });
     hidePassword();
     if (error || !data?.user) {
@@ -1079,14 +1077,14 @@ forgotPasswordLink.addEventListener("click", async function(event) {
   const email = emailInput.value.trim();
   if (!email) { showMessage("Bitte gib zuerst deine E-Mail-Adresse ein."); emailInput.focus(); return; }
   if (!emailInput.checkValidity()) { emailInput.reportValidity(); return; }
-  if (!pkTurnstileToken) { showMessage("Bitte warte, bis die Sicherheitsprüfung abgeschlossen ist."); return; }
+  if (!window.pkTurnstileToken) { showMessage("Bitte warte, bis die Sicherheitsprüfung abgeschlossen ist."); return; }
 
   showMessage("Die Anfrage zum Zurücksetzen des Passworts wird gesendet ...");
   forgotPasswordLink.style.pointerEvents = "none";
   try {
     const redirectTo = window.location.origin + window.location.pathname;
     const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo, captchaToken: pkTurnstileToken
+      redirectTo, captchaToken: window.pkTurnstileToken
     });
     if (error) {
       console.error("Passwort-Wiederherstellung fehlgeschlagen:", error);
