@@ -1072,17 +1072,11 @@ window.pkTurnstileExpired = function(){ window.pkTurnstileToken = ""; };
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <script>
 
-const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-// Supabase erkennt die Rückkehr aus E-Mail-Links automatisch.
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY,
-  { auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storage: window.sessionStorage } }
-);
+const supabaseClient = window.__pkUnifiedSupabase;
+if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
 
 const message = document.getElementById("message");
 const loginForm = document.getElementById("loginForm");
