@@ -449,7 +449,7 @@ async function initCustomerShell(){
  sections.forEach(([icon,label,id])=>{const a=el("a");a.href="customer.html?bereich="+encodeURIComponent(id);if(current==="customer.html"&&new URLSearchParams(location.search).get("bereich")===id)a.setAttribute("aria-current","page");const iconNode=icon==="✉"?mailIcon():el("span","pk-nav-icon",icon);a.append(iconNode,document.createTextNode(label));functionGroup.append(a);});if(current==="customer.html"&&new URLSearchParams(location.search).get("einstellungen")==="1")settings.setAttribute("aria-current","page");nav.append(functionGroup);side.append(nav);
  const top=el("header","pk-partner-top");const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
  const title=el("div","pk-partner-top-slogan","Mein Kundenkonto");const row=el("div","pk-customer-top-account-row");
- const name=(customer.display_name||[customer.first_name,customer.last_name].filter(Boolean).join(" ")||"Kunde").replace(/^Willkommen\\s*/i,"").trim();
+ const name=(customer.display_name||[customer.first_name,customer.last_name].filter(Boolean).join(" ")||"Kunde").replace(/^Willkommen\s*/i,"").trim();
  const p1=el("p","","");p1.id="welcome";p1.append(el("strong","","Willkommen "),document.createTextNode(name));
  const p2=el("p","","");p2.id="welcomeEmail";p2.append(el("strong","","E-Mail: "),document.createTextNode((user.email||customer.email||"").replace(/^E-Mail:\\s*/i,"").trim()));
  const p3=el("p","","");p3.id="customerNumber";p3.append(el("strong","","Kundennummer: "),document.createTextNode(customer.customer_number||""));
