@@ -1514,7 +1514,8 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
       pkCustomerTurnstileToken = "";
       if (window.turnstile) { try { window.turnstile.reset(); } catch (error) { console.warn("Turnstile konnte nicht zurückgesetzt werden:", error); } }
     }
-  </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script id="pk-registration-modal-script">
+  </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script><script id="pk-registration-modal-script">
 let pkRegistrierungsScrollPosition = 0;
 function pkOeffneRegistrierung(event) {
   if (event) event.preventDefault();
@@ -1554,13 +1555,8 @@ document.addEventListener("click", function(event) {
   if (modal && event.target === modal) pkSchliesseRegistrierung();
 });
 </script><script>
-const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.__pkUnifiedSupabase;
+if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
 
 // Ein bereits angemeldeter Nutzer benötigt das Registrierungsformular nicht.
 (function () {
