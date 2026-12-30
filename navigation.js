@@ -166,11 +166,38 @@
   }
 
   async function loadDeclaredNavigations() {
-    const publicShells = document.querySelectorAll("[data-pk-public-shell-file]");
-    for (const target of publicShells) {
-      await loadPublicShell(target, target.getAttribute("data-pk-public-shell-file"),
-        target.getAttribute("data-pk-active-href") || location.pathname.split("/").pop());
+    let activeCustomer = false;
+    try {
+      const client = await ensureSharedSupabaseClient();
+      const { data: { session }, error: sessionError } = await client.auth.getSession();
+      if (!sessionError && session) {
+        const { data: { user }, error: userError } = await client.auth.getUser();
+        if (!userError && user) {
+          const { data: currentSession, error: currentSessionError } = await client.rpc("is_current_app_session");
+          if (!currentSessionError && currentSession === true) {
+            const { data: customer, error: customerError } = await client
+              .from("customers")
+              .select("id,status")
+              .eq("auth_user_id", user.id)
+              .maybeSingle();
+            activeCustomer = !customerError && !!customer && customer.status === "active";
+          }
+        }
+      }
+    } catch (error) {
+      console.warn("PARTNERKONTOR: Kundenstatus konnte vor dem Laden der Navigation nicht geprüft werden.", error);
     }
+
+    if (!activeCustomer) {
+      const publicShells = document.querySelectorAll("[data-pk-public-shell-file]");
+      for (const target of publicShells) {
+        await loadPublicShell(target, target.getAttribute("data-pk-public-shell-file"),
+          target.getAttribute("data-pk-active-href") || location.pathname.split("/").pop());
+      }
+    } else {
+      document.body.classList.add("pk-customer-navigation-pending");
+    }
+
     const targets = document.querySelectorAll("[data-pk-navigation-file]");
     for (const target of targets) {
       await loadExternalNavigation(
