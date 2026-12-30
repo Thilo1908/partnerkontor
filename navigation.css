@@ -383,3 +383,7 @@ body.pk-partner-shell-active .pk-customer-footer .footer-links a{color:#263b4b!i
  body.pk-partner-shell-active .pk-customer-footer .footer-links{grid-area:links!important;width:100%!important;justify-content:center!important;gap:16px!important;margin:0!important}
  body.pk-partner-shell-active .pk-customer-footer .footer-links a{font-size:11px!important}
 }
+
+
+/* Versteckte, nicht freigeschaltete Navigationseinträge bleiben wirklich unsichtbar. */
+.pk-partner-sidenav [hidden]{display:none!important}
