@@ -2324,6 +2324,25 @@ if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
   if (requestedCustomerSection && customerSectionIds.includes(requestedCustomerSection)) {
     showCustomerSection(requestedCustomerSection, false);
   }
+
+  // Einstellungen direkt aus der zentralen Seitennavigation öffnen.
+  if (new URLSearchParams(location.search).get("einstellungen") === "1") {
+    closeCustomerSections();
+    const settingsPanel = document.getElementById("customerSettingsPanel");
+    const settingsButton = document.getElementById("settingsToggleButton");
+    if (settingsPanel) settingsPanel.hidden = false;
+    if (settingsButton) {
+      settingsButton.setAttribute("aria-expanded", "true");
+      settingsButton.textContent = "Einstellungen schließen";
+    }
+    const sidebarSettings = document.querySelector(".pk-partner-sidenav .pk-customer-sidebar-settings");
+    if (sidebarSettings) {
+      sidebarSettings.classList.add("is-active");
+      sidebarSettings.setAttribute("aria-current", "page");
+      sidebarSettings.setAttribute("aria-expanded", "true");
+    }
+    updateCustomerReturnGreeting();
+  }
   document.getElementById("pkUnreadCircle").addEventListener("click", async () => {
     if (document.getElementById("requestsCard").hidden) showCustomerSection("requestsCard", true);
     const targetId = latestUnreadInquiryIds[0];
