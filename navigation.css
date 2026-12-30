@@ -414,10 +414,13 @@ body[data-pk-page-shell="shared-customer"].pk-partner-shell-active>main#pk-main-
   width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;
   min-height:0!important;margin:0!important;overflow:visible!important;
 }
-body[data-pk-page-shell="shared-customer"].pk-partner-shell-active>footer{
+body[data-pk-page-shell="shared-customer"].pk-partner-shell-active>footer,
+body[data-pk-page-shell="shared-customer"].pk-partner-shell-active>.pk-customer-footer{
   position:relative!important;inset:auto!important;flex:0 0 24px!important;
+  display:flex!important;align-items:center!important;
   box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar,276px))!important;
-  min-height:24px!important;height:24px!important;margin:0 0 0 var(--pk-sidebar,276px)!important;
+  min-height:24px!important;height:24px!important;max-height:24px!important;
+  margin:0 0 0 var(--pk-sidebar,276px)!important;
 }
 @media(max-width:900px){
  body[data-pk-page-shell="shared-customer"].pk-partner-shell-active>main#pk-main-kachel{padding:16px 14px 24px!important}
