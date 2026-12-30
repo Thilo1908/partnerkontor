@@ -1594,19 +1594,11 @@ window.pkResetPartnerTurnstile = function() {
   window.pkPartnerTurnstileToken = "";
   if (window.turnstile) { try { window.turnstile.reset(); } catch (error) { console.warn("Turnstile konnte nicht zurückgesetzt werden:", error); } }
 };
-</script><script type="module">
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const SUPABASE_URL =
-  "https://gzcsqwnkusvbngljqxbd.supabase.co";
-
-const SUPABASE_ANON_KEY =
-  "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-const supabaseClient = createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script type="module">
+const supabaseClient = window.__pkUnifiedSupabase;
+if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
 
 // Das Bewerbungsformular bleibt auch bei bestehender Anmeldung sichtbar.
 
