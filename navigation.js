@@ -109,7 +109,7 @@
       target.appendChild(sidebar);
       target.appendChild(topbar);
       const footerTarget = document.querySelector("[data-pk-public-footer]");
-      if (footerTarget) footerTarget.replaceChildren(footer);
+      if (footerTarget) { if (footerTarget.tagName === "FOOTER") footerTarget.replaceWith(footer); else footerTarget.replaceChildren(footer); }
       target.querySelectorAll("a[href]").forEach(link => {
         const icon = link.getAttribute("data-nav-icon");
         if (icon === "✉") {
@@ -457,7 +457,7 @@ async function initCustomerShell(){
  const overlay=el("div","pk-partner-overlay");const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
  toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});overlay.addEventListener("click",close);
  body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkCustomerView="1";
- const footerHost=document.querySelector("[data-pk-public-footer]");if(footerHost){try{const footerResponse=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});if(footerResponse.ok){const footerTemplate=document.createElement("template");footerTemplate.innerHTML=await footerResponse.text();const footer=footerTemplate.content.querySelector(".pk-public-footer");if(footer){footer.classList.add("pk-customer-footer");footerHost.replaceChildren(footer);}}}catch(error){console.error("Kunden-Fußbereich:",error);}}
+ const footerHost=document.querySelector("[data-pk-public-footer]");if(footerHost){try{const footerResponse=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});if(footerResponse.ok){const footerTemplate=document.createElement("template");footerTemplate.innerHTML=await footerResponse.text();const footer=footerTemplate.content.querySelector(".pk-public-footer");if(footer){footer.classList.add("pk-customer-footer");if(footerHost.tagName==="FOOTER")footerHost.replaceWith(footer);else footerHost.replaceChildren(footer);}}}catch(error){console.error("Kunden-Fußbereich:",error);}}
  const product=nav.querySelector('a[data-pk-product-link]');
  if(product){const {data,error}=await client.from("customer_product_access").select("product_id,status,starts_at,expires_at").eq("customer_id",customer.id);const now=Date.now();const active=!error&&(data||[]).some(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&(!x.expires_at||new Date(x.expires_at).getTime()>now));product.hidden=!active;}
 }
