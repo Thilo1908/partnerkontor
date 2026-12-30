@@ -2288,7 +2288,6 @@ if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
   function showCustomerSection(sectionId, scroll = true) {
     if (!customerSectionIds.includes(sectionId)) return;
     const target = document.getElementById(sectionId);
-    const wasOpen = target && !target.hidden;
     closeCustomerSettings();
     // Beim Wechsel zu einem Kunden-Unterbereich ist nicht "Einstellungen" aktiv.
     const sidebarCustomerLink = document.querySelector('.pk-partner-sidenav a[aria-current="page"], .pk-partner-sidenav a[href="customer.html"]');
@@ -2300,13 +2299,25 @@ if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
     }
     if (sidebarCustomerLink) sidebarCustomerLink.setAttribute('aria-current', 'page');
     closeCustomerSections();
-    if (target && !wasOpen) {
+    if (target) {
       target.hidden = false;
       const button = document.querySelector('.customer-section-button[data-section="' + sectionId + '"]');
       if (button) {
         button.setAttribute("aria-expanded", "true");
         button.setAttribute("aria-current", "page");
       }
+      // URL und zentrale linke Navigation bleiben immer auf demselben Kundenbereich.
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.set("bereich", sectionId);
+      nextUrl.searchParams.delete("open");
+      nextUrl.searchParams.delete("einstellungen");
+      window.history.replaceState({}, "", nextUrl.pathname + nextUrl.search + nextUrl.hash);
+      document.querySelectorAll(".pk-customer-function-links a").forEach(link => {
+        const active = link.getAttribute("href") === "customer.html?bereich=" + encodeURIComponent(sectionId);
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
       if (scroll) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
     updateCustomerReturnGreeting();
