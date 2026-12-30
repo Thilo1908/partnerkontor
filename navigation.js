@@ -417,6 +417,15 @@ async function initCustomerShell(){
  const {data:customer,error:ce}=await client.from("customers").select("id,first_name,last_name,display_name,customer_number,status,email").eq("auth_user_id",user.id).maybeSingle();
  if(ce||!customer||customer.status!=="active")return;
  const current=location.pathname.split("/").pop()||"index.html";
+ // Das gemeinsame Kundenlayout muss auch auf externen Kundenseiten geladen werden.
+ const customerStyleId="pk-central-customer-navigation-css";
+ if(!document.getElementById(customerStyleId)){
+  const customerStyle=document.createElement("link");
+  customerStyle.id=customerStyleId;
+  customerStyle.rel="stylesheet";
+  customerStyle.href="navigation.css?v=20261230-customer-shell";
+  document.head.appendChild(customerStyle);
+ }
  const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Kundenbereich-Navigation");
  const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
  const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Kunden-Navigation");
