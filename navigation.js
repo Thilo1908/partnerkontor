@@ -137,8 +137,23 @@
       const button=target.querySelector("#partnerMenuToggle");
       const shade=target.querySelector("#pkPartnerOverlay");
       if (button && shade) {
-        const close=()=>{document.body.classList.remove("pk-public-menu-open");button.setAttribute("aria-expanded","false");shade.hidden=true;};
-        button.addEventListener("click",()=>{const open=document.body.classList.toggle("pk-public-menu-open");button.setAttribute("aria-expanded",String(open));shade.hidden=!open;});
+        const close=()=>{
+          document.body.classList.remove("pk-public-menu-open");
+          button.setAttribute("aria-expanded","false");
+          button.setAttribute("aria-label","Menü öffnen");
+          shade.hidden=true;
+        };
+        button.addEventListener("click",()=>{
+          const open=!document.body.classList.contains("pk-public-menu-open");
+          document.body.classList.toggle("pk-public-menu-open",open);
+          button.setAttribute("aria-expanded",String(open));
+          button.setAttribute("aria-label",open?"Menü schließen":"Menü öffnen");
+          shade.hidden=!open;
+        });
+        const publicLinks=target.querySelector(".pk-partner-sidenav");
+        if(publicLinks) publicLinks.addEventListener("click",event=>{
+          if(event.target.closest("a[href]")) close();
+        });
         shade.addEventListener("click",close);
         document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
       }
