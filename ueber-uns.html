@@ -222,60 +222,9 @@ body > main#pk-main-kachel #pk-page-content,
 </style>
 
 <script src="supabase.js"></script>
-<style id="pk-index-partner-shell-clean">/* Einheitliche Shell nach partner.html: eine Sidebar, eine Topbar, keine schwebenden Login-Elemente. */
-:root{--pk-sidebar-width:276px;--pk-topbar-height:78px;--pk-ice:#b8d8e8;--pk-ice-dark:#91bad0;--pk-gold:#c5a15b;--pk-text:#17364b}html, body{width:100%;min-height:100%;height:auto!important;margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important}body{min-height:100vh!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;background:#e7f4fa!important;color:var(--pk-text)}body>main#pk-main-kachel{position:relative!important;inset:auto!important;flex:1 0 auto!important;box-sizing:border-box!important;width:calc(100% - var(--pk-sidebar-width))!important;max-width:none!important;height:auto!important;min-height:calc(100vh - var(--pk-topbar-height) - 22px)!important;min-height:calc(100dvh - var(--pk-topbar-height) - 22px)!important;margin:0 0 0 var(--pk-sidebar-width)!important;padding:calc(var(--pk-topbar-height) + 18px) 18px 18px!important;overflow:visible!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(145deg,#edf9fe 0%,#d8eef8 52%,#eaf7fc 100%)!important}
-@media(max-width:760px){:root{--pk-sidebar-width:0px;--pk-topbar-height:64px}body{min-height:100vh!important;min-height:100dvh!important}body>main#pk-main-kachel{width:100%!important;min-height:0!important;margin:64px 0 0!important;padding:12px 8px 24px!important}}
-</style>
 <style>
 </style>
 
-<style id="pk-unified-customer-shell-style">:root{--pk-sidebar:276px;--pk-topbar:78px;--pk-navy:#b8d8e8;--pk-navy-deep:#91bad0;--pk-gold:#c5a15b;--pk-text:#203746}html, body{min-height:100%;margin:0}body.pk-partner-shell-active{padding:calc(var(--pk-topbar) + 52px) 0 0 var(--pk-sidebar);background:#e7f4fa;color:var(--pk-text)}/* Partner-Schaltflächen als randlose Leiste direkt unter dem Kopfbereich */
-
-
-body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{position:fixed;z-index:10021;top:var(--pk-topbar);left:var(--pk-sidebar);right:0;box-sizing:border-box;display:flex;flex-flow:row nowrap;align-items:center;justify-content:flex-start;gap:4px;width:auto;min-height:52px;margin:0;padding:7px 16px;overflow-x:auto;overflow-y:hidden;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));border:0;border-radius:0;box-shadow:0 2px 6px #173b5718;scrollbar-width:thin}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar[hidden]{display:none!important}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{flex:0 0 auto;min-height:38px;padding:8px 14px;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:#17364b!important;font:600 14px Arial,sans-serif;box-shadow:none!important}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button:hover, body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button[aria-expanded="true"]{background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important}body.pk-partner-shell-active .customer-shell{width:calc(100% - 36px);max-width:1600px;min-height:calc(100vh - var(--pk-topbar) - 76px);margin:12px 18px 12px 18px;padding:18px 22px 48px;border:0;border-radius:0;background:transparent;box-shadow:none}
-
-
-
-
-@media (max-width:900px){:root{--pk-sidebar:240px}
-}
-
-
-@media (max-width:700px){:root{--pk-sidebar:0px;--pk-topbar:62px}body.pk-partner-shell-active{padding-left:0}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{left:0;right:0}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar{gap:2px;padding:6px 8px}body.pk-partner-shell-active #customerSectionNav.pk-partner-section-bar .customer-section-button{padding:7px 10px;font-size:12px}body.pk-partner-shell-active .customer-shell{width:calc(100% - 16px);margin:8px auto;padding:18px 12px 32px}body.pk-partner-shell-active main > .partner-welcome-card{width:100%;margin-left:0}
-}/* Kundenbereich: Partner-Layout, Kundeninhalte bleiben unverändert */
-
-
-html, body{height:auto!important;min-height:100%;overflow-x:hidden!important;overflow-y:auto!important}body.pk-partner-shell-active{height:auto!important;min-height:100vh!important;display:block!important;overflow:visible!important}body.pk-partner-shell-active>main.customer-shell{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:calc(100% - 36px)!important;max-width:1600px!important;min-width:0!important;min-height:calc(100vh - var(--pk-topbar) - 76px)!important;height:auto!important;margin:12px 18px!important;padding:18px 22px 48px!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}body.pk-partner-shell-active .customer-heading{margin:0 0 20px!important}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width:700px){body.pk-partner-shell-active>main.customer-shell{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}
-}/* Einheitliche Kunden-Navigation auf allen Seiten bei aktiver Kundenanmeldung */
-body.pk-partner-shell-active{padding:78px 0 0 276px!important;background:#e7f4fa!important;color:#203746!important;min-height:100vh!important;box-sizing:border-box!important}body.pk-partner-shell-active>main{box-sizing:border-box!important;min-height:calc(100vh - 100px)!important;margin:0!important;padding:24px!important;width:auto!important;max-width:none!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;overflow:visible!important}
-@media(max-width:900px){body.pk-partner-shell-active{padding-left:240px!important}}
-@media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}body.pk-partner-shell-active>main{padding:14px!important}}
-</style>
-
-
-<style id="pk-public-shell-normalize">body.pk-partner-shell-active>main#pk-main-kachel{min-width:0;min-height:calc(100vh - var(--pk-topbar,76px));overflow-y:auto;box-sizing:border-box}</style>
-<style id="pk-public-shell-normalize">body.pk-partner-shell-active>main#pk-main-kachel{min-width:0;min-height:calc(100vh - var(--pk-topbar,76px));overflow-y:auto;box-sizing:border-box}</style>
 </head>
 <body data-pk-partner-shell="" data-pk-page-shell="shared-customer"><div id="pk-public-shell" data-pk-public-shell-file="oeffentliche-navigation.html" data-pk-active-href="ueber-uns.html"></div>
 
@@ -477,33 +426,5 @@ body.pk-partner-shell-active{padding:78px 0 0 276px!important;background:#e7f4fa
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="navigation.js?v=20261230-customer-priority-1" defer></script>
-<style id="pk-customer-sidebar-spacing-final">
-</style>
-<style id="pk-customer-nav-column-alignment">/* Einheitliche linke und rechte Fluchtkante für Abmelden{
- box-sizing:border-box!important;padding:14px 13px 18px!important;
-}
-</style>
-<style id="pk-ueber-uns-customer-navigation-match">
-</style>
-<style id="pk-customer-shell-layout-correction">/* Über uns an die Kunden-Musterseite angleichen: eine Sidebar, eine horizontale Kopfzeile. */
-html, body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}body.pk-partner-shell-active{
-  display:block!important;box-sizing:border-box!important;
-  width:100%!important;min-height:100vh!important;min-height:100dvh!important;
-  padding:78px 0 0 0!important;margin:0!important;
-  overflow-x:hidden!important;overflow-y:auto!important;
-  background:#e7f4fa!important;
-}body.pk-partner-shell-active>main#pk-main-kachel{
-  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-  display:block!important;box-sizing:border-box!important;
-  width:calc(100% - 276px)!important;max-width:none!important;min-width:0!important;
-  min-height:calc(100vh - 78px)!important;min-height:calc(100dvh - 78px)!important;
-  height:auto!important;margin:0 0 0 276px!important;padding:18px!important;
-  overflow:visible!important;
-}body.pk-partner-shell-active #pk-page-content{width:100%!important;max-width:none!important;margin:0!important}
-@media(max-width:900px){body.pk-partner-shell-active>main#pk-main-kachel{width:calc(100% - 240px)!important;margin-left:240px!important}
-}
-@media(max-width:700px){body.pk-partner-shell-active{padding:62px 0 0!important}body.pk-partner-shell-active>main#pk-main-kachel{width:100%!important;margin:0!important;padding:12px 8px 24px!important;min-height:calc(100dvh - 62px)!important}
-}
-</style>
 </body>
 </html>
