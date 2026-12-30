@@ -1048,21 +1048,7 @@ body.pk-partner-shell-active #pk-page-content{
 </div>
 </main>
 <div id="pk-public-footer" data-pk-public-footer></div>
-<script>
-(function(){
- const button=document.getElementById("partnerMenuToggle");
- if(!button)return;
- button.addEventListener("click",function(){
-  const open=document.body.classList.toggle("pk-partner-menu-open");
-  button.setAttribute("aria-expanded",String(open));
- });
- const overlay=document.querySelector(".pk-partner-overlay");
- overlay?.addEventListener("click",function(){
-  document.body.classList.remove("pk-partner-menu-open");
-  button.setAttribute("aria-expanded","false");
- });
-})();
-</script>
+
 <script>
 /* Cloudflare Turnstile callbacks wie auf login.html */
 window.pkTurnstileToken = "";
