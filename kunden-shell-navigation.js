@@ -1,5 +1,6 @@
-window.__pkCentralCustomerNavigation=true;(function(){
+(function(){
  if(window.__pkCentralCustomerNavigation)return;
+ window.__pkCentralCustomerNavigation=true;
  async function init(){
   const body=document.body;
   if(!body||!body.hasAttribute('data-pk-partner-shell')||body.dataset.pkPartnerShellReady==='1')return;
