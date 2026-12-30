@@ -10,6 +10,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>PARTNERKONTOR – Kundenbereich</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
 
 * { box-sizing: border-box; }
@@ -2101,14 +2102,8 @@ document.addEventListener("DOMContentLoaded",function(){
 </script>
 <script> 
 
-  const SUPABASE_URL = "https://gzcsqwnkusvbngljqxbd.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-  const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
-    { auth: { detectSessionInUrl: true, persistSession: true, storage: window.sessionStorage, autoRefreshToken: true } }
-  );
+  const supabaseClient = window.__pkUnifiedSupabase;
+if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
 
   let currentCustomer = null;
   let currentUser = null;
