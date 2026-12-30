@@ -423,7 +423,7 @@ async function initCustomerShell(){
   const customerStyle=document.createElement("link");
   customerStyle.id=customerStyleId;
   customerStyle.rel="stylesheet";
-  customerStyle.href="navigation.css?v=20261230-shared-customer-shell-2";
+  customerStyle.href="navigation.css?v=20261230-shared-customer-shell-3";
   document.head.appendChild(customerStyle);
  }
  const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Kundenbereich-Navigation");
@@ -457,7 +457,7 @@ async function initCustomerShell(){
  const overlay=el("div","pk-partner-overlay");const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
  toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});overlay.addEventListener("click",close);
  body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkCustomerView="1";
- const footerHost=document.querySelector("[data-pk-public-footer]");if(footerHost){try{const footerResponse=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});if(footerResponse.ok){const footerTemplate=document.createElement("template");footerTemplate.innerHTML=await footerResponse.text();const footer=footerTemplate.content.querySelector(".pk-public-footer");if(footer){footer.classList.add("pk-customer-footer");if(footerHost.tagName==="FOOTER")footerHost.replaceWith(footer);else footerHost.replaceChildren(footer);}}}catch(error){console.error("Kunden-Fußbereich:",error);}}
+ let customerFooter=document.querySelector(".pk-public-footer");if(customerFooter){customerFooter.classList.add("pk-customer-footer");}else{const footerHost=document.querySelector("[data-pk-public-footer]");if(footerHost){try{const footerResponse=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});if(footerResponse.ok){const footerTemplate=document.createElement("template");footerTemplate.innerHTML=await footerResponse.text();customerFooter=footerTemplate.content.querySelector(".pk-public-footer");if(customerFooter){customerFooter.classList.add("pk-customer-footer");if(footerHost.tagName==="FOOTER")footerHost.replaceWith(customerFooter);else footerHost.replaceChildren(customerFooter);}}}catch(error){console.error("Kunden-Fußbereich:",error);}}}
  const product=nav.querySelector('a[data-pk-product-link]');
  if(product){const {data,error}=await client.from("customer_product_access").select("product_id,status,starts_at,expires_at").eq("customer_id",customer.id);const now=Date.now();const active=!error&&(data||[]).some(x=>x.status==="active"&&new Date(x.starts_at).getTime()<=now&&(!x.expires_at||new Date(x.expires_at).getTime()>now));product.hidden=!active;}
 }
