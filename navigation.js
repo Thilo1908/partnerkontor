@@ -254,44 +254,27 @@
     return window.__pkSupabaseLibraryLoading;
   }
 
+  async function ensureSharedSupabaseClient() {
+    await ensureSupabaseLibrary();
+    if (window.__pkUnifiedSupabase) return window.__pkUnifiedSupabase;
+    if (!window.__pkSharedSupabaseLoading) {
+      window.__pkSharedSupabaseLoading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "supabase.js";
+        script.onload = () => window.__pkUnifiedSupabase ? resolve(window.__pkUnifiedSupabase) : reject(new Error("Zentraler Supabase-Client wurde nicht erstellt."));
+        script.onerror = () => reject(new Error("supabase.js konnte nicht geladen werden."));
+        document.head.appendChild(script);
+      });
+    }
+    return window.__pkSharedSupabaseLoading;
+  }
+
   async function initPartnerKontorNavigation() {
-    try {
-      await ensureSupabaseLibrary();
-    } catch (error) {
-      console.error("PARTNERKONTOR: Supabase-Bibliothek wurde nicht geladen.", error);
-      return;
-    }
-    const supabaseUrl = "https://gzcsqwnkusvbngljqxbd.supabase.co";
-    const supabaseKey = "sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
-
-    if (!window.supabase || !window.supabase.createClient) {
-      console.error("PARTNERKONTOR: Supabase-Bibliothek wurde nicht geladen.");
-      return;
-    }
-
     let client;
-
     try {
-      client = window.__pkUnifiedSupabase;
-
-      if (!client) {
-        client = window.supabase.createClient(
-          supabaseUrl,
-          supabaseKey,
-          {
-            auth: {
-              persistSession: true,
-              storage: window.sessionStorage,
-              autoRefreshToken: true,
-              detectSessionInUrl: true
-            }
-          }
-        );
-
-        window.__pkUnifiedSupabase = client;
-      }
+      client = await ensureSharedSupabaseClient();
     } catch (error) {
-      console.error("PARTNERKONTOR: Navigation konnte nicht gestartet werden.", error);
+      console.error("PARTNERKONTOR: Zentrale Supabase-Verbindung wurde nicht geladen.", error);
       return;
     }
 
@@ -309,10 +292,6 @@
       }
 
       const user = userData.user;
-      const { data: isCurrentSession, error: sessionCheckError } =
-        await client.rpc("is_current_app_session");
-      if (sessionCheckError || isCurrentSession !== true) return;
-
       const { data: customer, error: customerError } = await client
         .from("customers")
         .select("id, first_name, last_name, display_name, customer_number, status, email, phone, postal_code")
@@ -381,16 +360,14 @@
 window.__pkCentralCustomerNavigation = true;
 (function(){
 "use strict";
-const URL="https://gzcsqwnkusvbngljqxbd.supabase.co";
-const KEY="sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I";
 const sections=[["▦","Produkte ansehen","productCatalogCard"],["€","Mein Kontostand","walletCard"],["◇","Angebote ansehen","approvedOffersCard"],["?","Hilfe oder Leistung suchen","generalRequestCard"],["✉","Angebot anfragen","newRequestCard"],["＋","Neuen Bereich vorschlagen","businessSuggestionCard"],["▤","Meine Anfragen und Nachrichten","requestsCard"]];
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
  function mailIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-mail-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","14");s.setAttribute("height","14");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#000000");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7");s.append(p);return s;}
 function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-customer-area-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","16");s.setAttribute("height","16");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#17364b");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const h=document.createElementNS("http://www.w3.org/2000/svg","circle");h.setAttribute("cx","12");h.setAttribute("cy","8");h.setAttribute("r","3.2");const b=document.createElementNS("http://www.w3.org/2000/svg","path");b.setAttribute("d","M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3");s.append(h,b);return s;}
 async function initCustomerShell(){
  const body=document.body;if(!body||body.dataset.pkCustomerView==="1")return;
- let client=window.__pkUnifiedSupabase;
- if(!client){client=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,storage:window.sessionStorage,autoRefreshToken:true,detectSessionInUrl:true}});window.__pkUnifiedSupabase=client;}
+ let client;
+ try{client=await ensureSharedSupabaseClient();}catch(error){console.error("Zentrale Supabase-Verbindung:",error);return;}
  const {data:{session},error:se}=await client.auth.getSession();if(se||!session)return;
  const {data:{user},error:ue}=await client.auth.getUser();if(ue||!user)return;
  const {data:valid,error:ve}=await client.rpc("is_current_app_session");if(ve||valid!==true)return;
