@@ -75,8 +75,10 @@ body.pk-public-page>main#pk-main-kachel{
   min-height:calc(100vh - var(--pk-public-topbar));
   margin:0;padding:22px 26px 64px;overflow:visible;background:#eaf4fb;
 }
+body.pk-public-page{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body.pk-public-page>main#pk-main-kachel{flex:1 0 auto}
 body.pk-public-page .pk-public-footer{
-  position:fixed;z-index:10040;left:var(--pk-public-sidebar);right:0;bottom:0;top:auto;
+  position:relative;z-index:10040;left:auto;right:auto;bottom:auto;top:auto;flex:0 0 24px;
   display:flex;align-items:center;justify-content:center;
   box-sizing:border-box;width:auto;height:24px;min-height:24px;max-height:24px;
   margin:0;padding:0 16px;
