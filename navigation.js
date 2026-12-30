@@ -268,6 +268,7 @@
     }
     return window.__pkSharedSupabaseLoading;
   }
+  window.pkEnsureSupabaseClient = ensureSharedSupabaseClient;
 
   async function initPartnerKontorNavigation() {
     let client;
@@ -367,7 +368,7 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
 async function initCustomerShell(){
  const body=document.body;if(!body||body.dataset.pkCustomerView==="1")return;
  let client;
- try{client=await ensureSharedSupabaseClient();}catch(error){console.error("Zentrale Supabase-Verbindung:",error);return;}
+ try{client=await window.pkEnsureSupabaseClient();}catch(error){console.error("Zentrale Supabase-Verbindung:",error);return;}
  const {data:{session},error:se}=await client.auth.getSession();if(se||!session)return;
  const {data:{user},error:ue}=await client.auth.getUser();if(ue||!user)return;
  const {data:valid,error:ve}=await client.rpc("is_current_app_session");if(ve||valid!==true)return;
