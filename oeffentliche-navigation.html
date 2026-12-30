@@ -82,7 +82,7 @@ body.pk-public-page>main#pk-main-kachel{
   min-height:calc(100vh - var(--pk-topbar));
   margin:0;padding:22px 26px 64px;overflow:visible;background:#eaf4fb;
 }
-body.pk-public-page>footer{
+body.pk-public-page .pk-public-footer{
   position:fixed;z-index:10040;left:var(--pk-sidebar);right:0;bottom:0;top:auto;
   display:flex;align-items:center;justify-content:center;
   box-sizing:border-box;width:auto;height:48px;min-height:48px;max-height:48px;
@@ -90,19 +90,19 @@ body.pk-public-page>footer{
   border:0;border-top:1px solid var(--pk-gold);background:#fff;
   color:#172b3b;font-family:Arial,sans-serif;font-size:12px;line-height:normal;
 }
-body.pk-public-page>footer .footer-row{
+body.pk-public-page .pk-public-footer .footer-row{
   display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;
   align-items:center;column-gap:16px;width:100%;max-width:1500px;margin:0 auto;
 }
-body.pk-public-page>footer .footer-tagline,
-body.pk-public-page>footer .footer-status{margin:0;color:#55585e;white-space:nowrap}
-body.pk-public-page>footer .footer-status{position:absolute;left:50%;transform:translateX(-50%)}
-body.pk-public-page>footer .footer-links{
+body.pk-public-page .pk-public-footer .footer-tagline,
+body.pk-public-page .pk-public-footer .footer-status{margin:0;color:#55585e;white-space:nowrap}
+body.pk-public-page .pk-public-footer .footer-status{position:absolute;left:50%;transform:translateX(-50%)}
+body.pk-public-page .pk-public-footer .footer-links{
   display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-left:auto;white-space:nowrap;
 }
-body.pk-public-page>footer .footer-links p{margin:0}
-body.pk-public-page>footer .footer-links a{color:#263b4b;font-size:12px;text-decoration:none}
-body.pk-public-page>footer .footer-links a:hover{color:#b99045}
+body.pk-public-page .pk-public-footer .footer-links p{margin:0}
+body.pk-public-page .pk-public-footer .footer-links a{color:#263b4b;font-size:12px;text-decoration:none}
+body.pk-public-page .pk-public-footer .footer-links a:hover{color:#b99045}
 @media(max-width:900px) and (min-width:701px){
   :root{--pk-sidebar:240px}
   .pk-partner-top-slogan{display:none}
@@ -118,15 +118,15 @@ body.pk-public-page>footer .footer-links a:hover{color:#b99045}
   body.pk-public-page>main#pk-main-kachel{
     min-height:calc(100dvh - var(--pk-topbar));padding:18px 10px 64px;
   }
-  body.pk-public-page>footer{left:0;right:0;width:auto;margin:0;padding:5px 8px;height:48px;min-height:48px}
-  body.pk-public-page>footer .footer-row{
+  body.pk-public-page .pk-public-footer{left:0;right:0;width:auto;margin:0;padding:5px 8px;height:48px;min-height:48px}
+  body.pk-public-page .pk-public-footer .footer-row{
     display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"tagline status" "links links";
     gap:4px 8px;text-align:center;
   }
-  body.pk-public-page>footer .footer-tagline{grid-area:tagline;font-size:10px;white-space:normal}
-  body.pk-public-page>footer .footer-status{position:static;grid-area:status;transform:none;font-size:10px}
-  body.pk-public-page>footer .footer-links{grid-area:links;width:100%;justify-content:center;gap:16px;margin:0}
-  body.pk-public-page>footer .footer-links a{font-size:11px}
+  body.pk-public-page .pk-public-footer .footer-tagline{grid-area:tagline;font-size:10px;white-space:normal}
+  body.pk-public-page .pk-public-footer .footer-status{position:static;grid-area:status;transform:none;font-size:10px}
+  body.pk-public-page .pk-public-footer .footer-links{grid-area:links;width:100%;justify-content:center;gap:16px;margin:0}
+  body.pk-public-page .pk-public-footer .footer-links a{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
 </style>
@@ -152,7 +152,7 @@ body.pk-public-page>footer .footer-links a:hover{color:#b99045}
   <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
   <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
 </header>
-<footer>
+<div class="pk-public-footer" role="contentinfo">
   <div class="footer-row">
     <div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
     <p class="footer-status">Website im Aufbau</p>
@@ -161,4 +161,4 @@ body.pk-public-page>footer .footer-links a:hover{color:#b99045}
       <p><a href="impressum.html">Impressum</a></p>
     </div>
   </div>
-</footer>
+</div>
