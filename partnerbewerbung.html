@@ -1322,13 +1322,9 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 
 </style>
 </head>
-<body><header>
-<div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
-<button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
-<span></span><span></span><span></span>
-</button>
-<nav aria-label="Seitennavigation" id="pk-main-navigation" data-pk-navigation-file="oeffentliche-navigation.html" data-pk-active-href="partnerbewerbung.html"></nav>
-</header><main id="pk-main-kachel">
+<body>
+<div id="pk-public-shell" data-pk-public-shell-file="oeffentliche-navigation.html" data-pk-active-href="partnerbewerbung.html"></div>
+<main id="pk-main-kachel">
 <section class="page-intro">
 <p class="eyebrow">WERDEN SIE TEIL UNSERES NETZWERKS</p>
 <h1>Partnerbewerbung</h1>
@@ -1431,50 +1427,8 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 </div>
 </form>
 </main>
-<footer>
-<div class="footer-row">
-<div class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</div>
-<p class="footer-status">Website im Aufbau</p>
-<div class="footer-links">
-<p><a href="datenschutz.html">Datenschutz</a></p>
-<p><a href="impressum.html">Impressum</a></p>
-</div>
-</div>
-</footer>
-<script id="pk-mobile-menu-script">
-(() => {
-  const header = document.querySelector("body > header");
-  const toggle = document.querySelector(".pk-mobile-menu-toggle");
-  const navigation = document.getElementById("pk-main-navigation");
-  if (!header || !toggle || !navigation) return;
+<div id="pk-public-footer" data-pk-public-footer></div>
 
-  function setMenuOpen(open) {
-    header.classList.toggle("pk-mobile-menu-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
-  }
-
-  toggle.addEventListener("click", () => {
-    setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
-  });
-
-  navigation.addEventListener("click", event => {
-    if (event.target.closest("a")) setMenuOpen(false);
-  });
-
-  document.addEventListener("click", event => {
-    if (!header.contains(event.target)) setMenuOpen(false);
-  });
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape") setMenuOpen(false);
-  });
-
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 760) setMenuOpen(false);
-  });
-})();
-</script>
 <script id="pk-industries-hamburger-mobile-script">
 (() => {
   const button = document.querySelector(".pk-industries-menu-toggle");
