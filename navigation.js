@@ -101,7 +101,7 @@
       const sidebar = template.content.querySelector(".pk-partner-sidebar");
       const topbar = template.content.querySelector(".pk-partner-top");
       const overlay = template.content.querySelector(".pk-partner-overlay");
-      const footer = template.content.querySelector("footer");
+      const footer = template.content.querySelector(".pk-public-footer");
       if (!sidebar || !topbar || !footer) throw new Error("Öffentliche Navigation unvollständig.");
       if (style) document.head.appendChild(style);
       target.replaceChildren();
@@ -109,7 +109,7 @@
       target.appendChild(sidebar);
       target.appendChild(topbar);
       const footerTarget = document.querySelector("[data-pk-public-footer]");
-      if (footerTarget) footerTarget.replaceWith(footer);
+      if (footerTarget) footerTarget.replaceChildren(footer);
       target.querySelectorAll("a[href]").forEach(link => {
         const icon = link.getAttribute("data-nav-icon");
         if (icon === "✉") {
