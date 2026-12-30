@@ -98,9 +98,9 @@
       const template = document.createElement("template");
       template.innerHTML = await response.text();
       const style = template.content.querySelector("style");
-      const sidebar = template.content.querySelector(".pk-partner-sidebar");
-      const topbar = template.content.querySelector(".pk-partner-top");
-      const overlay = template.content.querySelector(".pk-partner-overlay");
+      const sidebar = template.content.querySelector(".pk-public-sidebar");
+      const topbar = template.content.querySelector(".pk-public-top");
+      const overlay = template.content.querySelector(".pk-public-overlay");
       const footer = template.content.querySelector(".pk-public-footer");
       if (!sidebar || !topbar || !footer) throw new Error("Öffentliche Navigation unvollständig.");
       if (style) document.head.appendChild(style);
@@ -114,7 +114,7 @@
         const icon = link.getAttribute("data-nav-icon");
         if (icon === "✉") {
           const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("class", "pk-nav-icon pk-mail-icon");
+          svg.setAttribute("class", "pk-public-nav-icon pk-public-mail-icon");
           svg.setAttribute("viewBox", "0 0 48 36");
           svg.setAttribute("aria-hidden", "true");
           svg.setAttribute("fill", "none");
@@ -128,7 +128,7 @@
           svg.append(rect,path); link.insertBefore(svg,link.firstChild);
         } else if (icon) {
           const span=document.createElement("span");
-          span.className="pk-nav-icon"; span.setAttribute("aria-hidden","true");
+          span.className="pk-public-nav-icon"; span.setAttribute("aria-hidden","true");
           span.textContent=icon; link.insertBefore(span,link.firstChild);
         }
         link.removeAttribute("data-nav-icon");
@@ -150,7 +150,7 @@
           button.setAttribute("aria-label",open?"Menü schließen":"Menü öffnen");
           shade.hidden=!open;
         });
-        const publicLinks=target.querySelector(".pk-partner-sidenav");
+        const publicLinks=target.querySelector(".pk-public-sidenav");
         if(publicLinks) publicLinks.addEventListener("click",event=>{
           if(event.target.closest("a[href]")) close();
         });
