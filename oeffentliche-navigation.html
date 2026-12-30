@@ -1,93 +1,86 @@
 <style id="pk-public-navigation-shell">
 /* Originale Gestaltung aus partner.html / Partnernavigation */
-:root{
-  --pk-sidebar:276px;
-  --pk-topbar:78px;
-  --pk-navy:#b8d8e8;
-  --pk-navy-deep:#91bad0;
-  --pk-gold:#c5a15b;
-  --pk-text:#203746;
-}
+:root{--pk-public-sidebar:246px;--pk-public-topbar:70px;--pk-public-navy:#b8d8e8;--pk-public-navy-deep:#91bad0;--pk-public-gold:#c5a15b;--pk-public-text:#203746}
 *{box-sizing:border-box}
 html,body{width:100%;min-height:100%;margin:0}
 body.pk-public-page{
   min-height:100vh;min-height:100dvh;
-  padding:var(--pk-topbar) 0 0 var(--pk-sidebar);
-  background:#eaf4fb;color:var(--pk-text);
+  padding:var(--pk-public-topbar) 0 0 var(--pk-public-sidebar);
+  background:#eaf4fb;color:var(--pk-public-text);
   font-family:Arial,sans-serif;font-size:14px;line-height:1.45;
   overflow-x:hidden;
 }
-.pk-partner-top{
-  position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);
-  height:var(--pk-topbar);display:flex;align-items:center;gap:18px;
-  padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-gold);
+.pk-public-top{
+  position:fixed;z-index:10020;inset:0 0 auto var(--pk-public-sidebar);
+  height:var(--pk-public-topbar);display:flex;align-items:center;gap:18px;
+  padding:10px 24px;background:#fff;border-bottom:1px solid var(--pk-public-gold);
   box-shadow:0 2px 10px #173b5712;
 }
-.pk-partner-top-brand{display:none!important}
-.pk-partner-top-slogan{color:#203746;font-family:Arial,sans-serif;font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap}
-.pk-partner-sidebar{
-  position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-sidebar);
-  overflow-y:auto;background:linear-gradient(180deg,var(--pk-navy),var(--pk-navy-deep));
+.pk-public-top-brand{display:none!important}
+.pk-public-top-slogan{color:#203746;font-family:Arial,sans-serif;font-size:24px;font-weight:700;line-height:1.2;white-space:nowrap}
+.pk-public-sidebar{
+  position:fixed;z-index:10030;inset:0 auto 0 0;width:var(--pk-public-sidebar);
+  overflow-y:auto;background:linear-gradient(180deg,var(--pk-public-navy),var(--pk-public-navy-deep));
   color:#17364b;box-shadow:3px 0 14px #102e4426;transition:transform .22s ease;
 }
-.pk-partner-sidebrand{
-  height:var(--pk-topbar);box-sizing:border-box;position:relative;
+.pk-public-sidebrand{
+  height:var(--pk-public-topbar);box-sizing:border-box;position:relative;
   display:flex;flex-direction:row;align-items:center;justify-content:center;gap:0;
   padding:0 12px 8px;border-bottom:1px solid #ffffff80;text-align:center;
   text-decoration:none;color:#17364b;font-size:20px;font-weight:800;
   letter-spacing:.2px;white-space:nowrap;line-height:1.15;
 }
-.pk-partner-sidebrand span{color:#d8b66d}
-.pk-partner-sidebrand i{
+.pk-public-sidebrand span{color:#d8b66d}
+.pk-public-sidebrand i{
   position:absolute;left:10%;right:10%;bottom:9px;display:block;height:3px;
   width:80%;margin:0 auto;
   background:linear-gradient(90deg,transparent,#d8b66d,transparent);
   transform:skewX(-30deg);
 }
-.pk-partner-sidenav{padding:14px 12px}
-.pk-partner-sidenav a,.pk-partner-sidenav button{
+.pk-public-sidenav{padding:14px 12px}
+.pk-public-sidenav a,.pk-public-sidenav button{
   display:flex;width:100%;align-items:center;gap:12px;margin:3px 0;
   padding:11px 13px;border:1px solid transparent;border-radius:10px;
   background:transparent;color:#17364b;text-decoration:none;text-align:left;
   font:600 14px Arial,sans-serif;cursor:pointer;
 }
-.pk-partner-sidenav>a>span:first-child{
+.pk-public-sidenav>a>span:first-child{
   display:inline-flex;flex:0 0 16px;width:16px;min-width:16px;
   align-items:center;justify-content:center;text-align:center;line-height:1;
 }
-.pk-partner-sidenav a:hover,.pk-partner-sidenav button:hover,
-.pk-partner-sidenav a[aria-current=page]{
+.pk-public-sidenav a:hover,.pk-public-sidenav button:hover,
+.pk-public-sidenav a[aria-current=page]{
   background:#e5f1f7;border-color:#c5a15b;color:#17364b;
 }
-.pk-partner-sidenav a.pk-header-login{
+.pk-public-sidenav a.pk-header-login{
   justify-content:center;min-height:38px;margin:2px 0 9px;
   border-color:#c5a15b;background:#e5f1f7;
 }
-.pk-partner-sidenav a.pk-member-link{margin-top:5px}
-.pk-nav-icon{
+.pk-public-sidenav a.pk-member-link{margin-top:5px}
+.pk-public-nav-icon{
   display:inline-flex;flex:0 0 16px;width:16px;min-width:16px;
   align-items:center;justify-content:center;text-align:center;line-height:1;
 }
-.pk-mail-icon{display:block;width:16px;height:12px;flex:0 0 16px}
-.pk-partner-menu-toggle{
+.pk-public-mail-icon{display:block;width:16px;height:12px;flex:0 0 16px}
+.pk-public-menu-toggle{
   display:none;border:1px solid #c8dce8;border-radius:9px;background:#fff;
   color:#17364b;padding:9px 12px;font-size:20px;cursor:pointer;
 }
-.pk-partner-overlay{display:none}
-body.pk-public-menu-open .pk-partner-overlay{
+.pk-public-overlay{display:none}
+body.pk-public-menu-open .pk-public-overlay{
   display:block;position:fixed;z-index:10025;inset:0;background:#061b2a80;
 }
 body.pk-public-page>main#pk-main-kachel{
   position:relative;display:block;box-sizing:border-box;width:100%;min-width:0;
-  min-height:calc(100vh - var(--pk-topbar));
+  min-height:calc(100vh - var(--pk-public-topbar));
   margin:0;padding:22px 26px 64px;overflow:visible;background:#eaf4fb;
 }
 body.pk-public-page .pk-public-footer{
-  position:fixed;z-index:10040;left:var(--pk-sidebar);right:0;bottom:0;top:auto;
+  position:fixed;z-index:10040;left:var(--pk-public-sidebar);right:0;bottom:0;top:auto;
   display:flex;align-items:center;justify-content:center;
-  box-sizing:border-box;width:auto;height:48px;min-height:48px;max-height:48px;
-  margin:0;padding:6px 16px;
-  border:0;border-top:1px solid var(--pk-gold);background:#fff;
+  box-sizing:border-box;width:auto;height:24px;min-height:24px;max-height:24px;
+  margin:0;padding:0 16px;
+  border:0;border-top:1px solid var(--pk-public-gold);background:#fff;
   color:#172b3b;font-family:Arial,sans-serif;font-size:12px;line-height:normal;
 }
 body.pk-public-page .pk-public-footer .footer-row{
@@ -105,18 +98,18 @@ body.pk-public-page .pk-public-footer .footer-links a{color:#263b4b;font-size:12
 body.pk-public-page .pk-public-footer .footer-links a:hover{color:#b99045}
 @media(max-width:900px) and (min-width:701px){
   :root{--pk-sidebar:240px}
-  .pk-partner-top-slogan{display:none}
+  .pk-public-top-slogan{display:none}
 }
 @media(max-width:700px){
   :root{--pk-sidebar:0px;--pk-topbar:62px}
   body.pk-public-page{padding-left:0}
-  .pk-partner-top{left:0;height:var(--pk-topbar);padding:8px 12px;gap:10px}
-  .pk-partner-menu-toggle{display:inline-flex}
-  .pk-partner-sidebar{width:min(290px,84vw);transform:translateX(-105%)}
-  body.pk-public-menu-open .pk-partner-sidebar{transform:translateX(0)}
-  body.pk-public-menu-open .pk-partner-overlay{inset:var(--pk-topbar) 0 0}
+  .pk-public-top{left:0;height:var(--pk-public-topbar);padding:8px 12px;gap:10px}
+  .pk-public-menu-toggle{display:inline-flex}
+  .pk-public-sidebar{width:min(290px,84vw);transform:translateX(-105%)}
+  body.pk-public-menu-open .pk-public-sidebar{transform:translateX(0)}
+  body.pk-public-menu-open .pk-public-overlay{inset:var(--pk-public-topbar) 0 0}
   body.pk-public-page>main#pk-main-kachel{
-    min-height:calc(100dvh - var(--pk-topbar));padding:18px 10px 64px;
+    min-height:calc(100dvh - var(--pk-public-topbar));padding:18px 10px 64px;
   }
   body.pk-public-page .pk-public-footer{left:0;right:0;width:auto;margin:0;padding:5px 8px;height:48px;min-height:48px}
   body.pk-public-page .pk-public-footer .footer-row{
@@ -128,12 +121,12 @@ body.pk-public-page .pk-public-footer .footer-links a:hover{color:#b99045}
   body.pk-public-page .pk-public-footer .footer-links{grid-area:links;width:100%;justify-content:center;gap:16px;margin:0}
   body.pk-public-page .pk-public-footer .footer-links a{font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){.pk-partner-sidebar{transition:none}}
+@media(prefers-reduced-motion:reduce){.pk-public-sidebar{transition:none}}
 </style>
-<div class="pk-partner-overlay" id="pkPartnerOverlay" hidden></div>
-<aside class="pk-partner-sidebar" aria-label="Öffentliche Navigation">
-  <a class="pk-partner-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
-  <nav class="pk-partner-sidenav" aria-label="Öffentliche Navigation">
+<div class="pk-public-overlay" id="pkPartnerOverlay" hidden></div>
+<aside class="pk-public-sidebar" aria-label="Öffentliche Navigation">
+  <a class="pk-public-sidebrand" href="index.html">PARTNER<span>KONTOR</span><i></i></a>
+  <nav class="pk-public-sidenav" aria-label="Öffentliche Navigation">
     <a class="pk-header-login" href="login.html" data-nav-auth="login">Login</a>
     <a href="index.html" data-nav-icon="⌂">Start</a>
     <a href="ueber-uns.html" data-nav-icon="▱">Über uns</a>
@@ -148,9 +141,9 @@ body.pk-public-page .pk-public-footer .footer-links a:hover{color:#b99045}
     <a class="pk-member-link" href="registrierung.html" data-nav-icon="＋">Mitglied werden</a>
   </nav>
 </aside>
-<header class="pk-partner-top">
-  <button class="pk-partner-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
-  <div class="pk-partner-top-slogan">Die Plattform der offenen Möglichkeiten</div>
+<header class="pk-public-top">
+  <button class="pk-public-menu-toggle" id="partnerMenuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+  <div class="pk-public-top-slogan">Die Plattform der offenen Möglichkeiten</div>
 </header>
 <div class="pk-public-footer" role="contentinfo">
   <div class="footer-row">
