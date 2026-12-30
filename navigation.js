@@ -423,7 +423,7 @@ async function initCustomerShell(){
   const customerStyle=document.createElement("link");
   customerStyle.id=customerStyleId;
   customerStyle.rel="stylesheet";
-  customerStyle.href="navigation.css?v=20261230-shared-customer-shell-3";
+  customerStyle.href="navigation.css?v=20261230-shared-customer-shell-4";
   document.head.appendChild(customerStyle);
  }
  const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Kundenbereich-Navigation");
