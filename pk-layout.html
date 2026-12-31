@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PARTNERKONTOR – Layoutmuster</title><style>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARTNERKONTOR – Gemeinsames Layout</title>
+<style>
 
 * { box-sizing: border-box; }
 
@@ -2110,35 +2116,10 @@ body.pk-partner-shell-active>.pk-partner-top{
     padding-bottom:32px!important;
   }
 }
-</style><style>
-body.pk-partner-shell-active{padding-top:var(--pk-topbar)!important;padding-left:var(--pk-sidebar)!important}
-.pk-layout-demo-nav{display:flex;flex-direction:column;gap:0;padding:14px 13px 18px}
-.pk-layout-demo-nav .demo-item{display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:34px;gap:10px;margin:1px 0;padding:7px 11px;border:1px solid transparent;border-radius:10px;color:#17364b;font:600 14px/1.2 Arial,sans-serif}
-.pk-layout-demo-nav .demo-item.current{background:linear-gradient(110deg,#eaf7fc,#d8edf7,#f3fbfe);border-color:#c5a15b;font-weight:700}
-.pk-layout-demo-nav .demo-icon{display:inline-flex;flex:0 0 18px;width:18px;justify-content:center;color:#17364b}
-.pk-layout-demo-nav .demo-separator{height:1px;margin:10px 4px;background:#ffffffa8}
-.pk-layout-demo-nav .demo-sub{margin:4px 0 4px 14px;padding-left:10px;border-left:2px solid #c5a15b}
-.pk-layout-demo-nav .demo-sub .demo-item{font-size:13px;font-weight:400}
-.pk-layout-demo-nav .demo-action-row{display:flex;gap:7px;padding:4px 0 10px}
-.pk-layout-demo-nav .demo-action-row .demo-item{justify-content:center;min-height:30px;padding:5px 7px;border-color:#d9c99f;background:#ffffff80;color:#80652f;font-size:12px}
-.pk-layout-demo-top{position:fixed;z-index:10020;top:0;left:var(--pk-sidebar);right:0;display:flex;align-items:center;box-sizing:border-box;height:var(--pk-topbar);gap:14px;padding:10px 24px;background:#fff;border-bottom:1px solid #c5a15b;box-shadow:0 2px 10px #173b5712}
-.pk-layout-demo-top .demo-title{font:700 26px/1.1 Arial,sans-serif;color:#17364b}
-.pk-layout-demo-top .demo-account{display:flex;gap:24px;margin-left:auto;color:#17344d;font:600 13px Arial,sans-serif}
-.pk-layout-demo-top .demo-menu{display:none}
-.pk-layout-demo-footer{position:relative;z-index:2;display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:24px;height:24px;margin:0;padding:0 16px;border-top:1px solid #c5a15b;background:#fff;color:#55585e;font:12px Arial,sans-serif}
-.pk-layout-demo-footer .demo-footer-row{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:16px;width:100%}
-.pk-layout-demo-footer .demo-status{justify-self:center}
-.pk-layout-demo-footer .demo-footer-links{display:flex;gap:16px;color:#263b4b}
-@media(max-width:1100px){.pk-layout-demo-top .demo-title{font-size:22px}.pk-layout-demo-top .demo-account{gap:10px;font-size:11px}}
-@media(max-width:700px){body.pk-partner-shell-active{--pk-sidebar:0px!important;--pk-topbar:62px!important;padding:62px 0 0!important}.pk-layout-demo-top{left:0;padding:8px 12px}.pk-layout-demo-top .demo-menu{display:inline-flex;width:40px;height:38px;align-items:center;justify-content:center;border:1px solid #c8dce8;border-radius:9px;background:#fff;color:#17364b;font-size:20px}.pk-layout-demo-top .demo-title{font-size:19px}.pk-layout-demo-top .demo-account{display:none}.pk-layout-demo-footer{height:48px;min-height:48px;padding:5px 8px}.pk-layout-demo-footer .demo-footer-row{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"tag status" "links links";gap:4px 8px;text-align:center}.pk-layout-demo-footer .demo-tag{grid-area:tag;font-size:10px}.pk-layout-demo-footer .demo-status{grid-area:status;font-size:10px}.pk-layout-demo-footer .demo-footer-links{grid-area:links;justify-content:center;font-size:11px}}
-</style><link rel="stylesheet" href="navigation.css"></head><body class="pk-partner-shell-active" data-pk-layout-preview="true">
-<aside class="pk-partner-sidebar" aria-label="Optische Musternavigation">
-<div class="pk-partner-sidebrand">PARTNER<span>KONTOR</span><i></i></div>
-<nav class="pk-layout-demo-nav" aria-label="Menüvorschau">
-<div class="demo-action-row"><div class="demo-item">Abmelden</div><div class="demo-item">Zurück</div></div>
-<div class="demo-item"><span class="demo-icon">⌂</span>Start</div><div class="demo-item"><span class="demo-icon">▱</span>Über uns</div><div class="demo-item"><span class="demo-icon">▦</span>Geschäftsbereiche</div><div class="demo-item"><span class="demo-icon">✉</span>Kontakt</div><div class="demo-item"><span class="demo-icon">▣</span>Marktplatz</div><div class="demo-item"><span class="demo-icon">▢</span>Öffentlicher Chat</div><div class="demo-item"><span class="demo-icon">♧</span>Mitglieder-Chat</div><div class="demo-item"><span class="demo-icon">◇</span>Produkte</div><div class="demo-item"><span class="demo-icon">▤</span>Büro &amp; Speicher</div><div class="demo-item"><span class="demo-icon">?</span>Fragen &amp; Hilfe</div>
-<div class="demo-separator"></div><div class="demo-item current"><span class="demo-icon">▣</span>Mein Kundenbereich</div>
-<div class="demo-sub"><div class="demo-item">⚙ Einstellungen</div><div class="demo-item">Produkte ansehen</div><div class="demo-item">Mein Kontostand</div><div class="demo-item">Angebote ansehen</div><div class="demo-item">Hilfe oder Leistung suchen</div><div class="demo-item">Angebot anfragen</div><div class="demo-item">Meine Anfragen und Nachrichten</div></div>
-</nav></aside>
-<header class="pk-layout-demo-top"><span class="demo-menu">☰</span><div class="demo-title">Mein Kundenkonto</div><div class="demo-account"><span>Willkommen –</span><span>E-Mail: –</span><span>Kundennummer: –</span></div></header>
-<footer class="pk-layout-demo-footer"><div class="demo-footer-row"><span class="demo-tag">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span><span class="demo-status">Website im Aufbau</span><span class="demo-footer-links"><span>Datenschutz</span><span>Impressum</span></span></div></footer></body></html>
+</style>
+</head>
+<body>
+<!-- Reine Layoutvorlage: kein Main-Inhalt und keine Navigation.
+     Die Gestaltung ist direkt aus customer.html übernommen. -->
+</body>
+</html>
