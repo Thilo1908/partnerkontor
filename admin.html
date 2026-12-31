@@ -3479,7 +3479,9 @@ async function pruefeZugang() {
   status.classList.add("admin-email-only");
 
   document.getElementById("dashboard").classList.remove("hidden");
-  await navigateAdmin("home", false);
+  const requestedAdminPage=new URLSearchParams(location.search).get("adminPage");
+  const allowedAdminPages=new Set(["home","partners","applications","customers","inquiries","offers","areaSuggestions","businessAreas","subscriptions","commissions","finance","settings"]);
+  await navigateAdmin(allowedAdminPages.has(requestedAdminPage)?requestedAdminPage:"home", false);
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
   await aktualisiereAdminZaehler();
