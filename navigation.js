@@ -223,11 +223,9 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadDeclaredNavigations, { once: true });
-  } else {
-    loadDeclaredNavigations();
-  }
+  // Wird ausschließlich durch den zentralen Startablauf aufgerufen.
+  // Kein paralleler DOMContentLoaded-Start: verhindert doppelte Seitenleisten bei Admin-Sitzungen.
+  window.__pkLoadDeclaredNavigations = loadDeclaredNavigations;
 
   function applyCustomerNavigation(nav, client) {
     if (!nav || nav.dataset.pkCustomerNavApplied === "true") return;
@@ -403,14 +401,8 @@
     }
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      initPartnerKontorNavigation
-    );
-  } else {
-    initPartnerKontorNavigation();
-  }
+  // Der zentrale Startablauf ruft diese Prüfung erst nach der Admin-Erkennung auf.
+  window.__pkInitPartnerKontorNavigation = initPartnerKontorNavigation;
 })();
 
 
@@ -634,6 +626,13 @@ async function start(){
      }
     }
    }catch(error){console.warn("Admin-Navigation auf dieser Seite:",error);}
+  }
+  // Erst nach abgeschlossener Admin-Erkennung darf eine andere Navigation starten.
+  if(typeof window.__pkLoadDeclaredNavigations==="function"){
+   await window.__pkLoadDeclaredNavigations();
+  }
+  if(typeof window.__pkInitPartnerKontorNavigation==="function"){
+   await window.__pkInitPartnerKontorNavigation();
   }
   if(!window.supabase||!window.supabase.createClient){
    if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
