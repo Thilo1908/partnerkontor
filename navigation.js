@@ -7,32 +7,27 @@
     const body=document.body;
     if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
     body.dataset.pkAdminShellReady="1";
-    if(!document.querySelector('link[href*="navigation.css"]')){const style=document.createElement("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-central-shell";document.head.appendChild(style);}
-    const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
-    const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
-    const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
-    const response=await fetch("admin-navigation.html",{cache:"no-cache"});if(!response.ok)throw new Error("Admin-Navigation nicht erreichbar.");
-    const template=document.createElement("template");template.innerHTML=await response.text();
-    template.content.querySelectorAll("a[href]").forEach(link=>{
-      const href=link.getAttribute("href");
-      if(href===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
-      else link.removeAttribute("aria-current");
-    });
-    nav.append(template.content);side.append(nav);
-    const top=el("header","pk-partner-top");
-    const title=el("div","pk-partner-top-slogan","Verwaltungsbereich");
-    const spacer=el("div","pk-partner-top-spacer");
+    const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-central-shell-2";document.head.appendChild(style);}
+    const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
+    const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
+    const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
+    const adminNav=document.getElementById("adminNavigation");
+    if(adminNav){nav.append(adminNav);adminNav.classList.add("pk-admin-sidebar-navigation");}
+    side.append(nav);
+    const top=make("header","pk-partner-top");
+    const toggle=make("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
+    const title=make("div","pk-partner-top-slogan","Verwaltungsbereich");
+    const spacer=make("div","pk-partner-top-spacer");
     const status=document.getElementById("status");
-    if(status){status.classList.add("pk-admin-top-status");top.append(title,spacer,status);}
-    else top.append(title,spacer);
+    if(status){status.classList.add("pk-admin-top-status");top.append(title,spacer,status);}else top.append(title,spacer);
+    top.prepend(toggle);
     const main=document.querySelector("body > main#pk-main-kachel");
     const footer=document.querySelector("body > footer");
-    const overlay=el("div","pk-partner-overlay");
-    const toggle=el("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
-    top.prepend(toggle);
+    const overlay=make("div","pk-partner-overlay");
     const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
     toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});
-    overlay.addEventListener("click",close);nav.addEventListener("click",e=>{if(e.target.closest("a"))close();});
+    overlay.addEventListener("click",close);nav.addEventListener("click",event=>{if(event.target.closest("a,button"))close();});
     body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkPageShell="shared-customer";
     if(main)main.classList.add("pk-admin-main");
     if(footer)footer.classList.add("pk-admin-footer");
