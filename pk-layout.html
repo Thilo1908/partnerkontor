@@ -2203,6 +2203,77 @@ body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0!important}
   .pk-layout-preview-footer .footer-status,
   .pk-layout-preview-footer .footer-links{font-size:16px!important;line-height:1!important;white-space:nowrap!important}
 }
+
+/* Korrekturen der Vorschau: keine überlagernde Zierfläche, Kopf vollständig innerhalb der verfügbaren Breite. */
+body.pk-partner-shell-active::before{content:none!important;display:none!important}
+.pk-layout-preview-top{
+  left:var(--pk-sidebar)!important;
+  right:0!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  display:grid!important;
+  grid-template-columns:minmax(190px,0.9fr) minmax(0,2.1fr)!important;
+  gap:12px!important;
+  padding:10px 18px!important;
+  overflow:hidden!important;
+}
+.pk-layout-preview-title{
+  min-width:0!important;
+  max-width:100%!important;
+  font-size:22px!important;
+  white-space:nowrap!important;
+}
+.pk-layout-preview-account{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;
+  min-width:0!important;
+  width:100%!important;
+  margin:0!important;
+  font-size:11px!important;
+}
+.pk-layout-preview-account span{
+  min-width:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+body.pk-partner-shell-active>footer.pk-layout-preview-footer{
+  flex:0 0 28px!important;
+  height:28px!important;
+  min-height:28px!important;
+  max-height:28px!important;
+  padding:0 10px!important;
+  overflow:hidden!important;
+}
+body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-row{
+  height:100%!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-tagline,
+body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-status,
+body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-links{
+  line-height:1!important;
+}
+@media(max-width:700px){
+  .pk-layout-preview-top{
+    left:0!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    padding:8px 12px!important;
+  }
+  .pk-layout-preview-account{display:none!important}
+  body.pk-partner-shell-active>footer.pk-layout-preview-footer{
+    flex:0 0 32px!important;
+    height:32px!important;
+    min-height:32px!important;
+    max-height:32px!important;
+    padding:2px 6px!important;
+  }
+}
+
 </style>
 <link rel="stylesheet" href="navigation.css">
 </head>
