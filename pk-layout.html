@@ -2276,6 +2276,43 @@ body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-links{
 
 </style>
 <link rel="stylesheet" href="navigation.css">
+<style id="pk-layout-footer-final-override">
+/* Letzte Instanz: überschreibt auch die kopierten customer.html-Fußregeln. */
+body.pk-partner-shell-active > footer.pk-layout-preview-footer{
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 14px!important;
+  width:calc(100% - var(--pk-sidebar))!important;
+  height:14px!important;
+  min-height:14px!important;
+  max-height:14px!important;
+  margin:0 0 0 var(--pk-sidebar)!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+  overflow:visible!important;
+}
+body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
+  height:14px!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active > footer.pk-layout-preview-footer{
+    flex:0 0 16px!important;
+    width:100%!important;
+    height:16px!important;
+    min-height:16px!important;
+    max-height:16px!important;
+    margin:0!important;
+    padding:0 6px!important;
+  }
+  body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
+    height:16px!important;
+  }
+}
+</style>
 </head>
 <body class="pk-partner-shell-active" data-pk-layout-preview="true">
 <aside class="pk-partner-sidebar" aria-label="Vorschau der Seitenleiste">
