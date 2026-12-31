@@ -4559,7 +4559,7 @@ function druckeKontoloeschantrag(id) {
   const w = window.open("", "_blank"); if (!w) { alert("Bitte Pop-ups für diese Seite erlauben."); return; }
   const accountLabels = (r.selected_accounts || []).map(x => x === "customer" ? "Kundenkonto" : x === "partner" ? "Partnerkonto" : x).join(" + ");
   const reasonLines = formatDeletionReasons(r.reasons);
-  const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml(accountLabels)}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(reasonLines || "Keine Angabe")}</pre><p><b>Status:</b> ${escapeHtml(r.status === "pending" ? "Eingegangen – Prüfung ausstehend" : r.status)}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script><script src="navigation.js?v=20270101-admin-shell-v3" defer><\/script>
+  const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Kontolöschantrag</title><body style="font:14px Arial,sans-serif;max-width:850px;margin:40px auto;color:#111"><h1>PARTNERKONTOR – Kontolöschantrag</h1><p><b>Antragsnummer:</b> ${escapeHtml(r.id)}</p><p><b>Eingegangen:</b> ${escapeHtml(new Date(r.requested_at).toLocaleString("de-DE"))}</p><p><b>E-Mail:</b> ${escapeHtml(r.requested_by_email || "")}</p><p><b>Ausgewählte Konten:</b> ${escapeHtml(accountLabels)}</p><h2>Löschgründe</h2><pre style="white-space:pre-wrap;font:14px Arial">${escapeHtml(reasonLines || "Keine Angabe")}</pre><p><b>Status:</b> ${escapeHtml(r.status === "pending" ? "Eingegangen – Prüfung ausstehend" : r.status)}</p><p><b>Admin-Notiz:</b> ${escapeHtml(r.review_notes || "Keine")}</p><hr><p>Dieser Ausdruck dokumentiert den Antrag. Er ist keine Bestätigung einer durchgeführten Kontolöschung.</p><script>window.onload=()=>window.print();<\/script><script src="navigation.js?v=20270101-admin-shell-v4" defer><\/script>
 </body></html>`;
   w.document.open(); w.document.write(html); w.document.close();
 }
@@ -6344,5 +6344,5 @@ document.addEventListener("keydown", event => {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 
-</script><link rel="stylesheet" href="navigation.css?v=20270101-admin-shell-v3"><script src="navigation.js?v=20270101-admin-shell-v3"></script></body>
+</script><link rel="stylesheet" href="navigation.css?v=20270101-admin-shell-v4"><script src="navigation.js?v=20270101-admin-shell-v4"></script></body>
 </html>
