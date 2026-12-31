@@ -7,7 +7,7 @@
     const body=document.body;
     if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
     body.dataset.pkAdminShellReady="1";
-    const style=document.createElement("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-central-shell";document.head.appendChild(style);
+    if(!document.querySelector('link[href*="navigation.css"]')){const style=document.createElement("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-central-shell";document.head.appendChild(style);}
     const side=el("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
     const brand=el("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),el("span","","KONTOR"),el("i"));side.append(brand);
     const nav=el("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
