@@ -734,3 +734,128 @@ body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link[aria
  background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important;
 }
 body[data-pk-admin-shell="true"] .pk-partner-sidenav .pk-admin-edit-link{font-weight:700!important}
+
+
+/* FINALER GEMEINSAMER SEITENRAHMEN
+   Übernimmt ausschließlich das äußere Layout von customer.html.
+   Kundenvorlage, Navigationsdateien, Links und Seiteninhalte bleiben unberührt. */
+
+/* Partnerseiten: identischer linker Streifen, Kopfbereich, Eisblau-Zone und Fußbereich. */
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"]){
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  height:auto!important;
+  margin:0!important;
+  padding:var(--pk-topbar,78px) 0 0 var(--pk-sidebar,276px)!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  background:#e7f4fa!important;
+  color:#203746!important;
+}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])::before{
+  content:"";
+  position:fixed;
+  z-index:0;
+  top:var(--pk-topbar,78px);
+  left:var(--pk-sidebar,276px);
+  right:0;
+  height:28px;
+  pointer-events:none;
+  background:linear-gradient(110deg,#b8d8e8 0%,#a9cfe2 55%,#c4e2f0 100%);
+}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main#pk-main-kachel,
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main.customer-shell{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  flex:1 0 auto!important;
+  box-sizing:border-box!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  min-height:calc(100dvh - var(--pk-topbar,78px) - 60px)!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:12px 0 0!important;
+  padding:18px 22px 24px!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer{
+  position:relative!important;
+  z-index:2!important;
+  inset:auto!important;
+  flex:0 0 48px!important;
+  display:flex!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:48px!important;
+  height:48px!important;
+  margin:0!important;
+  padding:4px 16px!important;
+  border:0!important;
+  border-top:1px solid #c5a15b!important;
+  border-radius:0!important;
+  background:#fff!important;
+}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  max-width:none!important;
+}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-tagline{justify-self:start!important;white-space:nowrap!important}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-status{position:static!important;transform:none!important;justify-self:center!important;white-space:nowrap!important}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-links{justify-self:end!important;display:flex!important;gap:16px!important;white-space:nowrap!important}
+body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-links p{margin:0!important}
+
+@media(max-width:900px){
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main#pk-main-kachel,
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main.customer-shell{padding:16px 14px 24px!important}
+}
+@media(max-width:700px){
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"]){
+    --pk-sidebar:0px!important;
+    --pk-topbar:62px!important;
+    padding:62px 0 0!important;
+  }
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])::before{
+    left:0!important;
+    height:42px!important;
+  }
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main#pk-main-kachel,
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>main.customer-shell{
+    width:100%!important;
+    min-height:calc(100dvh - 62px - 48px)!important;
+    margin:8px 0 0!important;
+    padding:18px 12px 24px!important;
+  }
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer{
+    width:100%!important;
+    height:auto!important;
+    min-height:48px!important;
+    flex-basis:48px!important;
+    padding:5px 8px!important;
+  }
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-row{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    gap:3px 12px!important;
+    text-align:center!important;
+  }
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-tagline,
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-status{white-space:normal!important}
+  body.pk-partner-shell-active:not(.pk-public-page):not([data-pk-admin-shell="true"]):not([data-pk-customer-view="1"])>footer .footer-links{justify-content:center!important;margin:0!important}
+}
