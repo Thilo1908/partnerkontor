@@ -7,7 +7,6 @@
   async function loadExternalNavigation(target, file, activeHref) {
     if (!target || !file) return false;
     try {
-      if (!(await loadPkLayout())) throw new Error("Gemeinsames PK-Layout konnte nicht geladen werden.");
       const response = await fetch(file, { cache: "no-cache" });
       if (!response.ok) throw new Error("Navigation nicht erreichbar: " + file);
       const markup = await response.text();
@@ -93,41 +92,6 @@
   window.pkLoadExternalNavigation = loadExternalNavigation;
 
 
-  // Gemeinsame Layout-Ansicht für öffentliche und Adminseiten.
-  // Die rollenbezogenen Navigationen liefern weiterhin ausschließlich ihre eigenen Menüpunkte.
-  let pkLayoutPromise = null;
-  async function loadPkLayout() {
-    if (document.body?.dataset.pkLayoutLoaded === "true") return true;
-    if (!pkLayoutPromise) {
-      pkLayoutPromise = (async () => {
-        const response = await fetch("pk-layout.html", { cache: "no-cache" });
-        if (!response.ok) throw new Error("Gemeinsames PK-Layout nicht erreichbar: " + response.status);
-        const markup = await response.text();
-        const parsed = new DOMParser().parseFromString(markup, "text/html");
-        const layoutStyle = parsed.querySelector("#pk-layout-styles");
-        if (!layoutStyle) throw new Error("Gemeinsame Layout-Regeln fehlen in pk-layout.html.");
-        const styleId = "pk-layout-shared-styles";
-        let style = document.getElementById(styleId);
-        if (!style) {
-          style = document.createElement("style");
-          style.id = styleId;
-          style.textContent = layoutStyle.textContent;
-          document.head.appendChild(style);
-        }
-        document.body.classList.add("pk-layout-active");
-        document.body.dataset.pkLayoutLoaded = "true";
-        document.body.dataset.pkLayoutSource = "pk-layout.html";
-        return true;
-      })().catch(error => {
-        pkLayoutPromise = null;
-        console.error("PARTNERKONTOR: Gemeinsames Layout konnte nicht geladen werden.", error);
-        return false;
-      });
-    }
-    return pkLayoutPromise;
-  }
-
-
   async function loadPublicShell(target, file, activeHref) {
     if (!target || !file) return false;
     // Ein Admin erhält ausschließlich die zentrale Admin-Ansicht.
@@ -136,9 +100,6 @@
       return false;
     }
     try {
-      // Gemeinsames PK-Layout für öffentliche Seiten aktivieren.
-      // Navigation und sämtliche vorhandenen Verlinkungen bleiben unverändert.
-      if (!(await loadPkLayout())) throw new Error("Gemeinsames PK-Layout konnte nicht geladen werden.");
       const response = await fetch(file, { cache: "no-cache" });
       if (document.body?.dataset.pkAdminShell === "true" || document.body?.dataset.pkAdminAuto === "true") {
         target.replaceChildren();
@@ -510,10 +471,6 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     }catch(error){
       console.error("Admin-Anmeldung konnte nicht geprüft werden:",error);
       body.innerHTML='<main style="max-width:680px;margin:10vh auto;padding:32px;text-align:center"><h1>Adminbereich nicht verfügbar</h1><p>Die Anmeldung konnte momentan nicht sicher geprüft werden. Bitte laden Sie die Seite erneut.</p></main>';
-      body.style.visibility="visible";return;
-    }
-    if (!(await loadPkLayout())) {
-      body.innerHTML='<main style="max-width:680px;margin:10vh auto;padding:32px;text-align:center"><h1>Layout nicht verfügbar</h1><p>Das gemeinsame PARTNERKONTOR-Layout konnte nicht geladen werden.</p></main>';
       body.style.visibility="visible";return;
     }
     body.dataset.pkAdminShellReady="1";
