@@ -597,7 +597,8 @@ async function initCustomerShell(){
 async function start(){
  try{
   if(document.body?.dataset.pkAdminShell==="true"){await initAdminShell();return;}
-  if((location.pathname.split("/").pop()||"index.html")!=="customer.html" && document.body?.dataset.pkCustomerView!=="1"){
+  const currentPage=location.pathname.split("/").pop()||"index.html";
+  if(currentPage!=="customer.html"&&currentPage!=="login.html"&&document.body?.dataset.pkCustomerView!=="1"){
    try{
     if(!window.supabase||!window.supabase.createClient){
      if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
