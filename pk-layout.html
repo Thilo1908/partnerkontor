@@ -2276,50 +2276,74 @@ body.pk-partner-shell-active>footer.pk-layout-preview-footer .footer-links{
 
 </style>
 <link rel="stylesheet" href="navigation.css">
-<style id="pk-layout-footer-final-override">
-/* Fußbereich nach dem Kundenmuster: schmale weiße Leiste mit feiner goldener Oberkante. */
-body.pk-partner-shell-active > footer.pk-layout-preview-footer{
-  position:relative!important; inset:auto!important;
-  flex:0 0 20px!important; width:calc(100% - var(--pk-sidebar))!important;
-  height:20px!important; min-height:20px!important; max-height:20px!important;
-  margin:0 0 0 var(--pk-sidebar)!important; padding:0 14px!important;
-  box-sizing:border-box!important; background:transparent!important;
-  border-top:0!important; overflow:visible!important;
+
+<style id="pk-layout-footer-clean">
+/* Fußzeile – Maße ausschließlich hier einstellen. */
+:root{
+  --pk-footer-height:20px;
+  --pk-footer-white-height:5px;
+  --pk-footer-font-size:15px;
+  --pk-footer-padding-x:14px;
 }
-body.pk-partner-shell-active > footer.pk-layout-preview-footer::before{
-  content:""!important; position:absolute!important;
-  left:0!important; right:0!important; top:0!important;
-  height:5px!important; background:#fff!important;
-  border-top:1px solid #c9b36b!important; pointer-events:none!important;
+body.pk-partner-shell-active > footer.pk-layout-preview-footer{
+  position:relative!important;
+  inset:auto!important;
+  flex:0 0 var(--pk-footer-height)!important;
+  width:calc(100% - var(--pk-sidebar))!important;
+  height:var(--pk-footer-height)!important;
+  min-height:var(--pk-footer-height)!important;
+  max-height:var(--pk-footer-height)!important;
+  margin:0 0 0 var(--pk-sidebar)!important;
+  padding:0 var(--pk-footer-padding-x)!important;
+  box-sizing:border-box!important;
+  border:0!important;
+  background:linear-gradient(to bottom,#fff 0 var(--pk-footer-white-height),transparent var(--pk-footer-white-height) 100%)!important;
+  border-top:1px solid #c9b36b!important;
+  overflow:hidden!important;
 }
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
-  display:grid!important; grid-template-columns:1fr auto 1fr!important;
-  align-items:center!important; gap:12px!important; width:100%!important;
-  height:19px!important; min-height:0!important; padding:0!important;
-  margin:0!important; overflow:hidden!important;
+  display:grid!important;
+  grid-template-columns:1fr auto 1fr!important;
+  align-items:center!important;
+  gap:12px!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  margin:0!important;
+  padding:0!important;
+  overflow:hidden!important;
 }
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-tagline,
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-status,
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-links{
-  display:flex!important; align-items:center!important; font-size:15px!important;
-  line-height:1!important; font-weight:400!important; white-space:nowrap!important;
-  overflow:hidden!important; text-overflow:ellipsis!important;
+  display:flex!important;
+  align-items:center!important;
+  min-width:0!important;
+  font-size:var(--pk-footer-font-size)!important;
+  line-height:1!important;
+  font-weight:400!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
 }
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-status{justify-content:center!important}
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-links{justify-content:flex-end!important;gap:14px!important}
 @media(max-width:700px){
+  :root{
+    --pk-footer-height:20px;
+    --pk-footer-white-height:5px;
+    --pk-footer-font-size:15px;
+    --pk-footer-padding-x:6px;
+  }
   body.pk-partner-shell-active > footer.pk-layout-preview-footer{
-    flex:0 0 20px!important; width:100%!important; height:20px!important;
-    min-height:20px!important; max-height:20px!important; margin:0!important;
-    padding:0 6px!important;
+    width:100%!important;
+    margin:0!important;
   }
   body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
-    display:flex!important; justify-content:space-between!important;
-    gap:6px!important; height:19px!important;
+    display:flex!important;
+    justify-content:space-between!important;
+    gap:6px!important;
   }
-  body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-tagline,
-  body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-status,
-  body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-links{font-size:15px!important}
   body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-status{display:none!important}
   body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-links{gap:6px!important}
 }
