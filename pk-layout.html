@@ -5,51 +5,108 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PARTNERKONTOR – Gemeinsames Seitenlayout</title>
   <style id="pk-layout-styles">
-    /* Gemeinsame Ansicht für öffentliche, Partner-, Kunden- und Adminseiten.
-       Navigationseinträge und Verlinkungen werden von den jeweiligen Menüs geliefert. */
+    /* Gemeinsame Gestaltung nach dem geschützten Kundenlayout.
+       Menüpunkte, Linkziele und Navigationslogik bleiben in den Rollen-Dateien. */
     :root {
-      --pk-layout-sidebar-width: 276px;
-      --pk-layout-topbar-height: 78px;
-      --pk-layout-iceblue: #e7f4fa;
-      --pk-layout-gold: #c5a15b;
-      --pk-layout-text: #203746;
+      --pk-layout-ice: #eaf4fb;
+      --pk-layout-panel: #f7fbfe;
+      --pk-layout-blue: #dceefa;
+      --pk-layout-blue-border: #b9d1e2;
+      --pk-layout-navy: #17344d;
+      --pk-layout-text: #20364a;
+      --pk-layout-muted: #52677b;
+      --pk-layout-gold: #c9a65b;
+      --pk-layout-gold-dark: #8a6825;
+      --pk-layout-sidebar: 246px;
+      --pk-layout-header: 70px;
     }
+    * { box-sizing: border-box; }
+    html, body { width:100%; min-height:100%; margin:0; }
     body.pk-layout-active {
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: var(--pk-layout-iceblue);
-      color: var(--pk-layout-text);
-      font-family: Arial, sans-serif;
+      min-height:100vh; min-height:100dvh;
+      background:var(--pk-layout-ice); color:var(--pk-layout-text);
+      font-family:Arial,sans-serif; font-size:14px; line-height:1.45;
     }
     body.pk-layout-active > main#pk-main-kachel {
-      box-sizing: border-box;
-      min-width: 0;
-      overflow-x: auto;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
+      min-width:0; min-height:calc(100vh - var(--pk-layout-header));
+      overflow-x:auto; overflow-y:auto; overscroll-behavior:contain;
+      -webkit-overflow-scrolling:touch;
+      background:var(--pk-layout-ice);
     }
+    body.pk-layout-active .customer-shell,
+    body.pk-layout-active .pk-layout-content {
+      width:min(920px,calc(100% - 32px)); min-height:calc(100vh - 24px);
+      margin:12px auto; padding:32px 18px 48px;
+      border:1.5px solid var(--pk-layout-gold); border-radius:18px;
+      background:rgba(247,251,254,.42);
+      box-shadow:0 0 0 1px rgba(201,166,91,.12),0 3px 14px rgba(23,52,77,.06);
+    }
+    body.pk-layout-active .customer-heading { margin:0 0 24px; text-align:center; }
+    body.pk-layout-active .customer-heading h1 {
+      margin:0; color:var(--pk-layout-navy); font-size:clamp(27px,4vw,38px);
+      letter-spacing:.4px;
+    }
+    body.pk-layout-active .brand-partner { color:var(--pk-layout-navy); }
+    body.pk-layout-active .brand-kontor { color:#b28a3e; }
+    body.pk-layout-active .brand-swoosh {
+      width:125px; height:3px; margin:9px auto 11px; border-radius:50%;
+      background:linear-gradient(90deg,transparent,#c9a65b 20%,#e6ca82 50%,#c9a65b 80%,transparent);
+    }
+    body.pk-layout-active .customer-heading p { margin:0; color:#40566b; font-size:16px; }
+    body.pk-layout-active .card {
+      margin:0 0 18px; padding:22px; color:var(--pk-layout-text);
+      background:var(--pk-layout-panel); border:1.5px solid var(--pk-layout-gold);
+      border-radius:12px;
+    }
+    body.pk-layout-active .card h2,
+    body.pk-layout-active .card h3 { color:var(--pk-layout-gold-dark); }
+    body.pk-layout-active .card h2 { margin:0 0 14px; font-size:21px; }
+    body.pk-layout-active .card p { line-height:1.55; }
+    body.pk-layout-active label { color:#263f54; font-weight:600; }
+    body.pk-layout-active input,
+    body.pk-layout-active textarea,
+    body.pk-layout-active select {
+      width:100%; padding:12px; color:var(--pk-layout-text); background:#fff;
+      border:1px solid var(--pk-layout-blue-border); border-radius:7px; font:inherit;
+    }
+    body.pk-layout-active button,
+    body.pk-layout-active .gold-button {
+      padding:11px 18px; color:#173b57; background:var(--pk-layout-blue);
+      border:1px solid #b7d4e8; border-radius:7px; font:inherit;
+      font-weight:600; cursor:pointer;
+    }
+    body.pk-layout-active button:hover:not(:disabled),
+    body.pk-layout-active .gold-button:hover:not(:disabled) {
+      background:#c9e3f4; border-color:#9fc8e2;
+    }
+    body.pk-layout-active .muted,
+    body.pk-layout-active .empty-state { color:var(--pk-layout-muted); }
     body.pk-layout-active > footer,
-    body.pk-layout-active > .pk-customer-footer {
-      box-sizing: border-box;
-      width: 100%;
-    }
+    body.pk-layout-active > .pk-customer-footer { box-sizing:border-box; width:100%; }
     body.pk-layout-active .pk-partner-sidebar,
-    body.pk-layout-active .pk-partner-top {
-      box-sizing: border-box;
-    }
-    @media (max-width: 700px) {
-      body.pk-layout-active > main#pk-main-kachel {
-        max-width: 100%;
-        -webkit-overflow-scrolling: touch;
+    body.pk-layout-active .pk-partner-top { box-sizing:border-box; }
+    @media(max-width:600px) {
+      body.pk-layout-active .customer-shell,
+      body.pk-layout-active .pk-layout-content {
+        width:calc(100% - 16px); margin:8px auto; padding:22px 10px 32px; border-radius:14px;
       }
+      body.pk-layout-active .card { padding:17px; }
     }
   </style>
 </head>
-<body>
-  <main id="pk-layout-preview">
-    <h1>PARTNERKONTOR – Gemeinsames Layout</h1>
-    <p>Diese Layout-Datei stellt die gemeinsame Seitenansicht bereit. Öffentliche und Admin-Menüpunkte werden unverändert aus ihren jeweiligen Navigationsdateien geladen.</p>
+<body class="pk-layout-active">
+  <main id="pk-main-kachel">
+    <section class="pk-layout-content">
+      <header class="customer-heading">
+        <h1><span class="brand-partner">PARTNER</span><span class="brand-kontor">KONTOR</span></h1>
+        <div class="brand-swoosh"></div>
+        <p>Eine Plattform. Viele Möglichkeiten. Starke Partner.</p>
+      </header>
+      <section class="card">
+        <h2>Gemeinsames PARTNERKONTOR-Layout</h2>
+        <p>Diese Datei stellt die gemeinsame Gestaltung für die Seiten bereit. Die vorhandenen Navigationen, Menüpunkte, Verlinkungen und Seiteninhalte bleiben getrennt und unverändert.</p>
+      </section>
+    </section>
   </main>
 </body>
 </html>
