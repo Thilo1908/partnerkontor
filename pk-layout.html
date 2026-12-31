@@ -2212,11 +2212,25 @@ body.pk-partner-shell-active > footer.pk-layout-preview-footer{
   padding:0 var(--pk-footer-padding-x)!important;
   box-sizing:border-box!important;
   border:0!important;
-  background:linear-gradient(to bottom,#fff 0 var(--pk-footer-white-height),#eaf4fb var(--pk-footer-white-height) 100%)!important;
+  background:#eaf4fb!important;
   border-top:1px solid #c9b36b!important;
   overflow:hidden!important;
+  background:#eaf4fb!important;
+}
+body.pk-partner-shell-active > footer.pk-layout-preview-footer::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:1px;
+  left:0;
+  right:0;
+  height:3.33px;
+  background:#fff;
+  pointer-events:none;
 }
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
+  position:relative!important;
+  z-index:1!important;
   display:grid!important;
   grid-template-columns:1fr auto 1fr!important;
   align-items:center!important;
