@@ -411,7 +411,7 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-customer-area-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","16");s.setAttribute("height","16");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#17364b");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const h=document.createElementNS("http://www.w3.org/2000/svg","circle");h.setAttribute("cx","12");h.setAttribute("cy","8");h.setAttribute("r","3.2");const b=document.createElementNS("http://www.w3.org/2000/svg","path");b.setAttribute("d","M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3");s.append(h,b);return s;}
   async function initAdminShell(){
     const body=document.body;
-    if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
+    if(!body||(body.dataset.pkAdminShell!=="true"&&body.dataset.pkAdminAuto!=="true")||body.dataset.pkAdminShellReady==="1")return;
     body.style.visibility="hidden";
     let client,user;
     try{
@@ -597,6 +597,23 @@ async function initCustomerShell(){
 async function start(){
  try{
   if(document.body?.dataset.pkAdminShell==="true"){await initAdminShell();return;}
+  if((location.pathname.split("/").pop()||"index.html")!=="customer.html" && document.body?.dataset.pkCustomerView!=="1"){
+   try{
+    if(!window.supabase||!window.supabase.createClient){
+     if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
+     else{await new Promise((resolve,reject)=>{const existing=document.querySelector('script[data-pk-supabase-library]');if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});}else{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";script.async=true;script.dataset.pkSupabaseLibrary="true";script.onload=resolve;script.onerror=reject;document.head.appendChild(script);}});}
+    }
+    const adminClient=window.__pkUnifiedSupabase||(typeof window.pkEnsureSupabaseClient==="function"?await window.pkEnsureSupabaseClient():null);
+    if(adminClient){
+     const {data:{session}}=await adminClient.auth.getSession();
+     if(session){
+      const {data:valid}=await adminClient.rpc("is_current_app_session");
+      const {data:isAdmin}=valid===true?await adminClient.rpc("is_app_admin"):{data:false};
+      if(valid===true&&isAdmin===true){document.body.dataset.pkAdminAuto="true";document.body.dataset.pkAdminShell="true";await initAdminShell();return;}
+     }
+    }
+   }catch(error){console.warn("Admin-Navigation auf dieser Seite:",error);}
+  }
   if(!window.supabase||!window.supabase.createClient){
    if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
    else{
