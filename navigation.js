@@ -169,6 +169,7 @@
 
   async function loadDeclaredNavigations() {
     let activeCustomer = false;
+    let activeAdmin = false;
     try {
       const client = await ensureSharedSupabaseClient();
       const { data: { session }, error: sessionError } = await client.auth.getSession();
@@ -177,6 +178,9 @@
         if (!userError && user) {
           const { data: currentSession, error: currentSessionError } = await client.rpc("is_current_app_session");
           if (!currentSessionError && currentSession === true) {
+            const { data: adminRole, error: adminRoleError } = await client.rpc("is_app_admin");
+            activeAdmin = !adminRoleError && adminRole === true;
+            if (activeAdmin) return;
             const { data: customer, error: customerError } = await client
               .from("customers")
               .select("id,status")
