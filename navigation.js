@@ -163,7 +163,7 @@
           svg.append(rect,path); link.insertBefore(svg,link.firstChild);
         } else if (icon) {
           const span=document.createElement("span");
-          span.className="pk-public-nav-icon"; span.setAttribute("aria-hidden","true");
+          span.className="pk-public-nav-icon pk-nav-icon"; span.setAttribute("aria-hidden","true");
           span.textContent=icon; link.insertBefore(span,link.firstChild);
         }
         link.removeAttribute("data-nav-icon");
