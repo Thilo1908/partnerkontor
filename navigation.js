@@ -108,19 +108,43 @@
       if (!response.ok) throw new Error("Öffentliche Navigation nicht erreichbar: " + file);
       const template = document.createElement("template");
       template.innerHTML = await response.text();
-      const style = template.content.querySelector("style");
       const sidebar = template.content.querySelector(".pk-public-sidebar");
       const topbar = template.content.querySelector(".pk-public-top");
       const overlay = template.content.querySelector(".pk-public-overlay");
       const footer = template.content.querySelector(".pk-public-footer");
       if (!sidebar || !topbar || !footer) throw new Error("Öffentliche Navigation unvollständig.");
-      if (style) document.head.appendChild(style);
+
+      // Öffentliche Inhalte behalten ihre bestehenden Links; nur die gemeinsamen
+      // Layout-Klassen aus customer.html werden zusätzlich verwendet.
+      const sharedCssId = "pk-shared-customer-layout-css";
+      if (!document.getElementById(sharedCssId)) {
+        const sharedCss = document.createElement("link");
+        sharedCss.id = sharedCssId;
+        sharedCss.rel = "stylesheet";
+        sharedCss.href = "navigation.css?v=20270101-shared-customer-layout";
+        document.head.appendChild(sharedCss);
+      }
+      sidebar.classList.add("pk-partner-sidebar");
+      const brand = sidebar.querySelector(".pk-public-sidebrand");
+      if (brand) brand.classList.add("pk-partner-sidebrand");
+      const nav = sidebar.querySelector(".pk-public-sidenav");
+      if (nav) nav.classList.add("pk-partner-sidenav");
+      topbar.classList.add("pk-partner-top");
+      const slogan = topbar.querySelector(".pk-public-top-slogan");
+      if (slogan) slogan.classList.add("pk-partner-top-slogan");
+      const toggle = topbar.querySelector(".pk-public-menu-toggle");
+      if (toggle) toggle.classList.add("pk-partner-menu-toggle");
+      if (overlay) overlay.classList.add("pk-partner-overlay");
+      footer.classList.add("pk-customer-footer");
+
       target.replaceChildren();
       if (overlay) target.appendChild(overlay);
       target.appendChild(sidebar);
       target.appendChild(topbar);
       const footerTarget = document.querySelector("[data-pk-public-footer]");
       if (footerTarget) footerTarget.replaceWith(footer);
+      document.body.classList.add("pk-partner-shell-active");
+      document.body.dataset.pkPageShell = "shared-customer";
       target.querySelectorAll("a[href]").forEach(link => {
         const icon = link.getAttribute("data-nav-icon");
         if (icon === "✉") {
