@@ -415,7 +415,10 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     body.style.visibility="hidden";
     let client,user;
     try{
-      client=await ensureSharedSupabaseClient();
+      // admin.html lädt den zentralen Client bereits vor navigation.js.
+      // Diesen vorhandenen Client zuerst verwenden, statt unnötig die CDN-Bibliothek erneut zu prüfen.
+      client=window.__pkUnifiedSupabase || await ensureSharedSupabaseClient();
+      if(!client) throw new Error("Zentrale Supabase-Verbindung fehlt.");
       const {data:{session},error:sessionError}=await client.auth.getSession();
       if(sessionError||!session){window.location.replace("login.html");return;}
       const {data:userData,error:userError}=await client.auth.getUser();
