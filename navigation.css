@@ -454,3 +454,29 @@ body[data-pk-admin-shell="true"] .pk-admin-nav-label{display:none!important}
  body[data-pk-admin-shell="true"]>footer.pk-admin-footer{width:100%!important;min-height:48px!important;height:auto!important;flex-basis:48px!important}
  body[data-pk-admin-shell="true"]>.pk-partner-top .pk-admin-top-status{font-size:11px!important;max-width:65%;white-space:normal}
 }
+
+
+/* Admin-Funktionsnavigation liegt in der gemeinsamen linken Seitenleiste. */
+body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation{
+ position:static!important;inset:auto!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;gap:3px!important;
+ width:100%!important;min-height:0!important;margin:0!important;padding:12px 0 18px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-width:0!important;min-height:38px!important;height:auto!important;
+ margin:0!important;padding:8px 11px!important;white-space:normal!important;text-align:left!important;
+ border:1px solid transparent!important;border-radius:10px!important;background:transparent!important;
+ color:#17364b!important;box-shadow:none!important;font:600 13px Arial,sans-serif!important;
+}
+body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button:hover:not(:disabled),
+body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button:focus-visible{
+ background:#e5f1f7!important;border-color:var(--pk-gold)!important;color:#17364b!important;
+}
+body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button:disabled{opacity:.45!important}
+body[data-pk-admin-shell="true"] .pk-partner-sidebar{background:linear-gradient(180deg,#b8d8e8,#91bad0)!important}
+body[data-pk-admin-shell="true"] .pk-partner-top{left:var(--pk-sidebar)!important}
+body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{width:100%!important;min-height:calc(100dvh - var(--pk-topbar) - 24px)!important;margin:0!important;padding:18px 24px 28px!important;background:#eaf4fb!important;overflow:visible!important}
+body[data-pk-admin-shell="true"] .admin-shell{min-height:0!important;padding:0!important;background:transparent!important}
+body[data-pk-admin-shell="true"] .admin-account-bar{min-height:52px!important;margin:0 0 16px!important;border-radius:10px!important}
