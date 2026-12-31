@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PARTNERKONTOR – Gemeinsames Layout</title>
-<style id="pk-layout-styles">
+<title>PARTNERKONTOR – PK-Layout</title>
+<style>
 
 * { box-sizing: border-box; }
 
@@ -2117,9 +2117,81 @@ body.pk-partner-shell-active>.pk-partner-top{
   }
 }
 </style>
+
+<style id="pk-layout-preview">
+/* Reine Layoutvorschau nach customer.html – keine echten Links oder Funktionen. */
+body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0!important}
+.pk-layout-preview-nav{display:flex;flex-direction:column;gap:0;padding:14px 13px 18px}
+.pk-layout-preview-nav .preview-item{display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:38px;gap:10px;margin:0 0 3px;padding:8px 11px;border:1px solid transparent;border-radius:10px;color:#17364b;font:600 14px Arial,sans-serif}
+.pk-layout-preview-nav .preview-item.active{background:#e5f1f7;border-color:#c5a15b}
+.pk-layout-preview-nav .preview-icon{display:inline-flex;flex:0 0 16px;width:16px;justify-content:center}
+.pk-layout-preview-nav .preview-sub{display:flex;flex-direction:column;gap:0;margin:6px 0 0 14px;padding-left:10px;border-left:2px solid #c5a15b}
+.pk-layout-preview-nav .preview-sub .preview-item{min-height:36px;padding:7px 10px;color:#29495b;font:400 13px Arial,sans-serif}
+.pk-layout-preview-top{position:fixed;z-index:10020;inset:0 0 auto var(--pk-sidebar);display:flex;align-items:center;box-sizing:border-box;height:var(--pk-topbar);gap:14px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--pk-gold);box-shadow:0 2px 10px #173b5712}
+.pk-layout-preview-title{flex:0 0 auto;margin:0;color:#203746;font:700 24px/1.1 Arial,sans-serif;white-space:nowrap}
+.pk-layout-preview-account{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:10px;flex:1;min-width:0;margin-left:12px;color:#203746;font:600 12px Arial,sans-serif}
+.pk-layout-preview-account span{min-width:0;text-align:center;overflow-wrap:anywhere}
+.pk-layout-preview-account strong{font-weight:700}
+.pk-layout-preview-spacer{flex:1}
+.pk-layout-preview-footer{position:fixed;z-index:10040;left:var(--pk-sidebar);right:0;bottom:0;display:flex;align-items:center;box-sizing:border-box;height:24px;min-height:24px;padding:0 14px;border-top:1px solid var(--pk-gold);background:#fff;color:#55585e;font:11px Arial,sans-serif}
+.pk-layout-preview-footer .footer-row{display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:16px;width:100%}
+.pk-layout-preview-footer .footer-status{justify-self:center}
+.pk-layout-preview-footer .footer-links{display:flex;gap:16px}
+.pk-layout-preview-canvas{position:fixed;inset:var(--pk-topbar) 0 24px var(--pk-sidebar);background:#eaf4fb}
+@media(max-width:900px){:root{--pk-sidebar:240px}.pk-layout-preview-title{font-size:21px}.pk-layout-preview-account{font-size:11px}}
+@media(max-width:700px){
+:root{--pk-sidebar:0px;--pk-topbar:62px}
+body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0!important}
+.pk-layout-preview-top{left:0;padding:8px 12px}
+.pk-layout-preview-title{font-size:19px}
+.pk-layout-preview-account{display:none}
+.pk-layout-preview-footer{left:0;height:48px;min-height:48px;padding:5px 8px}
+.pk-layout-preview-footer .footer-row{grid-template-columns:1fr 1fr;grid-template-areas:"tag status" "links links";gap:4px 8px;text-align:center}
+.pk-layout-preview-footer .footer-tagline{grid-area:tag;font-size:10px}
+.pk-layout-preview-footer .footer-status{grid-area:status;font-size:10px}
+.pk-layout-preview-footer .footer-links{grid-area:links;justify-content:center;font-size:11px}
+.pk-layout-preview-canvas{inset:var(--pk-topbar) 0 48px 0}
+}
+</style>
+<link rel="stylesheet" href="navigation.css">
 </head>
-<body>
-<!-- Reine Layoutvorlage: kein Main-Inhalt und keine Navigation.
-     Die Gestaltung ist direkt aus customer.html übernommen. -->
+<body class="pk-partner-shell-active" data-pk-layout-preview="true">
+<aside class="pk-partner-sidebar" aria-label="Vorschau der Seitenleiste">
+<div class="pk-partner-sidebrand">PARTNER<span>KONTOR</span><i></i></div>
+<nav class="pk-layout-preview-nav" aria-label="Nur optische Menüvorschau">
+<div class="preview-item"><span class="preview-icon">⌂</span>Start</div>
+<div class="preview-item"><span class="preview-icon">▱</span>Über uns</div>
+<div class="preview-item"><span class="preview-icon">▦</span>Geschäftsbereiche</div>
+<div class="preview-item"><span class="preview-icon">✉</span>Kontakt</div>
+<div class="preview-item"><span class="preview-icon">▣</span>Marktplatz</div>
+<div class="preview-item"><span class="preview-icon">□</span>Öffentlicher Chat</div>
+<div class="preview-item"><span class="preview-icon">♧</span>Mitglieder-Chat</div>
+<div class="preview-item"><span class="preview-icon">▤</span>Büro &amp; Speicher</div>
+<div class="preview-item"><span class="preview-icon">?</span>Fragen &amp; Hilfe</div>
+<div class="preview-item active"><span class="preview-icon">▣</span>Mein Kundenbereich</div>
+<div class="preview-sub">
+<div class="preview-item">⚙ Einstellungen</div>
+<div class="preview-item">Produkte ansehen</div>
+<div class="preview-item">Mein Kontostand</div>
+<div class="preview-item">Angebote ansehen</div>
+<div class="preview-item">Hilfe oder Leistung suchen</div>
+<div class="preview-item">Angebot anfragen</div>
+<div class="preview-item">Meine Anfragen und Nachrichten</div>
+</div>
+</nav></aside>
+<header class="pk-layout-preview-top">
+<h1 class="pk-layout-preview-title">Mein Kundenkonto</h1>
+<div class="pk-layout-preview-account">
+<span><strong>Willkommen</strong> –</span>
+<span><strong>E-Mail:</strong> –</span>
+<span><strong>Kundennummer:</strong> –</span>
+</div>
+</header>
+<div class="pk-layout-preview-canvas" aria-hidden="true"></div>
+<footer class="pk-layout-preview-footer"><div class="footer-row">
+<span class="footer-tagline">Eine Plattform. Viele Möglichkeiten. Starke Partner.</span>
+<span class="footer-status">Website im Aufbau</span>
+<span class="footer-links"><span>Datenschutz</span><span>Impressum</span></span>
+</div></footer>
 </body>
 </html>
