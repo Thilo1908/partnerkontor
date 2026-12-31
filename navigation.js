@@ -136,6 +136,9 @@
       return false;
     }
     try {
+      // Gemeinsames PK-Layout für öffentliche Seiten aktivieren.
+      // Navigation und sämtliche vorhandenen Verlinkungen bleiben unverändert.
+      if (!(await loadPkLayout())) throw new Error("Gemeinsames PK-Layout konnte nicht geladen werden.");
       const response = await fetch(file, { cache: "no-cache" });
       if (document.body?.dataset.pkAdminShell === "true" || document.body?.dataset.pkAdminAuto === "true") {
         target.replaceChildren();
