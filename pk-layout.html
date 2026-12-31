@@ -2173,22 +2173,26 @@ body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0!important}
   margin:0 0 0 var(--pk-sidebar)!important;
   padding:0 10px!important;
   box-sizing:border-box!important;
+  background:linear-gradient(to bottom,#fff 0 50%,transparent 50% 100%)!important;
+  overflow:visible!important;
 }
-.pk-layout-preview-footer .footer-row{height:100%;gap:10px!important}
+.pk-layout-preview-footer .footer-row{height:100%;gap:10px!important;overflow:visible!important}
 .pk-layout-preview-footer .footer-tagline,
 .pk-layout-preview-footer .footer-status,
-.pk-layout-preview-footer .footer-links{font-size:9px!important;line-height:1!important}
+.pk-layout-preview-footer .footer-links{font-size:18px!important;line-height:1!important;white-space:nowrap!important}
 @media(max-width:700px){
   .pk-layout-preview-canvas{
     min-height:calc(100dvh - var(--pk-topbar) - 24px)!important;
     margin-left:0!important;
   }
   .pk-layout-preview-footer{
-    flex:0 0 24px!important;
+    flex:0 0 12px!important;
     width:100%!important;
-    height:24px!important;min-height:24px!important;
+    height:12px!important;min-height:12px!important;
     margin-left:0!important;
-    padding:2px 6px!important;
+    padding:1px 6px!important;
+    background:linear-gradient(to bottom,#fff 0 50%,transparent 50% 100%)!important;
+    overflow:visible!important;
   }
   .pk-layout-preview-footer .footer-row{
     grid-template-columns:1fr 1fr!important;
@@ -2197,7 +2201,7 @@ body.pk-partner-shell-active{padding:var(--pk-topbar) 0 0!important}
   }
   .pk-layout-preview-footer .footer-tagline,
   .pk-layout-preview-footer .footer-status,
-  .pk-layout-preview-footer .footer-links{font-size:8px!important}
+  .pk-layout-preview-footer .footer-links{font-size:16px!important;line-height:1!important;white-space:nowrap!important}
 }
 </style>
 <link rel="stylesheet" href="navigation.css">
