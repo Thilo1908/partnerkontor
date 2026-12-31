@@ -450,7 +450,11 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     }
     body.dataset.pkAdminShellReady="1";
     const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v6";document.head.appendChild(style);}
+    {
+      let style=document.querySelector('link[href*="navigation.css"]');
+      if(!style){style=make("link");style.rel="stylesheet";document.head.appendChild(style);}
+      style.href="navigation.css?v=20270101-admin-match-customer-v3";
+    }
     const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
     const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
     const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Navigation");
