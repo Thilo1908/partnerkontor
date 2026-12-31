@@ -94,8 +94,17 @@
 
   async function loadPublicShell(target, file, activeHref) {
     if (!target || !file) return false;
+    // Ein Admin erhält ausschließlich die zentrale Admin-Ansicht.
+    if (document.body?.dataset.pkAdminShell === "true" || document.body?.dataset.pkAdminAuto === "true") {
+      target.replaceChildren();
+      return false;
+    }
     try {
       const response = await fetch(file, { cache: "no-cache" });
+      if (document.body?.dataset.pkAdminShell === "true" || document.body?.dataset.pkAdminAuto === "true") {
+        target.replaceChildren();
+        return false;
+      }
       if (!response.ok) throw new Error("Öffentliche Navigation nicht erreichbar: " + file);
       const template = document.createElement("template");
       template.innerHTML = await response.text();
@@ -417,6 +426,13 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     const body=document.body;
     if(!body||(body.dataset.pkAdminShell!=="true"&&body.dataset.pkAdminAuto!=="true")||body.dataset.pkAdminShellReady==="1")return;
     body.style.visibility="hidden";
+    // Bereits durch die öffentliche/Partner-Navigation eingefügte Elemente entfernen,
+    // damit niemals zwei Seitenleisten oder Kopf-/Fußbereiche übereinander liegen.
+    document.querySelectorAll("[data-pk-public-shell-file], .pk-public-sidebar, .pk-public-top, .pk-public-overlay, .pk-public-footer, [data-pk-public-footer]").forEach(node => {
+      if (node.matches("[data-pk-public-shell-file]")) node.replaceChildren();
+      else node.remove();
+    });
+    document.body.classList.remove("pk-public-page", "pk-customer-navigation-pending");
     let client,user;
     try{
       // admin.html lädt den zentralen Client bereits vor navigation.js.
