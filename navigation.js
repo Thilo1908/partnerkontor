@@ -418,7 +418,13 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
     const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
     const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Navigation");
-    // Öffentliche Navigation direkt aus der bestehenden zentralen Quelldatei übernehmen.
+    // Admin-Abmeldung an die Stelle des öffentlichen Login-Links setzen.
+    const logoutNav=make("button","pk-admin-logout","Abmelden");
+    logoutNav.type="button";
+    logoutNav.addEventListener("click",()=>document.getElementById("logout")?.click());
+    nav.append(logoutNav);
+    // Öffentliche Navigation aus der zentralen Quelldatei übernehmen,
+    // aber keine Login-/Registrierungslinks im angemeldeten Adminbereich anzeigen.
     try{
       const response=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});
       if(!response.ok)throw new Error("Öffentliche Navigation nicht erreichbar: "+response.status);
@@ -429,10 +435,13 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
         const label=make("div","pk-admin-nav-section-label","PARTNERKONTOR");
         nav.append(label);
         for(const source of publicNav.querySelectorAll("a[href]")){
+          const href=(source.getAttribute("href")||"").split("?")[0];
+          if(["login.html","registrierung.html","kundenregistrierung.html","partnerbewerbung.html"].includes(href))continue;
           const link=document.importNode(source,true);
           link.classList.add("pk-admin-public-link");
-          const href=link.getAttribute("href");
-          if(href&&href.split("?")[0]===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
+          const icon=link.getAttribute("data-nav-icon");
+          if(icon){const iconNode=make("span","pk-nav-icon",icon);iconNode.setAttribute("aria-hidden","true");link.prepend(iconNode);}
+          if(href===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
           nav.append(link);
         }
       }
@@ -443,6 +452,11 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
       nav.append(label);
       nav.append(adminNav);
       adminNav.classList.add("pk-admin-sidebar-navigation");
+      adminNav.querySelectorAll("button").forEach(button=>{
+        if(!button.querySelector(".pk-nav-icon")){
+          const icon=make("span","pk-nav-icon","▣");icon.setAttribute("aria-hidden","true");button.prepend(icon);
+        }
+      });
     }
     // Zusätzliche Admin-Seiten aus der rollenbezogenen Menüdatei übernehmen.
     try{
