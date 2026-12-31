@@ -735,7 +735,7 @@ body.pk-partner-shell-active #pk-page-content{
           👁
         </button>
 </div>
-<div class="cf-turnstile" data-callback="pkTurnstileSuccess" data-error-callback="pkTurnstileExpired" data-expired-callback="pkTurnstileExpired" data-sitekey="0x4AAAAAAG5Kj_jPZFYkbKsQ"></div>
+<div class="cf-turnstile" data-callback="pkTurnstileSuccess" data-error-callback="pkTurnstileError" data-expired-callback="pkTurnstileExpired" data-sitekey="0x4AAAAAAG5Kj_jPZFYkbKsQ"></div>
 <button type="submit">
         Sicher anmelden
       </button>
@@ -780,14 +780,19 @@ body.pk-partner-shell-active #pk-page-content{
 <script>
 /* Cloudflare Turnstile callbacks wie auf login.html */
 window.pkTurnstileToken = "";
-window.pkTurnstileSuccess = function(token){ window.pkTurnstileToken = token || ""; };
-window.pkTurnstileExpired = function(errorCode){
+window.pkTurnstileSuccess = function(token){
+  window.pkTurnstileToken = typeof token === "string" ? token : "";
+};
+window.pkTurnstileError = function(errorCode){
   window.pkTurnstileToken = "";
-  if (errorCode) {
-    console.error("Cloudflare Turnstile Fehlercode:", errorCode);
-    const message = document.getElementById("message");
-    if (message) message.textContent = "Die Sicherheitsprüfung ist fehlgeschlagen (Code: " + errorCode + "). Bitte lade die Seite neu.";
-  }
+  console.error("Cloudflare Turnstile Fehlercode:", errorCode);
+  const message = document.getElementById("message");
+  if (message) message.textContent = "Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte lade die Seite neu.";
+};
+window.pkTurnstileExpired = function(){
+  window.pkTurnstileToken = "";
+  // Ein abgelaufenes Token ist kein technischer Fehlercode und darf
+  // insbesondere nicht als Inhalt der Fehlermeldung ausgegeben werden.
 };
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
