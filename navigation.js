@@ -514,6 +514,8 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
       if(links.length){
         nav.append(make("div","pk-admin-nav-section-label","PLATTFORMBEREICHE"));
         for(const source of links){
+          const href=(source.getAttribute("href")||"").split("?")[0];
+          if(adminNav && href==="admin.html" && source.classList.contains("pk-admin-edit-link"))continue;
           const link=document.importNode(source,true);
           link.classList.add("pk-admin-extra-link");
           if(link.getAttribute("href")===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
