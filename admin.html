@@ -1880,6 +1880,10 @@ footer { color:#52677b; }
 <button data-badge-key="overview" data-page="overview" disabled="" type="button">Plattformübersicht</button>
 <button id="navBack" type="button">Zurück</button>
 </nav>
+<section id="adminWelcomeSection" class="admin-welcome-panel panel">
+  <h1>Willkommen im Verwaltungsbereich</h1>
+  <p>Hier verwalten Sie PARTNERKONTOR zentral. Wählen Sie links einen Verwaltungsbereich oder einen Plattformbereich aus.</p>
+</section>
 <section class="hidden" id="partnerSection">
 <div class="toolbar">
 <h2>Partnerverwaltung</h2>
@@ -2616,6 +2620,7 @@ async function navigateAdmin(page, remember = true) {
 
   currentAdminPage = page;
 
+  const welcomeSection = document.getElementById("adminWelcomeSection");
   const partnerSection = document.getElementById("partnerSection");
   const applicationSection = document.getElementById("applicationSection");
   const inquirySection = document.getElementById("inquirySection");
@@ -2629,6 +2634,7 @@ async function navigateAdmin(page, remember = true) {
   const adminSettingsSection = document.getElementById("adminSettingsSection");
 const notebookSection = document.getElementById("notebookSection");
   
+  welcomeSection?.classList.toggle("hidden", page !== "home");
   partnerSection.classList.add("hidden");
   applicationSection.classList.add("hidden");
   inquirySection.classList.add("hidden");
@@ -3473,6 +3479,7 @@ async function pruefeZugang() {
   status.classList.add("admin-email-only");
 
   document.getElementById("dashboard").classList.remove("hidden");
+  await navigateAdmin("home", false);
   document.getElementById("logout").style.display = "block";
   document.getElementById("notebookLauncher").classList.remove("hidden");
   await aktualisiereAdminZaehler();
