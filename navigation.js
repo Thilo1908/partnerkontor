@@ -510,7 +510,7 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
       const response=await fetch("admin-navigation.html",{cache:"no-cache"});
       if(!response.ok)throw new Error("Admin-Menü nicht erreichbar: "+response.status);
       const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
-      const links=[...parsed.querySelectorAll("a[href]")].filter(a=>!["login.html","index.html","admin.html"].includes((a.getAttribute("href")||"").split("?")[0]));
+      const links=[...parsed.querySelectorAll("a[href]")].filter(a=>a.classList.contains("pk-admin-edit-link")||!["login.html","index.html","admin.html"].includes((a.getAttribute("href")||"").split("?")[0]));
       if(links.length){
         nav.append(make("div","pk-admin-nav-section-label","PLATTFORMBEREICHE"));
         for(const source of links){
