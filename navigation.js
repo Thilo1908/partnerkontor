@@ -470,35 +470,29 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
       window.location.href="login.html";
     });
     nav.append(logoutNav);
-    // Einheitliche Basisnavigation aus der bestehenden Partner-Navigationsquelle.
-    // Die Rollenaktion "Mein Partnerbereich" und der dortige Logout-Button gehören
-    // nicht in das Admin-Menü; alle übrigen vorhandenen Seitenlinks bleiben erhalten.
+    // Vorherige Admin-Basisnavigation wiederhergestellt.
+    // Die Partner-Navigation ist keine gemeinsame Layout- oder Navigationsquelle.
     try{
-      const response=await fetch("partner-navigation.html",{cache:"no-cache"});
-      if(!response.ok)throw new Error("Zentrale Basisnavigation nicht erreichbar: "+response.status);
-      const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
-      const baseNav=parsed.querySelector(".pk-partner-sidenav")||parsed.body;
-      const baseLinks=baseNav.querySelectorAll('a[href]');
-      if(baseLinks.length){
-        nav.append(make("div","pk-admin-nav-section-label","PARTNERKONTOR"));
-        for(const source of baseLinks){
+      const response=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});
+      if(!response.ok)throw new Error("Öffentliche Navigation nicht erreichbar: "+response.status);
+      const html=await response.text();
+      const parsed=new DOMParser().parseFromString(html,"text/html");
+      const publicNav=parsed.querySelector(".pk-public-sidenav");
+      if(publicNav){
+        const label=make("div","pk-admin-nav-section-label","PARTNERKONTOR");
+        nav.append(label);
+        for(const source of publicNav.querySelectorAll("a[href]")){
           const href=(source.getAttribute("href")||"").split("?")[0];
-          if(href==="partner.html"||source.hasAttribute("data-role-current"))continue;
+          if(["login.html","registrierung.html","kundenregistrierung.html","partnerbewerbung.html"].includes(href))continue;
           const link=document.importNode(source,true);
           link.classList.add("pk-admin-public-link");
           const icon=link.getAttribute("data-nav-icon");
-          if(icon&&!link.querySelector(".pk-nav-icon")){
-            const iconNode=make("span","pk-nav-icon",icon);
-            iconNode.setAttribute("aria-hidden","true");
-            link.prepend(iconNode);
-          }
-          link.removeAttribute("data-nav-icon");
+          if(icon){const iconNode=make("span","pk-nav-icon",icon);iconNode.setAttribute("aria-hidden","true");link.prepend(iconNode);}
           if(href===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
-          else link.removeAttribute("aria-current");
           nav.append(link);
         }
       }
-    }catch(error){console.error("Zentrale Basisnavigation im Adminbereich:",error);}
+    }catch(error){console.error("Öffentliche Navigation im Adminbereich:",error);}
     const adminNav=document.getElementById("adminNavigation");
     if(adminNav){
       const label=make("div","pk-admin-nav-section-label","ADMINVERWALTUNG");
