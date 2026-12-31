@@ -3,35 +3,6 @@
 
 
 
-  async function initAdminShell(){
-    const body=document.body;
-    if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
-    body.dataset.pkAdminShellReady="1";
-    const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v3";document.head.appendChild(style);}
-    const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
-    const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
-    const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
-    const adminNav=document.getElementById("adminNavigation");
-    if(adminNav){nav.append(adminNav);adminNav.classList.add("pk-admin-sidebar-navigation");}
-    side.append(nav);
-    const top=make("header","pk-partner-top");
-    const toggle=make("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
-    const title=make("div","pk-partner-top-slogan","Verwaltungsbereich");
-    const spacer=make("div","pk-partner-top-spacer");
-    const status=document.getElementById("status");
-    if(status){status.classList.add("pk-admin-top-status");top.append(title,spacer,status);}else top.append(title,spacer);
-    top.prepend(toggle);
-    const main=document.querySelector("body > main#pk-main-kachel");
-    const footer=document.querySelector("body > footer");
-    const overlay=make("div","pk-partner-overlay");
-    const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
-    toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});
-    overlay.addEventListener("click",close);nav.addEventListener("click",event=>{if(event.target.closest("a,button"))close();});
-    body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkPageShell="shared-customer";
-    if(main)main.classList.add("pk-admin-main");
-    if(footer)footer.classList.add("pk-admin-footer");
-  }
 
   async function loadExternalNavigation(target, file, activeHref) {
     if (!target || !file) return false;
@@ -438,6 +409,37 @@ const sections=[["▦","Produkte ansehen","productCatalogCard"],["€","Mein Kon
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
  function mailIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-mail-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","14");s.setAttribute("height","14");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#000000");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d","M3 5.5h18v13H3z M3.5 6l8.5 7 8.5-7");s.append(p);return s;}
 function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("class","pk-nav-icon pk-customer-area-icon");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("width","16");s.setAttribute("height","16");s.setAttribute("aria-hidden","true");s.setAttribute("fill","none");s.setAttribute("stroke","#17364b");s.setAttribute("stroke-width","1.7");s.setAttribute("stroke-linecap","round");s.setAttribute("stroke-linejoin","round");const h=document.createElementNS("http://www.w3.org/2000/svg","circle");h.setAttribute("cx","12");h.setAttribute("cy","8");h.setAttribute("r","3.2");const b=document.createElementNS("http://www.w3.org/2000/svg","path");b.setAttribute("d","M5.5 20c.5-3.5 2.8-5.3 6.5-5.3s6 1.8 6.5 5.3");s.append(h,b);return s;}
+  async function initAdminShell(){
+    const body=document.body;
+    if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
+    body.dataset.pkAdminShellReady="1";
+    const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
+    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v3";document.head.appendChild(style);}
+    const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
+    const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
+    const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
+    const adminNav=document.getElementById("adminNavigation");
+    if(adminNav){nav.append(adminNav);adminNav.classList.add("pk-admin-sidebar-navigation");}
+    side.append(nav);
+    const top=make("header","pk-partner-top");
+    const toggle=make("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
+    const title=make("div","pk-partner-top-slogan","Verwaltungsbereich");
+    const spacer=make("div","pk-partner-top-spacer");
+    const status=document.getElementById("status");
+    if(status){status.classList.add("pk-admin-top-status");top.append(title,spacer,status);}else top.append(title,spacer);
+    top.prepend(toggle);
+    const main=document.querySelector("body > main#pk-main-kachel");
+    const footer=document.querySelector("body > footer");
+    const overlay=make("div","pk-partner-overlay");
+    const close=()=>{body.classList.remove("pk-partner-menu-open");toggle.setAttribute("aria-expanded","false");};
+    toggle.addEventListener("click",()=>{const open=body.classList.toggle("pk-partner-menu-open");toggle.setAttribute("aria-expanded",String(open));});
+    overlay.addEventListener("click",close);nav.addEventListener("click",event=>{if(event.target.closest("a,button"))close();});
+    body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkPageShell="shared-customer";
+    if(main)main.classList.add("pk-admin-main");
+    if(footer)footer.classList.add("pk-admin-footer");
+  }
+
+
 async function initCustomerShell(){
  const body=document.body;if(!body||body.dataset.pkCustomerView==="1"||body.dataset.pkAdminShell==="true")return;
  let client;
