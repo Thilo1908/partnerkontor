@@ -1533,8 +1533,9 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 }
 
 </style>
+  <link rel="stylesheet" href="navigation.css?v=20270101-admin-shell-v7">
 </head>
-<body><header>
+<body data-pk-admin-shell="true"><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
 <span></span><span></span><span></span>
@@ -1745,5 +1746,6 @@ $('entryForm').addEventListener('submit',e=>{
 $('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(records,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=CFG.slug+'-testdaten.json';a.click();URL.revokeObjectURL(a.href);});
 $('clearBtn').addEventListener('click',()=>{if(confirm('Alle lokalen Testdaten dieses Moduls löschen?')){records=[];save();render();}});
 render();
-</script></body>
+</script>  <script src="navigation.js?v=20270101-admin-shell-v7"></script>
+</body>
 </html>
