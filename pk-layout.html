@@ -2283,8 +2283,14 @@ body.pk-partner-shell-active > footer.pk-layout-preview-footer{
   flex:0 0 20px!important; width:calc(100% - var(--pk-sidebar))!important;
   height:20px!important; min-height:20px!important; max-height:20px!important;
   margin:0 0 0 var(--pk-sidebar)!important; padding:0 14px!important;
-  box-sizing:border-box!important; background:#fff!important;
-  border-top:1px solid #c9b36b!important; overflow:hidden!important;
+  box-sizing:border-box!important; background:transparent!important;
+  border-top:0!important; overflow:visible!important;
+}
+body.pk-partner-shell-active > footer.pk-layout-preview-footer::before{
+  content:""!important; position:absolute!important;
+  left:0!important; right:0!important; top:0!important;
+  height:10px!important; background:#fff!important;
+  border-top:1px solid #c9b36b!important; pointer-events:none!important;
 }
 body.pk-partner-shell-active > footer.pk-layout-preview-footer .footer-row{
   display:grid!important; grid-template-columns:1fr auto 1fr!important;
