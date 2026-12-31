@@ -718,34 +718,19 @@ body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{
   body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{min-height:calc(100vh - 62px - 48px)!important;padding:14px 10px 28px!important}
 }
 
-
-/* Admin-Ansicht: letzte Angleichung an die unveränderte Kunden-Mustervorlage. */
-body[data-pk-admin-shell="true"] .pk-admin-nav-section-label{display:none!important}
-body[data-pk-admin-shell="true"] .pk-partner-sidenav{padding:14px 12px!important}
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link,
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>.pk-admin-logout,
-body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button,
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link{
- display:flex!important;width:100%!important;min-height:42px!important;align-items:center!important;gap:12px!important;
- margin:3px 0!important;padding:11px 13px!important;border:1px solid transparent!important;border-radius:10px!important;
- background:transparent!important;color:#17364b!important;text-align:left!important;text-decoration:none!important;
- font:600 14px Arial,sans-serif!important;box-sizing:border-box!important
+/* Admin-Menü: gleiche Grundgestaltung wie der bestehende Partnerbereich. */
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link,
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link{
+ display:flex!important;width:100%!important;align-items:center!important;gap:12px!important;
+ margin:3px 0!important;padding:11px 13px!important;min-height:42px!important;
+ border:1px solid transparent!important;border-radius:10px!important;
+ background:transparent!important;color:#17364b!important;
+ font:600 14px Arial,sans-serif!important;text-align:left!important;text-decoration:none!important;
 }
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>.pk-admin-logout{
- justify-content:center!important;margin:0 0 12px!important;border-color:#c8dce8!important;background:#e5f1f7!important
-}
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link:hover,
-body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link[aria-current="page"],
 body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link:hover,
 body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link[aria-current="page"],
-body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button:hover,
-body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation button.active{
- background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link:hover,
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link[aria-current="page"]{
+ background:#e5f1f7!important;border-color:#c5a15b!important;color:#17364b!important;
 }
-body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{
- min-height:calc(100dvh - var(--pk-topbar) - 24px)!important;
- margin:0!important;padding:18px 22px 48px!important;background:#e7f4fa!important
-}
-@media(max-width:700px){
- body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{width:calc(100% - 16px)!important;margin:8px auto!important;padding:18px 12px 32px!important}
-}
+body[data-pk-admin-shell="true"] .pk-partner-sidenav .pk-admin-edit-link{font-weight:700!important}
