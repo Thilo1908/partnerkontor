@@ -614,3 +614,7 @@ body[data-pk-admin-shell="true"] #adminNavigation.pk-admin-sidebar-navigation bu
  margin-left:auto!important;
 }
 body[data-pk-admin-shell="true"] #logout{display:none!important}
+
+/* Admin-Unterseiten: alte öffentliche Kopfzeilen werden durch die zentrale Admin-Kopfzeile ersetzt. */
+body[data-pk-admin-shell="true"]>header,
+body[data-pk-admin-shell="true"]>.pk-index-partner-topbar{display:none!important}
