@@ -412,6 +412,27 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
   async function initAdminShell(){
     const body=document.body;
     if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
+    body.style.visibility="hidden";
+    let client,user;
+    try{
+      client=await ensureSharedSupabaseClient();
+      const {data:{session},error:sessionError}=await client.auth.getSession();
+      if(sessionError||!session){window.location.replace("login.html");return;}
+      const {data:userData,error:userError}=await client.auth.getUser();
+      if(userError||!userData?.user){window.location.replace("login.html");return;}
+      user=userData.user;
+      const {data:validSession,error:validError}=await client.rpc("is_current_app_session");
+      if(validError||validSession!==true){await client.auth.signOut({scope:"local"});window.location.replace("login.html");return;}
+      const {data:isAdmin,error:adminError}=await client.rpc("is_app_admin");
+      if(adminError||isAdmin!==true){
+        body.innerHTML='<main style="max-width:680px;margin:10vh auto;padding:32px;text-align:center"><h1>Kein Adminzugriff</h1><p>Für diesen Bereich ist eine gültige Administratorberechtigung erforderlich.</p><a href="index.html">Zur Startseite</a></main>';
+        body.style.visibility="visible";return;
+      }
+    }catch(error){
+      console.error("Admin-Anmeldung konnte nicht geprüft werden:",error);
+      body.innerHTML='<main style="max-width:680px;margin:10vh auto;padding:32px;text-align:center"><h1>Adminbereich nicht verfügbar</h1><p>Die Anmeldung konnte momentan nicht sicher geprüft werden. Bitte laden Sie die Seite erneut.</p></main>';
+      body.style.visibility="visible";return;
+    }
     body.dataset.pkAdminShellReady="1";
     const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
     if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v6";document.head.appendChild(style);}
@@ -421,7 +442,14 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     // Admin-Abmeldung an die Stelle des öffentlichen Login-Links setzen.
     const logoutNav=make("button","pk-admin-logout","Abmelden");
     logoutNav.type="button";
-    logoutNav.addEventListener("click",()=>document.getElementById("logout")?.click());
+    logoutNav.addEventListener("click",async()=>{
+      logoutNav.disabled=true;logoutNav.textContent="Abmeldung ...";
+      try{await client.rpc("log_my_auth_event",{p_event_type:"logout"});}catch(error){console.warn("Abmeldeereignis:",error);}
+      try{await client.rpc("clear_current_app_session");}catch(error){console.warn("Sitzung konnte serverseitig nicht gelöscht werden:",error);}
+      const {error}=await client.auth.signOut({scope:"local"});
+      if(error){logoutNav.disabled=false;logoutNav.textContent="Abmelden";console.error("Abmeldung fehlgeschlagen:",error);return;}
+      window.location.href="login.html";
+    });
     nav.append(logoutNav);
     // Öffentliche Navigation aus der zentralen Quelldatei übernehmen,
     // aber keine Login-/Registrierungslinks im angemeldeten Adminbereich anzeigen.
@@ -479,8 +507,14 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     const toggle=make("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
     const title=make("div","pk-partner-top-slogan","Verwaltungsbereich");
     const spacer=make("div","pk-partner-top-spacer");
-    const status=document.getElementById("status");
-    if(status){status.classList.add("pk-admin-top-status");top.append(title,spacer,status);}else top.append(title,spacer);
+    let status=document.getElementById("status");
+    if(!status){status=make("div","admin-access-status");status.id="status";status.setAttribute("role","status");}
+    const meta=user.user_metadata||{};
+    const displayName=meta.display_name||meta.full_name||meta.name||user.email||"Administrator";
+    status.innerHTML="";
+    status.append(make("strong","","Admin angemeldet als:"),make("span","",displayName),make("span","",user.email||""));
+    status.classList.add("pk-admin-top-status","admin-email-only");
+    top.append(title,spacer,status);
     top.prepend(toggle);
     const main=document.querySelector("body > main#pk-main-kachel");
     const footer=document.querySelector("body > footer");
@@ -491,6 +525,16 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     body.prepend(side,top,overlay);body.classList.add("pk-partner-shell-active");body.dataset.pkPageShell="shared-customer";
     if(main)main.classList.add("pk-admin-main");
     if(footer)footer.classList.add("pk-admin-footer");
+    body.style.visibility="visible";
+    const checkSession=async()=>{
+      try{
+        const {data:sessionData}=await client.auth.getSession();
+        if(!sessionData?.session){window.location.replace("login.html");return;}
+        const {data:stillValid,error}=await client.rpc("is_current_app_session");
+        if(error||stillValid!==true){await client.auth.signOut({scope:"local"});window.location.replace("login.html");}
+      }catch(error){console.error("Admin-Sitzungsprüfung:",error);}
+    };
+    window.setInterval(checkSession,10000);
   }
 
 async function initCustomerShell(){
