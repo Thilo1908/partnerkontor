@@ -2213,6 +2213,27 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 }
 
 </style>
+<style id="pk-admin-customer-design">
+/* Adminbereich: gleiche Farb- und Navigationssprache wie customer.html */
+:root{--pk-iceblue:#b8d8e8;--pk-iceblue-deep:#91bad0;--pk-gold:#c5a15b}
+@media(min-width:761px){
+  body:before{content:"Verwaltungsbereich";position:fixed;z-index:10020;top:0;left:258px;right:0;height:76px;display:flex;align-items:center;padding:0 30px;background:#fff;border-bottom:1px solid var(--pk-gold);color:#203746;font:700 21px Arial,sans-serif;box-shadow:0 2px 8px rgba(32,66,91,.06)}
+  body>main#pk-main-kachel{top:86px!important}
+  body>header{background:linear-gradient(180deg,var(--pk-iceblue),var(--pk-iceblue-deep))!important;border-right:1px solid var(--pk-gold)!important;box-shadow:3px 0 14px rgba(16,46,68,.10)!important}
+  body>header .logo{color:#17364b!important}
+  body>header .logo span{color:#b28a3e!important}
+  body>header nav#pk-main-navigation{background:transparent!important;border:0!important;box-shadow:none!important}
+  body>header nav#pk-main-navigation a{color:#17364b!important;border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+  body>header nav#pk-main-navigation a:hover,body>header nav#pk-main-navigation a[aria-current=page]{background:#e5f1f7!important;border-color:var(--pk-gold)!important;color:#17364b!important}
+}
+@media(max-width:760px){
+  body>header{background:#fff!important;border-bottom:1px solid var(--pk-gold)!important}
+  body>header nav#pk-main-navigation{background:linear-gradient(180deg,var(--pk-iceblue),var(--pk-iceblue-deep))!important}
+  body>header nav#pk-main-navigation a{color:#17364b!important}
+  body>header nav#pk-main-navigation a:hover,body>header nav#pk-main-navigation a[aria-current=page]{background:#e5f1f7!important;border-color:var(--pk-gold)!important;color:#17364b!important}
+}
+body>footer{background:#fff!important;border-top:1px solid var(--pk-gold)!important;color:#203746!important}
+</style>
 </head>
 <body><header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
