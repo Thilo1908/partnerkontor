@@ -8,7 +8,7 @@
     if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
     body.dataset.pkAdminShellReady="1";
     const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-central-shell-2";document.head.appendChild(style);}
+    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v3";document.head.appendChild(style);}
     const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
     const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
     const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
