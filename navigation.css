@@ -480,3 +480,23 @@ body[data-pk-admin-shell="true"] .pk-partner-top{left:var(--pk-sidebar)!importan
 body[data-pk-admin-shell="true"]>main#pk-main-kachel.pk-admin-main{width:100%!important;min-height:calc(100dvh - var(--pk-topbar) - 24px)!important;margin:0!important;padding:18px 24px 28px!important;background:#eaf4fb!important;overflow:visible!important}
 body[data-pk-admin-shell="true"] .admin-shell{min-height:0!important;padding:0!important;background:transparent!important}
 body[data-pk-admin-shell="true"] .admin-account-bar{min-height:52px!important;margin:0 0 16px!important;border-radius:10px!important}
+
+/* Admin: öffentliche Hauptnavigation + Admin-Funktionen in derselben zentralen Seitenleiste. */
+body[data-pk-admin-shell="true"] .pk-admin-nav-section-label{
+ display:block;margin:14px 12px 6px;padding:8px 10px 5px;
+ border-top:1px solid #ffffff80;color:#567487;font:700 10px Arial,sans-serif;
+ letter-spacing:1px;text-transform:uppercase;
+}
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link,
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link{
+ display:flex;align-items:center;gap:10px;width:100%;min-height:38px;
+ margin:2px 0;padding:9px 11px;border:1px solid transparent;border-radius:9px;
+ background:transparent;color:#17364b;text-decoration:none;text-align:left;
+ font:600 13px Arial,sans-serif;box-sizing:border-box;
+}
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link:hover,
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-public-link[aria-current="page"],
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link:hover,
+body[data-pk-admin-shell="true"] .pk-partner-sidenav>a.pk-admin-extra-link[aria-current="page"]{
+ background:#e5f1f7;border-color:#c5a15b;color:#17364b;
+}
