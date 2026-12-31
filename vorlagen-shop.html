@@ -70,6 +70,7 @@ body>footer .footer-links a{display:inline-flex!important;align-items:center!imp
 @media(prefers-reduced-motion:reduce){body>header nav#pk-main-navigation{transition:none!important}}
 
 </style><style>
+body[data-pk-admin-shell="true"]>header,body[data-pk-admin-shell="true"]>.pk-index-partner-topbar,body[data-pk-admin-shell="true"]>footer{display:none!important}
 /* Einheitliche Login-/Zurück-Zeile wie auf index.html */
 body>header nav#pk-main-navigation>.pk-login-back-row{display:flex!important;flex:0 0 auto!important;align-items:stretch!important;gap:6px!important;width:100%!important;margin:2px 0 7px!important}
 body>header nav#pk-main-navigation>.pk-login-back-row>a{display:flex!important;flex:1 1 0!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 8px!important;border:1px solid rgba(41,73,91,.18)!important;border-radius:10px!important;background:rgba(255,255,255,.34)!important;color:var(--pk-text,#172b3b)!important;font:600 12px Arial,sans-serif!important;text-align:center!important;text-decoration:none!important;white-space:nowrap!important}
@@ -206,7 +207,7 @@ body>header nav#pk-main-navigation>.pk-login-back-row>a.pk-back-link::before{con
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head><body>
+</head><body data-pk-admin-shell="true">
 <header>
 <div class="logo">PARTNER<span>KONTOR</span><i aria-hidden="true" class="pk-logo-swoosh"></i></div>
 <button aria-controls="pk-main-navigation" aria-expanded="false" aria-label="Menü öffnen" class="pk-mobile-menu-toggle" type="button">
@@ -317,67 +318,6 @@ render();
   topbar.appendChild(slogan);
   document.body.insertBefore(topbar, header);
 })();
-</script><style id="pk-session-nav-style">
-#pkCustomerAreaLink[hidden],#pkLogoutAction[hidden]{display:none!important}
-#pkCustomerAreaLink{white-space:nowrap}
-
-.pk-member-link[hidden]{display:none!important}
-</style>
-<script id="pk-session-nav-script">
-(async function pkSyncPublicNavigation(){
-  const nav=document.getElementById('pk-main-navigation');
-  if(!nav || !window.supabase) return;
-  const login=nav.querySelector('.pk-login-back-row .pk-header-login, .pk-login-back-row a[href="login.html"]');
-  if(!login) return;
-  const row=login.closest('.pk-login-back-row');
-  if(!row) return;
-  let areaLink=nav.querySelector('#pkCustomerAreaLink');
-  if(!areaLink){
-    areaLink=document.createElement('a');
-    areaLink.id='pkCustomerAreaLink';
-    areaLink.hidden=true;
-    areaLink.href='customer.html';
-    areaLink.textContent='Mein Kundenbereich';
-    const chat=Array.from(nav.querySelectorAll('a')).find(a=>/Öffentlicher Chat/i.test(a.textContent));
-    if(chat) chat.insertAdjacentElement('afterend',areaLink); else row.insertAdjacentElement('afterend',areaLink);
-  }
-  const client=window.supabase.createClient(
-    'https://gzcsqwnkusvbngljqxbd.supabase.co',
-    'sb_publishable_XK17n0IGaBcn6xVb0taypg_idMgx67I',
-    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
-  );
-  try{
-    const {data:{session},error:sessionError}=await client.auth.getSession();
-    if(sessionError || !session) return;
-    const {data:{user},error:userError}=await client.auth.getUser();
-    if(userError || !user) return;
-    let target=null;
-    const {data:isAdmin,error:adminError}=await client.rpc('is_app_admin');
-    if(!adminError && isAdmin===true){ target={href:'admin.html',label:'Administration'}; }
-    if(!target){
-      const {data:partner,error}=await client.from('partners').select('status').eq('auth_user_id',user.id).maybeSingle();
-      if(!error && partner && partner.status==='approved') target={href:'partner.html',label:'Mein Partnerbereich'};
-    }
-    if(!target){
-      const {data:customer,error}=await client.from('customers').select('status').eq('auth_user_id',user.id).maybeSingle();
-      if(!error && customer && customer.status==='active') target={href:'customer.html',label:'Mein Kundenbereich'};
-    }
-    if(!target) return;
-    areaLink.href=target.href;
-    areaLink.textContent=target.label;
-    areaLink.hidden=false;
-    login.textContent='Abmelden';
-    login.href='#';
-    login.setAttribute('aria-label','Von PARTNERKONTOR abmelden');
-    login.addEventListener('click',async function(ev){
-      ev.preventDefault();
-      login.textContent='Abmeldung ...';
-      login.setAttribute('aria-disabled','true');
-      const {error:clearError}=await client.rpc('clear_current_app_session');if(clearError)console.error(clearError);const {error}=await client.auth.signOut({scope:'local'});
-      if(error){login.textContent='Abmelden';login.removeAttribute('aria-disabled');return;}
-      window.location.href='index.html';
-    },{once:true});
-  }catch(error){console.error('Anmeldestatus konnte nicht geladen werden:',error);}
-})();
 </script>
+<script src="navigation.js?v=20270101-admin-shell-v7"></script>
 </body></html>
