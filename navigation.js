@@ -414,12 +414,52 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     if(!body||body.dataset.pkAdminShell!=="true"||body.dataset.pkAdminShellReady==="1")return;
     body.dataset.pkAdminShellReady="1";
     const make=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v4";document.head.appendChild(style);}
+    if(!document.querySelector('link[href*="navigation.css"]')){const style=make("link");style.rel="stylesheet";style.href="navigation.css?v=20270101-admin-shell-v6";document.head.appendChild(style);}
     const side=make("aside","pk-partner-sidebar");side.setAttribute("aria-label","Admin-Navigation");
     const brand=make("a","pk-partner-sidebrand");brand.href="index.html";brand.append(document.createTextNode("PARTNER"),make("span","","KONTOR"),make("i"));side.append(brand);
-    const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Admin-Navigation");
+    const nav=make("nav","pk-partner-sidenav");nav.setAttribute("aria-label","Navigation");
+    // Öffentliche Navigation direkt aus der bestehenden zentralen Quelldatei übernehmen.
+    try{
+      const response=await fetch("oeffentliche-navigation.html",{cache:"no-cache"});
+      if(!response.ok)throw new Error("Öffentliche Navigation nicht erreichbar: "+response.status);
+      const html=await response.text();
+      const parsed=new DOMParser().parseFromString(html,"text/html");
+      const publicNav=parsed.querySelector(".pk-public-sidenav");
+      if(publicNav){
+        const label=make("div","pk-admin-nav-section-label","PARTNERKONTOR");
+        nav.append(label);
+        for(const source of publicNav.querySelectorAll("a[href]")){
+          const link=document.importNode(source,true);
+          link.classList.add("pk-admin-public-link");
+          const href=link.getAttribute("href");
+          if(href&&href.split("?")[0]===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
+          nav.append(link);
+        }
+      }
+    }catch(error){console.error("Öffentliche Navigation im Adminbereich:",error);}
     const adminNav=document.getElementById("adminNavigation");
-    if(adminNav){nav.append(adminNav);adminNav.classList.add("pk-admin-sidebar-navigation");}
+    if(adminNav){
+      const label=make("div","pk-admin-nav-section-label","ADMINVERWALTUNG");
+      nav.append(label);
+      nav.append(adminNav);
+      adminNav.classList.add("pk-admin-sidebar-navigation");
+    }
+    // Zusätzliche Admin-Seiten aus der rollenbezogenen Menüdatei übernehmen.
+    try{
+      const response=await fetch("admin-navigation.html",{cache:"no-cache"});
+      if(!response.ok)throw new Error("Admin-Menü nicht erreichbar: "+response.status);
+      const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
+      const links=[...parsed.querySelectorAll("a[href]")].filter(a=>!["login.html","index.html","admin.html"].includes((a.getAttribute("href")||"").split("?")[0]));
+      if(links.length){
+        nav.append(make("div","pk-admin-nav-section-label","PLATTFORMBEREICHE"));
+        for(const source of links){
+          const link=document.importNode(source,true);
+          link.classList.add("pk-admin-extra-link");
+          if(link.getAttribute("href")===location.pathname.split("/").pop())link.setAttribute("aria-current","page");
+          nav.append(link);
+        }
+      }
+    }catch(error){console.error("Admin-Menüdatei:",error);}
     side.append(nav);
     const top=make("header","pk-partner-top");
     const toggle=make("button","pk-partner-menu-toggle","☰");toggle.type="button";toggle.setAttribute("aria-label","Menü öffnen");toggle.setAttribute("aria-expanded","false");
@@ -438,7 +478,6 @@ function customerAreaIcon(){const s=document.createElementNS("http://www.w3.org/
     if(main)main.classList.add("pk-admin-main");
     if(footer)footer.classList.add("pk-admin-footer");
   }
-
 
 async function initCustomerShell(){
  const body=document.body;if(!body||body.dataset.pkCustomerView==="1"||body.dataset.pkAdminShell==="true")return;
