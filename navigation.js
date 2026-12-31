@@ -603,7 +603,7 @@ async function start(){
      if(window.__pkSupabaseLibraryLoading){await window.__pkSupabaseLibraryLoading;}
      else{await new Promise((resolve,reject)=>{const existing=document.querySelector('script[data-pk-supabase-library]');if(existing){existing.addEventListener("load",resolve,{once:true});existing.addEventListener("error",reject,{once:true});}else{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";script.async=true;script.dataset.pkSupabaseLibrary="true";script.onload=resolve;script.onerror=reject;document.head.appendChild(script);}});}
     }
-    const adminClient=window.__pkUnifiedSupabase||(typeof window.pkEnsureSupabaseClient==="function"?await window.pkEnsureSupabaseClient():null);
+    const adminClient=window.__pkUnifiedSupabase||await ensureSharedSupabaseClient();
     if(adminClient){
      const {data:{session}}=await adminClient.auth.getSession();
      if(session){
