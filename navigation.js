@@ -137,19 +137,19 @@
       if (overlay) overlay.classList.add("pk-partner-overlay");
       footer.classList.add("pk-customer-footer");
 
-      target.replaceChildren();
-      if (overlay) target.appendChild(overlay);
-      target.appendChild(sidebar);
-      target.appendChild(topbar);
       const footerTarget = document.querySelector("[data-pk-public-footer]");
+      const shellNodes = [];
+      if (overlay) shellNodes.push(overlay);
+      shellNodes.push(sidebar, topbar);
+      target.replaceWith(...shellNodes);
       if (footerTarget) footerTarget.replaceWith(footer);
       document.body.classList.add("pk-partner-shell-active");
       document.body.dataset.pkPageShell = "shared-customer";
-      target.querySelectorAll("a[href]").forEach(link => {
+      sidebar.querySelectorAll("a[href]").forEach(link => {
         const icon = link.getAttribute("data-nav-icon");
         if (icon === "✉") {
           const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-          svg.setAttribute("class", "pk-public-nav-icon pk-public-mail-icon");
+          svg.setAttribute("class", "pk-public-nav-icon pk-public-mail-icon pk-nav-icon");
           svg.setAttribute("viewBox", "0 0 48 36");
           svg.setAttribute("aria-hidden", "true");
           svg.setAttribute("fill", "none");
@@ -169,11 +169,11 @@
         link.removeAttribute("data-nav-icon");
         if (link.getAttribute("href") === activeHref) link.setAttribute("aria-current","page");
       });
-      const button=target.querySelector("#partnerMenuToggle");
-      const shade=target.querySelector("#pkPartnerOverlay");
+      const button=topbar.querySelector("#partnerMenuToggle");
+      const shade=overlay;
       if (button && shade) {
         const close=()=>{
-          document.body.classList.remove("pk-public-menu-open");
+          document.body.classList.remove("pk-public-menu-open","pk-partner-menu-open");
           button.setAttribute("aria-expanded","false");
           button.setAttribute("aria-label","Menü öffnen");
           shade.hidden=true;
@@ -181,11 +181,12 @@
         button.addEventListener("click",()=>{
           const open=!document.body.classList.contains("pk-public-menu-open");
           document.body.classList.toggle("pk-public-menu-open",open);
+          document.body.classList.toggle("pk-partner-menu-open",open);
           button.setAttribute("aria-expanded",String(open));
           button.setAttribute("aria-label",open?"Menü schließen":"Menü öffnen");
           shade.hidden=!open;
         });
-        const publicLinks=target.querySelector(".pk-public-sidenav");
+        const publicLinks=sidebar.querySelector(".pk-public-sidenav");
         if(publicLinks) publicLinks.addEventListener("click",event=>{
           if(event.target.closest("a[href]")) close();
         });
