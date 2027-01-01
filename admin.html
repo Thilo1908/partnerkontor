@@ -1998,12 +1998,15 @@ footer { color:#52677b; }
 </section>
 <section class="hidden" id="websiteStudioSection">
   <section class="panel" id="platformWorkshopSection" aria-labelledby="platformWorkshopTitle">
-    <div class="toolbar">
+    <div class="toolbar website-studio-heading">
       <div>
         <h2 id="platformWorkshopTitle">Plattformwerkstatt</h2>
         <p class="muted">Alle Webprojekte zentral verwalten und neue Plattformen vorbereiten.</p>
       </div>
-      <span class="status-badge">Projektübersicht</span>
+      <div class="website-studio-heading-actions">
+        <button class="secondary" type="button" id="websiteStudioWorkspaceToggle" aria-pressed="false">Gesamte Fläche nutzen</button>
+        <button class="secondary" type="button" id="websiteStudioGuideToggle" aria-expanded="false" aria-controls="websiteStudioGuidePanel">Anleitung &amp; Hilfe</button>
+      </div>
     </div>
     <div class="platform-workshop-grid">
       <article class="platform-project-card">
@@ -2042,8 +2045,6 @@ footer { color:#52677b; }
   <div class="toolbar website-studio-heading">
     <h2>Website-Arbeitsplatz</h2>
     <div class="website-studio-heading-actions">
-      <button class="secondary" type="button" id="websiteStudioWorkspaceToggle" aria-pressed="false">Gesamte Fläche nutzen</button>
-       <button class="secondary" type="button" id="websiteStudioGuideToggle" aria-expanded="false" aria-controls="websiteStudioGuidePanel">Anleitung &amp; Hilfe</button>
       <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
     </div>
   </div>
