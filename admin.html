@@ -559,6 +559,16 @@ body > footer .footer-links a:hover { color:#b99045; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; animation:none !important; transition:none !important; }
 }
+
+.website-studio-preview-wrap{display:flex;justify-content:center;align-items:flex-start;overflow:auto;max-width:100%;padding:16px;background:#edf5f9;border:1px solid #d5e4ec;border-radius:14px}
+.website-studio-preview-frame{width:100%;height:650px;max-width:100%;overflow:hidden;border:1px solid #9aafbd;border-radius:10px;background:#fff;box-shadow:0 4px 16px #17364b18;transition:width .2s ease}
+.website-studio-preview-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.website-studio-preview-frame[data-device="desktop"]{width:100%;min-width:0}
+.website-studio-preview-frame[data-device="tablet"]{width:820px;min-width:820px;height:900px}
+.website-studio-preview-frame[data-device="mobile"],.website-studio-preview-frame[data-device="app"]{width:390px;min-width:390px;height:780px;border-radius:28px;border:7px solid #263b4b}
+.website-studio-modules .card{min-width:0;display:flex;flex-direction:column;gap:8px}
+.website-studio-modules .badge{align-self:flex-start;white-space:normal}
+@media(max-width:700px){.website-studio-preview-wrap{justify-content:flex-start;padding:8px}.website-studio-preview-frame[data-device="tablet"]{width:768px;min-width:768px}.website-studio-preview-frame[data-device="mobile"],.website-studio-preview-frame[data-device="app"]{width:360px;min-width:360px;height:720px}.website-studio-preview-frame{height:70vh;min-height:480px}}
 </style>
 <style id="pk-industries-hamburger-mobile-css">
 @media (max-width: 760px) {
@@ -1878,6 +1888,7 @@ footer { color:#52677b; }
 <button data-badge-key="commissions" data-page="commissions" type="button">Provisionen</button>
 <button data-badge-key="finance" data-page="finance" type="button">Finanzverwaltung</button>
 <button data-badge-key="layout" data-page="layout" type="button">Layoutverwaltung</button>
+<button data-badge-key="websiteStudio" data-page="websiteStudio" type="button">Website-Arbeitsplatz</button>
 <button data-badge-key="overview" data-page="overview" disabled="" type="button">Plattformübersicht</button>
 <button id="navBack" type="button">Zurück</button>
 </nav>
@@ -1913,6 +1924,71 @@ footer { color:#52677b; }
 </table>
 <p class="message">In dieser ersten Ausbaustufe ist die Ansicht eine Übersicht. Änderungen am Layout selbst sind noch nicht freigeschaltet, damit die bestehende Gestaltung nicht versehentlich verändert wird.</p>
 </div>
+</section>
+<section class="hidden" id="websiteStudioSection">
+  <div class="toolbar">
+    <h2>Website-Arbeitsplatz</h2>
+    <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
+  </div>
+  <div class="panel">
+    <h3>Zentrale Arbeitsoberfläche</h3>
+    <p>Hier werden künftig Website-Seiten, Dateien, Ansichten, Inhalte und Veröffentlichungen zusammengeführt. Die Oberfläche ist für PC, Smartphone und Tablet ausgelegt.</p>
+    <div class="message" role="status"><strong>Sicherheitsstatus:</strong> Die Admin-Oberfläche kann bereits Seiten anzeigen. Ein direkter Datei-Download, das Speichern von Codeänderungen und das Veröffentlichen auf GitHub benötigen noch eine geschützte GitHub-Verbindung. Dafür wird kein persönlicher GitHub-Schlüssel im Browser hinterlegt.</div>
+  </div>
+  <div class="panel">
+    <h3>Seite auswählen und Vorschau prüfen</h3>
+    <div class="form-grid" id="websiteStudioPageChoices">
+      <label>Website-Bereich
+        <select id="websiteStudioPage">
+          <option value="index.html">Öffentliche Startseite – index.html</option>
+          <option value="customer.html">Kundenbereich – customer.html</option>
+          <option value="partner.html">Partnerbereich – partner.html</option>
+          <option value="admin.html">Adminbereich – admin.html</option>
+          <option value="kontakt.html">Kontaktseite – kontakt.html</option>
+          <option value="ueber-uns.html">Über uns – ueber-uns.html</option>
+        </select>
+      </label>
+      <label>Ansicht
+        <select id="websiteStudioDevice">
+          <option value="desktop">PC</option>
+          <option value="tablet">Tablet</option>
+          <option value="mobile">Smartphone</option>
+          <option value="app">App-Ansicht</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar" style="flex-wrap:wrap">
+      <button class="primary" type="button" id="websiteStudioPreview">Vorschau laden</button>
+      <a class="secondary" id="websiteStudioOpenPage" href="index.html" target="_blank" rel="noopener">Seite in neuem Tab öffnen</a>
+    </div>
+    <div class="website-studio-preview-wrap">
+      <div class="website-studio-preview-frame" id="websiteStudioFrameWrap" data-device="desktop">
+        <iframe id="websiteStudioFrame" title="Website-Vorschau" src="index.html"></iframe>
+      </div>
+    </div>
+    <p class="message" id="websiteStudioPreviewStatus">Die Vorschau zeigt die veröffentlichte Seite. Änderungen werden hier noch nicht live gespeichert.</p>
+  </div>
+  <div class="panel">
+    <h3>Arbeitsbereiche</h3>
+    <div class="form-grid website-studio-modules">
+      <article class="card"><strong>Seiten und Dateien</strong><p>HTML-, CSS- und JavaScript-Dateien laden, durchsuchen, bearbeiten und versionieren.</p><span class="badge">GitHub-Verbindung erforderlich</span></article>
+      <article class="card"><strong>Gestaltung und Inhalte</strong><p>Texte, Bilder, Farben, Schriften, Abschnitte und Seitenelemente bearbeiten – mit Vorschau vor dem Speichern.</p><span class="badge">Editor wird aufgebaut</span></article>
+      <article class="card"><strong>PC, Tablet, Smartphone und App</strong><p>Ansichten getrennt prüfen und responsive Darstellungen kontrolliert anpassen.</p><span class="badge">Vorschau verfügbar</span></article>
+      <article class="card"><strong>Datenverwaltung</strong><p>Supabase-Daten mit Tabellenübersicht, Suche, Formularen, Änderungsprüfung und Protokoll bearbeiten.</p><span class="badge">Sicherer Dateneditor erforderlich</span></article>
+      <article class="card"><strong>GitHub und Veröffentlichung</strong><p>Änderungen vergleichen, Sicherung erstellen, gezielt hochladen und den Veröffentlichungsstand prüfen.</p><span class="badge">Geschützte Verbindung erforderlich</span></article>
+      <article class="card"><strong>Versionen und Wiederherstellung</strong><p>Vorherige Stände anzeigen, Änderungen nachvollziehen und geprüfte Versionen zurückholen.</p><span class="badge">Wird integriert</span></article>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Veröffentlichungsregeln</h3>
+    <ul>
+      <li>Vor jeder Änderung wird der aktuelle Stand gesichert.</li>
+      <li>Änderungen werden zuerst in einer Vorschau geprüft.</li>
+      <li>Es wird nichts ohne deine ausdrückliche Freigabe auf GitHub veröffentlicht.</li>
+      <li>Anmeldung, Rollen, Navigation, Zahlungen und Datenbankregeln werden besonders geschützt.</li>
+      <li>Geheimschlüssel und Admin-Zugangsdaten werden niemals im Website-Code gespeichert.</li>
+    </ul>
+  </div>
 </section>
 <section id="adminWelcomeSection" class="admin-welcome-panel panel">
   <h1>Willkommen im Verwaltungsbereich</h1>
@@ -2667,6 +2743,7 @@ async function navigateAdmin(page, remember = true) {
   const financeSection = document.getElementById("financeSection");
   const adminSettingsSection = document.getElementById("adminSettingsSection");
   const layoutSection = document.getElementById("layoutSection");
+  const websiteStudioSection = document.getElementById("websiteStudioSection");
 const notebookSection = document.getElementById("notebookSection");
   
   welcomeSection?.classList.toggle("hidden", page !== "home");
@@ -2682,6 +2759,7 @@ const notebookSection = document.getElementById("notebookSection");
   financeSection.classList.add("hidden");
   adminSettingsSection.classList.add("hidden");
   layoutSection?.classList.add("hidden");
+  websiteStudioSection?.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
     .forEach(button => {
@@ -2757,12 +2835,37 @@ const notebookSection = document.getElementById("notebookSection");
   if (page === "layout") {
     layoutSection?.classList.remove("hidden");
   }
+  if (page === "websiteStudio") {
+    websiteStudioSection?.classList.remove("hidden");
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
   await aktualisiereAdminZaehler();
 }
 
 document.getElementById("backDashboardFromFinance")?.addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("backDashboardFromLayout")?.addEventListener("click", () => navigateAdmin("home"));
+document.getElementById("backDashboardFromWebsiteStudio")?.addEventListener("click", () => navigateAdmin("home"));
+
+function aktualisiereWebsiteStudioVorschau() {
+  const page = document.getElementById("websiteStudioPage");
+  const device = document.getElementById("websiteStudioDevice");
+  const frame = document.getElementById("websiteStudioFrame");
+  const wrap = document.getElementById("websiteStudioFrameWrap");
+  const open = document.getElementById("websiteStudioOpenPage");
+  const status = document.getElementById("websiteStudioPreviewStatus");
+  if (!page || !device || !frame || !wrap || !open) return;
+  frame.src = page.value;
+  wrap.dataset.device = device.value;
+  open.href = page.value;
+  if (status) status.textContent = "Vorschau der veröffentlichten Datei " + page.value + " in der Ansicht " + device.options[device.selectedIndex].text + ". Änderungen werden hier noch nicht gespeichert.";
+}
+document.getElementById("websiteStudioPreview")?.addEventListener("click", aktualisiereWebsiteStudioVorschau);
+document.getElementById("websiteStudioPage")?.addEventListener("change", aktualisiereWebsiteStudioVorschau);
+document.getElementById("websiteStudioDevice")?.addEventListener("change", () => {
+  const device = document.getElementById("websiteStudioDevice");
+  const wrap = document.getElementById("websiteStudioFrameWrap");
+  if (device && wrap) wrap.dataset.device = device.value;
+});
 
 const adminNavigation = document.getElementById("adminNavigation");
 
