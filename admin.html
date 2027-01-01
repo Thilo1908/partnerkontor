@@ -2047,6 +2047,47 @@ footer { color:#52677b; }
       <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
     </div>
   </div>
+  <div class="panel" id="websiteStudioDraftPanel">
+    <div class="toolbar">
+      <div>
+        <h3>Arbeitsstand, Zwischenspeichern &amp; Verlauf</h3>
+        <p>Änderungen bleiben zunächst als Entwurf in diesem Browser. GitHub wird dabei nicht beschrieben.</p>
+      </div>
+      <span class="status-badge">Entwurfsmodus</span>
+    </div>
+    <div class="form-grid">
+      <label>Plattform
+        <select id="studioDraftProject">
+          <option value="partnerkontor">PARTNERKONTOR</option>
+          <option value="edelmetall-tracker">Edelmetall-Tracker</option>
+          <option value="new-platform">Neue Plattform</option>
+        </select>
+      </label>
+      <label>Datei / Arbeitsbereich
+        <select id="studioDraftFile">
+          <option value="index.html">index.html</option>
+          <option value="customer.html">customer.html</option>
+          <option value="partner.html">partner.html</option>
+          <option value="admin.html">admin.html</option>
+          <option value="kontakt.html">kontakt.html</option>
+          <option value="ueber-uns.html">ueber-uns.html</option>
+          <option value="visual-design">Visuelle Gestaltung (späterer Editor)</option>
+        </select>
+      </label>
+    </div>
+    <div class="toolbar" style="flex-wrap:wrap;margin-top:12px">
+      <button class="secondary" type="button" id="studioUndo" disabled>Rückgängig</button>
+      <button class="secondary" type="button" id="studioRedo" disabled>Wiederherstellen</button>
+      <button class="primary" type="button" id="studioSaveDraft" disabled>Zwischenstand speichern</button>
+      <button class="secondary" type="button" id="studioShowDrafts">Gespeicherte Zwischenstände</button>
+      <button class="secondary" type="button" id="studioUploadGithub" disabled title="Wird erst nach Fertigstellung und Prüfung der geschützten GitHub-Verbindung freigeschaltet">Auf GitHub hochladen – noch gesperrt</button>
+    </div>
+    <div class="message" id="studioDraftStatus" role="status" aria-live="polite">
+      Die sichere Verlaufs- und Entwurfsverwaltung wird vorbereitet. Sobald der visuelle Editor angeschlossen ist, werden Änderungen automatisch in den Verlauf aufgenommen. Bis dahin sind Rückgängig, Wiederherstellen und Speichern noch nicht aktiv.
+    </div>
+    <div id="studioDraftList" class="hidden" style="margin-top:12px"></div>
+    <p class="muted">Hinweis: Die ersten Zwischenstände werden browsergebunden gespeichert. Für geräteübergreifende Entwürfe wird später eine geschützte Speicherung ergänzt. Ein GitHub-Upload erfolgt ausschließlich nach deiner ausdrücklichen Freigabe.</p>
+  </div>
   <div class="panel hidden" id="websiteStudioGuidePanel">
     <div class="toolbar"><h3>Anleitung zum Website-Arbeitsplatz</h3><button class="secondary" type="button" id="websiteStudioGuideClose">Anleitung schließen</button></div>
     <p>Diese Anleitung erklärt die vorgesehenen Arbeitsschritte. Die Vorschau ist bereits nutzbar. Dateiänderungen, Löschen, Datenbankbearbeitung und GitHub-Veröffentlichung werden erst freigeschaltet, wenn die jeweilige sichere Funktion angeschlossen und geprüft ist.</p>
@@ -6479,5 +6520,146 @@ document.addEventListener("keydown", event => {
   observer.observe(document.documentElement, { childList: true, subtree: true });
 })();
 
+</script>
+<script id="pk-website-studio-draft-engine">
+/*
+ * Entwurfs- und Verlaufsspeicher der Plattformwerkstatt.
+ * Speichert ausschließlich im Browser (localStorage); kein GitHub-Schreibzugriff.
+ * Der visuelle Editor bindet seine Zustandsänderungen später über diese API an.
+ */
+(() => {
+  "use strict";
+  const STORAGE_KEY = "pk_website_studio_drafts_v1";
+  const histories = new Map();
+  const keyFor = (project, file) => String(project) + "::" + String(file);
+  const readStore = () => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (error) { console.error("Entwurfspeicher konnte nicht gelesen werden:", error); return {}; }
+  };
+  const writeStore = value => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(value)); return true; }
+    catch (error) { console.error("Entwurfspeicher konnte nicht geschrieben werden:", error); return false; }
+  };
+  function getHistory(project, file) {
+    const key = keyFor(project, file);
+    if (!histories.has(key)) histories.set(key, { items: [], index: -1 });
+    return histories.get(key);
+  }
+  function push(project, file, snapshot, label) {
+    const h = getHistory(project, file);
+    const copy = JSON.parse(JSON.stringify(snapshot));
+    h.items = h.items.slice(0, h.index + 1);
+    h.items.push({ snapshot: copy, label: label || "Arbeitsschritt", at: new Date().toISOString() });
+    h.index = h.items.length - 1;
+    updateControls();
+    return h.index;
+  }
+  function undo(project, file) {
+    const h = getHistory(project, file);
+    if (h.index <= 0) return null;
+    h.index--;
+    updateControls();
+    return JSON.parse(JSON.stringify(h.items[h.index].snapshot));
+  }
+  function redo(project, file) {
+    const h = getHistory(project, file);
+    if (h.index >= h.items.length - 1) return null;
+    h.index++;
+    updateControls();
+    return JSON.parse(JSON.stringify(h.items[h.index].snapshot));
+  }
+  function saveDraft(project, file, snapshot, name) {
+    const store = readStore();
+    const key = keyFor(project, file);
+    if (!Array.isArray(store[key])) store[key] = [];
+    const entry = {
+      id: "draft-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      name: name || ("Zwischenstand " + new Date().toLocaleString("de-DE")),
+      project, file, savedAt: new Date().toISOString(),
+      snapshot: JSON.parse(JSON.stringify(snapshot))
+    };
+    store[key].push(entry);
+    if (!writeStore(store)) throw new Error("Der Browser-Speicher ist voll oder nicht verfügbar. Bitte Speicherplatz freigeben.");
+    renderDrafts();
+    return entry;
+  }
+  function listDrafts(project, file) {
+    const store = readStore();
+    return (store[keyFor(project, file)] || []).slice().reverse();
+  }
+  function restoreDraft(id, project, file) {
+    const entry = listDrafts(project, file).find(item => item.id === id);
+    if (!entry) return null;
+    push(project, file, entry.snapshot, "Gespeicherten Zwischenstand geladen");
+    return JSON.parse(JSON.stringify(entry.snapshot));
+  }
+  function currentSelection() {
+    return {
+      project: document.getElementById("studioDraftProject")?.value || "partnerkontor",
+      file: document.getElementById("studioDraftFile")?.value || "index.html"
+    };
+  }
+  function updateControls() {
+    const { project, file } = currentSelection();
+    const h = getHistory(project, file);
+    const undoButton = document.getElementById("studioUndo");
+    const redoButton = document.getElementById("studioRedo");
+    if (undoButton) undoButton.disabled = h.index <= 0;
+    if (redoButton) redoButton.disabled = h.index < 0 || h.index >= h.items.length - 1;
+  }
+  function renderDrafts() {
+    const target = document.getElementById("studioDraftList");
+    if (!target) return;
+    const { project, file } = currentSelection();
+    const drafts = listDrafts(project, file);
+    target.classList.remove("hidden");
+    if (!drafts.length) {
+      target.innerHTML = "<p>Für diese Plattform und Datei sind noch keine Zwischenstände gespeichert.</p>";
+      return;
+    }
+    target.innerHTML = "<h4>Gespeicherte Zwischenstände</h4>" + drafts.map(item =>
+      '<div class="message" style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">' +
+      '<span><strong>' + escapeHTML(item.name) + '</strong><br><small>' +
+      escapeHTML(new Date(item.savedAt).toLocaleString("de-DE")) + '</small></span>' +
+      '<button class="secondary" type="button" data-studio-restore="' + escapeHTML(item.id) + '">Diesen Stand laden</button></div>'
+    ).join("");
+  }
+  function status(message) {
+    const el = document.getElementById("studioDraftStatus");
+    if (el) el.textContent = message;
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    const project = document.getElementById("studioDraftProject");
+    const file = document.getElementById("studioDraftFile");
+    project?.addEventListener("change", () => { updateControls(); renderDrafts(); });
+    file?.addEventListener("change", () => { updateControls(); renderDrafts(); });
+    document.getElementById("studioShowDrafts")?.addEventListener("click", renderDrafts);
+    document.getElementById("studioUndo")?.addEventListener("click", () => {
+      const selection = currentSelection();
+      const snapshot = undo(selection.project, selection.file);
+      if (snapshot === null) status("Es gibt keinen früheren Arbeitsschritt. Der Editor ist noch nicht angeschlossen.");
+      else window.dispatchEvent(new CustomEvent("pk-studio-restore-snapshot", { detail: { ...selection, snapshot } }));
+    });
+    document.getElementById("studioRedo")?.addEventListener("click", () => {
+      const selection = currentSelection();
+      const snapshot = redo(selection.project, selection.file);
+      if (snapshot === null) status("Es gibt keinen späteren Arbeitsschritt.");
+      else window.dispatchEvent(new CustomEvent("pk-studio-restore-snapshot", { detail: { ...selection, snapshot } }));
+    });
+    document.getElementById("studioDraftList")?.addEventListener("click", event => {
+      const button = event.target.closest("[data-studio-restore]");
+      if (!button) return;
+      const selection = currentSelection();
+      const snapshot = restoreDraft(button.dataset.studioRestore, selection.project, selection.file);
+      if (snapshot) {
+        window.dispatchEvent(new CustomEvent("pk-studio-restore-snapshot", { detail: { ...selection, snapshot } }));
+        status("Gespeicherter Zwischenstand wurde in den Arbeitsverlauf geladen. GitHub wurde nicht verändert.");
+      }
+    });
+    renderDrafts();
+    updateControls();
+  });
+  window.PKWebsiteStudioHistory = Object.freeze({ push, undo, redo, saveDraft, listDrafts, restoreDraft, updateControls });
+})();
 </script><link rel="stylesheet" href="navigation.css?v=20270101-admin-shell-v6"><script src="navigation.js?v=20270101-admin-single-shell-v2"></script></body>
 </html>
