@@ -411,7 +411,8 @@
     else{detach();status.textContent=selectedElement?"Element bleibt markiert.":"Auswahlmodus beendet.";}
   });
   codeBtn.addEventListener("click",openCode);
-  clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});\n  saveLocalBtn.addEventListener("click",()=>saveLocalDraft());
+  clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});
+  saveLocalBtn.addEventListener("click",()=>saveLocalDraft());
   const releaseBtn=toolbar.querySelector("#pkElementReleaseButton");
   releaseBtn.addEventListener("click",async()=>{
     if(directEditing)stopDirectEditing();
