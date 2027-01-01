@@ -21,16 +21,16 @@
     #pkElementEditorToolbar button:disabled{opacity:.45;cursor:not-allowed}
     #pkElementEditorStatus{font-size:12px;color:#29495d}
     #pkElementEditorHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-    #pkElementCodeDialog{position:fixed;inset:7vh 7vw;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
+    #pkElementCodeDialog{position:fixed;top:7vh;left:7vw;right:auto;bottom:auto;width:86vw;height:86vh;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
     #pkElementCodeDialog.open{display:grid}
-    #pkElementCodeDialog header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#dceef7}
+    #pkElementCodeDialog header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#dceef7;cursor:move;user-select:none;touch-action:none} #pkElementCodeDialog header button{cursor:pointer;touch-action:auto}
     #pkElementCodeDialog nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #c8d8e2}
     #pkElementCodeDialog button,#pkElementCodeDialog select{border:1px solid #9aafbd;border-radius:8px;padding:8px 12px;background:white;color:#183448;cursor:pointer}
     #pkElementCodeDialog pre{margin:0;padding:16px;min-height:0;max-height:100%;overflow:auto;white-space:pre;tab-size:2;background:#142534;color:#a9d8ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
     #pkElementCodeDialog .pk-code-count{margin-left:auto;font-size:12px;color:#42596a}
     #pkElementCodeDialog .pk-code-body{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
-    @media(max-width:700px){#pkElementCodeDialog{inset:1vh 1vw}#pkElementCodeDialog header{align-items:flex-start;flex-direction:column}}
+    @media(max-width:700px){#pkElementCodeDialog{top:2vh;left:2vw;width:96vw;height:90vh}#pkElementCodeDialog header{align-items:center;flex-direction:row}}
   `;
   document.head.appendChild(style);
 
@@ -75,6 +75,27 @@
       <pre><code id="pkElementCodeOutput"></code></pre>
     </div>`;
   document.body.appendChild(dialog);
+
+  // Fenster am Kopfbereich verschieben; die rechte untere Ecke bleibt zum Ändern der Größe nutzbar.
+  const dragHandle=dialog.querySelector("header");
+  let dragState=null;
+  dragHandle.addEventListener("pointerdown",e=>{
+    if(e.target.closest("button"))return;
+    const rect=dialog.getBoundingClientRect();
+    dragState={x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+    dragHandle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  dragHandle.addEventListener("pointermove",e=>{
+    if(!dragState)return;
+    const left=Math.max(0,Math.min(window.innerWidth-dialog.offsetWidth,dragState.left+e.clientX-dragState.x));
+    const top=Math.max(0,Math.min(window.innerHeight-60,dragState.top+e.clientY-dragState.y));
+    dialog.style.left=left+"px";
+    dialog.style.top=top+"px";
+  });
+  const stopDrag=()=>{dragState=null;};
+  dragHandle.addEventListener("pointerup",stopDrag);
+  dragHandle.addEventListener("pointercancel",stopDrag);
 
   const output = dialog.querySelector("#pkElementCodeOutput");
   const note = dialog.querySelector("#pkElementCodeNote");
