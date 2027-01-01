@@ -21,13 +21,13 @@
     #pkElementEditorToolbar button:disabled{opacity:.45;cursor:not-allowed}
     #pkElementEditorStatus{font-size:12px;color:#29495d}
     #pkElementEditorHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-    #pkElementCodeDialog{position:fixed;top:7vh;left:7vw;right:auto;bottom:auto;width:86vw;height:86vh;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
+    #pkElementCodeDialog{position:fixed;top:12vh;left:43vw;right:auto;bottom:auto;width:55vw;height:76vh;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
     #pkElementCodeDialog.open{display:grid}
     #pkElementCodeDialog header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#dceef7;cursor:move;user-select:none;touch-action:none} #pkElementCodeDialog header button{cursor:pointer;touch-action:auto}
     #pkElementCodeDialog nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #c8d8e2}
     #pkElementCodeDialog button,#pkElementCodeDialog select{border:1px solid #9aafbd;border-radius:8px;padding:8px 12px;background:white;color:#183448;cursor:pointer}
     #pkElementCodeDialog pre{margin:0;padding:16px;min-height:0;max-height:100%;overflow:auto;white-space:pre;tab-size:2;background:#142534;color:#a9d8ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
-    #pkElementCodeDialog .pk-code-count{margin-left:auto;font-size:12px;color:#42596a}
+    #pkElementCodeDialog nav button[aria-pressed="true"]{background:#183448;color:#fff;border-color:#183448;box-shadow:0 0 0 2px #e0a629 inset}\n    #pkElementCodeDialog .pk-code-count{margin-left:auto;font-size:12px;color:#42596a}
     #pkElementCodeDialog .pk-code-body{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
     #pkElementCodeOutput .pk-code-selected{background:rgba(66,145,205,.34);outline:1px solid #6fa8d4;border-radius:3px}
@@ -130,6 +130,8 @@
     el.style.setProperty("outline-offset","2px","important");
     codeBtn.disabled=false;clearBtn.disabled=false;
     status.textContent="Markiert: <"+el.tagName.toLowerCase()+">"+(el.id?" #"+el.id:"");
+    // Codefenster bleibt geöffnet und wird unmittelbar auf das neu gewählte Element aktualisiert.
+    if(dialog.classList.contains("open")) refreshOpenCode();
   }
   function onPreviewClick(e){
     if(!selecting)return;
@@ -232,7 +234,12 @@
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     note.textContent=tab==="html"?"Vollständiger HTML-Code der ausgewählten Seite. Das Element ist blau und ein darin markiertes Wort gelb hervorgehoben.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
-  async function openCode(){
+  async function refreshOpenCode(){
+    if(!selectedElement)return;
+    const currentTab=dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab||"html";
+    await openCode(currentTab);
+  }
+  async function openCode(tabToShow="html"){
     if(!selectedElement)return;
     const d=getDoc();
     const pageHtml=buildPageHtml();
@@ -271,7 +278,7 @@
     pageChoice.replaceChildren();
     [...pageSelect.options].forEach(o=>{const n=document.createElement('option');n.value=o.value;n.textContent=o.textContent;n.selected=o.value===pageSelect.value;pageChoice.append(n);});
     codeCounts.html=code.html.length;codeCounts.css=code.css.length;codeCounts.js=0;
-    showTab('html');dialog.classList.add('open');
+    showTab(tabToShow);dialog.classList.add('open');
     const scripts=d?[...d.querySelectorAll('script')]:[];
     const blocks=[];
     for(let i=0;i<scripts.length;i++){
