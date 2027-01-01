@@ -291,6 +291,56 @@
     }
     return result+escapeCodeHtml(raw.slice(b));
   }
+  function highlightCodeText(tab){
+    const raw=code[tab]||"";
+    const terms=[];
+    const el=selectedElement;
+    if(el){
+      if(tab==="css"){
+        terms.push(el.tagName.toLowerCase());
+        if(el.id)terms.push("#"+el.id);
+        [...el.classList].forEach(c=>{if(c)terms.push("."+c);});
+      }else if(tab==="js"){
+        if(el.id){
+          terms.push(el.id);
+          terms.push("getElementById");
+          terms.push("querySelector");
+        }
+        [...el.classList].forEach(c=>{if(c)terms.push(c);});
+        terms.push(el.tagName.toLowerCase());
+      }
+    }
+    const unique=[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length);
+    if(!unique.length)return escapeCodeHtml(raw);
+    const escaped=unique.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\  function showTab(tab){"));
+    let regex;
+    if(tab==="css"){
+      // Selektorbestandteile markieren; Treffer aus der passenden Regel werden gelb.
+      regex=new RegExp(escaped.join("|"),"g");
+    }else{
+      // JavaScript-Verweise auf ID, Klassen und Elementtyp markieren.
+      regex=new RegExp(escaped.join("|"),"g");
+    }
+    let out="",last=0,m;
+    while((m=regex.exec(raw))!==null){
+      out+=escapeCodeHtml(raw.slice(last,m.index));
+      const exact=el && ((m[0]==="#"+el.id)||(m[0]==="."+[...el.classList].find(c=>"."+c===m[0])));
+      const cls=tab==="css"?"pk-code-word":"pk-code-selected";
+      out+='<span class="'+cls+'">'+escapeCodeHtml(m[0])+'</span>';
+      last=m.index+m[0].length;
+      if(!m[0].length)regex.lastIndex++;
+    }
+    out+=escapeCodeHtml(raw.slice(last));
+    return out;
+  }
+  function scrollToCodeMark(){
+    requestAnimationFrame(()=>{
+      const pre=output.closest("pre");
+      const mark=output.querySelector(".pk-code-selected, .pk-code-word");
+      if(mark)mark.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
+      else if(pre)pre.scrollTop=0;
+    });
+  }
   function showTab(tab){
     if(tab==="html"){
       if(!htmlEditing) output.innerHTML=highlightedHtml();
@@ -303,11 +353,19 @@
         // und vertikal in den tatsächlich sichtbaren Bereich des Codefensters.
         selected.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
       });
-    }else { htmlEditing=false; htmlEditor.style.display="none"; dialog.querySelector("#pkElementCodePreview").style.display="block"; htmlEditButton.style.display="none"; htmlApplyButton.style.display="none"; output.textContent=code[tab]||""; }
+    }else {
+      htmlEditing=false;
+      htmlEditor.style.display="none";
+      dialog.querySelector("#pkElementCodePreview").style.display="block";
+      htmlEditButton.style.display="none";
+      htmlApplyButton.style.display="none";
+      output.innerHTML=highlightCodeText(tab);
+      scrollToCodeMark();
+    }
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     if(tab==="html") htmlEditButton.style.display="inline-block";
-    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
+    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"Passende CSS-Regeln: Selektor-Treffer sind gelb markiert. Nicht zugängliche externe Stylesheets können fehlen.":"JavaScript: erkennbare Verweise auf ID, Klassen und Elementtyp sind blau markiert. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
   async function refreshOpenCode(){
     if(!selectedElement)return;
