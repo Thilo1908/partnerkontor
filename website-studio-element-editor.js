@@ -137,14 +137,14 @@
     chooseElement(e.target);
   }
   function onPreviewMouseUp(){
-    if(!selecting)return;
+    // Text darf auch nach der Elementauswahl markiert werden.
+    // Die Wortauswahl ist unabhängig vom Ein-/Ausschalten des Element-Markiermodus.
     const d=getDoc(),sel=d?.getSelection?.();
     const picked=sel?.toString()?.trim();
-    if(picked){
-      selectedText=picked;
-      status.textContent="Text markiert: „"+picked+"“. Öffne „Code anzeigen“, um die zugehörige Stelle zu sehen.";
-      if(dialog.classList.contains("open")&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==="html")showTab("html");
-    }
+    if(!picked || !selectedElement || !selectedElement.contains(sel.anchorNode))return;
+    selectedText=picked;
+    status.textContent="Text markiert: „"+picked+"“. Das Wort wird im HTML-Code gelb hervorgehoben.";
+    if(dialog.classList.contains("open")&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==="html")showTab("html");
   }
   function attach(){
     const d=getDoc();
