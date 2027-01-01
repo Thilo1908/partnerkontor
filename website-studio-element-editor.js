@@ -10,6 +10,7 @@
   if (!frame || !wrap || !pageSelect || document.getElementById("pkElementEditorToolbar")) return;
 
   let selecting = false;
+  let directEditing = false;
   let selectedElement = null;
   let activeDocument = null;
 
@@ -19,6 +20,7 @@
     #pkElementEditorToolbar button{border:1px solid #bd984f;border-radius:9px;padding:9px 13px;background:#e7f3fa;color:#183448;font-weight:700;cursor:pointer}
     #pkElementEditorToolbar button[aria-pressed="true"]{background:#183448;color:white}
     #pkElementEditorToolbar button:disabled{opacity:.45;cursor:not-allowed}
+    #pkElementEditorToolbar #pkElementDirectEditButton[aria-pressed="true"]{background:#183448;color:#fff;border-color:#e0a629}
     #pkElementEditorStatus{font-size:12px;color:#29495d}
     #pkElementEditorHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
     #pkElementCodeDialog{position:fixed;top:12vh;left:43vw;right:auto;bottom:auto;width:55vw;height:76vh;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
@@ -42,6 +44,7 @@
     <button type="button" id="pkElementPageButton">Seite auswählen</button>
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
+    <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
     <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
   const pageHeading = document.getElementById("websiteStudioPageChoices")?.closest(".panel")?.querySelector("h3");
@@ -55,6 +58,7 @@
   const pageButton = toolbar.querySelector("#pkElementPageButton");
   const selectBtn = toolbar.querySelector("#pkElementSelectButton");
   const codeBtn = toolbar.querySelector("#pkElementCodeButton");
+  const directEditBtn = toolbar.querySelector("#pkElementDirectEditButton");
   const clearBtn = toolbar.querySelector("#pkElementClearButton");
   const status = toolbar.querySelector("#pkElementEditorStatus");
 
@@ -118,7 +122,7 @@
       selectedElement.style.removeProperty("outline-offset");
       selectedElement.removeAttribute("data-pk-editor-selected");
     }
-    selectedElement=null;codeBtn.disabled=true;clearBtn.disabled=true;
+    selectedElement=null;codeBtn.disabled=true;clearBtn.disabled=true;directEditBtn.disabled=true;
     status.textContent="Noch kein Element ausgewählt.";
   }
   function chooseElement(el){
@@ -129,6 +133,7 @@
       selectedElement.removeAttribute("data-pk-editor-selected");
     }
     selectedElement=el;
+    directEditBtn.disabled=false;
     el.setAttribute("data-pk-editor-selected","true");
     el.style.setProperty("outline","3px solid #e0a629","important");
     el.style.setProperty("outline-offset","2px","important");
@@ -142,6 +147,21 @@
     if(!selecting)return;
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     chooseElement(e.target);
+  }
+  function onPreviewInput(){
+    if(!directEditing)return;
+    selectedText="";
+    status.textContent="Direkte Änderung vorgenommen. Sie wird in der lokalen Vorschau gehalten.";
+    if(dialog.classList.contains("open"))refreshOpenCode();
+  }
+  function stopDirectEditing(){
+    if(!directEditing)return;
+    if(selectedElement?.isConnected)selectedElement.contentEditable="false";
+    directEditing=false;
+    directEditBtn.setAttribute("aria-pressed","false");
+    directEditBtn.textContent="Direkt bearbeiten";
+    status.textContent="Direkte Bearbeitung beendet. Die Änderung ist im lokalen Vorschaudokument enthalten.";
+    if(selectedElement && dialog.classList.contains("open"))refreshOpenCode();
   }
   function onPreviewMouseUp(){
     // Text darf auch nach der Elementauswahl markiert werden.
@@ -160,6 +180,7 @@
     detach();activeDocument=d;
     d.addEventListener("click",onPreviewClick,true);
     d.addEventListener("mouseup",onPreviewMouseUp,true);
+    d.addEventListener("input",onPreviewInput,true);
     d.addEventListener("submit",blockAction,true);
     d.addEventListener("keydown",blockKeyboard,true);
   }
@@ -169,6 +190,7 @@
     if(activeDocument){
       activeDocument.removeEventListener("click",onPreviewClick,true);
       activeDocument.removeEventListener("mouseup",onPreviewMouseUp,true);
+      activeDocument.removeEventListener("input",onPreviewInput,true);
       activeDocument.removeEventListener("submit",blockAction,true);
       activeDocument.removeEventListener("keydown",blockKeyboard,true);
     }
@@ -342,7 +364,27 @@
     else{detach();status.textContent=selectedElement?"Element bleibt markiert.":"Auswahlmodus beendet.";}
   });
   codeBtn.addEventListener("click",openCode);
-  clearBtn.addEventListener("click",removeHighlight);
+  clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});
+  directEditBtn.addEventListener("click",()=>{
+    if(!selectedElement?.isConnected)return;
+    if(directEditing){stopDirectEditing();return;}
+    const blocked=["SCRIPT","STYLE","LINK","META","INPUT","TEXTAREA","SELECT","OPTION","BUTTON","IFRAME","SVG"];
+    if(blocked.includes(selectedElement.tagName)){
+      status.textContent="Dieses Element ist nicht für die direkte Textbearbeitung vorgesehen. Bitte einen Text oder Inhaltsbereich markieren.";
+      return;
+    }
+    selecting=false;detach();
+    selectBtn.setAttribute("aria-pressed","false");
+    selectBtn.textContent="Element markieren";
+    selectedElement.contentEditable="true";
+    selectedElement.spellcheck=true;
+    directEditing=true;
+    directEditBtn.setAttribute("aria-pressed","true");
+    directEditBtn.textContent="Bearbeitung beenden";
+    status.textContent="Direktbearbeitung aktiv: Text links in der Vorschau anklicken und ändern.";
+    selectedElement.focus();
+  });
+
   dialog.querySelector("#pkElementCodeClose").addEventListener("click",()=>dialog.classList.remove("open"));
   dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.codeTab)));
   pageChoice.addEventListener("change",()=>{
@@ -350,6 +392,6 @@
     selectBtn.setAttribute("aria-pressed","false");selectBtn.textContent="Element markieren";
     detach();document.getElementById("websiteStudioPreview")?.click();
   });
-  frame.addEventListener("load",()=>{detach();removeHighlight();if(selecting)attach();});
+  frame.addEventListener("load",()=>{stopDirectEditing();detach();removeHighlight();if(selecting)attach();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")dialog.classList.remove("open");});
 })();
