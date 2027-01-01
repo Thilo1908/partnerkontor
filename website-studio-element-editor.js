@@ -195,7 +195,8 @@
   function onPreviewInput(){
     if(!directEditing)return;
     selectedText="";
-    status.textContent="Direkte Änderung vorgenommen. Sie wird in der lokalen Vorschau gehalten.";
+    status.textContent="Direkte Änderung vorgenommen. Lokales Speichern läuft …";
+    scheduleLocalSave();
     if(dialog.classList.contains("open"))refreshOpenCode();
   }
   function stopDirectEditing(){
@@ -204,7 +205,8 @@
     directEditing=false;
     directEditBtn.setAttribute("aria-pressed","false");
     directEditBtn.textContent="Direkt bearbeiten";
-    status.textContent="Direkte Bearbeitung beendet. Die Änderung ist im lokalen Vorschaudokument enthalten.";
+    status.textContent="Direkte Bearbeitung beendet. Die Änderung wird lokal gesichert.";
+    saveLocalDraft("Bearbeitung lokal gespeichert");
     if(selectedElement && dialog.classList.contains("open"))refreshOpenCode();
   }
   function onPreviewMouseUp(){
