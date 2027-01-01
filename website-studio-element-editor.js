@@ -48,6 +48,7 @@
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
     <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
+    <button type="button" id="pkElementReleaseButton">Freigabe / zu GitHub</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
     <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
   const pageHeading = document.getElementById("websiteStudioPageChoices")?.closest(".panel")?.querySelector("h3");
@@ -411,6 +412,37 @@
   });
   codeBtn.addEventListener("click",openCode);
   clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});\n  saveLocalBtn.addEventListener("click",()=>saveLocalDraft());
+  const releaseBtn=toolbar.querySelector("#pkElementReleaseButton");
+  releaseBtn.addEventListener("click",async()=>{
+    if(directEditing)stopDirectEditing();
+    const project=document.getElementById("studioDraftProject")?.value||"partnerkontor";
+    const path=pageSelect.value||"";
+    if(project!=="partnerkontor"){status.textContent="GitHub-Freigabe ist derzeit nur für PARTNERKONTOR freigeschaltet.";return;}
+    if(path.toLowerCase()==="customer.html"){status.textContent="customer.html ist ausdrücklich geschützt und kann nicht veröffentlicht werden.";return;}
+    if(!/^[A-Za-z0-9._/-]+\\.(html|css|js)$/i.test(path)||path.includes("..")||path.startsWith("/")){status.textContent="Ungültiger oder nicht freigegebener Dateipfad.";return;}
+    let html="";
+    try{
+      const saved=JSON.parse(localStorage.getItem(draftKey())||"null");
+      html=saved?.html||serializePreview();
+    }catch(_){html=serializePreview();}
+    if(!html){status.textContent="Kein lokaler Seiteninhalt vorhanden.";return;}
+    const confirmed=confirm("GitHub-Veröffentlichung bestätigen?\\n\\nRepository: Thilo1908/partnerkontor\\nDatei: "+path+"\\n\\nDie lokale Vorschau wird auf dem Hauptbranch veröffentlicht. customer.html bleibt gesperrt.");
+    if(!confirmed)return;
+    const second=prompt("Zur endgültigen Freigabe bitte GITHUB FREIGEBEN eingeben:");
+    if(second!=="GITHUB FREIGEBEN"){status.textContent="Veröffentlichung abgebrochen.";return;}
+    releaseBtn.disabled=true;releaseBtn.textContent="Wird veröffentlicht …";
+    try{
+      if(!window.supabaseClient?.functions?.invoke)throw new Error("Supabase-Verbindung ist in diesem Bereich nicht verfügbar.");
+      const {data,error}=await window.supabaseClient.functions.invoke("github-release",{body:{path,content:html,confirm:true}});
+      if(error)throw error;
+      if(!data?.success)throw new Error(data?.error||"GitHub hat die Veröffentlichung nicht bestätigt.");
+      status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path;
+      alert("Veröffentlichung erfolgreich.\\nDatei: "+data.path+"\\nGitHub-Commit: "+(data.commit||"erstellt"));
+    }catch(err){
+      status.textContent="Veröffentlichung fehlgeschlagen: "+(err?.message||"Unbekannter Fehler");
+      alert("GitHub-Veröffentlichung fehlgeschlagen: "+(err?.message||"Unbekannter Fehler"));
+    }finally{releaseBtn.disabled=false;releaseBtn.textContent="Freigabe / zu GitHub";}
+  });
   directEditBtn.addEventListener("click",()=>{
     if(!selectedElement?.isConnected)return;
     if(directEditing){stopDirectEditing();return;}
