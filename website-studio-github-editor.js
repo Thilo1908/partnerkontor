@@ -27,7 +27,7 @@
   #pk-github-style-editor .ghe-main{min-width:0;display:flex;flex-direction:column}
   #pk-github-style-editor .ghe-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d1d9e0}
   #pk-github-style-editor input,#pk-github-style-editor select{padding:7px;border:1px solid #afb8c1;border-radius:5px;max-width:100%}
-  #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}
+  #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}\n  #pk-github-style-editor .ghe-code.ghe-window{height:520px;min-height:0;overflow:hidden}\n  #pk-github-style-editor .ghe-code.ghe-window textarea{height:520px;min-height:520px;resize:none;overflow:auto}\n  #pk-github-style-editor .ghe-code.ghe-window .ghe-lines{height:520px}
   #pk-github-style-editor .ghe-lines{margin:0;padding:12px 8px;text-align:right;white-space:pre;overflow:hidden;color:#8c959f;background:#f6f8fa;border-right:1px solid #d1d9e0;font:13px/1.55 ui-monospace,monospace;user-select:none}
   #pk-github-style-editor textarea{width:100%;min-height:440px;resize:vertical;border:0;outline:0;padding:12px;background:#fff;color:#24292f;font:13px/1.55 ui-monospace,monospace;white-space:pre;tab-size:2}
   #pk-github-style-editor .CodeMirror{height:520px;font:13px/1.55 ui-monospace,monospace;border:0}
@@ -47,7 +47,7 @@
         <button class="ghe-action" id="ghe-find-next">Weiter</button>
         <button class="ghe-action" id="ghe-replace-all">Alle ersetzen</button>
         <button class="ghe-action" id="ghe-undo">Rückgängig</button>
-        <button class="ghe-action" id="ghe-save">Lokal speichern</button>
+        <button class="ghe-action" id="ghe-view-mode" aria-pressed="false">Fensteransicht</button>\n        <button class="ghe-action" id="ghe-write-lock" aria-pressed="false">Schreibschutz: Aus</button>\n        <button class="ghe-action" id="ghe-save">Lokal speichern</button>
         <button class="ghe-action" id="ghe-preview">Entwurf ansehen</button>
         <button class="ghe-action" id="ghe-diff">Unterschiede anzeigen</button>
         <button class="ghe-action ghe-primary" id="ghe-check">Datei prüfen</button>
@@ -64,6 +64,8 @@
   (previewPanel || anchor).insertAdjacentElement("afterend", panel);
   const list=$("ghe-file-list"), code=$("ghe-source"), lines=$("ghe-line-numbers"), status=$("ghe-status");
   let cm=null;
+  let writeLocked=false;
+  let windowMode=false;
   function getValue(){return cm?cm.getValue():code.value;}
   function setValue(v){if(cm)cm.setValue(v);code.value=v;refreshLines();}
   function syncValue(){if(cm)code.value=cm.getValue();}
@@ -87,6 +89,10 @@
   }
   files.forEach(path=>{const b=document.createElement("button");b.type="button";b.textContent=path;b.dataset.path=path;b.addEventListener("click",()=>load(path));list.append(b);});
   code.addEventListener("input",()=>{refreshLines();$("ghe-file-state").textContent=state.path+" · geändert";});
+  code.addEventListener("scroll",()=>{lines.scrollTop=code.scrollTop;});
+  code.addEventListener("keydown",e=>{if(writeLocked){e.preventDefault();return;}if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
+  $("ghe-view-mode").addEventListener("click",()=>{windowMode=!windowMode;$("ghe-editor-host").classList.toggle("ghe-window",windowMode);$("ghe-view-mode").textContent=windowMode?"Textansicht":"Fensteransicht";$("ghe-view-mode").setAttribute("aria-pressed",String(windowMode));setStatus(windowMode?"Fensteransicht: Der Quelltext bleibt in einem begrenzten Editorfenster und kann darin gescrollt werden.":"Textansicht: Der Editor wird wieder in seiner bisherigen längeren Darstellung angezeigt.");});
+  $("ghe-write-lock").addEventListener("click",()=>{writeLocked=!writeLocked;code.readOnly=writeLocked;if(cm)cm.setOption("readOnly",writeLocked);$("ghe-write-lock").textContent=writeLocked?"Schreibschutz: Ein":"Schreibschutz: Aus";$("ghe-write-lock").setAttribute("aria-pressed",String(writeLocked));$("ghe-replace-all").disabled=writeLocked;$("ghe-replace-all").style.opacity=writeLocked?".5":"1";setStatus(writeLocked?"Schreibschutz eingeschaltet. Der Quelltext kann gelesen und kopiert, aber nicht verändert werden.":"Schreibschutz ausgeschaltet. Der Quelltext kann wieder bearbeitet werden.");});
   code.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
   $("ghe-save").addEventListener("click",()=>{syncValue();localStorage.setItem(draftKey(state.path),code.value);state.source=code.value;$("ghe-file-state").textContent=state.path+" · lokal gespeichert";setStatus("Entwurf lokal in diesem Browser gespeichert. GitHub wurde nicht verändert.");});
   $("ghe-undo").addEventListener("click",()=>{if(!undo.length)return;setValue(undo.pop());setStatus("Letzter Bearbeitungsschritt rückgängig gemacht.");});
