@@ -312,7 +312,7 @@
     }
     const unique=[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length);
     if(!unique.length)return escapeCodeHtml(raw);
-    const escaped=unique.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\  function showTab(tab){"));
+    const escaped=unique.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
     let regex;
     if(tab==="css"){
       // Selektorbestandteile markieren; Treffer aus der passenden Regel werden gelb.
