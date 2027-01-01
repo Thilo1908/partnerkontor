@@ -27,7 +27,7 @@
   #pk-github-style-editor .ghe-main{min-width:0;display:flex;flex-direction:column}
   #pk-github-style-editor .ghe-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d1d9e0}
   #pk-github-style-editor input,#pk-github-style-editor select{padding:7px;border:1px solid #afb8c1;border-radius:5px;max-width:100%}
-  #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}
+  #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}\n  #pk-github-style-editor .ghe-code.ghe-window{height:520px;min-height:0;overflow:hidden}\n  #pk-github-style-editor .ghe-code.ghe-window textarea{height:520px;min-height:520px;resize:none;overflow:auto}\n  #pk-github-style-editor .ghe-code.ghe-window .ghe-lines{height:520px}
   #pk-github-style-editor .ghe-lines{margin:0;padding:12px 8px;text-align:right;white-space:pre;overflow:hidden;color:#8c959f;background:#f6f8fa;border-right:1px solid #d1d9e0;font:13px/1.55 ui-monospace,monospace;user-select:none}
   #pk-github-style-editor textarea{width:100%;min-height:440px;resize:vertical;border:0;outline:0;padding:12px;background:#fff;color:#24292f;font:13px/1.55 ui-monospace,monospace;white-space:pre;tab-size:2}
   #pk-github-style-editor .CodeMirror{height:520px;font:13px/1.55 ui-monospace,monospace;border:0}
@@ -47,7 +47,7 @@
         <button class="ghe-action" id="ghe-find-next">Weiter</button>
         <button class="ghe-action" id="ghe-replace-all">Alle ersetzen</button>
         <button class="ghe-action" id="ghe-undo">Rückgängig</button>
-        <button class="ghe-action" id="ghe-save">Lokal speichern</button>
+        <button class="ghe-action" id="ghe-view-mode" aria-pressed="false">Fensteransicht</button>\n        <button class="ghe-action" id="ghe-write-lock" aria-pressed="false">Schreibschutz: Aus</button>\n        <button class="ghe-action" id="ghe-save">Lokal speichern</button>
         <button class="ghe-action" id="ghe-preview">Entwurf ansehen</button>
         <button class="ghe-action" id="ghe-diff">Unterschiede anzeigen</button>
         <button class="ghe-action ghe-primary" id="ghe-check">Datei prüfen</button>
