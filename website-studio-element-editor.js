@@ -30,6 +30,8 @@
     #pkElementCodeDialog .pk-code-count{margin-left:auto;font-size:12px;color:#42596a}
     #pkElementCodeDialog .pk-code-body{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
+    #pkElementCodeOutput .pk-code-selected{background:rgba(66,145,205,.34);outline:1px solid #6fa8d4;border-radius:3px}
+    #pkElementCodeOutput .pk-code-word{background:#f4c84b;color:#172b3a;font-weight:800;border-radius:3px;padding:0 2px}
     @media(max-width:700px){#pkElementCodeDialog{top:2vh;left:2vw;width:96vw;height:90vh}#pkElementCodeDialog header{align-items:center;flex-direction:row}}
   `;
   document.head.appendChild(style);
@@ -102,9 +104,11 @@
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:""};
   let codeCounts = {html:0,css:0,js:0};
+  let selectedText = "";
 
   function getDoc(){try{return frame.contentDocument;}catch(_){return null;}}
   function removeHighlight(){
+    selectedText="";
     if(selectedElement?.isConnected){
       selectedElement.style.removeProperty("outline");
       selectedElement.style.removeProperty("outline-offset");
@@ -132,12 +136,23 @@
     e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
     chooseElement(e.target);
   }
+  function onPreviewMouseUp(){
+    if(!selecting)return;
+    const d=getDoc(),sel=d?.getSelection?.();
+    const picked=sel?.toString()?.trim();
+    if(picked){
+      selectedText=picked;
+      status.textContent="Text markiert: „"+picked+"“. Öffne „Code anzeigen“, um die zugehörige Stelle zu sehen.";
+      if(dialog.classList.contains("open")&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==="html")showTab("html");
+    }
+  }
   function attach(){
     const d=getDoc();
     if(!d){status.textContent="Vorschau nicht zugänglich. Prüfe, ob die Seite auf derselben Domain liegt.";return;}
     if(activeDocument===d)return;
     detach();activeDocument=d;
     d.addEventListener("click",onPreviewClick,true);
+    d.addEventListener("mouseup",onPreviewMouseUp,true);
     d.addEventListener("submit",blockAction,true);
     d.addEventListener("keydown",blockKeyboard,true);
   }
@@ -146,13 +161,36 @@
   function detach(){
     if(activeDocument){
       activeDocument.removeEventListener("click",onPreviewClick,true);
+      activeDocument.removeEventListener("mouseup",onPreviewMouseUp,true);
       activeDocument.removeEventListener("submit",blockAction,true);
       activeDocument.removeEventListener("keydown",blockKeyboard,true);
     }
     activeDocument=null;
   }
+  function escapeCodeHtml(value){
+    return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  function highlightedHtml(){
+    const raw=code.html||"";
+    if(!selectedText)return escapeCodeHtml(raw);
+    const wordAt=raw.indexOf(selectedText);
+    if(wordAt<0)return escapeCodeHtml(raw);
+    const before=raw.slice(0,wordAt);
+    const tags=[...before.matchAll(/<([a-z][\\w-]*)\\b[^>]*>/gi)];
+    const last=tags[tags.length-1];
+    if(!last)return escapeCodeHtml(raw);
+    const tag=last[1],open=last.index,openEnd=open+last[0].length;
+    const closeAt=raw.indexOf("</"+tag+">",wordAt+selectedText.length);
+    if(openEnd>wordAt||closeAt<0)return escapeCodeHtml(raw);
+    const end=closeAt+tag.length+3,wordEnd=wordAt+selectedText.length;
+    return escapeCodeHtml(raw.slice(0,open))+
+      '<span class="pk-code-selected">'+escapeCodeHtml(raw.slice(open,wordAt))+
+      '<span class="pk-code-word">'+escapeCodeHtml(selectedText)+'</span>'+
+      escapeCodeHtml(raw.slice(wordEnd,end))+'</span>'+escapeCodeHtml(raw.slice(end));
+  }
   function showTab(tab){
-    output.textContent=code[tab]||"";
+    if(tab==="html")output.innerHTML=highlightedHtml();
+    else output.textContent=code[tab]||"";
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     note.textContent=tab==="html"?"Vollständiger HTML-Code des markierten Elements einschließlich seiner Kindelemente.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
