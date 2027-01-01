@@ -217,7 +217,9 @@
       const codeView=document.createElement("div");
       codeView.id="pkElementHtmlSelectionCode";
       htmlMarkPreview.appendChild(codeView);
-      htmlEditor.parentNode.insertBefore(htmlMarkPreview,htmlEditor);
+      const codeBody=dialog.querySelector(".pk-code-body");
+      if(codeBody)codeBody.insertBefore(htmlMarkPreview,codeBody.firstChild);
+      else htmlEditor.parentNode.insertBefore(htmlMarkPreview,htmlEditor);
     }
     const codeView=htmlMarkPreview.querySelector("#pkElementHtmlSelectionCode");
     codeView.innerHTML=highlightedHtml();
@@ -605,6 +607,8 @@
       const lineHeight=parseFloat(style.lineHeight)||20;
       htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/2);
       htmlMarkPreview?.scrollIntoView({block:"nearest",behavior:"auto"});
+      const marker=htmlMarkPreview?.querySelector(".pk-code-selected");
+      if(marker)marker.scrollIntoView({block:"center",behavior:"auto"});
     };
     requestAnimationFrame(()=>{jumpToSelectedHtml();setTimeout(jumpToSelectedHtml,80);});
   });
