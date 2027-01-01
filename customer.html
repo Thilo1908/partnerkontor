@@ -1878,8 +1878,13 @@ body.pk-partner-shell-active #pk-page-content{
 <button aria-controls="newRequestCard" aria-expanded="false" class="customer-section-button" data-section="newRequestCard" type="button"><span class="customer-section-icon" aria-hidden="true">✉</span>Angebot anfragen</button>
 <button aria-controls="businessSuggestionCard" aria-expanded="false" class="customer-section-button" data-section="businessSuggestionCard" type="button"><span class="customer-section-icon" aria-hidden="true">＋</span>Neuen Bereich vorschlagen</button>
 <button aria-controls="requestsCard" aria-expanded="false" class="customer-section-button" data-section="requestsCard" type="button"><span class="customer-section-icon" aria-hidden="true">▤</span>Meine Anfragen und Nachrichten</button>
+<button aria-controls="layoutCard" aria-expanded="false" class="customer-section-button" data-section="layoutCard" type="button"><span class="customer-section-icon" aria-hidden="true">▣</span>Layout</button>
 
 </nav>
+<section class="card customer-section-card" hidden="" id="layoutCard">
+<h2>Layout</h2>
+<iframe title="Leere PK-Layout-Seite" src="pk-layout.html" style="display:block;width:100%;height:65vh;min-height:420px;border:0;background:#fff"></iframe>
+</section>
 <section class="customer-wallet-inline" hidden="" id="walletCard">
 <h2>Mein Guthaben</h2>
 <p class="muted">Dein aktuelles Wallet-Guthaben für PARTNERKONTOR.</p>
@@ -2257,7 +2262,7 @@ if (!supabaseClient) throw new Error("Zentrale Supabase-Verbindung fehlt.");
       : "Nachrichten und Meldungen anzeigen");
   }
 
-  const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "generalRequestCard", "newRequestCard", "businessSuggestionCard", "requestsCard"];
+  const customerSectionIds = ["productCatalogCard", "walletCard", "approvedOffersCard", "generalRequestCard", "newRequestCard", "businessSuggestionCard", "requestsCard", "layoutCard"];
   function updateCustomerReturnGreeting() {
     const greeting = document.getElementById("customerReturnGreeting");
     const settingsPanel = document.getElementById("customerSettingsPanel");
