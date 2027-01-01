@@ -79,7 +79,7 @@
       <label>Seite <select id="pkElementCodePage"></select></label>
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
-      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS-Schreibschutz aufheben / bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
       <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
     <div class="pk-code-body">
@@ -498,17 +498,23 @@
     htmlApplyButton.style.display="inline-block";
     note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
     htmlEditor.style.display="block";
-    requestAnimationFrame(()=>{
+    const jumpToSelectedHtml=()=>{
       const start=code.selectionStart,end=code.selectionEnd;
-      if(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>start&&end<=htmlEditor.value.length){
-        htmlEditor.focus();
-        htmlEditor.setSelectionRange(start,end);
-        const line=(htmlEditor.value.slice(0,start).match(/\\n/g)||[]).length;
-        const lineHeight=parseFloat(getComputedStyle(htmlEditor).lineHeight)||18;
-        htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/3);
+      if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>htmlEditor.value.length){
+        note.textContent="Kein genauer Elementbereich gefunden. Bitte zuerst ein Element in der Vorschau markieren und dann HTML bearbeiten.";
+        return;
       }
+      htmlEditor.focus({preventScroll:true});
+      htmlEditor.setSelectionRange(start,end);
+      // Browser-Textarea: SelectionRange setzt den Cursorbereich; scrollTop wird
+      // anhand der tatsächlichen Zeilenposition berechnet.
+      const line=(htmlEditor.value.slice(0,start).split("\\n").length)-1;
+      const style=getComputedStyle(htmlEditor);
+      const lineHeight=parseFloat(style.lineHeight)||20;
+      htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/2);
       htmlMarkPreview?.scrollIntoView({block:"nearest",behavior:"auto"});
-    });
+    };
+    requestAnimationFrame(()=>{jumpToSelectedHtml();setTimeout(jumpToSelectedHtml,80);});
   });
   htmlApplyButton.addEventListener("click",()=>{
     const d=getDoc();
