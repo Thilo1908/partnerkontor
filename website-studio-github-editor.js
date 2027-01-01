@@ -4,7 +4,7 @@
   const files = [
     "index.html","index-mit-icon.html","ueber-uns.html","geschaeftsbereiche.html","kontakt.html",
     "login.html","registrierung.html","kundenregistrierung.html","partnerbewerbung.html","admin.html",
-    "customer.html","kundenmuster-navigation.html","oeffentliche-navigation.html","kunden-navigation.html",
+    "kundenmuster-navigation.html","oeffentliche-navigation.html","kunden-navigation.html",
     "partner-navigation.html","admin-navigation.html","pk-layout.html","pk-shared.css","navigation.js",
     "navigation.css","platform-workshop.js","platform-workshop.css","website-studio-element-editor.js",
     "website-studio-github-editor.js","supabase.js"
@@ -53,7 +53,7 @@
         <button class="ghe-action ghe-primary" id="ghe-check">Datei prüfen</button>
       </div>
       <div class="ghe-code" id="ghe-editor-host"><pre class="ghe-lines" id="ghe-line-numbers">1</pre><textarea id="ghe-source" spellcheck="false" aria-label="Quellcode bearbeiten"></textarea></div>
-      <iframe id="ghe-preview-frame" title="Lokale Entwurfsvorschau" sandbox="allow-forms allow-scripts allow-same-origin" style="display:none;width:100%;height:520px;border:0;border-top:1px solid #d1d9e0;background:white"></iframe>
+      <iframe id="ghe-preview-frame" title="Lokale Entwurfsvorschau" sandbox="allow-forms allow-scripts" style="display:none;width:100%;height:520px;border:0;border-top:1px solid #d1d9e0;background:white"></iframe>
       <pre id="ghe-diff-view" style="display:none;max-height:520px;overflow:auto;white-space:pre-wrap;padding:14px;background:#f6f8fa"></pre>
       <div class="ghe-status" id="ghe-status" role="status">Bitte links eine Datei auswählen.</div>
     </div>
