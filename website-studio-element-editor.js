@@ -295,7 +295,7 @@
     if(!el)return escapeCodeHtml(raw);
     const id=el.id||"", classes=[...el.classList].filter(Boolean), tag=el.tagName.toLowerCase();
     const esc=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,"\\$&");
-    const quote=s=>"(?:['"])"+esc(s)+"(?:['"])";
+    const quote=s=>"(?:['\\\"])"+esc(s)+"(?:['\\\"])";
     const selectors=[];
     if(id)selectors.push("#"+id);
     classes.forEach(c=>selectors.push("."+c));
@@ -319,7 +319,7 @@
       lines.forEach((line,i)=>{if(mutation.test(line))marked.add(i);});
     }
     if(!marked.size){
-      const tagPattern=new RegExp("(?:createElement\\s*\\(\\s*['"]"+tag+"['"]\\s*\\)|querySelector(?:All)?\\s*\\(\\s*['"]"+tag+"(?:[.#\\[][^'"]*)?['"]\\s*\\))");
+      const tagPattern=new RegExp("(?:createElement\\s*\\(\\s*['\\\"]"+tag+"['\\\"]\\s*\\)|querySelector(?:All)?\\s*\\(\\s*['\\\"]"+tag+"(?:[.#\\[][^'\\\"]*)?['\\\"]\\s*\\))");
       lines.forEach((line,i)=>{if(tagPattern.test(line))marked.add(i);});
     }
     if(!marked.size)return escapeCodeHtml(raw);
