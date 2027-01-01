@@ -191,7 +191,11 @@
     const raw=doctype+cloneDoc.documentElement.outerHTML;
     const elementHtml=cloneNode.outerHTML;
     const start=raw.indexOf(elementHtml);
-    return {raw,start,end:start<0?-1:start+elementHtml.length};
+    if(start<0) return {raw,start:-1,end:-1};
+    const marker=' data-pk-code-focus="pk-focus-marker"';
+    const markerAt=raw.indexOf(marker,start);
+    const cleanRaw=markerAt>=0?raw.slice(0,markerAt)+raw.slice(markerAt+marker.length):raw;
+    return {raw:cleanRaw,start,end:start+elementHtml.length-(markerAt>=0?marker.length:0)};
   }
   function highlightedHtml(){
     const raw=code.html||"";
