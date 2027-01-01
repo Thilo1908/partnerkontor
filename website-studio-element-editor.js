@@ -119,11 +119,20 @@
     if(!htmlMarkPreview){
       htmlMarkPreview=document.createElement("div");
       htmlMarkPreview.id="pkElementHtmlSelectionMarker";
-      htmlMarkPreview.style.cssText="max-height:150px;overflow:auto;white-space:pre-wrap;box-sizing:border-box;padding:10px 14px;background:#20384a;color:#c9e6fa;border-bottom:2px solid #d5ad42;font:12px/1.5 ui-monospace,monospace";
+      htmlMarkPreview.style.cssText="display:block;max-height:180px;overflow:auto;white-space:pre-wrap;box-sizing:border-box;margin:0 0 8px;padding:12px 14px;background:#20384a;color:#c9e6fa;border:2px solid #d5ad42;border-radius:6px;font:12px/1.5 ui-monospace,monospace";
+      const heading=document.createElement("div");
+      heading.textContent="AUSGEWÄHLTER HTML-BEREICH – blau markiert";
+      heading.style.cssText="font:600 12px Arial,sans-serif;color:#f4d36d;margin-bottom:8px";
+      htmlMarkPreview.appendChild(heading);
+      const codeView=document.createElement("div");
+      codeView.id="pkElementHtmlSelectionCode";
+      htmlMarkPreview.appendChild(codeView);
       htmlEditor.parentNode.insertBefore(htmlMarkPreview,htmlEditor);
     }
-    htmlMarkPreview.innerHTML=highlightedHtml();
+    const codeView=htmlMarkPreview.querySelector("#pkElementHtmlSelectionCode");
+    codeView.innerHTML=highlightedHtml();
     htmlMarkPreview.style.display="block";
+    htmlMarkPreview.scrollTop=0;
   }
 
   const cssEditButton=dialog.querySelector("#pkElementCssEdit");
@@ -488,7 +497,18 @@
     }
     htmlApplyButton.style.display="inline-block";
     note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
-    htmlEditor.focus();
+    htmlEditor.style.display="block";
+    requestAnimationFrame(()=>{
+      const start=code.selectionStart,end=code.selectionEnd;
+      if(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>start&&end<=htmlEditor.value.length){
+        htmlEditor.focus();
+        htmlEditor.setSelectionRange(start,end);
+        const line=(htmlEditor.value.slice(0,start).match(/\\n/g)||[]).length;
+        const lineHeight=parseFloat(getComputedStyle(htmlEditor).lineHeight)||18;
+        htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/3);
+      }
+      htmlMarkPreview?.scrollIntoView({block:"nearest",behavior:"auto"});
+    });
   });
   htmlApplyButton.addEventListener("click",()=>{
     const d=getDoc();
