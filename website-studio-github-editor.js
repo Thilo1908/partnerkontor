@@ -1,0 +1,85 @@
+/* PARTNERKONTOR – GitHub-ähnlicher Dateieditor (lokaler Entwurfsmodus) */
+(() => {
+  "use strict";
+  const files = [
+    "index.html","ueber-uns.html","geschaeftsbereiche.html","kontakt.html",
+    "login.html","partnerbewerbung.html","admin.html","website-studio-element-editor.js",
+    "navigation.js","navigation.css","pk-shared.css"
+  ];
+  const protectedFiles = new Set(["customer.html"]);
+  const $ = (id) => document.getElementById(id);
+  const state = { path: "index.html", source: "", original: "", timer: null };
+  const key = () => "pk_editor_draft_v1:partnerkontor:" + state.path;
+  const panel = document.createElement("section");
+  panel.id = "pk-github-style-editor";
+  panel.innerHTML = `
+  <style>
+  #pk-github-style-editor{margin:18px 0;border:1px solid #c8d1d9;border-radius:9px;overflow:hidden;background:#fff;color:#1f2937}
+  #pk-github-style-editor *{box-sizing:border-box}
+  #pk-github-style-editor .ghe-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#f6f8fa;border-bottom:1px solid #d1d9e0;flex-wrap:wrap}
+  #pk-github-style-editor .ghe-work{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:570px}
+  #pk-github-style-editor .ghe-files{background:#f6f8fa;border-right:1px solid #d1d9e0;padding:12px;overflow:auto}
+  #pk-github-style-editor .ghe-files button{display:block;width:100%;text-align:left;padding:7px 9px;margin:2px 0;border:0;border-radius:5px;background:transparent;color:#24292f;cursor:pointer}
+  #pk-github-style-editor .ghe-files button[aria-current=true]{background:#dbeafe;color:#123e67;font-weight:700}
+  #pk-github-style-editor .ghe-main{min-width:0;display:flex;flex-direction:column}
+  #pk-github-style-editor .ghe-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:10px;border-bottom:1px solid #d1d9e0}
+  #pk-github-style-editor input,#pk-github-style-editor select{padding:7px;border:1px solid #afb8c1;border-radius:5px;max-width:100%}
+  #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}
+  #pk-github-style-editor .ghe-lines{margin:0;padding:12px 8px;text-align:right;white-space:pre;overflow:hidden;color:#8c959f;background:#f6f8fa;border-right:1px solid #d1d9e0;font:13px/1.55 ui-monospace,monospace;user-select:none}
+  #pk-github-style-editor textarea{width:100%;min-height:440px;resize:vertical;border:0;outline:0;padding:12px;background:#fff;color:#24292f;font:13px/1.55 ui-monospace,monospace;white-space:pre;tab-size:2}
+  #pk-github-style-editor .ghe-status{padding:9px 12px;border-top:1px solid #d1d9e0;background:#f6f8fa;font-size:13px}
+  #pk-github-style-editor button.ghe-action{border:1px solid #afb8c1;border-radius:6px;background:#fff;padding:7px 11px;cursor:pointer}
+  #pk-github-style-editor button.ghe-primary{background:#1f6feb;color:#fff;border-color:#1f6feb}
+  @media(max-width:720px){#pk-github-style-editor .ghe-work{grid-template-columns:1fr}#pk-github-style-editor .ghe-files{border-right:0;border-bottom:1px solid #d1d9e0;max-height:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <div class="ghe-head"><div><strong>Datei-Editor</strong><div style="font-size:12px;color:#57606a">GitHub-ähnliche Arbeitsoberfläche · Änderungen bleiben zunächst lokal</div></div><span id="ghe-file-state">Keine Datei geladen</span></div>
+  <div class="ghe-work">
+    <nav class="ghe-files" aria-label="Projektdateien"><strong>Dateien</strong><div id="ghe-file-list"></div></nav>
+    <div class="ghe-main">
+      <div class="ghe-tools">
+        <input id="ghe-search" placeholder="Suchen…" aria-label="Suchen">
+        <input id="ghe-replace" placeholder="Ersetzen durch" aria-label="Ersetzen durch">
+        <button class="ghe-action" id="ghe-find-next">Weiter</button>
+        <button class="ghe-action" id="ghe-replace-all">Alle ersetzen</button>
+        <button class="ghe-action" id="ghe-undo">Rückgängig</button>
+        <button class="ghe-action" id="ghe-save">Lokal speichern</button>
+        <button class="ghe-action ghe-primary" id="ghe-check">Datei prüfen</button>
+      </div>
+      <div class="ghe-code"><pre class="ghe-lines" id="ghe-line-numbers">1</pre><textarea id="ghe-source" spellcheck="false" aria-label="Quellcode bearbeiten"></textarea></div>
+      <div class="ghe-status" id="ghe-status" role="status">Bitte links eine Datei auswählen.</div>
+    </div>
+  </div>`;
+  const anchor = $("websiteStudioSection");
+  if (!anchor || $("pk-github-style-editor")) return;
+  const previewPanel = anchor.querySelector("#websiteStudioFrameWrap")?.closest(".panel");
+  (previewPanel || anchor).insertAdjacentElement("afterend", panel);
+  const list=$("ghe-file-list"), code=$("ghe-source"), lines=$("ghe-line-numbers"), status=$("ghe-status");
+  let undo=[];
+  function setStatus(s){status.textContent=s;}
+  function refreshLines(){const n=code.value.split("\n").length;lines.textContent=Array.from({length:n},(_,i)=>i+1).join("\n");}
+  function draftKey(path){return "pk_editor_draft_v1:partnerkontor:"+path;}
+  function markActive(){[...list.querySelectorAll("button")].forEach(b=>b.setAttribute("aria-current",String(b.dataset.path===state.path)));}
+  async function load(path){
+    if(protectedFiles.has(path)){setStatus("Diese Datei ist geschützt und wird hier nicht bearbeitet.");return;}
+    if(state.path && code.value!==state.source){if(!confirm("Ungespeicherte Änderungen verwerfen und Datei wechseln?"))return;}
+    state.path=path; $("ghe-file-state").textContent=path; markActive(); code.value="Lade Datei …";
+    try{
+      const response=await fetch("https://raw.githubusercontent.com/Thilo1908/partnerkontor/test-css-js-markierung-20270101/"+encodeURIComponent(path).replace(/%2F/g,"/"),{cache:"no-store"});
+      if(!response.ok)throw new Error("GitHub antwortet mit "+response.status);
+      const text=await response.text(); state.original=text;
+      const saved=localStorage.getItem(draftKey(path)); code.value=saved===null?text:saved;
+      state.source=code.value; undo=[];refreshLines();
+      setStatus(saved===null?"Datei aus dem GitHub-Testzweig geladen. Änderungen werden erst nach „Lokal speichern“ als Entwurf gesichert.":"Lokaler Entwurf wiederhergestellt.");
+    }catch(e){code.value="";refreshLines();setStatus("Datei konnte nicht geladen werden: "+e.message);}
+  }
+  files.forEach(path=>{const b=document.createElement("button");b.type="button";b.textContent=path;b.dataset.path=path;b.addEventListener("click",()=>load(path));list.append(b);});
+  code.addEventListener("input",()=>{refreshLines();$("ghe-file-state").textContent=state.path+" · geändert";});
+  code.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
+  $("ghe-save").addEventListener("click",()=>{localStorage.setItem(draftKey(state.path),code.value);state.source=code.value;$("ghe-file-state").textContent=state.path+" · lokal gespeichert";setStatus("Entwurf lokal in diesem Browser gespeichert. GitHub wurde nicht verändert.");});
+  $("ghe-undo").addEventListener("click",()=>{if(!undo.length)return;code.value=undo.pop();refreshLines();setStatus("Letzter Bearbeitungsschritt rückgängig gemacht.");});
+  $("ghe-find-next").addEventListener("click",()=>{const q=$("ghe-search").value;if(!q)return;let i=code.value.indexOf(q,code.selectionEnd);if(i<0)i=code.value.indexOf(q);if(i>=0){code.focus();code.setSelectionRange(i,i+q.length);const before=code.value.slice(0,i).split("\n").length;code.scrollTop=Math.max(0,(before-5)*20);setStatus("Fundstelle markiert.");}else setStatus("Suchtext nicht gefunden.");});
+  $("ghe-replace-all").addEventListener("click",()=>{const q=$("ghe-search").value;if(!q)return;const count=code.value.split(q).length-1;if(!count){setStatus("Keine Fundstellen gefunden.");return;}if(!confirm(count+" Fundstelle(n) ersetzen?"))return;undo.push(code.value);code.value=code.value.split(q).join($("ghe-replace").value);refreshLines();setStatus(count+" Fundstelle(n) ersetzt. Bitte lokal speichern.");});
+  $("ghe-check").addEventListener("click",()=>{const value=code.value;const errors=[];const warnings=[];if(state.path.endsWith(".html")){if(!/<html\b/i.test(value))warnings.push("Kein <html>-Element gefunden.");if(!/<body\b/i.test(value))warnings.push("Kein <body>-Element gefunden.");if((value.match(/<script\b/gi)||[]).length!==(value.match(/<\/script>/gi)||[]).length)errors.push("Anzahl der script-Start- und Endtags stimmt nicht überein.");if((value.match(/<div\b/gi)||[]).length!==(value.match(/<\/div>/gi)||[]).length)warnings.push("Anzahl der div-Tags ist unterschiedlich; bitte prüfen.");}else if(state.path.endsWith(".js")){try{new Function(value);}catch(e){errors.push("JavaScript-Syntax: "+e.message);}}else if(state.path.endsWith(".css")){try{const sheet=new CSSStyleSheet();sheet.replaceSync(value);}catch(e){errors.push("CSS-Syntax: "+e.message);}}
+    setStatus(errors.length?"Prüfung: "+errors.length+" Fehler. "+errors.join(" | "):"Prüfung ohne erkannte Syntaxfehler abgeschlossen."+(warnings.length?" Hinweise: "+warnings.join(" | "):""));});
+  refreshLines();
+})();
