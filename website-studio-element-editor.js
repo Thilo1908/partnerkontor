@@ -432,8 +432,8 @@
     if(second!=="GITHUB FREIGEBEN"){status.textContent="Veröffentlichung abgebrochen.";return;}
     releaseBtn.disabled=true;releaseBtn.textContent="Wird veröffentlicht …";
     try{
-      if(!window.supabaseClient?.functions?.invoke)throw new Error("Supabase-Verbindung ist in diesem Bereich nicht verfügbar.");
-      const {data,error}=await window.supabaseClient.functions.invoke("github-release",{body:{path,content:html,confirm:true}});
+      if(!window.__pkUnifiedSupabase?.functions?.invoke)throw new Error("Supabase-Verbindung ist in diesem Bereich nicht verfügbar.");
+      const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true}});
       if(error)throw error;
       if(!data?.success)throw new Error(data?.error||"GitHub hat die Veröffentlichung nicht bestätigt.");
       status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path;
