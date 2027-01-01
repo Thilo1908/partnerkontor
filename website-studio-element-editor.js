@@ -47,7 +47,7 @@
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
-    <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
+    <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>\n    <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
     <button type="button" id="pkElementReleaseButton">Freigabe / zu GitHub</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
     <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
@@ -115,10 +115,10 @@
   let htmlEditing=false;
   const cssEditButton=dialog.querySelector("#pkElementCssEdit");
   const cssApplyButton=dialog.querySelector("#pkElementCssApply");
-  const undoButton=dialog.querySelector("#pkElementUndo");
+  const undoButton=dialog.querySelector("#pkElementUndo");\n  const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
   let cssEditor=null, undoStack=[];
-  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;}}
-  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
+  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;}}
+  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
@@ -458,7 +458,7 @@
     try{const parsed=new CSSStyleSheet();parsed.replaceSync(cssEditor.value);pushUndo();let style=d.getElementById("pk-studio-user-css");if(!style){style=d.createElement("style");style.id="pk-studio-user-css";d.head.append(style);}style.textContent=cssEditor.value;code.css=cssEditor.value;codeCounts.css=code.css.length;cssEditor.style.display="none";dialog.querySelector("#pkElementCodePreview").style.display="block";cssApplyButton.style.display="none";cssEditButton.style.display="inline-block";output.textContent=code.css;status.textContent="CSS lokal übernommen. GitHub unverändert.";note.textContent="CSS ist in der lokalen Vorschau aktiv. Du kannst beliebig oft Änderungen übernehmen und rückgängig machen.";scheduleLocalSave();}
     catch(err){note.textContent="CSS-Fehler: "+err.message+" – Änderung wurde nicht übernommen.";}
   });
-  undoButton.addEventListener("click",undoPreview);
+  undoButton.addEventListener("click",undoPreview);\n  toolbarUndoButton.addEventListener("click",undoPreview);
   htmlEditButton.addEventListener("click",()=>{
     if(!dialog.classList.contains("open"))return;
     htmlEditing=true;
@@ -477,7 +477,7 @@
     try{
       const parsed=new DOMParser().parseFromString(nextHtml,"text/html");
       if(!parsed.documentElement||!parsed.body)throw new Error("Ungültiges HTML-Dokument");
-      d.open();d.write(nextHtml);d.close();
+      pushUndo();\n      d.open();d.write(nextHtml);d.close();
       selectedElement=null;selectedText="";htmlEditing=false;
       code.html=nextHtml;code.selectionStart=-1;code.selectionEnd=-1;
       htmlEditor.style.display="none";
@@ -546,7 +546,7 @@
     selecting=false;detach();
     selectBtn.setAttribute("aria-pressed","false");
     selectBtn.textContent="Element markieren";
-    selectedElement.contentEditable="true";
+    pushUndo();\n    selectedElement.contentEditable="true";
     selectedElement.spellcheck=true;
     directEditing=true;
     directEditBtn.setAttribute("aria-pressed","true");
