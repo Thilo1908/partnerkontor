@@ -78,7 +78,7 @@
       <label>Seite <select id="pkElementCodePage"></select></label>
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
-      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
       <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
     <div class="pk-code-body">
@@ -113,6 +113,12 @@
   const htmlEditButton=dialog.querySelector("#pkElementHtmlEdit");
   const htmlApplyButton=dialog.querySelector("#pkElementHtmlApply");
   let htmlEditing=false;
+  const cssEditButton=dialog.querySelector("#pkElementCssEdit");
+  const cssApplyButton=dialog.querySelector("#pkElementCssApply");
+  const undoButton=dialog.querySelector("#pkElementUndo");
+  let cssEditor=null, undoStack=[];
+  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;}}
+  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
@@ -374,6 +380,10 @@
       dialog.querySelector("#pkElementCodePreview").style.display="block";
       htmlEditButton.style.display="none";
       htmlApplyButton.style.display="none";
+      if(cssEditor)cssEditor.style.display="none";
+      cssEditButton.style.display=tab==="css"?"inline-block":"none";
+      cssApplyButton.style.display="none";
+
       output.innerHTML=highlightCodeText(tab);
       scrollToCodeMark();
     }
@@ -438,6 +448,17 @@
     if(dialog.classList.contains('open')&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==='js')showTab('js');
   }
 
+
+  cssEditButton.addEventListener("click",()=>{
+    if(!cssEditor){cssEditor=document.createElement("textarea");cssEditor.spellcheck=false;cssEditor.style.cssText="display:none;width:100%;height:100%;min-height:320px;box-sizing:border-box;padding:16px;background:#142534;color:#a9d8ff;border:0;font:13px/1.55 monospace;white-space:pre";dialog.querySelector(".pk-code-body").append(cssEditor);}
+    cssEditor.value=code.css;cssEditor.style.display="block";dialog.querySelector("#pkElementCodePreview").style.display="none";cssEditButton.style.display="none";cssApplyButton.style.display="inline-block";note.textContent="CSS-Schreibmodus eingeschaltet. Erst „CSS übernehmen“ aktiviert die Änderung in der lokalen Vorschau.";
+  });
+  cssApplyButton.addEventListener("click",()=>{
+    const d=getDoc();if(!d)return;
+    try{const parsed=new CSSStyleSheet();parsed.replaceSync(cssEditor.value);pushUndo();let style=d.getElementById("pk-studio-user-css");if(!style){style=d.createElement("style");style.id="pk-studio-user-css";d.head.append(style);}style.textContent=cssEditor.value;code.css=cssEditor.value;codeCounts.css=code.css.length;cssEditor.style.display="none";dialog.querySelector("#pkElementCodePreview").style.display="block";cssApplyButton.style.display="none";cssEditButton.style.display="inline-block";output.textContent=code.css;status.textContent="CSS lokal übernommen. GitHub unverändert.";note.textContent="CSS ist in der lokalen Vorschau aktiv. Du kannst beliebig oft Änderungen übernehmen und rückgängig machen.";scheduleLocalSave();}
+    catch(err){note.textContent="CSS-Fehler: "+err.message+" – Änderung wurde nicht übernommen.";}
+  });
+  undoButton.addEventListener("click",undoPreview);
   htmlEditButton.addEventListener("click",()=>{
     if(!dialog.classList.contains("open"))return;
     htmlEditing=true;
