@@ -575,10 +575,16 @@ body > footer .footer-links a:hover { color:#b99045; }
 #websiteStudioGuidePanel summary{cursor:pointer;line-height:1.45}
 #websiteStudioGuidePanel details p,#websiteStudioGuidePanel details ol{margin:12px 0 2px;line-height:1.6}
 @media(max-width:650px){.website-studio-heading{align-items:flex-start;flex-direction:column}.website-studio-heading-actions{width:100%}.website-studio-heading-actions button{flex:1}}
-/* Website-Arbeitsplatz: optionaler Vollflächenmodus ohne Kopf, Fuß und Navigation. */
+/* Website-Arbeitsplatz: echter Vollflächen-Arbeitsmodus.
+   Die Admin-Hülle verschwindet und die Arbeitsoberfläche selbst füllt den Viewport. */
+html:has(body[data-pk-admin-shell="true"].website-studio-fullscreen){
+  width:100%!important;height:100%!important;overflow:hidden!important;
+}
 body[data-pk-admin-shell="true"].website-studio-fullscreen{
-  padding:0!important;
-  overflow:auto!important;
+  position:fixed!important;inset:0!important;
+  width:100vw!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;
 }
 body[data-pk-admin-shell="true"].website-studio-fullscreen>.pk-partner-top,
 body[data-pk-admin-shell="true"].website-studio-fullscreen>.pk-partner-sidebar,
@@ -587,21 +593,42 @@ body[data-pk-admin-shell="true"].website-studio-fullscreen>footer{
   display:none!important;
 }
 body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main{
-  width:100%!important;max-width:none!important;min-height:100vh!important;min-height:100dvh!important;
-  height:auto!important;margin:0!important;padding:18px 24px 36px!important;
-  overflow:visible!important;
+  position:absolute!important;inset:0!important;
+  display:block!important;box-sizing:border-box!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  height:100vh!important;height:100dvh!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:16px 22px 24px!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main>.pk-page-content,
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioSection{
+  width:100%!important;max-width:none!important;min-width:0!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioSection{
+  min-height:100%!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioSection>.panel{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioFrameWrap{
+  width:100%!important;max-width:none!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-preview-wrap{
+  width:100%!important;max-width:none!important;box-sizing:border-box!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioFrameWrap[data-device="desktop"]{
+  height:calc(100dvh - 330px)!important;min-height:520px!important;
 }
 body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioWorkspaceToggle{
   position:fixed!important;z-index:20000!important;top:12px!important;right:16px!important;
   box-shadow:0 3px 14px #17364b30!important;
 }
-body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{
-  padding-right:210px;
-}
+body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{padding-right:250px}
 @media(max-width:700px){
- body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main{padding:62px 10px 24px!important}
+ body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main{padding:62px 10px 20px!important}
  body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioWorkspaceToggle{top:10px!important;right:10px!important}
  body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{padding-right:0}
+ body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioFrameWrap[data-device="desktop"]{height:calc(100dvh - 390px)!important;min-height:360px!important}
 }
 </style>
 <style id="pk-industries-hamburger-mobile-css">
