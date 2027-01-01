@@ -21,12 +21,14 @@
     #pkElementEditorToolbar button:disabled{opacity:.45;cursor:not-allowed}
     #pkElementEditorStatus{font-size:12px;color:#29495d}
     #pkElementEditorHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-    #pkElementCodeDialog{position:fixed;inset:3vh 3vw;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto 1fr;overflow:hidden}
+    #pkElementCodeDialog{position:fixed;inset:7vh 7vw;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;resize:both;min-width:320px;min-height:260px}
     #pkElementCodeDialog.open{display:grid}
     #pkElementCodeDialog header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#dceef7}
     #pkElementCodeDialog nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #c8d8e2}
     #pkElementCodeDialog button,#pkElementCodeDialog select{border:1px solid #9aafbd;border-radius:8px;padding:8px 12px;background:white;color:#183448;cursor:pointer}
-    #pkElementCodeDialog pre{margin:0;padding:16px;overflow:auto;white-space:pre;tab-size:2;background:#142534;color:#a9d8ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    #pkElementCodeDialog pre{margin:0;padding:16px;min-height:0;max-height:100%;overflow:auto;white-space:pre;tab-size:2;background:#142534;color:#a9d8ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    #pkElementCodeDialog .pk-code-count{margin-left:auto;font-size:12px;color:#42596a}
+    #pkElementCodeDialog .pk-code-body{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
     @media(max-width:700px){#pkElementCodeDialog{inset:1vh 1vw}#pkElementCodeDialog header{align-items:flex-start;flex-direction:column}}
   `;
@@ -66,8 +68,9 @@
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
       <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button>
+      <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
-    <div style="min-height:0;display:grid;grid-template-rows:auto 1fr">
+    <div class="pk-code-body">
       <div class="pk-code-note" id="pkElementCodeNote"></div>
       <pre><code id="pkElementCodeOutput"></code></pre>
     </div>`;
@@ -129,32 +132,48 @@
   function showTab(tab){
     output.textContent=code[tab]||"";
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
-    note.textContent=tab==="html"?"Vollständiger HTML-Abschnitt des markierten Elements.":tab==="css"?"Direkt passende CSS-Regeln, soweit aus den zugänglichen Stylesheets ermittelbar.":"JavaScript lässt sich nicht zuverlässig allein über das Element zuordnen. Die Anzeige nennt deshalb keine erfundenen Treffer.";
+    dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
+    note.textContent=tab==="html"?"Vollständiger HTML-Code des markierten Elements einschließlich seiner Kindelemente.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
-  function openCode(){
+  async function openCode(){
     if(!selectedElement)return;
     const d=getDoc();
     code.html=selectedElement.outerHTML;
-    const selectors=[];
-    if(selectedElement.id)selectors.push("#"+CSS.escape(selectedElement.id));
-    [...selectedElement.classList].forEach(c=>selectors.push("."+CSS.escape(c)));
-    selectors.push(selectedElement.tagName.toLowerCase());
     const matches=[];
+    const inaccessible=[];
     if(d){
-      [...d.styleSheets].forEach(sheet=>{
-        let rules;try{rules=sheet.cssRules;}catch(_){return;}
+      [...d.styleSheets].forEach((sheet,index)=>{
+        let rules;try{rules=sheet.cssRules;}catch(_){inaccessible.push(sheet.href||('Stylesheet '+(index+1)));return;}
         const walk=list=>[...list].forEach(rule=>{
           if(rule.cssRules){walk(rule.cssRules);return;}
-          if(rule.selectorText&&selectors.some(sel=>rule.selectorText.split(",").some(x=>x.trim()===sel)))matches.push(rule.cssText);
+          if(!rule.selectorText)return;
+          try{if(selectedElement.matches(rule.selectorText))matches.push(rule.cssText);}catch(_){}
         });
         if(rules)walk(rules);
       });
     }
-    code.css=matches.length?matches.join("\n\n"):"Keine eindeutig passende CSS-Regel gefunden. Geerbte und komplexe Selektoren können zusätzlich relevant sein.";
-    code.js="Keine automatische JavaScript-Zuordnung vorgenommen. Ereignisfunktionen und externe Skripte müssen separat geprüft werden.";
+    code.css=matches.length?matches.join('\n\n'):'Keine direkt passende CSS-Regel gefunden.';
+    if(inaccessible.length)code.css+='\n\n/* Nicht lesbare Stylesheets (Browser-Sicherheitsgrenze):\n'+inaccessible.join('\n')+'\n*/';
+    code.js='JavaScript-Dateien werden geladen …';
     pageChoice.replaceChildren();
-    [...pageSelect.options].forEach(o=>{const n=document.createElement("option");n.value=o.value;n.textContent=o.textContent;n.selected=o.value===pageSelect.value;pageChoice.append(n);});
-    showTab("html");dialog.classList.add("open");
+    [...pageSelect.options].forEach(o=>{const n=document.createElement('option');n.value=o.value;n.textContent=o.textContent;n.selected=o.value===pageSelect.value;pageChoice.append(n);});
+    codeCounts.html=code.html.length;codeCounts.css=code.css.length;codeCounts.js=0;
+    showTab('html');dialog.classList.add('open');
+    const scripts=d?[...d.querySelectorAll('script')]:[];
+    const blocks=[];
+    for(let i=0;i<scripts.length;i++){
+      const script=scripts[i],src=script.getAttribute('src');
+      if(!src){const body=script.textContent.trim();if(body)blocks.push('/* Inline-Skript '+(i+1)+' */\n'+body);continue;}
+      const absolute=new URL(src,d.baseURI).href;
+      try{
+        const response=await d.defaultView.fetch(absolute,{credentials:'same-origin'});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        blocks.push('/* Datei: '+absolute+' */\n'+await response.text());
+      }catch(err){blocks.push('/* Datei nicht lesbar: '+absolute+' – '+err.message+' */');}
+    }
+    code.js=blocks.length?blocks.join('\n\n/* ---------------------------------------- */\n\n'):'Auf dieser Seite wurden keine eingebundenen JavaScript-Skripte gefunden.';
+    codeCounts.js=code.js.length;
+    if(dialog.classList.contains('open')&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==='js')showTab('js');
   }
 
   pageButton.addEventListener("click",()=>{
