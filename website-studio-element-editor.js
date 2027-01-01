@@ -47,7 +47,8 @@
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
-    <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>\n    <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
+    <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>
+    <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
     <button type="button" id="pkElementReleaseButton">Freigabe / zu GitHub</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
     <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
@@ -115,7 +116,8 @@
   let htmlEditing=false;
   const cssEditButton=dialog.querySelector("#pkElementCssEdit");
   const cssApplyButton=dialog.querySelector("#pkElementCssApply");
-  const undoButton=dialog.querySelector("#pkElementUndo");\n  const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
+  const undoButton=dialog.querySelector("#pkElementUndo");
+  const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
   let cssEditor=null, undoStack=[];
   function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;}}
   function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
