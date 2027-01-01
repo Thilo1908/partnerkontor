@@ -2926,7 +2926,37 @@ document.getElementById("backDashboardFromWebsiteStudio")?.addEventListener("cli
 const websiteStudioWorkspaceToggle = document.getElementById("websiteStudioWorkspaceToggle");
 function schalteWebsiteStudioVollflaeche(aktiv) {
   const eingeschaltet = Boolean(aktiv);
+  const adminMain = document.getElementById("pk-main-kachel");
+  const pageContent = document.getElementById("pk-page-content");
   document.body.classList.toggle("website-studio-fullscreen", eingeschaltet);
+  // Inline-Overrides verhindern, dass spätere gemeinsame Admin-CSS-Regeln
+  // den reservierten linken Navigationsabstand im Vollflächenmodus zurücksetzen.
+  if (eingeschaltet) {
+    document.body.style.setProperty("padding", "0", "important");
+    document.body.style.setProperty("margin", "0", "important");
+    document.body.style.setProperty("width", "100vw", "important");
+    document.body.style.setProperty("height", "100dvh", "important");
+    if (adminMain) {
+      adminMain.style.setProperty("position", "fixed", "important");
+      adminMain.style.setProperty("inset", "0", "important");
+      adminMain.style.setProperty("left", "0", "important");
+      adminMain.style.setProperty("right", "0", "important");
+      adminMain.style.setProperty("width", "100vw", "important");
+      adminMain.style.setProperty("max-width", "none", "important");
+      adminMain.style.setProperty("margin", "0", "important");
+      adminMain.style.setProperty("transform", "none", "important");
+    }
+    if (pageContent) {
+      pageContent.style.setProperty("width", "100%", "important");
+      pageContent.style.setProperty("max-width", "none", "important");
+      pageContent.style.setProperty("margin", "0", "important");
+      pageContent.style.setProperty("padding", "0", "important");
+    }
+  } else {
+    ["padding","margin","width","height"].forEach(p => document.body.style.removeProperty(p));
+    if (adminMain) ["position","inset","left","right","width","max-width","margin","transform"].forEach(p => adminMain.style.removeProperty(p));
+    if (pageContent) ["width","max-width","margin","padding"].forEach(p => pageContent.style.removeProperty(p));
+  }
   if (websiteStudioWorkspaceToggle) {
     websiteStudioWorkspaceToggle.textContent = eingeschaltet ? "Kopf, Fuß & Navigation einblenden" : "Gesamte Fläche nutzen";
     websiteStudioWorkspaceToggle.setAttribute("aria-pressed", String(eingeschaltet));
