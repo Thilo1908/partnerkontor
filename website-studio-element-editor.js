@@ -80,6 +80,7 @@
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:""};
+  let codeCounts = {html:0,css:0,js:0};
 
   function getDoc(){try{return frame.contentDocument;}catch(_){return null;}}
   function removeHighlight(){
