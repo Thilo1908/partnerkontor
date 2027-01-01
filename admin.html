@@ -1877,9 +1877,43 @@ footer { color:#52677b; }
 <button data-badge-key="placements" data-page="placements" disabled="" type="button">Vermittlungen</button>
 <button data-badge-key="commissions" data-page="commissions" type="button">Provisionen</button>
 <button data-badge-key="finance" data-page="finance" type="button">Finanzverwaltung</button>
+<button data-badge-key="layout" data-page="layout" type="button">Layoutverwaltung</button>
 <button data-badge-key="overview" data-page="overview" disabled="" type="button">Plattformübersicht</button>
 <button id="navBack" type="button">Zurück</button>
 </nav>
+<section class="hidden" id="layoutSection">
+<div class="toolbar">
+<h2>Layoutverwaltung</h2>
+<button class="secondary" type="button" id="backDashboardFromLayout">Zurück zur Übersicht</button>
+</div>
+<div class="panel">
+<h3>Gemeinsames Grundlayout</h3>
+<p>Hier wird die zentrale Gestaltung von PARTNERKONTOR verwaltet. Kopfbereich, linke Navigation, Inhaltsfläche und Fußbereich sollen aus einer gemeinsamen Grundlage kommen. Die jeweilige Navigation, das Logo und der Seiteninhalt bleiben rollenbezogen.</p>
+<div class="message" role="status">Aktueller Stand: Die gemeinsame Layoutvorlage <strong>pk-layout.html</strong> ist vorbereitet, enthält derzeit aber noch keine Rahmenstruktur. Die bestehende Admin-Anmeldung und die Sitzungsprüfung bleiben bis zur schrittweisen Umstellung unverändert.</div>
+</div>
+<div class="panel">
+<h3>Bereiche und Vorschau</h3>
+<p>Über diese Links kannst du die vorhandenen Bereiche in einem neuen Tab öffnen. Die eigentliche gemeinsame Layoutvorschau wird ergänzt, sobald die Vorlage technisch eingebunden ist.</p>
+<div class="form-grid">
+<div class="card"><strong>Öffentlicher Bereich</strong><p>Startseite und öffentliche Seiten</p><a href="index.html" target="_blank" rel="noopener">Öffentliche Seite öffnen</a></div>
+<div class="card"><strong>Kundenbereich</strong><p>Kundenkonto und Kundenseiten</p><a href="customer.html" target="_blank" rel="noopener">Kundenseite öffnen</a></div>
+<div class="card"><strong>Partnerbereich</strong><p>Partnerkonto und Partnerseiten</p><a href="partner.html" target="_blank" rel="noopener">Partnerseite öffnen</a></div>
+<div class="card"><strong>Adminbereich</strong><p>Verwaltung und Adminseiten</p><a href="admin.html" target="_blank" rel="noopener">Adminseite öffnen</a></div>
+</div>
+</div>
+<div class="panel">
+<h3>Zentrale Layoutdateien</h3>
+<table>
+<tbody>
+<tr><th>Layout-Grundlage</th><td><code>pk-layout.html</code></td><td>Gemeinsamer Rahmen – wird als nächster Schritt aufgebaut</td></tr>
+<tr><th>Navigation</th><td><code>navigation.js</code></td><td>Zentrale Einbindung und Rollenlogik</td></tr>
+<tr><th>Gemeinsame Gestaltung</th><td><code>navigation.css</code></td><td>Rahmen, Kopf, Seitenleiste und Fuß</td></tr>
+<tr><th>Admin-Menü</th><td><code>admin-navigation.html</code></td><td>Admin-spezifische Menüpunkte</td></tr>
+</tbody>
+</table>
+<p class="message">In dieser ersten Ausbaustufe ist die Ansicht eine Übersicht. Änderungen am Layout selbst sind noch nicht freigeschaltet, damit die bestehende Gestaltung nicht versehentlich verändert wird.</p>
+</div>
+</section>
 <section id="adminWelcomeSection" class="admin-welcome-panel panel">
   <h1>Willkommen im Verwaltungsbereich</h1>
   <p>Hier verwalten Sie PARTNERKONTOR zentral. Wählen Sie links einen Verwaltungsbereich oder einen Plattformbereich aus.</p>
@@ -2632,6 +2666,7 @@ async function navigateAdmin(page, remember = true) {
   const commissionSection = document.getElementById("commissionSection");
   const financeSection = document.getElementById("financeSection");
   const adminSettingsSection = document.getElementById("adminSettingsSection");
+  const layoutSection = document.getElementById("layoutSection");
 const notebookSection = document.getElementById("notebookSection");
   
   welcomeSection?.classList.toggle("hidden", page !== "home");
@@ -2646,6 +2681,7 @@ const notebookSection = document.getElementById("notebookSection");
   commissionSection.classList.add("hidden");
   financeSection.classList.add("hidden");
   adminSettingsSection.classList.add("hidden");
+  layoutSection?.classList.add("hidden");
 
   document.querySelectorAll("#adminNavigation button[data-page]")
     .forEach(button => {
@@ -2717,11 +2753,16 @@ const notebookSection = document.getElementById("notebookSection");
   if (page === "settings") {
     adminSettingsSection.classList.remove("hidden");
   }
+
+  if (page === "layout") {
+    layoutSection?.classList.remove("hidden");
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
   await aktualisiereAdminZaehler();
 }
 
 document.getElementById("backDashboardFromFinance")?.addEventListener("click", () => navigateAdmin("home"));
+document.getElementById("backDashboardFromLayout")?.addEventListener("click", () => navigateAdmin("home"));
 
 const adminNavigation = document.getElementById("adminNavigation");
 
