@@ -291,42 +291,57 @@
     }
     return result+escapeCodeHtml(raw.slice(b));
   }
-  function highlightCodeText(tab){
-    const raw=code[tab]||"";
-    const terms=[];
-    const el=selectedElement;
-    if(el){
-      if(tab==="css"){
-        terms.push(el.tagName.toLowerCase());
-        if(el.id)terms.push("#"+el.id);
-        [...el.classList].forEach(c=>{if(c)terms.push("."+c);});
-      }else if(tab==="js"){
-        if(el.id){
-          terms.push(el.id);
-          terms.push("getElementById");
-          terms.push("querySelector");
-        }
-        [...el.classList].forEach(c=>{if(c)terms.push(c);});
-        terms.push(el.tagName.toLowerCase());
+  function highlightJavaScriptReferences(raw,el){
+    if(!el)return escapeCodeHtml(raw);
+    const id=el.id||"", classes=[...el.classList].filter(Boolean), tag=el.tagName.toLowerCase();
+    const esc=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,"\\$&");
+    const quote=s=>"(?:['"])"+esc(s)+"(?:['"])";
+    const selectors=[];
+    if(id)selectors.push("#"+id);
+    classes.forEach(c=>selectors.push("."+c));
+    const calls=[];
+    if(id)calls.push("getElementById\\s*\\(\\s*"+quote(id)+"\\s*\\)");
+    if(selectors.length)calls.push("querySelector(?:All)?\\s*\\(\\s*"+quote(selectors.join("|"))+"\\s*\\)");
+    const selectorLinePattern=calls.length?new RegExp("(?:\\b"+calls.join("|\\b")+")"):null;
+    const lines=raw.split("\n"), bindVars=new Set(), marked=new Set();
+    lines.forEach((line,i)=>{
+      if(selectorLinePattern&&selectorLinePattern.test(line)){
+        marked.add(i);
+        const lhs=line.match(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/);
+        if(lhs)bindVars.add(lhs[1]);
       }
+      if(id&&new RegExp("\\b"+esc(id)+"\\b").test(line)&&/getElementById|querySelector|setAttribute|textContent|innerHTML|innerText|classList|\\.style\\b/.test(line))marked.add(i);
+      if(classes.some(c=>line.includes(c))&&/querySelector|classList|className|setAttribute/.test(line))marked.add(i);
+    });
+    if(bindVars.size){
+      const vars=[...bindVars].map(esc);
+      const mutation=new RegExp("\\b(?:"+vars.join("|")+")\\s*(?:\\.\\s*(?:textContent|innerHTML|innerText|outerHTML|className|classList|style|hidden|value|src|href|setAttribute|removeAttribute|append|appendChild|replaceChildren|insertAdjacentHTML)\\b|\\s*\\[)");
+      lines.forEach((line,i)=>{if(mutation.test(line))marked.add(i);});
+    }
+    if(!marked.size){
+      const tagPattern=new RegExp("(?:createElement\\s*\\(\\s*['"]"+tag+"['"]\\s*\\)|querySelector(?:All)?\\s*\\(\\s*['"]"+tag+"(?:[.#\\[][^'"]*)?['"]\\s*\\))");
+      lines.forEach((line,i)=>{if(tagPattern.test(line))marked.add(i);});
+    }
+    if(!marked.size)return escapeCodeHtml(raw);
+    return lines.map((line,i)=>marked.has(i)?'<span class="pk-code-selected">'+escapeCodeHtml(line)+'</span>':escapeCodeHtml(line)).join("\n");
+  }
+  function highlightCodeText(tab){
+    const raw=code[tab]||"", el=selectedElement;
+    if(tab==="js")return highlightJavaScriptReferences(raw,el);
+    const terms=[];
+    if(el&&tab==="css"){
+      terms.push(el.tagName.toLowerCase());
+      if(el.id)terms.push("#"+el.id);
+      [...el.classList].forEach(c=>{if(c)terms.push("."+c);});
     }
     const unique=[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length);
     if(!unique.length)return escapeCodeHtml(raw);
-    const escaped=unique.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
-    let regex;
-    if(tab==="css"){
-      // Selektorbestandteile markieren; Treffer aus der passenden Regel werden gelb.
-      regex=new RegExp(escaped.join("|"),"g");
-    }else{
-      // JavaScript-Verweise auf ID, Klassen und Elementtyp markieren.
-      regex=new RegExp(escaped.join("|"),"g");
-    }
+    const escaped=unique.map(s=>s.replace(/[.*+?^{}()|[\]\\$]/g,"\\$&"));
+    const regex=new RegExp(escaped.join("|"),"g");
     let out="",last=0,m;
     while((m=regex.exec(raw))!==null){
       out+=escapeCodeHtml(raw.slice(last,m.index));
-      const exact=el && ((m[0]==="#"+el.id)||(m[0]==="."+[...el.classList].find(c=>"."+c===m[0])));
-      const cls=tab==="css"?"pk-code-word":"pk-code-selected";
-      out+='<span class="'+cls+'">'+escapeCodeHtml(m[0])+'</span>';
+      out+='<span class="pk-code-word">'+escapeCodeHtml(m[0])+'</span>';
       last=m.index+m[0].length;
       if(!m[0].length)regex.lastIndex++;
     }
