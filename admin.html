@@ -2928,7 +2928,12 @@ function schalteWebsiteStudioVollflaeche(aktiv) {
   const eingeschaltet = Boolean(aktiv);
   const adminMain = document.getElementById("pk-main-kachel");
   const pageContent = document.getElementById("pk-page-content");
+  const adminFooter = document.querySelector("body > footer");
   document.body.classList.toggle("website-studio-fullscreen", eingeschaltet);
+  if (adminFooter) {
+    if (eingeschaltet) adminFooter.style.setProperty("display", "none", "important");
+    else adminFooter.style.removeProperty("display");
+  }
   // Inline-Overrides verhindern, dass spätere gemeinsame Admin-CSS-Regeln
   // den reservierten linken Navigationsabstand im Vollflächenmodus zurücksetzen.
   if (eingeschaltet) {
