@@ -575,6 +575,34 @@ body > footer .footer-links a:hover { color:#b99045; }
 #websiteStudioGuidePanel summary{cursor:pointer;line-height:1.45}
 #websiteStudioGuidePanel details p,#websiteStudioGuidePanel details ol{margin:12px 0 2px;line-height:1.6}
 @media(max-width:650px){.website-studio-heading{align-items:flex-start;flex-direction:column}.website-studio-heading-actions{width:100%}.website-studio-heading-actions button{flex:1}}
+/* Website-Arbeitsplatz: optionaler Vollflächenmodus ohne Kopf, Fuß und Navigation. */
+body[data-pk-admin-shell="true"].website-studio-fullscreen{
+  padding:0!important;
+  overflow:auto!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen>.pk-partner-top,
+body[data-pk-admin-shell="true"].website-studio-fullscreen>.pk-partner-sidebar,
+body[data-pk-admin-shell="true"].website-studio-fullscreen>.pk-admin-footer,
+body[data-pk-admin-shell="true"].website-studio-fullscreen>footer{
+  display:none!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main{
+  width:100%!important;max-width:none!important;min-height:100vh!important;min-height:100dvh!important;
+  height:auto!important;margin:0!important;padding:18px 24px 36px!important;
+  overflow:visible!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioWorkspaceToggle{
+  position:fixed!important;z-index:20000!important;top:12px!important;right:16px!important;
+  box-shadow:0 3px 14px #17364b30!important;
+}
+body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{
+  padding-right:210px;
+}
+@media(max-width:700px){
+ body[data-pk-admin-shell="true"].website-studio-fullscreen>main#pk-main-kachel.pk-admin-main{padding:62px 10px 24px!important}
+ body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioWorkspaceToggle{top:10px!important;right:10px!important}
+ body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{padding-right:0}
+}
 </style>
 <style id="pk-industries-hamburger-mobile-css">
 @media (max-width: 760px) {
@@ -1935,7 +1963,8 @@ footer { color:#52677b; }
   <div class="toolbar website-studio-heading">
     <h2>Website-Arbeitsplatz</h2>
     <div class="website-studio-heading-actions">
-      <button class="secondary" type="button" id="websiteStudioGuideToggle" aria-expanded="false" aria-controls="websiteStudioGuidePanel">Anleitung &amp; Hilfe</button>
+      <button class="secondary" type="button" id="websiteStudioWorkspaceToggle" aria-pressed="false">Gesamte Fläche nutzen</button>
+       <button class="secondary" type="button" id="websiteStudioGuideToggle" aria-expanded="false" aria-controls="websiteStudioGuidePanel">Anleitung &amp; Hilfe</button>
       <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
     </div>
   </div>
@@ -2867,6 +2896,24 @@ const notebookSection = document.getElementById("notebookSection");
 document.getElementById("backDashboardFromFinance")?.addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("backDashboardFromLayout")?.addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("backDashboardFromWebsiteStudio")?.addEventListener("click", () => navigateAdmin("home"));
+const websiteStudioWorkspaceToggle = document.getElementById("websiteStudioWorkspaceToggle");
+function schalteWebsiteStudioVollflaeche(aktiv) {
+  const eingeschaltet = Boolean(aktiv);
+  document.body.classList.toggle("website-studio-fullscreen", eingeschaltet);
+  if (websiteStudioWorkspaceToggle) {
+    websiteStudioWorkspaceToggle.textContent = eingeschaltet ? "Kopf, Fuß & Navigation einblenden" : "Gesamte Fläche nutzen";
+    websiteStudioWorkspaceToggle.setAttribute("aria-pressed", String(eingeschaltet));
+    websiteStudioWorkspaceToggle.title = eingeschaltet ? "Zur normalen Adminansicht zurückkehren" : "Kopfbereich, Fußbereich und Navigation ausblenden";
+  }
+}
+websiteStudioWorkspaceToggle?.addEventListener("click", () => {
+  schalteWebsiteStudioVollflaeche(!document.body.classList.contains("website-studio-fullscreen"));
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.body.classList.contains("website-studio-fullscreen")) {
+    schalteWebsiteStudioVollflaeche(false);
+  }
+});
 const websiteStudioGuidePanel = document.getElementById("websiteStudioGuidePanel");
 const websiteStudioGuideToggle = document.getElementById("websiteStudioGuideToggle");
 function schalteWebsiteStudioAnleitung(anzeigen) {
