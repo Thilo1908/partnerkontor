@@ -69,12 +69,12 @@
       <label>Seite <select id="pkElementCodePage"></select></label>
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
-      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button>
       <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
     <div class="pk-code-body">
       <div class="pk-code-note" id="pkElementCodeNote"></div>
-      <pre><code id="pkElementCodeOutput"></code></pre>
+      <pre id="pkElementCodePreview"><code id="pkElementCodeOutput"></code></pre><textarea id="pkElementHtmlEditor" spellcheck="false" aria-label="HTML-Code bearbeiten" style="display:none;width:100%;height:100%;min-height:0;resize:none;box-sizing:border-box;padding:16px;background:#142534;color:#a9d8ff;border:0;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;tab-size:2;"></textarea>
     </div>`;
   document.body.appendChild(dialog);
 
@@ -100,6 +100,10 @@
   dragHandle.addEventListener("pointercancel",stopDrag);
 
   const output = dialog.querySelector("#pkElementCodeOutput");
+  const htmlEditor=dialog.querySelector("#pkElementHtmlEditor");
+  const htmlEditButton=dialog.querySelector("#pkElementHtmlEdit");
+  const htmlApplyButton=dialog.querySelector("#pkElementHtmlApply");
+  let htmlEditing=false;
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
@@ -132,6 +136,7 @@
     status.textContent="Markiert: <"+el.tagName.toLowerCase()+">"+(el.id?" #"+el.id:"");
     // Codefenster bleibt geöffnet und wird unmittelbar auf das neu gewählte Element aktualisiert.
     if(dialog.classList.contains("open")) refreshOpenCode();
+    else openCode();
   }
   function onPreviewClick(e){
     if(!selecting)return;
@@ -219,7 +224,7 @@
   }
   function showTab(tab){
     if(tab==="html"){
-      output.innerHTML=highlightedHtml();
+      if(!htmlEditing) output.innerHTML=highlightedHtml();
       // Die markierte HTML-Stelle automatisch in das sichtbare Codefenster holen.
       requestAnimationFrame(()=>{
         const pre=output.closest("pre");
@@ -229,10 +234,11 @@
         // und vertikal in den tatsächlich sichtbaren Bereich des Codefensters.
         selected.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
       });
-    }else output.textContent=code[tab]||"";
+    }else { htmlEditing=false; htmlEditor.style.display="none"; dialog.querySelector("#pkElementCodePreview").style.display="block"; htmlEditButton.style.display="none"; htmlApplyButton.style.display="none"; output.textContent=code[tab]||""; }
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
-    note.textContent=tab==="html"?"Vollständiger HTML-Code der ausgewählten Seite. Das Element ist blau und ein darin markiertes Wort gelb hervorgehoben.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
+    if(tab==="html") htmlEditButton.style.display="inline-block";
+    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
   async function refreshOpenCode(){
     if(!selectedElement)return;
@@ -293,6 +299,37 @@
     if(dialog.classList.contains('open')&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==='js')showTab('js');
   }
 
+  htmlEditButton.addEventListener("click",()=>{
+    if(!dialog.classList.contains("open"))return;
+    htmlEditing=true;
+    htmlEditor.value=code.html;
+    dialog.querySelector("#pkElementCodePreview").style.display="none";
+    htmlEditor.style.display="block";
+    htmlEditButton.style.display="none";
+    htmlApplyButton.style.display="inline-block";
+    note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
+    htmlEditor.focus();
+  });
+  htmlApplyButton.addEventListener("click",()=>{
+    const d=getDoc();
+    if(!d){status.textContent="Vorschau nicht verfügbar.";return;}
+    const nextHtml=htmlEditor.value;
+    try{
+      const parsed=new DOMParser().parseFromString(nextHtml,"text/html");
+      if(!parsed.documentElement||!parsed.body)throw new Error("Ungültiges HTML-Dokument");
+      d.open();d.write(nextHtml);d.close();
+      selectedElement=null;selectedText="";htmlEditing=false;
+      code.html=nextHtml;code.selectionStart=-1;code.selectionEnd=-1;
+      htmlEditor.style.display="none";
+      dialog.querySelector("#pkElementCodePreview").style.display="block";
+      htmlEditButton.style.display="inline-block";htmlApplyButton.style.display="none";
+      output.textContent=nextHtml;
+      note.textContent="HTML wurde in die lokale Vorschau übernommen. GitHub wurde nicht verändert.";
+      status.textContent="HTML-Änderung in der lokalen Vorschau übernommen.";
+      selecting=false;detach();selectBtn.setAttribute("aria-pressed","false");
+      selectBtn.textContent="Element markieren";codeBtn.disabled=true;clearBtn.disabled=true;
+    }catch(err){note.textContent="HTML konnte nicht übernommen werden: "+err.message;}
+  });
   pageButton.addEventListener("click",()=>{
     document.getElementById("websiteStudioPageChoices")?.scrollIntoView({behavior:"smooth",block:"center"});
     pageSelect.focus();
