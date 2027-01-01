@@ -214,8 +214,21 @@
     return result+escapeCodeHtml(raw.slice(b));
   }
   function showTab(tab){
-    if(tab==="html")output.innerHTML=highlightedHtml();
-    else output.textContent=code[tab]||"";
+    if(tab==="html"){
+      output.innerHTML=highlightedHtml();
+      // Die markierte HTML-Stelle automatisch in das sichtbare Codefenster holen.
+      requestAnimationFrame(()=>{
+        const pre=output.closest("pre");
+        const selected=output.querySelector(".pk-code-selected");
+        if(!pre||!selected)return;
+        const range=document.createRange();
+        range.selectNodeContents(selected);
+        const rect=range.getBoundingClientRect();
+        const preRect=pre.getBoundingClientRect();
+        pre.scrollTop+=rect.top-preRect.top-14;
+        pre.scrollLeft+=rect.left-preRect.left-14;
+      });
+    }else output.textContent=code[tab]||"";
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     note.textContent=tab==="html"?"Vollständiger HTML-Code der ausgewählten Seite. Das Element ist blau und ein darin markiertes Wort gelb hervorgehoben.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
