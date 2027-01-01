@@ -2945,16 +2945,26 @@ function schalteWebsiteStudioVollflaeche(aktiv) {
       adminMain.style.setProperty("max-width", "none", "important");
       adminMain.style.setProperty("margin", "0", "important");
       adminMain.style.setProperty("transform", "none", "important");
+      adminMain.style.setProperty("box-sizing", "border-box", "important");
+      adminMain.style.setProperty("height", "100dvh", "important");
+      adminMain.style.setProperty("max-height", "100dvh", "important");
+      adminMain.style.setProperty("overflow-x", "hidden", "important");
+      adminMain.style.setProperty("overflow-y", "auto", "important");
+      adminMain.style.setProperty("overscroll-behavior-y", "contain", "important");
+      adminMain.style.setProperty("-webkit-overflow-scrolling", "touch", "important");
     }
     if (pageContent) {
       pageContent.style.setProperty("width", "100%", "important");
       pageContent.style.setProperty("max-width", "none", "important");
       pageContent.style.setProperty("margin", "0", "important");
       pageContent.style.setProperty("padding", "0", "important");
+      pageContent.style.setProperty("height", "auto", "important");
+      pageContent.style.setProperty("min-height", "100%", "important");
+      pageContent.style.setProperty("overflow", "visible", "important");
     }
   } else {
-    ["padding","margin","width","height"].forEach(p => document.body.style.removeProperty(p));
-    if (adminMain) ["position","inset","left","right","width","max-width","margin","transform"].forEach(p => adminMain.style.removeProperty(p));
+    ["padding","margin","width","height","overflow"].forEach(p => document.body.style.removeProperty(p));
+    if (adminMain) ["position","inset","left","right","width","max-width","margin","transform","box-sizing","height","max-height","overflow-x","overflow-y","overscroll-behavior-y","-webkit-overflow-scrolling"].forEach(p => adminMain.style.removeProperty(p));
     if (pageContent) ["width","max-width","margin","padding"].forEach(p => pageContent.style.removeProperty(p));
   }
   if (websiteStudioWorkspaceToggle) {
