@@ -45,6 +45,7 @@
   toolbar.innerHTML = `
     <button type="button" id="pkElementPageButton">Seite auswählen</button>
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
+    <button type="button" id="pkElementCheckButton">Seite prüfen</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
     <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>
@@ -59,6 +60,93 @@
     pageHeading.parentNode.insertBefore(row, pageHeading);
     row.append(pageHeading, toolbar);
   } else wrap.parentNode.insertBefore(toolbar, wrap);
+
+
+  const checkButton=toolbar.querySelector("#pkElementCheckButton");
+  let lastSuccessfulCheck=null;
+  function currentPageSource(){return serializePreview();}
+  async function checkCurrentPage(){
+    const d=getDoc();
+    const errors=[],warnings=[],passed=[];
+    if(!d){errors.push("Vorschau ist nicht erreichbar (möglicherweise externe Domain).");return {ok:false,errors,warnings,passed};}
+    const html=currentPageSource();
+    if(!html){errors.push("Der HTML-Inhalt der Vorschau ist leer.");return {ok:false,errors,warnings,passed};}
+    const parsed=new DOMParser().parseFromString(html,"text/html");
+    if(!parsed.documentElement)errors.push("HTML-Dokumentstruktur fehlt.");
+    else passed.push("HTML-Dokumentstruktur vorhanden");
+    if(!parsed.head)errors.push("HEAD-Bereich fehlt.");
+    if(!parsed.body)errors.push("BODY-Bereich fehlt.");
+    const ids=[...parsed.querySelectorAll("[id]")].map(e=>e.id);
+    const duplicates=ids.filter((id,i)=>ids.indexOf(id)!==i);
+    [...new Set(duplicates)].forEach(id=>errors.push("Doppelte ID: "+id));
+    if(!duplicates.length)passed.push("Keine doppelten Element-IDs");
+    parsed.querySelectorAll("img").forEach((img,i)=>{if(!img.hasAttribute("alt"))warnings.push("Bild "+(i+1)+" hat keinen ALT-Text.");});
+    parsed.querySelectorAll("a[href]").forEach(a=>{
+      const href=a.getAttribute("href")||"";
+      if(!href.trim())errors.push("Leerer Link an: "+(a.textContent.trim().slice(0,50)||"unbeschriftetem Link"));
+      else if(href.startsWith("#")&&!parsed.getElementById(decodeURIComponent(href.slice(1))))warnings.push("Sprungziel fehlt: "+href);
+      else if(/^javascript:/i.test(href))warnings.push("JavaScript-Link gefunden: "+href.slice(0,60));
+    });
+    if(!parsed.querySelector("title")?.textContent.trim())warnings.push("Seitentitel fehlt oder ist leer.");
+    const cssSources=[];
+    parsed.querySelectorAll("style").forEach((el,i)=>cssSources.push({name:"Inline-CSS "+(i+1),text:el.textContent||""}));
+    for(const link of [...parsed.querySelectorAll('link[rel~="stylesheet"][href]')]){
+      try{
+        const url=new URL(link.getAttribute("href"),d.baseURI);
+        if(url.origin!==location.origin){warnings.push("Externes Stylesheet nicht vollständig prüfbar: "+url.href);continue;}
+        const response=await fetch(url.href,{credentials:"same-origin"});
+        if(!response.ok)throw new Error("HTTP "+response.status);
+        cssSources.push({name:url.pathname,text:await response.text()});
+      }catch(err){errors.push("Stylesheet nicht ladbar: "+link.getAttribute("href")+" ("+err.message+")");}
+    }
+    let cssOK=0;
+    for(const css of cssSources){
+      try{const sheet=new CSSStyleSheet();sheet.replaceSync(css.text);cssOK++;}
+      catch(err){errors.push("CSS-Fehler in "+css.name+": "+err.message);}
+    }
+    if(cssSources.length&&cssOK===cssSources.length)passed.push(cssOK+" CSS-Quelle(n) syntaktisch geprüft");
+    else if(!cssSources.length)warnings.push("Keine CSS-Quelle gefunden.");
+    const jsSources=[];
+    parsed.querySelectorAll("script").forEach((el,i)=>{
+      if(el.src){jsSources.push({name:el.src,src:el.src,module:el.type==="module"});}
+      else if((el.textContent||"").trim())jsSources.push({name:"Inline-JavaScript "+(i+1),text:el.textContent,module:el.type==="module"});
+    });
+    let jsOK=0;
+    for(const item of jsSources){
+      try{
+        let textSource=item.text||"";
+        if(item.src){
+          const url=new URL(item.src,d.baseURI);
+          if(url.origin!==location.origin){warnings.push("JavaScript extern und nicht vollständig prüfbar: "+url.href);continue;}
+          const response=await fetch(url.href,{credentials:"same-origin"});
+          if(!response.ok)throw new Error("HTTP "+response.status);
+          textSource=await response.text();
+        }
+        if(item.module){
+          if(/(^|\\n)\\s*(import|export)\\s/m.test(textSource)){warnings.push("Modulskript nur teilweise geprüft (Import/Export): "+item.name);continue;}
+        }
+        // Kompilierung prüft Syntax, führt den Code aber nicht aus.
+        new Function(textSource);
+        jsOK++;
+      }catch(err){errors.push("JavaScript-Fehler in "+item.name+": "+err.message);}
+    }
+    if(jsSources.length&&jsOK)passed.push(jsOK+" JavaScript-Quelle(n) auf Syntax geprüft");
+    else if(!jsSources.length)passed.push("Keine JavaScript-Dateien eingebunden");
+    if(d.querySelectorAll("script[src]").length!==parsed.querySelectorAll("script[src]").length)warnings.push("Die Vorschau enthält dynamisch eingefügte Skripte; diese können von der statischen Prüfung abweichen.");
+    return {ok:errors.length===0,errors,warnings,passed,html};
+  }
+  checkButton.addEventListener("click",async()=>{
+    checkButton.disabled=true;checkButton.textContent="Prüfung läuft …";
+    status.textContent="Seite wird geprüft. JavaScript wird dabei nicht ausgeführt.";
+    try{
+      const result=await checkCurrentPage();
+      lastSuccessfulCheck=result.ok?result.html:null;
+      const lines=["PRÜFBERICHT: "+(result.ok?"BESTANDEN":"NICHT BESTANDEN"),"", "ERFOLGREICHE PRÜFUNGEN",...(result.passed.length?result.passed.map(x=>"✓ "+x):["– Keine"]), "", "FEHLER",...(result.errors.length?result.errors.map(x=>"✗ "+x):["Keine"]), "", "WARNUNGEN",...(result.warnings.length?result.warnings.map(x=>"! "+x):["Keine"]), "", "Hinweis: Die Prüfung ist eine technische Vorprüfung. Sie ersetzt keinen vollständigen Funktionstest im Browser und keine fachliche Codeprüfung."];
+      alert(lines.join("\\n"));
+      status.textContent=result.ok?"Seite-Prüfung bestanden. Veröffentlichung ist für diesen unveränderten Stand freigegeben.":"Seite-Prüfung nicht bestanden. GitHub-Veröffentlichung bleibt gesperrt.";
+    }catch(err){lastSuccessfulCheck=null;status.textContent="Prüfung konnte nicht abgeschlossen werden: "+err.message;alert("Prüfung fehlgeschlagen: "+err.message);}
+    finally{checkButton.disabled=false;checkButton.textContent="Seite prüfen";}
+  });
 
   const pageButton = toolbar.querySelector("#pkElementPageButton");
   const selectBtn = toolbar.querySelector("#pkElementSelectButton");
@@ -476,7 +564,8 @@
     try{const parsed=new CSSStyleSheet();parsed.replaceSync(cssEditor.value);pushUndo();let style=d.getElementById("pk-studio-user-css");if(!style){style=d.createElement("style");style.id="pk-studio-user-css";d.head.append(style);}style.textContent=cssEditor.value;code.css=cssEditor.value;codeCounts.css=code.css.length;cssEditor.style.display="none";dialog.querySelector("#pkElementCodePreview").style.display="block";cssApplyButton.style.display="none";cssEditButton.style.display="inline-block";output.textContent=code.css;status.textContent="CSS lokal übernommen. GitHub unverändert.";note.textContent="CSS ist in der lokalen Vorschau aktiv. Du kannst beliebig oft Änderungen übernehmen und rückgängig machen.";scheduleLocalSave();}
     catch(err){note.textContent="CSS-Fehler: "+err.message+" – Änderung wurde nicht übernommen.";}
   });
-  undoButton.addEventListener("click",undoPreview);\n  toolbarUndoButton.addEventListener("click",undoPreview);
+  undoButton.addEventListener("click",undoPreview);
+  toolbarUndoButton.addEventListener("click",undoPreview);
   htmlEditButton.addEventListener("click",()=>{
     if(!dialog.classList.contains("open"))return;
     htmlEditing=true;
@@ -564,6 +653,7 @@
       html=saved?.html||serializePreview();
     }catch(_){html=serializePreview();}
     if(!html){status.textContent="Kein lokaler Seiteninhalt vorhanden.";return;}
+    if(lastSuccessfulCheck!==html){status.textContent="Vor der GitHub-Veröffentlichung muss genau dieser Seitenstand erfolgreich über „Seite prüfen“ geprüft werden.";alert("Bitte zuerst „Seite prüfen“ ausführen. Nach jeder Änderung ist eine erneute Prüfung erforderlich.");return;}
     const confirmed=confirm("GitHub-Veröffentlichung bestätigen?\\n\\nRepository: Thilo1908/partnerkontor\\nDatei: "+path+"\\n\\nDie lokale Vorschau wird auf dem Hauptbranch veröffentlicht. customer.html bleibt gesperrt.");
     if(!confirmed)return;
     const second=prompt("Zur endgültigen Freigabe bitte GITHUB FREIGEBEN eingeben:");
@@ -592,7 +682,8 @@
     selecting=false;detach();
     selectBtn.setAttribute("aria-pressed","false");
     selectBtn.textContent="Element markieren";
-    pushUndo();\n    selectedElement.contentEditable="true";
+    pushUndo();
+    selectedElement.contentEditable="true";
     selectedElement.spellcheck=true;
     directEditing=true;
     directEditBtn.setAttribute("aria-pressed","true");
