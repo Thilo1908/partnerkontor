@@ -36,6 +36,8 @@
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
     #pkElementCodeOutput .pk-code-selected{background:rgba(66,145,205,.34);outline:1px solid #6fa8d4;border-radius:3px}
     #pkElementCodeOutput .pk-code-word{background:#f4c84b;color:#172b3a;font-weight:800;border-radius:3px;padding:0 2px}
+    #pkElementHtmlEditor::selection{background:#2f79b8;color:#fff}
+    #pkElementHtmlSelectionCode .pk-code-selected{background:rgba(66,145,205,.45);outline:1px solid #6fa8d4;border-radius:3px}
     @media(max-width:700px){#pkElementCodeDialog{top:2vh;left:2vw;width:96vw;height:90vh}#pkElementCodeDialog header{align-items:center;flex-direction:row}}
   `;
   document.head.appendChild(style);
@@ -366,7 +368,6 @@
   function buildPageHtml(){
     const d=getDoc();
     if(!d || !selectedElement) return {raw:d?.documentElement?.outerHTML||"",start:-1,end:-1};
-    // Den ausgewählten Knoten im Klon über seinen Pfad ab documentElement finden.
     const path=[];
     let node=selectedElement;
     while(node && node!==d.documentElement){
@@ -379,18 +380,20 @@
     let cloneNode=cloneRoot;
     for(const index of path)cloneNode=cloneNode?.childNodes?.[index];
     if(!cloneNode || cloneNode.nodeType!==1)return {raw:d.documentElement.outerHTML,start:-1,end:-1};
-    const marker=' data-pk-code-focus="pk-focus-marker"';
-    cloneNode.setAttribute("data-pk-code-focus","pk-focus-marker");
-    const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\\n" : "";
+    const markerName="data-pk-code-focus";
+    cloneNode.setAttribute(markerName,"pk-focus-marker");
+    const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\n" : "";
     const markedHtml=cloneRoot.outerHTML;
-    const elementHtml=cloneNode.outerHTML;
-    const localStart=markedHtml.indexOf(elementHtml);
-    if(localStart<0)return {raw:doctype+markedHtml,start:-1,end:-1};
-    const markerAt=markedHtml.indexOf(marker,localStart);
-    const cleanHtml=markerAt>=0?markedHtml.slice(0,markerAt)+markedHtml.slice(markerAt+marker.length):markedHtml;
-    const start=doctype.length+localStart;
-    const end=start+elementHtml.length-(markerAt>=0?marker.length:0);
-    return {raw:doctype+cleanHtml,start,end};
+    const markerText=' '+markerName+'="pk-focus-marker"';
+    const markerAt=markedHtml.indexOf(markerText);
+    if(markerAt<0)return {raw:doctype+markedHtml,start:-1,end:-1};
+    // Den Start direkt aus dem Marker im tatsächlich ausgewählten Klon bestimmen.
+    // So wird nicht versehentlich ein vorheriges, identisches Element getroffen.
+    const elementStart=markedHtml.lastIndexOf("<",markerAt);
+    const elementWithMarker=cloneNode.outerHTML;
+    const cleanElement=elementWithMarker.replace(markerText,"");
+    const cleanHtml=markedHtml.slice(0,markerAt)+markedHtml.slice(markerAt+markerText.length);
+    return {raw:doctype+cleanHtml,start:doctype.length+elementStart,end:doctype.length+elementStart+cleanElement.length};
   }
   function highlightedHtml(){
     const raw=code.html||"";
@@ -597,7 +600,7 @@
       htmlEditor.setSelectionRange(start,end);
       // Browser-Textarea: SelectionRange setzt den Cursorbereich; scrollTop wird
       // anhand der tatsächlichen Zeilenposition berechnet.
-      const line=(htmlEditor.value.slice(0,start).split("\\n").length)-1;
+      const line=(htmlEditor.value.slice(0,start).split("\n").length)-1;
       const style=getComputedStyle(htmlEditor);
       const lineHeight=parseFloat(style.lineHeight)||20;
       htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/2);
