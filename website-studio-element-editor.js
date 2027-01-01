@@ -79,7 +79,7 @@
       <label>Seite <select id="pkElementCodePage"></select></label>
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
-      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS-Schreibschutz aufheben / bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
       <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
     <div class="pk-code-body">
@@ -336,25 +336,20 @@
   function highlightCodeText(tab){
     const raw=code[tab]||"", el=selectedElement;
     if(tab==="js")return highlightJavaScriptReferences(raw,el);
-    const terms=[];
-    if(el&&tab==="css"){
-      terms.push(el.tagName.toLowerCase());
-      if(el.id)terms.push("#"+el.id);
-      [...el.classList].forEach(c=>{if(c)terms.push("."+c);});
+    if(tab==="css"){
+      const lines=raw.split("\n");
+      let inRule=false, out=[];
+      for(const line of lines){
+        const trimmed=line.trim();
+        if(trimmed.startsWith("/*")){out.push(escapeCodeHtml(line));continue;}
+        if(trimmed.includes("{"))inRule=true;
+        const isRule=inRule && trimmed.length>0;
+        out.push(isRule?'<span class="pk-code-selected">'+escapeCodeHtml(line)+'</span>':escapeCodeHtml(line));
+        if(trimmed.includes("}"))inRule=false;
+      }
+      return out.join("\n");
     }
-    const unique=[...new Set(terms)].filter(Boolean).sort((a,b)=>b.length-a.length);
-    if(!unique.length)return escapeCodeHtml(raw);
-    const escaped=unique.map(s=>s.replace(/[.*+?^{}()|[\]\\$]/g,"\\$&"));
-    const regex=new RegExp(escaped.join("|"),"g");
-    let out="",last=0,m;
-    while((m=regex.exec(raw))!==null){
-      out+=escapeCodeHtml(raw.slice(last,m.index));
-      out+='<span class="pk-code-word">'+escapeCodeHtml(m[0])+'</span>';
-      last=m.index+m[0].length;
-      if(!m[0].length)regex.lastIndex++;
-    }
-    out+=escapeCodeHtml(raw.slice(last));
-    return out;
+    return escapeCodeHtml(raw);
   }
   function scrollToCodeMark(){
     requestAnimationFrame(()=>{
@@ -453,7 +448,7 @@
 
   cssEditButton.addEventListener("click",()=>{
     if(!cssEditor){cssEditor=document.createElement("textarea");cssEditor.spellcheck=false;cssEditor.style.cssText="display:none;width:100%;height:100%;min-height:320px;box-sizing:border-box;padding:16px;background:#142534;color:#a9d8ff;border:0;font:13px/1.55 monospace;white-space:pre";dialog.querySelector(".pk-code-body").append(cssEditor);}
-    cssEditor.value=code.css;cssEditor.style.display="block";dialog.querySelector("#pkElementCodePreview").style.display="none";cssEditButton.style.display="none";cssApplyButton.style.display="inline-block";note.textContent="CSS-Schreibmodus eingeschaltet. Erst „CSS übernehmen“ aktiviert die Änderung in der lokalen Vorschau.";
+    cssEditor.value=code.css;cssEditor.style.display="block";cssEditor.focus();dialog.querySelector("#pkElementCodePreview").style.display="none";cssEditButton.style.display="none";cssApplyButton.style.display="inline-block";note.textContent="Schreibschutz ist aufgehoben. Du kannst CSS-Eigenschaften direkt ändern, zum Beispiel 3px in 1px. Mit „CSS übernehmen“ wird die Änderung nur lokal in der Vorschau aktiv.";
   });
   cssApplyButton.addEventListener("click",()=>{
     const d=getDoc();if(!d)return;
