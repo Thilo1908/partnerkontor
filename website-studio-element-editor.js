@@ -474,7 +474,18 @@
     htmlEditor.value=code.html;
     dialog.querySelector("#pkElementCodePreview").style.display="none";
     htmlEditor.style.display="block";
+    showHtmlSelectionMarker();
     htmlEditButton.style.display="none";
+    const markStart=Number.isInteger(code.selectionStart)?code.selectionStart:-1;
+    const markEnd=Number.isInteger(code.selectionEnd)?code.selectionEnd:-1;
+    if(markStart>=0 && markEnd>markStart && markEnd<=htmlEditor.value.length){
+      htmlEditor.focus();
+      htmlEditor.setSelectionRange(markStart,markEnd);
+      const before=htmlEditor.value.slice(0,markStart);
+      const line=(before.match(/\n/g)||[]).length;
+      const lineHeight=parseFloat(getComputedStyle(htmlEditor).lineHeight)||18;
+      htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/3);
+    }
     htmlApplyButton.style.display="inline-block";
     note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
     htmlEditor.focus();
