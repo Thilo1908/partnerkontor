@@ -114,6 +114,18 @@
   const htmlEditButton=dialog.querySelector("#pkElementHtmlEdit");
   const htmlApplyButton=dialog.querySelector("#pkElementHtmlApply");
   let htmlEditing=false;
+  let htmlMarkPreview=null;
+  function showHtmlSelectionMarker(){
+    if(!htmlMarkPreview){
+      htmlMarkPreview=document.createElement("div");
+      htmlMarkPreview.id="pkElementHtmlSelectionMarker";
+      htmlMarkPreview.style.cssText="max-height:150px;overflow:auto;white-space:pre-wrap;box-sizing:border-box;padding:10px 14px;background:#20384a;color:#c9e6fa;border-bottom:2px solid #d5ad42;font:12px/1.5 ui-monospace,monospace";
+      htmlEditor.parentNode.insertBefore(htmlMarkPreview,htmlEditor);
+    }
+    htmlMarkPreview.innerHTML=highlightedHtml();
+    htmlMarkPreview.style.display="block";
+  }
+
   const cssEditButton=dialog.querySelector("#pkElementCssEdit");
   const cssApplyButton=dialog.querySelector("#pkElementCssApply");
   const undoButton=dialog.querySelector("#pkElementUndo");
