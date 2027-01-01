@@ -62,7 +62,7 @@
   dialog.id = "pkElementCodeDialog";
   dialog.setAttribute("role","dialog");
   dialog.setAttribute("aria-modal","true");
-  dialog.setAttribute("aria-label","Quellcode des ausgewählten Elements");
+  dialog.setAttribute("aria-label","Vollständiger Quellcode der ausgewählten Seite");
   dialog.innerHTML = `
     <header><strong>Code des ausgewählten Elements</strong><button type="button" id="pkElementCodeClose">Schließen</button></header>
     <nav>
@@ -102,7 +102,7 @@
   const output = dialog.querySelector("#pkElementCodeOutput");
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
-  let code = {html:"",css:"",js:""};
+  let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
   let codeCounts = {html:0,css:0,js:0};
   let selectedText = "";
 
@@ -170,35 +170,56 @@
   function escapeCodeHtml(value){
     return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
+  function buildPageHtml(){
+    const d=getDoc();
+    if(!d || !selectedElement) return {raw:d?.documentElement?.outerHTML||"",start:-1,end:-1};
+    // Den ausgewählten Knoten im Dokument-Klon über seinen DOM-Pfad wiederfinden.
+    const path=[];
+    let node=selectedElement;
+    while(node && node!==d.documentElement){
+      const parent=node.parentNode;
+      if(!parent) break;
+      path.unshift(Array.prototype.indexOf.call(parent.childNodes,node));
+      node=parent;
+    }
+    const cloneDoc=d.cloneNode(true);
+    let cloneNode=cloneDoc.documentElement;
+    for(const index of path) cloneNode=cloneNode?.childNodes?.[index];
+    if(!cloneNode || cloneNode.nodeType!==1) return {raw:d.documentElement.outerHTML,start:-1,end:-1};
+    cloneNode.setAttribute("data-pk-code-focus","pk-focus-marker");
+    const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\\n" : "";
+    const raw=doctype+cloneDoc.documentElement.outerHTML;
+    const elementHtml=cloneNode.outerHTML;
+    const start=raw.indexOf(elementHtml);
+    return {raw,start,end:start<0?-1:start+elementHtml.length};
+  }
   function highlightedHtml(){
     const raw=code.html||"";
-    if(!selectedText)return escapeCodeHtml(raw);
-    const wordAt=raw.indexOf(selectedText);
-    if(wordAt<0)return escapeCodeHtml(raw);
-    const before=raw.slice(0,wordAt);
-    const tags=[...before.matchAll(/<([a-z][\w-]*)\b[^>]*>/gi)];
-    const last=tags[tags.length-1];
-    if(!last)return escapeCodeHtml(raw);
-    const tag=last[1],open=last.index,openEnd=open+last[0].length;
-    const closeAt=raw.indexOf("</"+tag+">",wordAt+selectedText.length);
-    if(openEnd>wordAt||closeAt<0)return escapeCodeHtml(raw);
-    const end=closeAt+tag.length+3,wordEnd=wordAt+selectedText.length;
-    return escapeCodeHtml(raw.slice(0,open))+
-      '<span class="pk-code-selected">'+escapeCodeHtml(raw.slice(open,wordAt))+
-      '<span class="pk-code-word">'+escapeCodeHtml(selectedText)+'</span>'+
-      escapeCodeHtml(raw.slice(wordEnd,end))+'</span>'+escapeCodeHtml(raw.slice(end));
+    const a=code.selectionStart, b=code.selectionEnd;
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b<=a||b>raw.length) return escapeCodeHtml(raw);
+    const wordAt=selectedText ? raw.indexOf(selectedText,a) : -1;
+    const wordEnd=wordAt>=a && wordAt<b ? wordAt+selectedText.length : -1;
+    let result=escapeCodeHtml(raw.slice(0,a));
+    if(wordEnd>a){
+      result+='<span class="pk-code-selected">'+escapeCodeHtml(raw.slice(a,wordAt))+
+        '<span class="pk-code-word">'+escapeCodeHtml(raw.slice(wordAt,wordEnd))+'</span>'+
+        escapeCodeHtml(raw.slice(wordEnd,b))+'</span>';
+    }else{
+      result+='<span class="pk-code-selected">'+escapeCodeHtml(raw.slice(a,b))+'</span>';
+    }
+    return result+escapeCodeHtml(raw.slice(b));
   }
   function showTab(tab){
     if(tab==="html")output.innerHTML=highlightedHtml();
     else output.textContent=code[tab]||"";
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
-    note.textContent=tab==="html"?"Vollständiger HTML-Code des markierten Elements einschließlich seiner Kindelemente.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
+    note.textContent=tab==="html"?"Vollständiger HTML-Code der ausgewählten Seite. Das Element ist blau und ein darin markiertes Wort gelb hervorgehoben.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
   async function openCode(){
     if(!selectedElement)return;
     const d=getDoc();
-    code.html=selectedElement.outerHTML;
+    const pageHtml=buildPageHtml();\n    code.html=pageHtml.raw;\n    code.selectionStart=pageHtml.start;\n    code.selectionEnd=pageHtml.end;
     const cssParts=[];
     const inaccessible=[];
     if(d){
