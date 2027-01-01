@@ -579,18 +579,8 @@
     htmlEditor.style.display="block";
     showHtmlSelectionMarker();
     htmlEditButton.style.display="none";
-    const markStart=Number.isInteger(code.selectionStart)?code.selectionStart:-1;
-    const markEnd=Number.isInteger(code.selectionEnd)?code.selectionEnd:-1;
-    if(markStart>=0 && markEnd>markStart && markEnd<=htmlEditor.value.length){
-      htmlEditor.focus();
-      htmlEditor.setSelectionRange(markStart,markEnd);
-      const before=htmlEditor.value.slice(0,markStart);
-      const line=(before.match(/\n/g)||[]).length;
-      const lineHeight=parseFloat(getComputedStyle(htmlEditor).lineHeight)||18;
-      htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/3);
-    }
     htmlApplyButton.style.display="inline-block";
-    note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
+    note.textContent="Bearbeitungsmodus: Der ausgewählte HTML-Bereich ist oberhalb blau markiert. Der Cursor springt an dessen Anfang; die Vorschau-Markierung zeigt den gesamten Bereich.";
     htmlEditor.style.display="block";
     const jumpToSelectedHtml=()=>{
       const start=code.selectionStart,end=code.selectionEnd;
@@ -598,19 +588,20 @@
         note.textContent="Kein genauer Elementbereich gefunden. Bitte zuerst ein Element in der Vorschau markieren und dann HTML bearbeiten.";
         return;
       }
+      // Eine große Textauswahl scrollt in manchen Browsern bis zu ihrem Ende.
+      // Deshalb nur den Cursor an den Anfang setzen; die blaue Bereichsmarkierung
+      // bleibt im separaten HTML-Markierungsfeld vollständig sichtbar.
       htmlEditor.focus({preventScroll:true});
-      htmlEditor.setSelectionRange(start,end);
-      // Browser-Textarea: SelectionRange setzt den Cursorbereich; scrollTop wird
-      // anhand der tatsächlichen Zeilenposition berechnet.
-      const line=(htmlEditor.value.slice(0,start).split("\n").length)-1;
-      const style=getComputedStyle(htmlEditor);
-      const lineHeight=parseFloat(style.lineHeight)||20;
-      htmlEditor.scrollTop=Math.max(0,line*lineHeight-htmlEditor.clientHeight/2);
-      htmlMarkPreview?.scrollIntoView({block:"nearest",behavior:"auto"});
-      const marker=htmlMarkPreview?.querySelector(".pk-code-selected");
-      if(marker)marker.scrollIntoView({block:"center",behavior:"auto"});
+      htmlEditor.setSelectionRange(start,start);
+      const before=htmlEditor.value.slice(0,start);
+      const line=(before.match(/\n/g)||[]).length;
+      const cs=getComputedStyle(htmlEditor);
+      const lineHeight=parseFloat(cs.lineHeight)||20;
+      const paddingTop=parseFloat(cs.paddingTop)||0;
+      htmlEditor.scrollTop=Math.max(0,line*lineHeight+paddingTop-htmlEditor.clientHeight/3);
+      if(htmlMarkPreview)htmlMarkPreview.scrollTop=0;
     };
-    requestAnimationFrame(()=>{jumpToSelectedHtml();setTimeout(jumpToSelectedHtml,80);});
+    requestAnimationFrame(jumpToSelectedHtml);
   });
   htmlApplyButton.addEventListener("click",()=>{
     const d=getDoc();
