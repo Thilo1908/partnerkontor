@@ -173,29 +173,31 @@
   function buildPageHtml(){
     const d=getDoc();
     if(!d || !selectedElement) return {raw:d?.documentElement?.outerHTML||"",start:-1,end:-1};
-    // Den ausgewählten Knoten im Dokument-Klon über seinen DOM-Pfad wiederfinden.
+    // Den ausgewählten Knoten im Klon über seinen Pfad ab documentElement finden.
     const path=[];
     let node=selectedElement;
     while(node && node!==d.documentElement){
       const parent=node.parentNode;
-      if(!parent) break;
+      if(!parent)break;
       path.unshift(Array.prototype.indexOf.call(parent.childNodes,node));
       node=parent;
     }
-    const cloneDoc=d.cloneNode(true);
-    let cloneNode=cloneDoc.documentElement;
-    for(const index of path) cloneNode=cloneNode?.childNodes?.[index];
-    if(!cloneNode || cloneNode.nodeType!==1) return {raw:d.documentElement.outerHTML,start:-1,end:-1};
+    const cloneRoot=d.documentElement.cloneNode(true);
+    let cloneNode=cloneRoot;
+    for(const index of path)cloneNode=cloneNode?.childNodes?.[index];
+    if(!cloneNode || cloneNode.nodeType!==1)return {raw:d.documentElement.outerHTML,start:-1,end:-1};
+    const marker=' data-pk-code-focus="pk-focus-marker"';
     cloneNode.setAttribute("data-pk-code-focus","pk-focus-marker");
     const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\\n" : "";
-    const raw=doctype+cloneDoc.documentElement.outerHTML;
+    const markedHtml=cloneRoot.outerHTML;
     const elementHtml=cloneNode.outerHTML;
-    const start=raw.indexOf(elementHtml);
-    if(start<0) return {raw,start:-1,end:-1};
-    const marker=' data-pk-code-focus="pk-focus-marker"';
-    const markerAt=raw.indexOf(marker,start);
-    const cleanRaw=markerAt>=0?raw.slice(0,markerAt)+raw.slice(markerAt+marker.length):raw;
-    return {raw:cleanRaw,start,end:start+elementHtml.length-(markerAt>=0?marker.length:0)};
+    const localStart=markedHtml.indexOf(elementHtml);
+    if(localStart<0)return {raw:doctype+markedHtml,start:-1,end:-1};
+    const markerAt=markedHtml.indexOf(marker,localStart);
+    const cleanHtml=markerAt>=0?markedHtml.slice(0,markerAt)+markedHtml.slice(markerAt+marker.length):markedHtml;
+    const start=doctype.length+localStart;
+    const end=start+elementHtml.length-(markerAt>=0?marker.length:0);
+    return {raw:doctype+cleanHtml,start,end};
   }
   function highlightedHtml(){
     const raw=code.html||"";
@@ -221,12 +223,9 @@
         const pre=output.closest("pre");
         const selected=output.querySelector(".pk-code-selected");
         if(!pre||!selected)return;
-        const range=document.createRange();
-        range.selectNodeContents(selected);
-        const rect=range.getBoundingClientRect();
-        const preRect=pre.getBoundingClientRect();
-        pre.scrollTop+=rect.top-preRect.top-14;
-        pre.scrollLeft+=rect.left-preRect.left-14;
+        // Native Browser-Scrollfunktion scrollt den markierten Code auch horizontal
+        // und vertikal in den tatsächlich sichtbaren Bereich des Codefensters.
+        selected.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
       });
     }else output.textContent=code[tab]||"";
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
