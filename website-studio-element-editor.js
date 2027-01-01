@@ -140,20 +140,33 @@
     if(!selectedElement)return;
     const d=getDoc();
     code.html=selectedElement.outerHTML;
-    const matches=[];
+    const cssParts=[];
     const inaccessible=[];
     if(d){
+      const chain=[];let node=selectedElement;
+      while(node&&node.nodeType===1){chain.unshift(node);node=node.parentElement;}
+      const label=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+[...el.classList].map(x=>'.'+x).join('');
+      chain.forEach((el,depth)=>{
+        const inline=el.getAttribute('style');
+        if(inline)cssParts.push('/* Inline-CSS an '+label(el)+' */\n'+label(el)+' { '+inline+' }');
+      });
       [...d.styleSheets].forEach((sheet,index)=>{
         let rules;try{rules=sheet.cssRules;}catch(_){inaccessible.push(sheet.href||('Stylesheet '+(index+1)));return;}
-        const walk=list=>[...list].forEach(rule=>{
-          if(rule.cssRules){walk(rule.cssRules);return;}
+        const walk=(list,context='')=>[...list].forEach(rule=>{
+          if(rule.cssRules){walk(rule.cssRules,context+rule.conditionText+' { … }\n');return;}
           if(!rule.selectorText)return;
-          try{if(selectedElement.matches(rule.selectorText))matches.push(rule.cssText);}catch(_){}
+          const matched=[];
+          chain.forEach((el,depth)=>{try{if(el.matches(rule.selectorText))matched.push(label(el)+(depth===chain.length-1?' [ausgewählt]':' [übergeordnet]'));}catch(_){}});
+          if(matched.length)cssParts.push('/* '+(sheet.href||'Inline-Stylesheet')+'\n   Treffer: '+matched.join(', ')+' */\n'+context+rule.cssText);
         });
         if(rules)walk(rules);
       });
+      const computed=d.defaultView.getComputedStyle(selectedElement);
+      const importantProps=['display','position','width','max-width','min-width','height','margin','padding','gap','color','background','background-color','font-family','font-size','font-weight','line-height','border','border-radius','box-shadow','grid-template-columns','flex','overflow','z-index'];
+      const computedLines=importantProps.map(p=>p+': '+computed.getPropertyValue(p)).filter(x=>!/:\s*$/.test(x));
+      cssParts.push('/* Tatsächlich berechnete Darstellung des ausgewählten Elements (Browser-Endergebnis; nicht direkt editierbare Quellregel) */\n'+label(selectedElement)+' {\n  '+computedLines.join(';\n  ')+';\n}');
     }
-    code.css=matches.length?matches.join('\n\n'):'Keine direkt passende CSS-Regel gefunden.';
+    code.css=cssParts.length?cssParts.join('\n\n'):'Keine passenden CSS-Regeln in den zugänglichen Stylesheets gefunden.';
     if(inaccessible.length)code.css+='\n\n/* Nicht lesbare Stylesheets (Browser-Sicherheitsgrenze):\n'+inaccessible.join('\n')+'\n*/';
     code.js='JavaScript-Dateien werden geladen …';
     pageChoice.replaceChildren();
@@ -166,11 +179,8 @@
       const script=scripts[i],src=script.getAttribute('src');
       if(!src){const body=script.textContent.trim();if(body)blocks.push('/* Inline-Skript '+(i+1)+' */\n'+body);continue;}
       const absolute=new URL(src,d.baseURI).href;
-      try{
-        const response=await d.defaultView.fetch(absolute,{credentials:'same-origin'});
-        if(!response.ok)throw new Error('HTTP '+response.status);
-        blocks.push('/* Datei: '+absolute+' */\n'+await response.text());
-      }catch(err){blocks.push('/* Datei nicht lesbar: '+absolute+' – '+err.message+' */');}
+      try{const response=await d.defaultView.fetch(absolute,{credentials:'same-origin'});if(!response.ok)throw new Error('HTTP '+response.status);blocks.push('/* Datei: '+absolute+' */\n'+await response.text());}
+      catch(err){blocks.push('/* Datei nicht lesbar: '+absolute+' – '+err.message+' */');}
     }
     code.js=blocks.length?blocks.join('\n\n/* ---------------------------------------- */\n\n'):'Auf dieser Seite wurden keine eingebundenen JavaScript-Skripte gefunden.';
     codeCounts.js=code.js.length;
