@@ -958,3 +958,23 @@ body[data-pk-admin-shell="true"].pk-partner-shell-active>footer.pk-admin-footer{
     padding:5px 8px!important;
   }
 }
+
+
+/* ADMIN-SCROLLFIX 01.01.2027
+   Der Adminbereich scrollt als vollständige Seite. Der Main-Bereich darf
+   seine natürliche Höhe behalten; html/body übernehmen den Dokument-Scroll.
+   Ausschließlich Admin betroffen. */
+html:has(body[data-pk-admin-shell="true"]){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}
+body[data-pk-admin-shell="true"]{
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body[data-pk-admin-shell="true"].pk-partner-shell-active>main#pk-main-kachel.pk-admin-main{
+  height:auto!important;
+  min-height:calc(100dvh - var(--pk-topbar,78px) - 48px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
