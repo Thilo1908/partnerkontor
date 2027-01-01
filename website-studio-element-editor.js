@@ -612,7 +612,8 @@
     try{
       const parsed=new DOMParser().parseFromString(nextHtml,"text/html");
       if(!parsed.documentElement||!parsed.body)throw new Error("Ungültiges HTML-Dokument");
-      pushUndo();\n      d.open();d.write(nextHtml);d.close();
+      pushUndo();
+      d.open();d.write(nextHtml);d.close();
       selectedElement=null;selectedText="";htmlEditing=false;
       code.html=nextHtml;code.selectionStart=-1;code.selectionEnd=-1;
       htmlEditor.style.display="none";
@@ -661,7 +662,7 @@
     releaseBtn.disabled=true;releaseBtn.textContent="Wird veröffentlicht …";
     try{
       if(!window.__pkUnifiedSupabase?.functions?.invoke)throw new Error("Supabase-Verbindung ist in diesem Bereich nicht verfügbar.");
-      const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true}});
+      const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true,checkPassed:true}});
       if(error)throw error;
       if(!data?.success)throw new Error(data?.error||"GitHub hat die Veröffentlichung nicht bestätigt.");
       status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path;
