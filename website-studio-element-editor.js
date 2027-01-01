@@ -380,7 +380,7 @@
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     if(tab==="html") htmlEditButton.style.display="inline-block";
-    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"Passende CSS-Regeln: Selektor-Treffer sind gelb markiert. Nicht zugängliche externe Stylesheets können fehlen.":"JavaScript: erkennbare Verweise auf ID, Klassen und Elementtyp sind blau markiert. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
+    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"CSS-Quellregeln für das ausgewählte Element. Selektoren und Treffer sind gelb markiert; berechnete Browser-Endwerte werden nicht angezeigt.":"JavaScript: erkennbare Verweise auf ID, Klassen und Elementtyp sind blau markiert. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
   async function refreshOpenCode(){
     if(!selectedElement)return;
@@ -415,12 +415,9 @@
         });
         if(rules)walk(rules);
       });
-      const computed=d.defaultView.getComputedStyle(selectedElement);
-      const importantProps=['display','position','width','max-width','min-width','height','margin','padding','gap','color','background','background-color','font-family','font-size','font-weight','line-height','border','border-radius','box-shadow','grid-template-columns','flex','overflow','z-index'];
-      const computedLines=importantProps.map(p=>p+': '+computed.getPropertyValue(p)).filter(x=>!/:\s*$/.test(x));
-      cssParts.push('/* Tatsächlich berechnete Darstellung des ausgewählten Elements (Browser-Endergebnis; nicht direkt editierbare Quellregel) */\n'+label(selectedElement)+' {\n  '+computedLines.join(';\n  ')+';\n}');
+
     }
-    code.css=cssParts.length?cssParts.join('\n\n'):'Keine passenden CSS-Regeln in den zugänglichen Stylesheets gefunden.';
+    code.css=cssParts.length?cssParts.join('\n\n'):'Keine passende CSS-Regel für das ausgewählte Element gefunden.';
     if(inaccessible.length)code.css+='\n\n/* Nicht lesbare Stylesheets (Browser-Sicherheitsgrenze):\n'+inaccessible.join('\n')+'\n*/';
     code.js='JavaScript-Dateien werden geladen …';
     pageChoice.replaceChildren();
