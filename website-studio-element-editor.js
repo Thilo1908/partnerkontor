@@ -223,7 +223,10 @@
   async function openCode(){
     if(!selectedElement)return;
     const d=getDoc();
-    const pageHtml=buildPageHtml();\n    code.html=pageHtml.raw;\n    code.selectionStart=pageHtml.start;\n    code.selectionEnd=pageHtml.end;
+    const pageHtml=buildPageHtml();
+    code.html=pageHtml.raw;
+    code.selectionStart=pageHtml.start;
+    code.selectionEnd=pageHtml.end;
     const cssParts=[];
     const inaccessible=[];
     if(d){
