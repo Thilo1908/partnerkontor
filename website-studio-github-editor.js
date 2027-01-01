@@ -64,6 +64,8 @@
   (previewPanel || anchor).insertAdjacentElement("afterend", panel);
   const list=$("ghe-file-list"), code=$("ghe-source"), lines=$("ghe-line-numbers"), status=$("ghe-status");
   let cm=null;
+  let writeLocked=false;
+  let windowMode=false;
   function getValue(){return cm?cm.getValue():code.value;}
   function setValue(v){if(cm)cm.setValue(v);code.value=v;refreshLines();}
   function syncValue(){if(cm)code.value=cm.getValue();}
@@ -87,6 +89,10 @@
   }
   files.forEach(path=>{const b=document.createElement("button");b.type="button";b.textContent=path;b.dataset.path=path;b.addEventListener("click",()=>load(path));list.append(b);});
   code.addEventListener("input",()=>{refreshLines();$("ghe-file-state").textContent=state.path+" · geändert";});
+  code.addEventListener("scroll",()=>{lines.scrollTop=code.scrollTop;});
+  code.addEventListener("keydown",e=>{if(writeLocked){e.preventDefault();return;}if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
+  $("ghe-view-mode").addEventListener("click",()=>{windowMode=!windowMode;$("ghe-editor-host").classList.toggle("ghe-window",windowMode);$("ghe-view-mode").textContent=windowMode?"Textansicht":"Fensteransicht";$("ghe-view-mode").setAttribute("aria-pressed",String(windowMode));setStatus(windowMode?"Fensteransicht: Der Quelltext bleibt in einem begrenzten Editorfenster und kann darin gescrollt werden.":"Textansicht: Der Editor wird wieder in seiner bisherigen längeren Darstellung angezeigt.");});
+  $("ghe-write-lock").addEventListener("click",()=>{writeLocked=!writeLocked;code.readOnly=writeLocked;if(cm)cm.setOption("readOnly",writeLocked);$("ghe-write-lock").textContent=writeLocked?"Schreibschutz: Ein":"Schreibschutz: Aus";$("ghe-write-lock").setAttribute("aria-pressed",String(writeLocked));$("ghe-replace-all").disabled=writeLocked;$("ghe-replace-all").style.opacity=writeLocked?".5":"1";setStatus(writeLocked?"Schreibschutz eingeschaltet. Der Quelltext kann gelesen und kopiert, aber nicht verändert werden.":"Schreibschutz ausgeschaltet. Der Quelltext kann wieder bearbeitet werden.");});
   code.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
   $("ghe-save").addEventListener("click",()=>{syncValue();localStorage.setItem(draftKey(state.path),code.value);state.source=code.value;$("ghe-file-state").textContent=state.path+" · lokal gespeichert";setStatus("Entwurf lokal in diesem Browser gespeichert. GitHub wurde nicht verändert.");});
   $("ghe-undo").addEventListener("click",()=>{if(!undo.length)return;setValue(undo.pop());setStatus("Letzter Bearbeitungsschritt rückgängig gemacht.");});
