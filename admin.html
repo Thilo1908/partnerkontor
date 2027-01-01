@@ -569,6 +569,12 @@ body > footer .footer-links a:hover { color:#b99045; }
 .website-studio-modules .card{min-width:0;display:flex;flex-direction:column;gap:8px}
 .website-studio-modules .badge{align-self:flex-start;white-space:normal}
 @media(max-width:700px){.website-studio-preview-wrap{justify-content:flex-start;padding:8px}.website-studio-preview-frame[data-device="tablet"]{width:768px;min-width:768px}.website-studio-preview-frame[data-device="mobile"],.website-studio-preview-frame[data-device="app"]{width:360px;min-width:360px;height:720px}.website-studio-preview-frame{height:70vh;min-height:480px}}
+
+.website-studio-heading-actions{display:flex;gap:10px;flex-wrap:wrap}
+#websiteStudioGuidePanel details{border:1px solid #d8e3e9;border-radius:9px;padding:12px 14px;margin:10px 0;background:#fff}
+#websiteStudioGuidePanel summary{cursor:pointer;line-height:1.45}
+#websiteStudioGuidePanel details p,#websiteStudioGuidePanel details ol{margin:12px 0 2px;line-height:1.6}
+@media(max-width:650px){.website-studio-heading{align-items:flex-start;flex-direction:column}.website-studio-heading-actions{width:100%}.website-studio-heading-actions button{flex:1}}
 </style>
 <style id="pk-industries-hamburger-mobile-css">
 @media (max-width: 760px) {
@@ -1926,9 +1932,25 @@ footer { color:#52677b; }
 </div>
 </section>
 <section class="hidden" id="websiteStudioSection">
-  <div class="toolbar">
+  <div class="toolbar website-studio-heading">
     <h2>Website-Arbeitsplatz</h2>
-    <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
+    <div class="website-studio-heading-actions">
+      <button class="secondary" type="button" id="websiteStudioGuideToggle" aria-expanded="false" aria-controls="websiteStudioGuidePanel">Anleitung &amp; Hilfe</button>
+      <button class="secondary" type="button" id="backDashboardFromWebsiteStudio">Zurück zur Übersicht</button>
+    </div>
+  </div>
+  <div class="panel hidden" id="websiteStudioGuidePanel">
+    <div class="toolbar"><h3>Anleitung zum Website-Arbeitsplatz</h3><button class="secondary" type="button" id="websiteStudioGuideClose">Anleitung schließen</button></div>
+    <p>Diese Anleitung erklärt die vorgesehenen Arbeitsschritte. Die Vorschau ist bereits nutzbar. Dateiänderungen, Löschen, Datenbankbearbeitung und GitHub-Veröffentlichung werden erst freigeschaltet, wenn die jeweilige sichere Funktion angeschlossen und geprüft ist.</p>
+    <details open><summary><strong>1. Eine Website-Seite auswählen und ansehen</strong></summary><ol><li>Unter „Website-Bereich“ die gewünschte Seite auswählen.</li><li>Unter „Ansicht“ PC, Tablet, Smartphone oder App auswählen.</li><li>Auf „Vorschau laden“ klicken. Die Vorschau zeigt den aktuell veröffentlichten Stand.</li><li>Mit „Seite in neuem Tab öffnen“ kannst du die Seite separat prüfen.</li></ol></details>
+    <details><summary><strong>2. Texte, Bilder und Gestaltung bearbeiten</strong></summary><p>Im späteren Inhaltseditor wählst du eine Seite und anschließend den zu ändernden Bereich aus. Du kannst dort – abhängig vom Element – Texte, Überschriften, Bilder, Farben und Abstände ändern. Danach prüfst du die Vorschau und speicherst zunächst einen Entwurf. Erst nach deiner Freigabe wird veröffentlicht.</p></details>
+    <details><summary><strong>3. Dateien herunterladen, erstellen und bearbeiten</strong></summary><p>In der Dateiverwaltung wird zuerst die Datei aus dem GitHub-Repository geladen. Vor jeder Änderung wird eine Sicherung angelegt. Bestehende Dateien werden unter ihrem tatsächlichen Namen bearbeitet. Neue Dateien dürfen nur angelegt werden, wenn sie zur bestehenden Projektstruktur passen und ihre Verlinkungen geprüft sind.</p></details>
+    <details><summary><strong>4. Dateien oder Seiten löschen</strong></summary><p>Vor dem Löschen muss geprüft werden, ob andere Seiten, Skripte oder Navigationen die Datei verwenden. Das System soll betroffene Verknüpfungen anzeigen und eine Sicherung anbieten. Das endgültige Löschen benötigt eine gesonderte Bestätigung. Solange diese Prüfung nicht eingebaut ist, bitte Dateien nicht manuell über diesen Arbeitsplatz löschen.</p></details>
+    <details><summary><strong>5. PC-, Tablet-, Handy- und App-Ansicht prüfen</strong></summary><p>Wähle die jeweilige Ansicht im Auswahlfeld. Prüfe insbesondere Navigation, Kopf- und Fußbereich, Lesbarkeit, Formulare, Tabellen und Scrollverhalten. Eine App-Ansicht ist zunächst eine schmale mobile Vorschau; sie ersetzt keine Prüfung in einer tatsächlich installierten App.</p></details>
+    <details><summary><strong>6. Daten bearbeiten</strong></summary><p>Website-Inhalte und Supabase-Daten sind unterschiedliche Dinge. Datenbankänderungen müssen mit Tabellen- und Feldnamen, Berechtigungen und Auswirkungen geprüft werden. Kritische Daten wie Anmeldungen, Rollen, Zahlungen und Konten werden nicht über einen allgemeinen Datei-Editor verändert.</p></details>
+    <details><summary><strong>7. Änderungen auf GitHub hochladen und veröffentlichen</strong></summary><ol><li>Änderungen speichern und den Unterschied zur bisherigen Datei prüfen.</li><li>Die Vorschau und die betroffenen Funktionen testen.</li><li>Eine Sicherung des bisherigen Stands behalten.</li><li>Erst danach den Upload mit ausdrücklicher Freigabe auslösen.</li><li>Nach dem Upload GitHub Pages auf erfolgreiche Veröffentlichung prüfen.</li></ol><p>Ein persönlicher GitHub-Schlüssel darf niemals in HTML oder JavaScript der Website stehen. Die Verbindung muss über einen geschützten Serverdienst erfolgen.</p></details>
+    <details><summary><strong>8. Wie du bei Problemen Hilfe bekommst</strong></summary><p>Notiere die betroffene Seite und Datei, was du angeklickt hast, was du erwartet hast und was stattdessen passiert. Wenn eine Fehlermeldung erscheint, kopiere den vollständigen Text oder füge einen Screenshot ein. Schreibe außerdem, ob der Fehler am PC, Tablet oder Smartphone auftritt. Dann kann ich gezielt helfen, ohne funktionierende Bereiche unnötig zu verändern.</p></details>
+    <div class="message"><strong>Grundregel:</strong> Erst sichern, dann ändern, anschließend prüfen und nur nach Freigabe veröffentlichen. Bestehende Dateinamen und die vorhandene Projektstruktur bleiben erhalten.</div>
   </div>
   <div class="panel">
     <h3>Zentrale Arbeitsoberfläche</h3>
@@ -2845,6 +2867,18 @@ const notebookSection = document.getElementById("notebookSection");
 document.getElementById("backDashboardFromFinance")?.addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("backDashboardFromLayout")?.addEventListener("click", () => navigateAdmin("home"));
 document.getElementById("backDashboardFromWebsiteStudio")?.addEventListener("click", () => navigateAdmin("home"));
+const websiteStudioGuidePanel = document.getElementById("websiteStudioGuidePanel");
+const websiteStudioGuideToggle = document.getElementById("websiteStudioGuideToggle");
+function schalteWebsiteStudioAnleitung(anzeigen) {
+  if (!websiteStudioGuidePanel || !websiteStudioGuideToggle) return;
+  websiteStudioGuidePanel.classList.toggle("hidden", !anzeigen);
+  websiteStudioGuideToggle.setAttribute("aria-expanded", String(anzeigen));
+  if (anzeigen) websiteStudioGuidePanel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+websiteStudioGuideToggle?.addEventListener("click", () => {
+  schalteWebsiteStudioAnleitung(websiteStudioGuidePanel?.classList.contains("hidden"));
+});
+document.getElementById("websiteStudioGuideClose")?.addEventListener("click", () => schalteWebsiteStudioAnleitung(false));
 
 function aktualisiereWebsiteStudioVorschau() {
   const page = document.getElementById("websiteStudioPage");
