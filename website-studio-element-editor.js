@@ -13,6 +13,8 @@
   let directEditing = false;
   let selectedElement = null;
   let activeDocument = null;
+  let draftTimer = null;
+  const LOCAL_DRAFT_PREFIX = "pk_studio_local_page_draft_v1:";
 
   const style = document.createElement("style");
   style.textContent = `
@@ -45,6 +47,7 @@
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
+    <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
     <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
   const pageHeading = document.getElementById("websiteStudioPageChoices")?.closest(".panel")?.querySelector("h3");
@@ -59,6 +62,7 @@
   const selectBtn = toolbar.querySelector("#pkElementSelectButton");
   const codeBtn = toolbar.querySelector("#pkElementCodeButton");
   const directEditBtn = toolbar.querySelector("#pkElementDirectEditButton");
+  const saveLocalBtn = toolbar.querySelector("#pkElementSaveLocalButton");
   const clearBtn = toolbar.querySelector("#pkElementClearButton");
   const status = toolbar.querySelector("#pkElementEditorStatus");
 
@@ -114,6 +118,46 @@
   let codeCounts = {html:0,css:0,js:0};
   let selectedText = "";
 
+  function draftKey(){
+    const project=document.getElementById("studioDraftProject")?.value||"partnerkontor";
+    const page=pageSelect.value||"";
+    return LOCAL_DRAFT_PREFIX+project+":"+page;
+  }
+  function serializePreview(){
+    const d=getDoc();
+    if(!d)return "";
+    const doctype=d.doctype?"<!DOCTYPE "+d.doctype.name+">\\n":"";
+    return doctype+d.documentElement.outerHTML;
+  }
+  function saveLocalDraft(message="Lokal gespeichert"){
+    const html=serializePreview();
+    if(!html){status.textContent="Vorschau nicht verfügbar; lokal nicht gespeichert.";return false;}
+    try{
+      const payload={project:document.getElementById("studioDraftProject")?.value||"partnerkontor",page:pageSelect.value||"",html,savedAt:new Date().toISOString()};
+      localStorage.setItem(draftKey(),JSON.stringify(payload));
+      status.textContent=message+" – nur auf diesem Gerät. GitHub blieb unverändert.";
+      return true;
+    }catch(err){
+      status.textContent="Lokales Speichern fehlgeschlagen (Speicherplatz oder Browserberechtigung): "+err.message;
+      return false;
+    }
+  }
+  function restoreLocalDraft(){
+    let payload;
+    try{payload=JSON.parse(localStorage.getItem(draftKey())||"null");}catch(_){return;}
+    if(!payload||!payload.html)return;
+    const d=getDoc();
+    if(!d)return;
+    const current=serializePreview();
+    if(current===payload.html)return;
+    if(!confirm("Für diese Seite wurde ein lokaler Entwurf vom "+new Date(payload.savedAt).toLocaleString("de-DE")+" gefunden. Möchtest du ihn in die Vorschau laden?"))return;
+    d.open();d.write(payload.html);d.close();
+    status.textContent="Lokaler Entwurf geladen. GitHub wurde nicht verändert.";
+  }
+  function scheduleLocalSave(){
+    clearTimeout(draftTimer);
+    draftTimer=setTimeout(()=>saveLocalDraft("Änderung automatisch lokal gespeichert"),700);
+  }
   function getDoc(){try{return frame.contentDocument;}catch(_){return null;}}
   function removeHighlight(){
     selectedText="";
@@ -364,7 +408,7 @@
     else{detach();status.textContent=selectedElement?"Element bleibt markiert.":"Auswahlmodus beendet.";}
   });
   codeBtn.addEventListener("click",openCode);
-  clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});
+  clearBtn.addEventListener("click",()=>{stopDirectEditing();removeHighlight();});\n  saveLocalBtn.addEventListener("click",()=>saveLocalDraft());
   directEditBtn.addEventListener("click",()=>{
     if(!selectedElement?.isConnected)return;
     if(directEditing){stopDirectEditing();return;}
@@ -392,6 +436,6 @@
     selectBtn.setAttribute("aria-pressed","false");selectBtn.textContent="Element markieren";
     detach();document.getElementById("websiteStudioPreview")?.click();
   });
-  frame.addEventListener("load",()=>{stopDirectEditing();detach();removeHighlight();if(selecting)attach();});
+  frame.addEventListener("load",()=>{stopDirectEditing();detach();removeHighlight();restoreLocalDraft();if(selecting)attach();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape")dialog.classList.remove("open");});
 })();
