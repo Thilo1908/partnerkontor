@@ -176,7 +176,7 @@
     const wordAt=raw.indexOf(selectedText);
     if(wordAt<0)return escapeCodeHtml(raw);
     const before=raw.slice(0,wordAt);
-    const tags=[...before.matchAll(/<([a-z][\\w-]*)\\b[^>]*>/gi)];
+    const tags=[...before.matchAll(/<([a-z][\w-]*)\b[^>]*>/gi)];
     const last=tags[tags.length-1];
     if(!last)return escapeCodeHtml(raw);
     const tag=last[1],open=last.index,openEnd=open+last[0].length;
