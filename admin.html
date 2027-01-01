@@ -575,6 +575,16 @@ body > footer .footer-links a:hover { color:#b99045; }
 #websiteStudioGuidePanel summary{cursor:pointer;line-height:1.45}
 #websiteStudioGuidePanel details p,#websiteStudioGuidePanel details ol{margin:12px 0 2px;line-height:1.6}
 @media(max-width:650px){.website-studio-heading{align-items:flex-start;flex-direction:column}.website-studio-heading-actions{width:100%}.website-studio-heading-actions button{flex:1}}
+/* Plattformwerkstatt: Projektkarten im Admin-Arbeitsplatz */
+.platform-workshop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:18px 0}
+.platform-project-card{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--border-color,#d7e1e8);border-radius:14px;background:var(--panel-bg,#fff);min-width:0}
+.platform-project-icon{flex:0 0 46px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:#e8f2f8;color:#17364b;font-weight:800;font-size:16px}
+.platform-project-copy{min-width:0;flex:1}
+.platform-project-copy h3{margin:0 0 7px}
+.platform-project-copy p{margin:0 0 14px;line-height:1.5}
+.platform-project-actions{display:flex;flex-wrap:wrap;gap:8px}
+.platform-project-new{border-style:dashed;background:rgba(232,242,248,.35)}
+@media(max-width:600px){.platform-project-card{padding:14px}.platform-project-actions>*{flex:1 1 100%;text-align:center}}
 /* Website-Arbeitsplatz: echter Vollflächen-Arbeitsmodus.
    Die Admin-Hülle verschwindet und die Arbeitsoberfläche selbst füllt den Viewport. */
 html:has(body[data-pk-admin-shell="true"].website-studio-fullscreen){
@@ -1987,6 +1997,48 @@ footer { color:#52677b; }
 </div>
 </section>
 <section class="hidden" id="websiteStudioSection">
+  <section class="panel" id="platformWorkshopSection" aria-labelledby="platformWorkshopTitle">
+    <div class="toolbar">
+      <div>
+        <h2 id="platformWorkshopTitle">Plattformwerkstatt</h2>
+        <p class="muted">Alle Webprojekte zentral verwalten und neue Plattformen vorbereiten.</p>
+      </div>
+      <span class="status-badge">Projektübersicht</span>
+    </div>
+    <div class="platform-workshop-grid">
+      <article class="platform-project-card">
+        <div class="platform-project-icon" aria-hidden="true">PK</div>
+        <div class="platform-project-copy">
+          <h3>PARTNERKONTOR</h3>
+          <p>Bestehende Plattform · öffentliche Bereiche, Kunden, Partner und Administration.</p>
+          <div class="platform-project-actions">
+            <a class="button" href="https://thilo1908.github.io/partnerkontor/" target="_blank" rel="noopener">Plattform öffnen</a>
+            <a class="secondary button" href="https://github.com/Thilo1908/partnerkontor" target="_blank" rel="noopener">GitHub-Repository</a>
+          </div>
+        </div>
+      </article>
+      <article class="platform-project-card">
+        <div class="platform-project-icon" aria-hidden="true">ET</div>
+        <div class="platform-project-copy">
+          <h3>Edelmetall-Tracker</h3>
+          <p>Eigenständiges Projekt · Edelmetalle, Bitcoin, Anleger und Zahlungen.</p>
+          <div class="platform-project-actions">
+            <a class="button" href="https://edelmetall-tracker.vercel.app/" target="_blank" rel="noopener">Plattform öffnen</a>
+            <a class="secondary button" href="https://github.com/Thilo1908/edelmetall-tracker" target="_blank" rel="noopener">GitHub-Repository</a>
+          </div>
+        </div>
+      </article>
+      <article class="platform-project-card platform-project-new">
+        <div class="platform-project-icon" aria-hidden="true">+</div>
+        <div class="platform-project-copy">
+          <h3>Neue Plattform vorbereiten</h3>
+          <p>Hier entsteht der Assistent zum Anlegen eines Projekts mit eigenem Repository, Grundstruktur und späterer Veröffentlichung.</p>
+          <span class="muted">Projekt-Assistent: nächster Ausbauschritt</span>
+        </div>
+      </article>
+    </div>
+    <p class="message">Die beiden vorhandenen Projekte bleiben technisch getrennt. Diese Übersicht verknüpft sie nur zur Verwaltung; sie verändert keine Projektdateien oder Datenbanken.</p>
+  </section>
   <div class="toolbar website-studio-heading">
     <h2>Website-Arbeitsplatz</h2>
     <div class="website-studio-heading-actions">
