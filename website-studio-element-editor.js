@@ -36,6 +36,8 @@
     #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
     #pkElementCodeOutput .pk-code-selected{background:rgba(66,145,205,.34);outline:1px solid #6fa8d4;border-radius:3px}
     #pkElementCodeOutput .pk-code-word{background:#f4c84b;color:#172b3a;font-weight:800;border-radius:3px;padding:0 2px}
+    #pkElementHtmlEditor::selection{background:#2f79b8;color:#fff}
+    #pkElementHtmlSelectionCode .pk-code-selected{background:rgba(66,145,205,.45);outline:1px solid #6fa8d4;border-radius:3px}
     @media(max-width:700px){#pkElementCodeDialog{top:2vh;left:2vw;width:96vw;height:90vh}#pkElementCodeDialog header{align-items:center;flex-direction:row}}
   `;
   document.head.appendChild(style);
@@ -45,8 +47,10 @@
   toolbar.innerHTML = `
     <button type="button" id="pkElementPageButton">Seite auswählen</button>
     <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
+    <button type="button" id="pkElementCheckButton">Seite prüfen</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
+    <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>
     <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
     <button type="button" id="pkElementReleaseButton">Freigabe / zu GitHub</button>
     <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
@@ -58,6 +62,93 @@
     pageHeading.parentNode.insertBefore(row, pageHeading);
     row.append(pageHeading, toolbar);
   } else wrap.parentNode.insertBefore(toolbar, wrap);
+
+
+  const checkButton=toolbar.querySelector("#pkElementCheckButton");
+  let lastSuccessfulCheck=null;
+  function currentPageSource(){return serializePreview();}
+  async function checkCurrentPage(){
+    const d=getDoc();
+    const errors=[],warnings=[],passed=[];
+    if(!d){errors.push("Vorschau ist nicht erreichbar (möglicherweise externe Domain).");return {ok:false,errors,warnings,passed};}
+    const html=currentPageSource();
+    if(!html){errors.push("Der HTML-Inhalt der Vorschau ist leer.");return {ok:false,errors,warnings,passed};}
+    const parsed=new DOMParser().parseFromString(html,"text/html");
+    if(!parsed.documentElement)errors.push("HTML-Dokumentstruktur fehlt.");
+    else passed.push("HTML-Dokumentstruktur vorhanden");
+    if(!parsed.head)errors.push("HEAD-Bereich fehlt.");
+    if(!parsed.body)errors.push("BODY-Bereich fehlt.");
+    const ids=[...parsed.querySelectorAll("[id]")].map(e=>e.id);
+    const duplicates=ids.filter((id,i)=>ids.indexOf(id)!==i);
+    [...new Set(duplicates)].forEach(id=>errors.push("Doppelte ID: "+id));
+    if(!duplicates.length)passed.push("Keine doppelten Element-IDs");
+    parsed.querySelectorAll("img").forEach((img,i)=>{if(!img.hasAttribute("alt"))warnings.push("Bild "+(i+1)+" hat keinen ALT-Text.");});
+    parsed.querySelectorAll("a[href]").forEach(a=>{
+      const href=a.getAttribute("href")||"";
+      if(!href.trim())errors.push("Leerer Link an: "+(a.textContent.trim().slice(0,50)||"unbeschriftetem Link"));
+      else if(href.startsWith("#")&&!parsed.getElementById(decodeURIComponent(href.slice(1))))warnings.push("Sprungziel fehlt: "+href);
+      else if(/^javascript:/i.test(href))warnings.push("JavaScript-Link gefunden: "+href.slice(0,60));
+    });
+    if(!parsed.querySelector("title")?.textContent.trim())warnings.push("Seitentitel fehlt oder ist leer.");
+    const cssSources=[];
+    parsed.querySelectorAll("style").forEach((el,i)=>cssSources.push({name:"Inline-CSS "+(i+1),text:el.textContent||""}));
+    for(const link of [...parsed.querySelectorAll('link[rel~="stylesheet"][href]')]){
+      try{
+        const url=new URL(link.getAttribute("href"),d.baseURI);
+        if(url.origin!==location.origin){warnings.push("Externes Stylesheet nicht vollständig prüfbar: "+url.href);continue;}
+        const response=await fetch(url.href,{credentials:"same-origin"});
+        if(!response.ok)throw new Error("HTTP "+response.status);
+        cssSources.push({name:url.pathname,text:await response.text()});
+      }catch(err){errors.push("Stylesheet nicht ladbar: "+link.getAttribute("href")+" ("+err.message+")");}
+    }
+    let cssOK=0;
+    for(const css of cssSources){
+      try{const sheet=new CSSStyleSheet();sheet.replaceSync(css.text);cssOK++;}
+      catch(err){errors.push("CSS-Fehler in "+css.name+": "+err.message);}
+    }
+    if(cssSources.length&&cssOK===cssSources.length)passed.push(cssOK+" CSS-Quelle(n) syntaktisch geprüft");
+    else if(!cssSources.length)warnings.push("Keine CSS-Quelle gefunden.");
+    const jsSources=[];
+    parsed.querySelectorAll("script").forEach((el,i)=>{
+      if(el.src){jsSources.push({name:el.src,src:el.src,module:el.type==="module"});}
+      else if((el.textContent||"").trim())jsSources.push({name:"Inline-JavaScript "+(i+1),text:el.textContent,module:el.type==="module"});
+    });
+    let jsOK=0;
+    for(const item of jsSources){
+      try{
+        let textSource=item.text||"";
+        if(item.src){
+          const url=new URL(item.src,d.baseURI);
+          if(url.origin!==location.origin){warnings.push("JavaScript extern und nicht vollständig prüfbar: "+url.href);continue;}
+          const response=await fetch(url.href,{credentials:"same-origin"});
+          if(!response.ok)throw new Error("HTTP "+response.status);
+          textSource=await response.text();
+        }
+        if(item.module){
+          if(/(^|\\n)\\s*(import|export)\\s/m.test(textSource)){warnings.push("Modulskript nur teilweise geprüft (Import/Export): "+item.name);continue;}
+        }
+        // Kompilierung prüft Syntax, führt den Code aber nicht aus.
+        new Function(textSource);
+        jsOK++;
+      }catch(err){errors.push("JavaScript-Fehler in "+item.name+": "+err.message);}
+    }
+    if(jsSources.length&&jsOK)passed.push(jsOK+" JavaScript-Quelle(n) auf Syntax geprüft");
+    else if(!jsSources.length)passed.push("Keine JavaScript-Dateien eingebunden");
+    if(d.querySelectorAll("script[src]").length!==parsed.querySelectorAll("script[src]").length)warnings.push("Die Vorschau enthält dynamisch eingefügte Skripte; diese können von der statischen Prüfung abweichen.");
+    return {ok:errors.length===0,errors,warnings,passed,html};
+  }
+  checkButton.addEventListener("click",async()=>{
+    checkButton.disabled=true;checkButton.textContent="Prüfung läuft …";
+    status.textContent="Seite wird geprüft. JavaScript wird dabei nicht ausgeführt.";
+    try{
+      const result=await checkCurrentPage();
+      lastSuccessfulCheck=result.ok?result.html:null;
+      const lines=["PRÜFBERICHT: "+(result.ok?"BESTANDEN":"NICHT BESTANDEN"),"", "ERFOLGREICHE PRÜFUNGEN",...(result.passed.length?result.passed.map(x=>"✓ "+x):["– Keine"]), "", "FEHLER",...(result.errors.length?result.errors.map(x=>"✗ "+x):["Keine"]), "", "WARNUNGEN",...(result.warnings.length?result.warnings.map(x=>"! "+x):["Keine"]), "", "Hinweis: Die Prüfung ist eine technische Vorprüfung. Sie ersetzt keinen vollständigen Funktionstest im Browser und keine fachliche Codeprüfung."];
+      alert(lines.join("\\n"));
+      status.textContent=result.ok?"Seite-Prüfung bestanden. Veröffentlichung ist für diesen unveränderten Stand freigegeben.":"Seite-Prüfung nicht bestanden. GitHub-Veröffentlichung bleibt gesperrt.";
+    }catch(err){lastSuccessfulCheck=null;status.textContent="Prüfung konnte nicht abgeschlossen werden: "+err.message;alert("Prüfung fehlgeschlagen: "+err.message);}
+    finally{checkButton.disabled=false;checkButton.textContent="Seite prüfen";}
+  });
 
   const pageButton = toolbar.querySelector("#pkElementPageButton");
   const selectBtn = toolbar.querySelector("#pkElementSelectButton");
@@ -78,7 +169,7 @@
       <label>Seite <select id="pkElementCodePage"></select></label>
       <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
       <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
-      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button><button type="button" id="pkElementHtmlEdit">HTML bearbeiten</button><button type="button" id="pkElementHtmlApply" style="display:none;background:#183448;color:white">Änderung in Vorschau übernehmen</button><button type="button" id="pkElementCssEdit">CSS bearbeiten</button><button type="button" id="pkElementCssApply" style="display:none">CSS übernehmen</button><button type="button" id="pkElementUndo" disabled>Rückgängig</button>
       <span class="pk-code-count" id="pkElementCodeCount"></span>
     </nav>
     <div class="pk-code-body">
@@ -113,6 +204,36 @@
   const htmlEditButton=dialog.querySelector("#pkElementHtmlEdit");
   const htmlApplyButton=dialog.querySelector("#pkElementHtmlApply");
   let htmlEditing=false;
+  let htmlMarkPreview=null;
+  function showHtmlSelectionMarker(){
+    if(!htmlMarkPreview){
+      htmlMarkPreview=document.createElement("div");
+      htmlMarkPreview.id="pkElementHtmlSelectionMarker";
+      htmlMarkPreview.style.cssText="display:block;max-height:180px;overflow:auto;white-space:pre-wrap;box-sizing:border-box;margin:0 0 8px;padding:12px 14px;background:#20384a;color:#c9e6fa;border:2px solid #d5ad42;border-radius:6px;font:12px/1.5 ui-monospace,monospace";
+      const heading=document.createElement("div");
+      heading.textContent="AUSGEWÄHLTER HTML-BEREICH – blau markiert";
+      heading.style.cssText="font:600 12px Arial,sans-serif;color:#f4d36d;margin-bottom:8px";
+      htmlMarkPreview.appendChild(heading);
+      const codeView=document.createElement("div");
+      codeView.id="pkElementHtmlSelectionCode";
+      htmlMarkPreview.appendChild(codeView);
+      const codeBody=dialog.querySelector(".pk-code-body");
+      if(codeBody)codeBody.insertBefore(htmlMarkPreview,codeBody.firstChild);
+      else htmlEditor.parentNode.insertBefore(htmlMarkPreview,htmlEditor);
+    }
+    const codeView=htmlMarkPreview.querySelector("#pkElementHtmlSelectionCode");
+    codeView.innerHTML=highlightedHtml();
+    htmlMarkPreview.style.display="block";
+    htmlMarkPreview.scrollTop=0;
+  }
+
+  const cssEditButton=dialog.querySelector("#pkElementCssEdit");
+  const cssApplyButton=dialog.querySelector("#pkElementCssApply");
+  const undoButton=dialog.querySelector("#pkElementUndo");
+  const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
+  let cssEditor=null, undoStack=[];
+  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;}}
+  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
@@ -249,7 +370,6 @@
   function buildPageHtml(){
     const d=getDoc();
     if(!d || !selectedElement) return {raw:d?.documentElement?.outerHTML||"",start:-1,end:-1};
-    // Den ausgewählten Knoten im Klon über seinen Pfad ab documentElement finden.
     const path=[];
     let node=selectedElement;
     while(node && node!==d.documentElement){
@@ -262,18 +382,20 @@
     let cloneNode=cloneRoot;
     for(const index of path)cloneNode=cloneNode?.childNodes?.[index];
     if(!cloneNode || cloneNode.nodeType!==1)return {raw:d.documentElement.outerHTML,start:-1,end:-1};
-    const marker=' data-pk-code-focus="pk-focus-marker"';
-    cloneNode.setAttribute("data-pk-code-focus","pk-focus-marker");
-    const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\\n" : "";
+    const markerName="data-pk-code-focus";
+    cloneNode.setAttribute(markerName,"pk-focus-marker");
+    const doctype=d.doctype ? "<!DOCTYPE "+d.doctype.name+">\n" : "";
     const markedHtml=cloneRoot.outerHTML;
-    const elementHtml=cloneNode.outerHTML;
-    const localStart=markedHtml.indexOf(elementHtml);
-    if(localStart<0)return {raw:doctype+markedHtml,start:-1,end:-1};
-    const markerAt=markedHtml.indexOf(marker,localStart);
-    const cleanHtml=markerAt>=0?markedHtml.slice(0,markerAt)+markedHtml.slice(markerAt+marker.length):markedHtml;
-    const start=doctype.length+localStart;
-    const end=start+elementHtml.length-(markerAt>=0?marker.length:0);
-    return {raw:doctype+cleanHtml,start,end};
+    const markerText=' '+markerName+'="pk-focus-marker"';
+    const markerAt=markedHtml.indexOf(markerText);
+    if(markerAt<0)return {raw:doctype+markedHtml,start:-1,end:-1};
+    // Den Start direkt aus dem Marker im tatsächlich ausgewählten Klon bestimmen.
+    // So wird nicht versehentlich ein vorheriges, identisches Element getroffen.
+    const elementStart=markedHtml.lastIndexOf("<",markerAt);
+    const elementWithMarker=cloneNode.outerHTML;
+    const cleanElement=elementWithMarker.replace(markerText,"");
+    const cleanHtml=markedHtml.slice(0,markerAt)+markedHtml.slice(markerAt+markerText.length);
+    return {raw:doctype+cleanHtml,start:doctype.length+elementStart,end:doctype.length+elementStart+cleanElement.length};
   }
   function highlightedHtml(){
     const raw=code.html||"";
@@ -291,6 +413,66 @@
     }
     return result+escapeCodeHtml(raw.slice(b));
   }
+  function highlightJavaScriptReferences(raw,el){
+    if(!el)return escapeCodeHtml(raw);
+    const id=el.id||"", classes=[...el.classList].filter(Boolean), tag=el.tagName.toLowerCase();
+    const esc=s=>s.replace(/[.*+?^{}()|[\]\\$]/g,"\\$&");
+    const quote=s=>"(?:['\\\"])"+esc(s)+"(?:['\\\"])";
+    const selectors=[];
+    if(id)selectors.push("#"+id);
+    classes.forEach(c=>selectors.push("."+c));
+    const calls=[];
+    if(id)calls.push("getElementById\\s*\\(\\s*"+quote(id)+"\\s*\\)");
+    selectors.forEach(selector=>calls.push("querySelector(?:All)?\\s*\\(\\s*"+quote(selector)+"\\s*\\)"));
+    const selectorLinePattern=calls.length?new RegExp("(?:\\b"+calls.join("|\\b")+")"):null;
+    const lines=raw.split("\n"), bindVars=new Set(), marked=new Set();
+    lines.forEach((line,i)=>{
+      if(selectorLinePattern&&selectorLinePattern.test(line)){
+        marked.add(i);
+        const lhs=line.match(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=/);
+        if(lhs)bindVars.add(lhs[1]);
+      }
+      if(id&&new RegExp("\\b"+esc(id)+"\\b").test(line)&&/getElementById|querySelector|setAttribute|textContent|innerHTML|innerText|classList|\\.style\\b/.test(line))marked.add(i);
+      if(classes.some(c=>line.includes(c))&&/querySelector|classList|className|setAttribute/.test(line))marked.add(i);
+    });
+    if(bindVars.size){
+      const vars=[...bindVars].map(esc);
+      const mutation=new RegExp("\\b(?:"+vars.join("|")+")\\s*(?:\\.\\s*(?:textContent|innerHTML|innerText|outerHTML|className|classList|style|hidden|value|src|href|setAttribute|removeAttribute|append|appendChild|replaceChildren|insertAdjacentHTML)\\b|\\s*\\[)");
+      lines.forEach((line,i)=>{if(mutation.test(line))marked.add(i);});
+    }
+    if(!marked.size){
+      const tagPattern=new RegExp("(?:createElement\\s*\\(\\s*['\\\"]"+tag+"['\\\"]\\s*\\)|querySelector(?:All)?\\s*\\(\\s*['\\\"]"+tag+"(?:[.#\\[][^'\\\"]*)?['\\\"]\\s*\\))");
+      lines.forEach((line,i)=>{if(tagPattern.test(line))marked.add(i);});
+    }
+    if(!marked.size)return escapeCodeHtml(raw);
+    return lines.map((line,i)=>marked.has(i)?'<span class="pk-code-selected">'+escapeCodeHtml(line)+'</span>':escapeCodeHtml(line)).join("\n");
+  }
+  function highlightCodeText(tab){
+    const raw=code[tab]||"", el=selectedElement;
+    if(tab==="js")return highlightJavaScriptReferences(raw,el);
+    if(tab==="css"){
+      const lines=raw.split("\n");
+      let inRule=false, out=[];
+      for(const line of lines){
+        const trimmed=line.trim();
+        if(trimmed.startsWith("/*")){out.push(escapeCodeHtml(line));continue;}
+        if(trimmed.includes("{"))inRule=true;
+        const isRule=inRule && trimmed.length>0;
+        out.push(isRule?'<span class="pk-code-selected">'+escapeCodeHtml(line)+'</span>':escapeCodeHtml(line));
+        if(trimmed.includes("}"))inRule=false;
+      }
+      return out.join("\n");
+    }
+    return escapeCodeHtml(raw);
+  }
+  function scrollToCodeMark(){
+    requestAnimationFrame(()=>{
+      const pre=output.closest("pre");
+      const mark=output.querySelector(".pk-code-selected, .pk-code-word");
+      if(mark)mark.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
+      else if(pre)pre.scrollTop=0;
+    });
+  }
   function showTab(tab){
     if(tab==="html"){
       if(!htmlEditing) output.innerHTML=highlightedHtml();
@@ -303,11 +485,23 @@
         // und vertikal in den tatsächlich sichtbaren Bereich des Codefensters.
         selected.scrollIntoView({block:"center",inline:"center",behavior:"auto"});
       });
-    }else { htmlEditing=false; htmlEditor.style.display="none"; dialog.querySelector("#pkElementCodePreview").style.display="block"; htmlEditButton.style.display="none"; htmlApplyButton.style.display="none"; output.textContent=code[tab]||""; }
+    }else {
+      htmlEditing=false;
+      htmlEditor.style.display="none";
+      dialog.querySelector("#pkElementCodePreview").style.display="block";
+      htmlEditButton.style.display="none";
+      htmlApplyButton.style.display="none";
+      if(cssEditor)cssEditor.style.display="none";
+      cssEditButton.style.display=tab==="css"?"inline-block":"none";
+      cssApplyButton.style.display="none";
+
+      output.innerHTML=highlightCodeText(tab);
+      scrollToCodeMark();
+    }
     dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
     dialog.querySelector("#pkElementCodeCount").textContent=(codeCounts[tab]||0)+" Zeichen";
     if(tab==="html") htmlEditButton.style.display="inline-block";
-    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"CSS-Regeln, deren Selektor auf das Element zutrifft. Nicht zugängliche externe Stylesheets können fehlen.":"Inline-Skripte und erreichbare externe JavaScript-Dateien der ausgewählten Seite. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
+    note.textContent=tab==="html"?"HTML-Code der Vorschauseite. Element blau, markiertes Wort gelb. Über HTML bearbeiten kannst du den Code ändern; die Übernahme betrifft nur die lokale Vorschau.":tab==="css"?"CSS-Quellregeln für das ausgewählte Element. Selektoren und Treffer sind gelb markiert; berechnete Browser-Endwerte werden nicht angezeigt.":"JavaScript: erkennbare Verweise auf ID, Klassen und Elementtyp sind blau markiert. Die Zuordnung zu einem einzelnen Element ist nicht immer eindeutig.";
   }
   async function refreshOpenCode(){
     if(!selectedElement)return;
@@ -342,12 +536,9 @@
         });
         if(rules)walk(rules);
       });
-      const computed=d.defaultView.getComputedStyle(selectedElement);
-      const importantProps=['display','position','width','max-width','min-width','height','margin','padding','gap','color','background','background-color','font-family','font-size','font-weight','line-height','border','border-radius','box-shadow','grid-template-columns','flex','overflow','z-index'];
-      const computedLines=importantProps.map(p=>p+': '+computed.getPropertyValue(p)).filter(x=>!/:\s*$/.test(x));
-      cssParts.push('/* Tatsächlich berechnete Darstellung des ausgewählten Elements (Browser-Endergebnis; nicht direkt editierbare Quellregel) */\n'+label(selectedElement)+' {\n  '+computedLines.join(';\n  ')+';\n}');
+
     }
-    code.css=cssParts.length?cssParts.join('\n\n'):'Keine passenden CSS-Regeln in den zugänglichen Stylesheets gefunden.';
+    code.css=cssParts.length?cssParts.join('\n\n'):'Keine passende CSS-Regel für das ausgewählte Element gefunden.';
     if(inaccessible.length)code.css+='\n\n/* Nicht lesbare Stylesheets (Browser-Sicherheitsgrenze):\n'+inaccessible.join('\n')+'\n*/';
     code.js='JavaScript-Dateien werden geladen …';
     pageChoice.replaceChildren();
@@ -368,16 +559,49 @@
     if(dialog.classList.contains('open')&&dialog.querySelector('[data-code-tab][aria-pressed="true"]')?.dataset.codeTab==='js')showTab('js');
   }
 
+
+  cssEditButton.addEventListener("click",()=>{
+    if(!cssEditor){cssEditor=document.createElement("textarea");cssEditor.spellcheck=false;cssEditor.style.cssText="display:none;width:100%;height:100%;min-height:320px;box-sizing:border-box;padding:16px;background:#142534;color:#a9d8ff;border:0;font:13px/1.55 monospace;white-space:pre";dialog.querySelector(".pk-code-body").append(cssEditor);}
+    cssEditor.value=code.css;cssEditor.style.display="block";cssEditor.focus();dialog.querySelector("#pkElementCodePreview").style.display="none";cssEditButton.style.display="none";cssApplyButton.style.display="inline-block";note.textContent="Schreibschutz ist aufgehoben. Du kannst CSS-Eigenschaften direkt ändern, zum Beispiel 3px in 1px. Mit „CSS übernehmen“ wird die Änderung nur lokal in der Vorschau aktiv.";
+  });
+  cssApplyButton.addEventListener("click",()=>{
+    const d=getDoc();if(!d)return;
+    try{const parsed=new CSSStyleSheet();parsed.replaceSync(cssEditor.value);pushUndo();let style=d.getElementById("pk-studio-user-css");if(!style){style=d.createElement("style");style.id="pk-studio-user-css";d.head.append(style);}style.textContent=cssEditor.value;code.css=cssEditor.value;codeCounts.css=code.css.length;cssEditor.style.display="none";dialog.querySelector("#pkElementCodePreview").style.display="block";cssApplyButton.style.display="none";cssEditButton.style.display="inline-block";output.textContent=code.css;status.textContent="CSS lokal übernommen. GitHub unverändert.";note.textContent="CSS ist in der lokalen Vorschau aktiv. Du kannst beliebig oft Änderungen übernehmen und rückgängig machen.";scheduleLocalSave();}
+    catch(err){note.textContent="CSS-Fehler: "+err.message+" – Änderung wurde nicht übernommen.";}
+  });
+  undoButton.addEventListener("click",undoPreview);
+  toolbarUndoButton.addEventListener("click",undoPreview);
   htmlEditButton.addEventListener("click",()=>{
     if(!dialog.classList.contains("open"))return;
     htmlEditing=true;
     htmlEditor.value=code.html;
     dialog.querySelector("#pkElementCodePreview").style.display="none";
     htmlEditor.style.display="block";
+    showHtmlSelectionMarker();
     htmlEditButton.style.display="none";
     htmlApplyButton.style.display="inline-block";
-    note.textContent="Bearbeitungsmodus: HTML direkt ändern. Die Übernahme verändert ausschließlich die lokale Vorschau, nicht GitHub.";
-    htmlEditor.focus();
+    note.textContent="Bearbeitungsmodus: Der ausgewählte HTML-Bereich ist oberhalb blau markiert. Der Cursor springt an dessen Anfang; die Vorschau-Markierung zeigt den gesamten Bereich.";
+    htmlEditor.style.display="block";
+    const jumpToSelectedHtml=()=>{
+      const start=code.selectionStart,end=code.selectionEnd;
+      if(!Number.isInteger(start)||!Number.isInteger(end)||start<0||end<=start||end>htmlEditor.value.length){
+        note.textContent="Kein genauer Elementbereich gefunden. Bitte zuerst ein Element in der Vorschau markieren und dann HTML bearbeiten.";
+        return;
+      }
+      // Eine große Textauswahl scrollt in manchen Browsern bis zu ihrem Ende.
+      // Deshalb nur den Cursor an den Anfang setzen; die blaue Bereichsmarkierung
+      // bleibt im separaten HTML-Markierungsfeld vollständig sichtbar.
+      htmlEditor.focus({preventScroll:true});
+      htmlEditor.setSelectionRange(start,start);
+      const before=htmlEditor.value.slice(0,start);
+      const line=(before.match(/\n/g)||[]).length;
+      const cs=getComputedStyle(htmlEditor);
+      const lineHeight=parseFloat(cs.lineHeight)||20;
+      const paddingTop=parseFloat(cs.paddingTop)||0;
+      htmlEditor.scrollTop=Math.max(0,line*lineHeight+paddingTop-htmlEditor.clientHeight/3);
+      if(htmlMarkPreview)htmlMarkPreview.scrollTop=0;
+    };
+    requestAnimationFrame(jumpToSelectedHtml);
   });
   htmlApplyButton.addEventListener("click",()=>{
     const d=getDoc();
@@ -386,6 +610,7 @@
     try{
       const parsed=new DOMParser().parseFromString(nextHtml,"text/html");
       if(!parsed.documentElement||!parsed.body)throw new Error("Ungültiges HTML-Dokument");
+      pushUndo();
       d.open();d.write(nextHtml);d.close();
       selectedElement=null;selectedText="";htmlEditing=false;
       code.html=nextHtml;code.selectionStart=-1;code.selectionEnd=-1;
@@ -427,6 +652,7 @@
       html=saved?.html||serializePreview();
     }catch(_){html=serializePreview();}
     if(!html){status.textContent="Kein lokaler Seiteninhalt vorhanden.";return;}
+    if(lastSuccessfulCheck!==html){status.textContent="Vor der GitHub-Veröffentlichung muss genau dieser Seitenstand erfolgreich über „Seite prüfen“ geprüft werden.";alert("Bitte zuerst „Seite prüfen“ ausführen. Nach jeder Änderung ist eine erneute Prüfung erforderlich.");return;}
     const confirmed=confirm("GitHub-Veröffentlichung bestätigen?\\n\\nRepository: Thilo1908/partnerkontor\\nDatei: "+path+"\\n\\nDie lokale Vorschau wird auf dem Hauptbranch veröffentlicht. customer.html bleibt gesperrt.");
     if(!confirmed)return;
     const second=prompt("Zur endgültigen Freigabe bitte GITHUB FREIGEBEN eingeben:");
@@ -434,7 +660,7 @@
     releaseBtn.disabled=true;releaseBtn.textContent="Wird veröffentlicht …";
     try{
       if(!window.__pkUnifiedSupabase?.functions?.invoke)throw new Error("Supabase-Verbindung ist in diesem Bereich nicht verfügbar.");
-      const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true}});
+      const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true,checkPassed:true}});
       if(error)throw error;
       if(!data?.success)throw new Error(data?.error||"GitHub hat die Veröffentlichung nicht bestätigt.");
       status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path;
@@ -455,6 +681,7 @@
     selecting=false;detach();
     selectBtn.setAttribute("aria-pressed","false");
     selectBtn.textContent="Element markieren";
+    pushUndo();
     selectedElement.contentEditable="true";
     selectedElement.spellcheck=true;
     directEditing=true;
