@@ -2,9 +2,12 @@
 (() => {
   "use strict";
   const files = [
-    "index.html","ueber-uns.html","geschaeftsbereiche.html","kontakt.html",
-    "login.html","partnerbewerbung.html","admin.html","website-studio-element-editor.js",
-    "navigation.js","navigation.css","pk-shared.css"
+    "index.html","index-mit-icon.html","ueber-uns.html","geschaeftsbereiche.html","kontakt.html",
+    "login.html","registrierung.html","kundenregistrierung.html","partnerbewerbung.html","admin.html",
+    "customer.html","kundenmuster-navigation.html","oeffentliche-navigation.html","kunden-navigation.html",
+    "partner-navigation.html","admin-navigation.html","pk-layout.html","pk-shared.css","navigation.js",
+    "navigation.css","platform-workshop.js","platform-workshop.css","website-studio-element-editor.js",
+    "website-studio-github-editor.js","supabase.js"
   ];
   const protectedFiles = new Set(["customer.html"]);
   const $ = (id) => document.getElementById(id);
@@ -27,6 +30,8 @@
   #pk-github-style-editor .ghe-code{display:grid;grid-template-columns:52px minmax(0,1fr);min-height:440px;background:#fff}
   #pk-github-style-editor .ghe-lines{margin:0;padding:12px 8px;text-align:right;white-space:pre;overflow:hidden;color:#8c959f;background:#f6f8fa;border-right:1px solid #d1d9e0;font:13px/1.55 ui-monospace,monospace;user-select:none}
   #pk-github-style-editor textarea{width:100%;min-height:440px;resize:vertical;border:0;outline:0;padding:12px;background:#fff;color:#24292f;font:13px/1.55 ui-monospace,monospace;white-space:pre;tab-size:2}
+  #pk-github-style-editor .CodeMirror{height:520px;font:13px/1.55 ui-monospace,monospace;border:0}
+  #pk-github-style-editor .CodeMirror-gutters{background:#f6f8fa;border-right:1px solid #d1d9e0}
   #pk-github-style-editor .ghe-status{padding:9px 12px;border-top:1px solid #d1d9e0;background:#f6f8fa;font-size:13px}
   #pk-github-style-editor button.ghe-action{border:1px solid #afb8c1;border-radius:6px;background:#fff;padding:7px 11px;cursor:pointer}
   #pk-github-style-editor button.ghe-primary{background:#1f6feb;color:#fff;border-color:#1f6feb}
@@ -43,9 +48,13 @@
         <button class="ghe-action" id="ghe-replace-all">Alle ersetzen</button>
         <button class="ghe-action" id="ghe-undo">Rückgängig</button>
         <button class="ghe-action" id="ghe-save">Lokal speichern</button>
+        <button class="ghe-action" id="ghe-preview">Entwurf ansehen</button>
+        <button class="ghe-action" id="ghe-diff">Unterschiede anzeigen</button>
         <button class="ghe-action ghe-primary" id="ghe-check">Datei prüfen</button>
       </div>
-      <div class="ghe-code"><pre class="ghe-lines" id="ghe-line-numbers">1</pre><textarea id="ghe-source" spellcheck="false" aria-label="Quellcode bearbeiten"></textarea></div>
+      <div class="ghe-code" id="ghe-editor-host"><pre class="ghe-lines" id="ghe-line-numbers">1</pre><textarea id="ghe-source" spellcheck="false" aria-label="Quellcode bearbeiten"></textarea></div>
+      <iframe id="ghe-preview-frame" title="Lokale Entwurfsvorschau" sandbox="allow-forms allow-scripts allow-same-origin" style="display:none;width:100%;height:520px;border:0;border-top:1px solid #d1d9e0;background:white"></iframe>
+      <pre id="ghe-diff-view" style="display:none;max-height:520px;overflow:auto;white-space:pre-wrap;padding:14px;background:#f6f8fa"></pre>
       <div class="ghe-status" id="ghe-status" role="status">Bitte links eine Datei auswählen.</div>
     </div>
   </div>`;
@@ -54,6 +63,10 @@
   const previewPanel = anchor.querySelector("#websiteStudioFrameWrap")?.closest(".panel");
   (previewPanel || anchor).insertAdjacentElement("afterend", panel);
   const list=$("ghe-file-list"), code=$("ghe-source"), lines=$("ghe-line-numbers"), status=$("ghe-status");
+  let cm=null;
+  function getValue(){return cm?cm.getValue():code.value;}
+  function setValue(v){if(cm)cm.setValue(v);code.value=v;refreshLines();}
+  function syncValue(){if(cm)code.value=cm.getValue();}
   let undo=[];
   function setStatus(s){status.textContent=s;}
   function refreshLines(){const n=code.value.split("\n").length;lines.textContent=Array.from({length:n},(_,i)=>i+1).join("\n");}
@@ -61,7 +74,7 @@
   function markActive(){[...list.querySelectorAll("button")].forEach(b=>b.setAttribute("aria-current",String(b.dataset.path===state.path)));}
   async function load(path){
     if(protectedFiles.has(path)){setStatus("Diese Datei ist geschützt und wird hier nicht bearbeitet.");return;}
-    if(state.path && code.value!==state.source){if(!confirm("Ungespeicherte Änderungen verwerfen und Datei wechseln?"))return;}
+    syncValue(); if(state.path && code.value!==state.source){if(!confirm("Ungespeicherte Änderungen verwerfen und Datei wechseln?"))return;}
     state.path=path; $("ghe-file-state").textContent=path; markActive(); code.value="Lade Datei …";
     try{
       const response=await fetch("https://raw.githubusercontent.com/Thilo1908/partnerkontor/test-css-js-markierung-20270101/"+encodeURIComponent(path).replace(/%2F/g,"/"),{cache:"no-store"});
@@ -75,11 +88,11 @@
   files.forEach(path=>{const b=document.createElement("button");b.type="button";b.textContent=path;b.dataset.path=path;b.addEventListener("click",()=>load(path));list.append(b);});
   code.addEventListener("input",()=>{refreshLines();$("ghe-file-state").textContent=state.path+" · geändert";});
   code.addEventListener("keydown",e=>{if(e.key==="Tab"){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText("  ",a,b,"end");refreshLines();}});
-  $("ghe-save").addEventListener("click",()=>{localStorage.setItem(draftKey(state.path),code.value);state.source=code.value;$("ghe-file-state").textContent=state.path+" · lokal gespeichert";setStatus("Entwurf lokal in diesem Browser gespeichert. GitHub wurde nicht verändert.");});
-  $("ghe-undo").addEventListener("click",()=>{if(!undo.length)return;code.value=undo.pop();refreshLines();setStatus("Letzter Bearbeitungsschritt rückgängig gemacht.");});
+  $("ghe-save").addEventListener("click",()=>{syncValue();localStorage.setItem(draftKey(state.path),code.value);state.source=code.value;$("ghe-file-state").textContent=state.path+" · lokal gespeichert";setStatus("Entwurf lokal in diesem Browser gespeichert. GitHub wurde nicht verändert.");});
+  $("ghe-undo").addEventListener("click",()=>{if(!undo.length)return;setValue(undo.pop());setStatus("Letzter Bearbeitungsschritt rückgängig gemacht.");});
   $("ghe-find-next").addEventListener("click",()=>{const q=$("ghe-search").value;if(!q)return;let i=code.value.indexOf(q,code.selectionEnd);if(i<0)i=code.value.indexOf(q);if(i>=0){code.focus();code.setSelectionRange(i,i+q.length);const before=code.value.slice(0,i).split("\n").length;code.scrollTop=Math.max(0,(before-5)*20);setStatus("Fundstelle markiert.");}else setStatus("Suchtext nicht gefunden.");});
-  $("ghe-replace-all").addEventListener("click",()=>{const q=$("ghe-search").value;if(!q)return;const count=code.value.split(q).length-1;if(!count){setStatus("Keine Fundstellen gefunden.");return;}if(!confirm(count+" Fundstelle(n) ersetzen?"))return;undo.push(code.value);code.value=code.value.split(q).join($("ghe-replace").value);refreshLines();setStatus(count+" Fundstelle(n) ersetzt. Bitte lokal speichern.");});
-  $("ghe-check").addEventListener("click",()=>{const value=code.value;const errors=[];const warnings=[];if(state.path.endsWith(".html")){if(!/<html\b/i.test(value))warnings.push("Kein <html>-Element gefunden.");if(!/<body\b/i.test(value))warnings.push("Kein <body>-Element gefunden.");if((value.match(/<script\b/gi)||[]).length!==(value.match(/<\/script>/gi)||[]).length)errors.push("Anzahl der script-Start- und Endtags stimmt nicht überein.");if((value.match(/<div\b/gi)||[]).length!==(value.match(/<\/div>/gi)||[]).length)warnings.push("Anzahl der div-Tags ist unterschiedlich; bitte prüfen.");}else if(state.path.endsWith(".js")){try{new Function(value);}catch(e){errors.push("JavaScript-Syntax: "+e.message);}}else if(state.path.endsWith(".css")){try{const sheet=new CSSStyleSheet();sheet.replaceSync(value);}catch(e){errors.push("CSS-Syntax: "+e.message);}}
+  $("ghe-replace-all").addEventListener("click",()=>{const q=$("ghe-search").value;if(!q)return;const count=code.value.split(q).length-1;if(!count){setStatus("Keine Fundstellen gefunden.");return;}if(!confirm(count+" Fundstelle(n) ersetzen?"))return;syncValue();undo.push(code.value);setValue(code.value.split(q).join($("ghe-replace").value));setStatus(count+" Fundstelle(n) ersetzt. Bitte lokal speichern.");});
+  $("ghe-check").addEventListener("click",()=>{syncValue();const value=code.value;const errors=[];const warnings=[];if(state.path.endsWith(".html")){if(!/<html\b/i.test(value))warnings.push("Kein <html>-Element gefunden.");if(!/<body\b/i.test(value))warnings.push("Kein <body>-Element gefunden.");if((value.match(/<script\b/gi)||[]).length!==(value.match(/<\/script>/gi)||[]).length)errors.push("Anzahl der script-Start- und Endtags stimmt nicht überein.");if((value.match(/<div\b/gi)||[]).length!==(value.match(/<\/div>/gi)||[]).length)warnings.push("Anzahl der div-Tags ist unterschiedlich; bitte prüfen.");}else if(state.path.endsWith(".js")){try{new Function(value);}catch(e){errors.push("JavaScript-Syntax: "+e.message);}}else if(state.path.endsWith(".css")){try{const sheet=new CSSStyleSheet();sheet.replaceSync(value);}catch(e){errors.push("CSS-Syntax: "+e.message);}}
     setStatus(errors.length?"Prüfung: "+errors.length+" Fehler. "+errors.join(" | "):"Prüfung ohne erkannte Syntaxfehler abgeschlossen."+(warnings.length?" Hinweise: "+warnings.join(" | "):""));});
   refreshLines();
 })();
