@@ -301,7 +301,7 @@
     classes.forEach(c=>selectors.push("."+c));
     const calls=[];
     if(id)calls.push("getElementById\\s*\\(\\s*"+quote(id)+"\\s*\\)");
-    if(selectors.length)calls.push("querySelector(?:All)?\\s*\\(\\s*"+quote(selectors.join("|"))+"\\s*\\)");
+    selectors.forEach(selector=>calls.push("querySelector(?:All)?\\s*\\(\\s*"+quote(selector)+"\\s*\\)"));
     const selectorLinePattern=calls.length?new RegExp("(?:\\b"+calls.join("|\\b")+")"):null;
     const lines=raw.split("\n"), bindVars=new Set(), marked=new Set();
     lines.forEach((line,i)=>{
