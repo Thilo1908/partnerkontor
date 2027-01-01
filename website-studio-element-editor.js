@@ -1,0 +1,182 @@
+/* PARTNERKONTOR – visueller Element-Editor
+   Elementauswahl und Quellcodeansicht für die gleichursprüngliche Vorschau.
+   Änderungen an Seiteninhalten werden hier nicht gespeichert oder veröffentlicht.
+*/
+(() => {
+  "use strict";
+  const frame = document.getElementById("websiteStudioFrame");
+  const wrap = document.getElementById("websiteStudioFrameWrap");
+  const pageSelect = document.getElementById("websiteStudioPage");
+  if (!frame || !wrap || !pageSelect || document.getElementById("pkElementEditorToolbar")) return;
+
+  let selecting = false;
+  let selectedElement = null;
+  let activeDocument = null;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    #pkElementEditorToolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+    #pkElementEditorToolbar button{border:1px solid #bd984f;border-radius:9px;padding:9px 13px;background:#e7f3fa;color:#183448;font-weight:700;cursor:pointer}
+    #pkElementEditorToolbar button[aria-pressed="true"]{background:#183448;color:white}
+    #pkElementEditorToolbar button:disabled{opacity:.45;cursor:not-allowed}
+    #pkElementEditorStatus{font-size:12px;color:#29495d}
+    #pkElementEditorHeadingRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    #pkElementCodeDialog{position:fixed;inset:3vh 3vw;z-index:30000;background:#f5f9fc;border:2px solid #bd984f;border-radius:14px;box-shadow:0 12px 50px #102b4055;display:none;grid-template-rows:auto auto 1fr;overflow:hidden}
+    #pkElementCodeDialog.open{display:grid}
+    #pkElementCodeDialog header{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;background:#dceef7}
+    #pkElementCodeDialog nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid #c8d8e2}
+    #pkElementCodeDialog button,#pkElementCodeDialog select{border:1px solid #9aafbd;border-radius:8px;padding:8px 12px;background:white;color:#183448;cursor:pointer}
+    #pkElementCodeDialog pre{margin:0;padding:16px;overflow:auto;white-space:pre;tab-size:2;background:#142534;color:#a9d8ff;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+    #pkElementCodeDialog .pk-code-note{padding:8px 14px;color:#42596a;font-size:12px}
+    @media(max-width:700px){#pkElementCodeDialog{inset:1vh 1vw}#pkElementCodeDialog header{align-items:flex-start;flex-direction:column}}
+  `;
+  document.head.appendChild(style);
+
+  const toolbar = document.createElement("div");
+  toolbar.id = "pkElementEditorToolbar";
+  toolbar.innerHTML = `
+    <button type="button" id="pkElementPageButton">Seite auswählen</button>
+    <button type="button" id="pkElementSelectButton" aria-pressed="false">Element markieren</button>
+    <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
+    <button type="button" id="pkElementClearButton" disabled>Auswahl aufheben</button>
+    <span id="pkElementEditorStatus" role="status">Noch kein Element ausgewählt.</span>`;
+  const pageHeading = document.getElementById("websiteStudioPageChoices")?.closest(".panel")?.querySelector("h3");
+  if (pageHeading) {
+    const row = document.createElement("div");
+    row.id = "pkElementEditorHeadingRow";
+    pageHeading.parentNode.insertBefore(row, pageHeading);
+    row.append(pageHeading, toolbar);
+  } else wrap.parentNode.insertBefore(toolbar, wrap);
+
+  const pageButton = toolbar.querySelector("#pkElementPageButton");
+  const selectBtn = toolbar.querySelector("#pkElementSelectButton");
+  const codeBtn = toolbar.querySelector("#pkElementCodeButton");
+  const clearBtn = toolbar.querySelector("#pkElementClearButton");
+  const status = toolbar.querySelector("#pkElementEditorStatus");
+
+  const dialog = document.createElement("section");
+  dialog.id = "pkElementCodeDialog";
+  dialog.setAttribute("role","dialog");
+  dialog.setAttribute("aria-modal","true");
+  dialog.setAttribute("aria-label","Quellcode des ausgewählten Elements");
+  dialog.innerHTML = `
+    <header><strong>Code des ausgewählten Elements</strong><button type="button" id="pkElementCodeClose">Schließen</button></header>
+    <nav>
+      <label>Seite <select id="pkElementCodePage"></select></label>
+      <button type="button" data-code-tab="html" aria-pressed="true">HTML</button>
+      <button type="button" data-code-tab="css" aria-pressed="false">CSS</button>
+      <button type="button" data-code-tab="js" aria-pressed="false">JavaScript</button>
+    </nav>
+    <div style="min-height:0;display:grid;grid-template-rows:auto 1fr">
+      <div class="pk-code-note" id="pkElementCodeNote"></div>
+      <pre><code id="pkElementCodeOutput"></code></pre>
+    </div>`;
+  document.body.appendChild(dialog);
+
+  const output = dialog.querySelector("#pkElementCodeOutput");
+  const note = dialog.querySelector("#pkElementCodeNote");
+  const pageChoice = dialog.querySelector("#pkElementCodePage");
+  let code = {html:"",css:"",js:""};
+
+  function getDoc(){try{return frame.contentDocument;}catch(_){return null;}}
+  function removeHighlight(){
+    if(selectedElement?.isConnected){
+      selectedElement.style.removeProperty("outline");
+      selectedElement.style.removeProperty("outline-offset");
+      selectedElement.removeAttribute("data-pk-editor-selected");
+    }
+    selectedElement=null;codeBtn.disabled=true;clearBtn.disabled=true;
+    status.textContent="Noch kein Element ausgewählt.";
+  }
+  function chooseElement(el){
+    if(!el || el.nodeType!==1)return;
+    if(selectedElement && selectedElement!==el){
+      selectedElement.style.removeProperty("outline");
+      selectedElement.style.removeProperty("outline-offset");
+      selectedElement.removeAttribute("data-pk-editor-selected");
+    }
+    selectedElement=el;
+    el.setAttribute("data-pk-editor-selected","true");
+    el.style.setProperty("outline","3px solid #e0a629","important");
+    el.style.setProperty("outline-offset","2px","important");
+    codeBtn.disabled=false;clearBtn.disabled=false;
+    status.textContent="Markiert: <"+el.tagName.toLowerCase()+">"+(el.id?" #"+el.id:"");
+  }
+  function onPreviewClick(e){
+    if(!selecting)return;
+    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    chooseElement(e.target);
+  }
+  function attach(){
+    const d=getDoc();
+    if(!d){status.textContent="Vorschau nicht zugänglich. Prüfe, ob die Seite auf derselben Domain liegt.";return;}
+    if(activeDocument===d)return;
+    detach();activeDocument=d;
+    d.addEventListener("click",onPreviewClick,true);
+    d.addEventListener("submit",blockAction,true);
+    d.addEventListener("keydown",blockKeyboard,true);
+  }
+  function blockAction(e){if(selecting){e.preventDefault();e.stopImmediatePropagation();}}
+  function blockKeyboard(e){if(selecting&&(e.key==="Enter"||e.key===" ")){e.preventDefault();e.stopImmediatePropagation();}}
+  function detach(){
+    if(activeDocument){
+      activeDocument.removeEventListener("click",onPreviewClick,true);
+      activeDocument.removeEventListener("submit",blockAction,true);
+      activeDocument.removeEventListener("keydown",blockKeyboard,true);
+    }
+    activeDocument=null;
+  }
+  function showTab(tab){
+    output.textContent=code[tab]||"";
+    dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.codeTab===tab)));
+    note.textContent=tab==="html"?"Vollständiger HTML-Abschnitt des markierten Elements.":tab==="css"?"Direkt passende CSS-Regeln, soweit aus den zugänglichen Stylesheets ermittelbar.":"JavaScript lässt sich nicht zuverlässig allein über das Element zuordnen. Die Anzeige nennt deshalb keine erfundenen Treffer.";
+  }
+  function openCode(){
+    if(!selectedElement)return;
+    const d=getDoc();
+    code.html=selectedElement.outerHTML;
+    const selectors=[];
+    if(selectedElement.id)selectors.push("#"+CSS.escape(selectedElement.id));
+    [...selectedElement.classList].forEach(c=>selectors.push("."+CSS.escape(c)));
+    selectors.push(selectedElement.tagName.toLowerCase());
+    const matches=[];
+    if(d){
+      [...d.styleSheets].forEach(sheet=>{
+        let rules;try{rules=sheet.cssRules;}catch(_){return;}
+        const walk=list=>[...list].forEach(rule=>{
+          if(rule.cssRules){walk(rule.cssRules);return;}
+          if(rule.selectorText&&selectors.some(sel=>rule.selectorText.split(",").some(x=>x.trim()===sel)))matches.push(rule.cssText);
+        });
+        if(rules)walk(rules);
+      });
+    }
+    code.css=matches.length?matches.join("\n\n"):"Keine eindeutig passende CSS-Regel gefunden. Geerbte und komplexe Selektoren können zusätzlich relevant sein.";
+    code.js="Keine automatische JavaScript-Zuordnung vorgenommen. Ereignisfunktionen und externe Skripte müssen separat geprüft werden.";
+    pageChoice.replaceChildren();
+    [...pageSelect.options].forEach(o=>{const n=document.createElement("option");n.value=o.value;n.textContent=o.textContent;n.selected=o.value===pageSelect.value;pageChoice.append(n);});
+    showTab("html");dialog.classList.add("open");
+  }
+
+  pageButton.addEventListener("click",()=>{
+    document.getElementById("websiteStudioPageChoices")?.scrollIntoView({behavior:"smooth",block:"center"});
+    pageSelect.focus();
+    status.textContent="Wähle die gewünschte Seite im Auswahlfeld direkt darunter.";
+  });
+  selectBtn.addEventListener("click",()=>{
+    selecting=!selecting;selectBtn.setAttribute("aria-pressed",String(selecting));
+    selectBtn.textContent=selecting?"Markierung beenden":"Element markieren";
+    if(selecting){attach();status.textContent="Auswahl aktiv: Element in der Vorschau anklicken.";}
+    else{detach();status.textContent=selectedElement?"Element bleibt markiert.":"Auswahlmodus beendet.";}
+  });
+  codeBtn.addEventListener("click",openCode);
+  clearBtn.addEventListener("click",removeHighlight);
+  dialog.querySelector("#pkElementCodeClose").addEventListener("click",()=>dialog.classList.remove("open"));
+  dialog.querySelectorAll("[data-code-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.codeTab)));
+  pageChoice.addEventListener("change",()=>{
+    pageSelect.value=pageChoice.value;removeHighlight();selecting=false;
+    selectBtn.setAttribute("aria-pressed","false");selectBtn.textContent="Element markieren";
+    detach();document.getElementById("websiteStudioPreview")?.click();
+  });
+  frame.addEventListener("load",()=>{detach();removeHighlight();if(selecting)attach();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")dialog.classList.remove("open");});
+})();
