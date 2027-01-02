@@ -631,7 +631,8 @@ body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioFrameWr
   height:calc(100dvh - 330px)!important;min-height:520px!important;
 }
 body[data-pk-admin-shell="true"].website-studio-fullscreen #websiteStudioWorkspaceToggle{
-  position:fixed!important;z-index:20000!important;top:12px!important;right:16px!important;
+  position:fixed!important;z-index:2147483000!important;top:12px!important;right:16px!important;
+  display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
   box-shadow:0 3px 14px #17364b30!important;
 }
 body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-heading-actions{padding-right:250px}
@@ -3238,9 +3239,12 @@ function schalteWebsiteStudioVollflaeche(aktiv) {
     websiteStudioWorkspaceToggle.title = eingeschaltet ? "Zur normalen Adminansicht zurückkehren" : "Kopfbereich, Fußbereich und Navigation ausblenden";
   }
 }
-websiteStudioWorkspaceToggle?.addEventListener("click", () => {
-  schalteWebsiteStudioVollflaeche(!document.body.classList.contains("website-studio-fullscreen"));
-});
+websiteStudioWorkspaceToggle?.addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  const aktuellAktiv = document.body.classList.contains("website-studio-fullscreen");
+  schalteWebsiteStudioVollflaeche(!aktuellAktiv);
+}, true);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.body.classList.contains("website-studio-fullscreen")) {
     schalteWebsiteStudioVollflaeche(false);
