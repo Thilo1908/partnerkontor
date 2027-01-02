@@ -18,7 +18,21 @@
     #pkUnifiedStudio button{border:1px solid #bd984f;border-radius:8px;padding:8px 11px;background:#e7f3fa;color:#183448;font-weight:700;cursor:pointer}
     #pkUnifiedStudio button[aria-expanded=true],#pkUnifiedStudio button.pk-active{background:#183448;color:#fff;box-shadow:0 2px 0 #bd984f}
     #pkUnifiedStudio .pkus-drawer{display:none;position:fixed;top:180px;left:calc(50% - 380px);right:auto;width:min(760px,calc(100vw - 28px));height:min(540px,calc(100vh - 210px));min-width:320px;min-height:240px;max-width:calc(100vw - 16px);max-height:calc(100vh - 110px);overflow:auto;resize:both;background:#f7fbfd;border:2px solid #bd984f;border-radius:12px;box-shadow:0 12px 35px #102b4038;padding:12px}
-    #pkUnifiedStudio .pkus-drawer.open{display:block}\n    #pkUnifiedStudio .pkus-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px -1px 10px;padding:7px 8px;background:#d9edf7;border:1px solid #bd984f;border-radius:7px;cursor:move;user-select:none;touch-action:none}\n    #pkUnifiedStudio .pkus-drawer-head strong{color:#183448}\n    #pkUnifiedStudio .pkus-drawer-head button{padding:4px 9px}
+    #pkUnifiedStudio .pkus-drawer.open{display:flex;flex-direction:column}
+    #pkUnifiedStudio .pkus-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+    #pkUnifiedStudio .pkus-tab[aria-selected="true"]{background:#183448;color:#fff;box-shadow:0 2px 0 #bd984f}
+    #pkUnifiedStudio .pkus-tab-panel{display:none;flex:1;min-height:0;overflow:auto}
+    #pkUnifiedStudio .pkus-tab-panel.active{display:flex;flex-direction:column}
+    #pkUnifiedStudio .pkus-layout{flex:1;min-height:0;overflow:auto}
+    #pkUnifiedStudio .pkus-code{flex:1;min-height:0;overflow:hidden}
+    #pk-github-style-editor.pkus-file-editor{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;resize:none!important;box-shadow:none!important;border:0!important;border-radius:8px!important;overflow:hidden!important;z-index:auto!important;display:none}
+    #pk-github-style-editor.pkus-file-editor.open{display:flex;flex-direction:column}
+    #pk-github-style-editor.pkus-file-editor .ghe-head{display:none}
+    #pk-github-style-editor.pkus-file-editor .ghe-work{height:100%;flex:1;min-height:0;grid-template-columns:170px minmax(0,1fr)}
+    #pk-github-style-editor.pkus-file-editor .ghe-main{min-height:0}
+    #pk-github-style-editor.pkus-file-editor .ghe-code{min-height:0;flex:1}
+    #pk-github-style-editor.pkus-file-editor .ghe-code textarea{min-height:0}
+    #pk-github-style-editor.pkus-file-editor .CodeMirror{height:100%}\n    #pkUnifiedStudio .pkus-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px -1px 10px;padding:7px 8px;background:#d9edf7;border:1px solid #bd984f;border-radius:7px;cursor:move;user-select:none;touch-action:none}\n    #pkUnifiedStudio .pkus-drawer-head strong{color:#183448}\n    #pkUnifiedStudio .pkus-drawer-head button{padding:4px 9px}
     #pkUnifiedStudio .pkus-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
     #pkUnifiedStudio .pkus-cats{display:grid;align-content:start;gap:6px}
     #pkUnifiedStudio .pkus-cats button{text-align:left}
@@ -52,11 +66,11 @@
     <div class="pkus-top">
       <button type="button" id="pkus-menu" aria-expanded="false">☰ Bearbeitungsmenü</button><button type="button" id="pkus-undo" disabled>Rückgängig</button>
       <button type="button" id="pkus-select">Element auswählen</button>
-      <button type="button" id="pkus-files">Dateien / HTML / CSS / JavaScript</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
     </div>
     <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div>
-      <div class="pkus-layout">
+      <div class="pkus-tabs" role="tablist" aria-label="Bearbeitungsart"><button type="button" class="pkus-tab" id="pkus-tab-visual" role="tab" aria-selected="true">Visuell bearbeiten</button><button type="button" class="pkus-tab" id="pkus-tab-code" role="tab" aria-selected="false">Quelltext</button></div>
+      <div class="pkus-tab-panel active" id="pkus-panel-visual" role="tabpanel"><div class="pkus-layout">
         <nav class="pkus-cats" aria-label="Bearbeitungskategorien">
           <button data-cat="elements">Elemente</button>
           <button data-cat="text">Schrift und Text</button>
@@ -74,7 +88,7 @@
           <p>Wähle links eine Kategorie. Änderungen werden zunächst nur in der lokalen Seitenvorschau vorgenommen.</p>
         </div>
       </div>
-      <div class="pkus-code" id="pkus-code"></div>
+      </div><div class="pkus-tab-panel pkus-code" id="pkus-code" role="tabpanel"></div>
     </div>`;
   headingRow.insertAdjacentElement("afterend", ui);
   fileEditor.classList.add("pkus-file-editor");
@@ -115,11 +129,17 @@
     drawer.classList.toggle("open",open);$("pkus-menu").setAttribute("aria-expanded",String(open));
   });
   $("pkus-select").addEventListener("click",()=>setSelecting(!(selectButton?.getAttribute("aria-pressed")==="true")));
-  $("pkus-files").addEventListener("click",()=>{
-    $("pkus-drawer").classList.add("open");$("pkus-menu").setAttribute("aria-expanded","true");
-    fileEditor.classList.toggle("open");$("pkus-code").classList.toggle("open",fileEditor.classList.contains("open"));
-    if(fileEditor.classList.contains("open"))fileEditor.scrollIntoView({block:"nearest",behavior:"smooth"});
-  });
+  const switchTab=which=>{
+    const visual=which==="visual";
+    $("pkus-panel-visual").classList.toggle("active",visual);
+    $("pkus-code").classList.toggle("active",!visual);
+    $("pkus-tab-visual").setAttribute("aria-selected",String(visual));
+    $("pkus-tab-code").setAttribute("aria-selected",String(!visual));
+    fileEditor.classList.toggle("open",!visual);
+    if(!visual){$("pkus-drawer").classList.add("open");$("pkus-menu").setAttribute("aria-expanded","true");}
+  };
+  $("pkus-tab-visual").addEventListener("click",()=>switchTab("visual"));
+  $("pkus-tab-code").addEventListener("click",()=>switchTab("code"));
 
   const drawer=$("pkus-drawer"), dragHandle=$("pkus-drawer-head");
   $("pkus-close").addEventListener("click",()=>{drawer.classList.remove("open");$("pkus-menu").setAttribute("aria-expanded","false");});
@@ -184,16 +204,16 @@
       $("pkus-page-list").onclick=()=>{const all=JSON.parse(localStorage.getItem("pk_studio_page_drafts_v1")||"[]");$("pkus-page-items").innerHTML=all.map((p,i)=>'<div class="pkus-note"><b>'+esc(p.name)+'</b> – '+esc(p.title)+' <button data-preview-page="'+i+'">Vorschau</button> <button data-delete-page="'+i+'">Entwurf löschen</button></div>').join("")||"Keine Seitenentwürfe";$("pkus-page-items").onclick=e=>{const pv=e.target.closest("[data-preview-page]"),del=e.target.closest("[data-delete-page]");if(pv){const p=all[+pv.dataset.previewPage];frame.srcdoc=p.html;status("Lokale Vorschau: "+p.name);}if(del){if(confirm("Diesen lokalen Seitenentwurf löschen?")){all.splice(+del.dataset.deletePage,1);localStorage.setItem("pk_studio_page_drafts_v1",JSON.stringify(all));$("pkus-page-list").click();}}};};
     }else if(cat==="navigation"){
       fields("Navigation",'<p>Die Navigation wird zentral über navigation.js, navigation.css und die rollenbezogenen Navigationsdateien gesteuert.</p><div class="pkus-actions"><button id="pkus-open-nav">Navigationsdateien öffnen</button></div>',"Änderungen an Navigation und Rollenmenüs müssen im Quellcode geprüft werden; die Vorschau allein ändert keine Berechtigungen.");
-      $("pkus-open-nav").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");const b=fileEditor.querySelector('[data-path="navigation.js"]');if(b)b.click();};
+      $("pkus-open-nav").onclick=()=>{switchTab("code");const b=fileEditor.querySelector('[data-path="navigation.js"]');if(b)b.click();};
     }else if(cat==="responsive"){
       fields("PC / Tablet / Handy",'<div class="pkus-fields">'+select("Ansicht","device-view",[["PC","PC"],["Tablet","Tablet"],["Handy","Handy"]],$("websiteStudioDevice")?.value||"PC")+'</div><div class="pkus-actions"><button id="pkus-device-apply">Ansicht übernehmen</button></div>');
       $("pkus-device-apply").onclick=()=>{const s=$("websiteStudioDevice");if(s){s.value=$("device-view").value;s.dispatchEvent(new Event("change",{bubbles:true}));status("Vorschauansicht geändert.");}};
     }else if(cat==="code"){
       fields("HTML / CSS / JavaScript",'<p>Quelltext wird im integrierten Datei-Editor bearbeitet. Der Editor bleibt lokal und bietet Schreibschutz, Suche, Ersetzen, Rückgängig, Vorschau und Prüfung.</p><div class="pkus-actions"><button id="pkus-open-files">Datei-Editor öffnen</button><button id="pkus-open-html">Markiertes Element im HTML zeigen</button><button id="pkus-open-css">CSS-Datei öffnen</button><button id="pkus-open-js">JavaScript-Datei öffnen</button></div>');
-      $("pkus-open-files").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");};
+      $("pkus-open-files").onclick=()=>switchTab("code");
       $("pkus-open-html").onclick=()=>{if(!getSelected()){status("Bitte zuerst ein Element in der Vorschau markieren.");return;}codeButton?.click();};
-      $("pkus-open-css").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="pk-shared.css"]')?.click();};
-      $("pkus-open-js").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="navigation.js"]')?.click();};
+      $("pkus-open-css").onclick=()=>{switchTab("code");fileEditor.querySelector('[data-path="pk-shared.css"]')?.click();};
+      $("pkus-open-js").onclick=()=>{switchTab("code");fileEditor.querySelector('[data-path="navigation.js"]')?.click();};
     }else if(cat==="save"){
       fields("Speichern und Prüfen",'<p>Die Seitenvorschau wird lokal gehalten. Quelltextdateien können über den integrierten Datei-Editor lokal gespeichert und geprüft werden.</p><div class="pkus-actions"><button id="pkus-save-local">Lokalen Entwurf speichern</button><button id="pkus-check-page">Seite prüfen</button><button id="pkus-undo">Rückgängig</button></div>',"Eine Veröffentlichung nach GitHub erfolgt nicht automatisch. Vorhandene Freigabewege und Prüfungen bleiben bestehen.");
       $("pkus-save-local").onclick=()=>$("pkElementSaveLocalButton")?.click();
