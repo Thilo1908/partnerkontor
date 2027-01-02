@@ -184,10 +184,10 @@
     if(item.mimeType&&item.mimeType.startsWith("image/")){
       let img=target&&target.tagName==="IMG"?target:null;
       if(!img){img=d.createElement("img");img.style.maxWidth="100%";img.style.height="auto";(target||d.body).append(img);}
-      img.src=item.url;img.alt=item.alt||item.fileName||"";
-      choose(img);status("Bild aus der Medienbibliothek in die lokale Vorschau übernommen. Bitte Seitenentwurf speichern.");
+      img.src=item.publicUrl||item.url;img.alt=item.alt||item.fileName||"";if(item.mediaId)img.setAttribute("data-pk-media-id",item.mediaId);else img.removeAttribute("data-pk-media-id");
+      choose(img);status("Bild mit dauerhafter Medienadresse in die lokale Vorschau übernommen. Bitte Seitenentwurf speichern.");
     }else if(item.mimeType==="application/pdf"){
-      const link=d.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener";link.textContent=item.fileName||"Dokument öffnen";(target||d.body).append(link);choose(link);status("PDF-Link in die lokale Vorschau übernommen. Der Vorschaulink ist zeitlich begrenzt.");
+      const link=d.createElement("a");link.href=item.publicUrl||item.url;link.target="_blank";link.rel="noopener";if(item.mediaId)link.setAttribute("data-pk-media-id",item.mediaId);link.textContent=item.fileName||"Dokument öffnen";(target||d.body).append(link);choose(link);status("PDF mit dauerhafter Medienadresse in die lokale Vorschau übernommen. Vor Veröffentlichung bleibt die Freigabe erforderlich.");
     }else{status("Dieser Medientyp kann hier nicht eingefügt werden.");}
   });
   let activeCategory="elements";
