@@ -307,9 +307,9 @@
     el.style.setProperty("outline-offset","2px","important");
     codeBtn.disabled=false;clearBtn.disabled=false;
     status.textContent="Markiert: <"+el.tagName.toLowerCase()+">"+(el.id?" #"+el.id:"");
-    // Codefenster bleibt geöffnet und wird unmittelbar auf das neu gewählte Element aktualisiert.
+    // Auswahl aktualisiert den Quelltext nur, wenn das Codefenster bereits geöffnet ist.
+    // Beim Anklicken eines Elements bleibt die Vorschau frei; Öffnen erfolgt bewusst über „Code anzeigen“.
     if(dialog.classList.contains("open")) refreshOpenCode();
-    else openCode();
   }
   function onPreviewClick(e){
     if(!selecting)return;
