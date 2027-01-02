@@ -2052,7 +2052,40 @@ footer { color:#52677b; }
         <button class="secondary" type="button" id="websiteStudioWorkspaceToggle" aria-pressed="false">Gesamte Fläche nutzen</button>
       </div>
     </div>
-    <div class="pkw-status">Die Projektübersicht und der Assistent für neue Plattformen befinden sich bereits im zentralen Projektbereich oberhalb. Diese Werkstatt bündelt darunter die technischen Verwaltungswerkzeuge, ohne Projektkarten doppelt anzuzeigen.</div>
+    <div class="platform-workshop-grid">
+      <article class="platform-project-card platform-project-managed">
+        <div class="platform-project-icon" aria-hidden="true">PK</div>
+        <div class="platform-project-copy">
+          <div class="platform-project-title-row"><h3>PARTNERKONTOR</h3><span class="platform-project-status is-managed">Aktives Verwaltungsprojekt</span></div>
+          <p>Hauptprojekt · öffentliche Bereiche, Kunden, Partner und Administration. Dieses Repository ist mit der Verwaltung verbunden.</p>
+          <div class="platform-project-actions">
+            <a class="button" href="https://thilo1908.github.io/partnerkontor/" target="_blank" rel="noopener">Plattform öffnen</a>
+            <a class="secondary button" href="https://github.com/Thilo1908/partnerkontor" target="_blank" rel="noopener">GitHub-Repository</a>
+          </div>
+          <small class="platform-project-footnote">Verwaltungszugriff: verbunden · Änderungen nur nach Prüfung und Freigabe</small>
+        </div>
+      </article>
+      <article class="platform-project-card platform-project-external">
+        <div class="platform-project-icon" aria-hidden="true">ET</div>
+        <div class="platform-project-copy">
+          <div class="platform-project-title-row"><h3>Edelmetall-Tracker</h3><span class="platform-project-status is-external">Extern · kein Verwaltungszugriff</span></div>
+          <p>Eigenständiges Projekt · Edelmetalle, Bitcoin, Anleger und Zahlungen. PARTNERKONTOR zeigt nur den externen Verweis an und greift nicht auf Dateien oder Datenbank zu.</p>
+          <div class="platform-project-actions">
+            <a class="button" href="https://edelmetall-tracker.vercel.app/" target="_blank" rel="noopener">Plattform öffnen</a>
+            <a class="secondary button" href="https://github.com/Thilo1908/edelmetall-tracker" target="_blank" rel="noopener">Externes Repository ansehen</a>
+          </div>
+          <small class="platform-project-footnote">Verwaltungszugriff: nicht vorhanden · keine Änderungen durch PARTNERKONTOR</small>
+        </div>
+      </article>
+      <article class="platform-project-card platform-project-new">
+        <div class="platform-project-icon" aria-hidden="true">+</div>
+        <div class="platform-project-copy">
+          <h3>Neue Plattform vorbereiten</h3>
+          <p>Ein neues Projekt Schritt für Schritt planen, prüfen und erst nach ausdrücklicher Freigabe anlegen.</p>
+          <button type="button" class="secondary button" id="pkNewProjectOpen">Projekt-Assistent starten</button>
+        </div>
+      </article>
+    </div>
     <section class="pk-project-drafts" aria-labelledby="pkProjectDraftsTitle">
       <div class="pk-project-drafts-head"><div><h3 id="pkProjectDraftsTitle">Vorbereitete Projekte</h3><p>Neue Projekte werden zunächst nur als Entwurf in diesem Browser gespeichert.</p></div><span class="platform-project-status is-draft" id="pkProjectDraftCount">0 Entwürfe</span></div>
       <div id="pkProjectDraftList" class="pk-project-draft-list"><p class="pk-project-drafts-empty">Noch keine Projektentwürfe vorhanden.</p></div>
