@@ -17,7 +17,16 @@
   panel.id = "pk-github-style-editor";
   panel.innerHTML = `
   <style>
-  #pk-github-style-editor{margin:18px 0;border:1px solid #c8d1d9;border-radius:9px;overflow:hidden;background:#fff;color:#1f2937}
+  #pk-github-style-editor{position:fixed;top:170px;left:calc(50% - 330px);width:min(660px,calc(100vw - 24px));height:min(600px,calc(100vh - 190px));min-width:340px;min-height:260px;max-width:calc(100vw - 12px);max-height:calc(100vh - 105px);margin:0;border:2px solid #b58a36;border-radius:9px;overflow:auto;resize:both;background:#fff;color:#1f2937;z-index:100000;box-shadow:0 12px 34px rgba(16,43,64,.28)}
+  #pk-github-style-editor .ghe-head{cursor:move;user-select:none;touch-action:none}
+  #pk-github-style-editor .ghe-work{height:calc(100% - 60px);min-height:0;grid-template-columns:145px minmax(0,1fr)}
+  #pk-github-style-editor .ghe-files{min-width:0}
+  #pk-github-style-editor .ghe-main{min-height:0;overflow:hidden}
+  #pk-github-style-editor .ghe-code{min-height:0;flex:1}
+  #pk-github-style-editor .ghe-code.ghe-window{height:100%;min-height:0;max-height:none}
+  #pk-github-style-editor .ghe-code textarea{min-height:0}
+  #pk-github-style-editor .CodeMirror{height:100%}
+  #pk-github-style-editor .ghe-status{flex:0 0 auto}
   #pk-github-style-editor *{box-sizing:border-box}
   #pk-github-style-editor .ghe-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#f6f8fa;border-bottom:1px solid #d1d9e0;flex-wrap:wrap}
   #pk-github-style-editor .ghe-work{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:570px}
@@ -41,7 +50,7 @@
   #pk-github-style-editor button.ghe-action[aria-pressed="true"]{background:#e8f3fb;border-color:#b58a36;box-shadow:0 3px 0 #b58a36,0 5px 9px rgba(0,0,0,.16);transform:translateY(-2px);font-weight:700}
   #pk-github-style-editor button.ghe-action:focus-visible{outline:2px solid #b58a36;outline-offset:2px}
   #pk-github-style-editor button.ghe-primary{background:#1f6feb;color:#fff;border-color:#1f6feb}
-  @media(max-width:720px){#pk-github-style-editor .ghe-work{grid-template-columns:1fr}#pk-github-style-editor .ghe-files{border-right:0;border-bottom:1px solid #d1d9e0;max-height:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:720px){#pk-github-style-editor{left:8px;top:110px;width:calc(100vw - 16px);height:min(72vh,620px);min-width:0}#pk-github-style-editor .ghe-work{grid-template-columns:1fr}#pk-github-style-editor .ghe-files{border-right:0;border-bottom:1px solid #d1d9e0;max-height:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
   <div class="ghe-head"><div><strong>Datei-Editor</strong><div style="font-size:12px;color:#57606a">GitHub-ähnliche Arbeitsoberfläche · Änderungen bleiben zunächst lokal</div></div><span id="ghe-file-state">Keine Datei geladen</span></div>
   <div class="ghe-work">
@@ -66,6 +75,25 @@
       <div class="ghe-status" id="ghe-status" role="status">Bitte links eine Datei auswählen.</div>
     </div>
   </div>`;
+  // Eigenständiges Dateieditor-Fenster: über die Titelleiste verschieben, an der Ecke skalieren.
+  let gheDrag=null;
+  const gheHead=panel.querySelector(".ghe-head");
+  gheHead.addEventListener("pointerdown",e=>{
+    if(e.target.closest("button,input,select,a"))return;
+    const r=panel.getBoundingClientRect();
+    gheDrag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};
+    gheHead.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  gheHead.addEventListener("pointermove",e=>{
+    if(!gheDrag)return;
+    const left=Math.max(0,Math.min(window.innerWidth-panel.offsetWidth,gheDrag.left+e.clientX-gheDrag.x));
+    const top=Math.max(0,Math.min(window.innerHeight-90,gheDrag.top+e.clientY-gheDrag.y));
+    panel.style.left=left+"px";panel.style.top=top+"px";
+  });
+  const gheStopDrag=()=>{gheDrag=null;};
+  gheHead.addEventListener("pointerup",gheStopDrag);
+  gheHead.addEventListener("pointercancel",gheStopDrag);
   panel.addEventListener("click",e=>{const b=e.target.closest("button.ghe-action, .ghe-files button");if(!b||b.disabled)return;panel.querySelectorAll("button.ghe-action.is-selected, .ghe-files button.is-selected").forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected");});
   const anchor = $("websiteStudioSection");
   if (!anchor || $("pk-github-style-editor")) return;
