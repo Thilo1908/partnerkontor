@@ -7,13 +7,11 @@
     .select("id,name,video_url,storage_path,placement,start_date,end_date,muted,loop,status")
     .eq("status","Freigegeben")
     .eq("placement","Startseite")
-    .or("start_date.is.null,start_date.lte."+today)
-    .or("end_date.is.null,end_date.gte."+today)
     .order("created_at",{ascending:false})
     .limit(1)
     .then(async function(result){
       if(result.error)throw result.error;
-      const item=(result.data||[])[0];
+      const item=(result.data||[]).find(function(candidate){return (!candidate.start_date||candidate.start_date<=today)&&(!candidate.end_date||candidate.end_date>=today)});
       if(!item){host.hidden=true;return}
       let source=item.video_url||"";
       if(item.storage_path){
