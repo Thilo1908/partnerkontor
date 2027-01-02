@@ -672,6 +672,17 @@ body[data-pk-admin-shell="true"].website-studio-fullscreen .website-studio-headi
 @media(max-width:900px){.website-studio-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.website-studio-foundation{grid-template-columns:1fr}.website-studio-module-grid{grid-template-columns:1fr}.website-studio-roadmap{padding:14px}.website-studio-roadmap-head{flex-direction:column}}
 
+
+.pk-project-draft-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pk-project-status{display:inline-flex;align-items:center;padding:4px 8px;border-radius:20px;background:#edf3f6;color:#385565;font-size:10px;font-weight:700}
+.pk-project-status.review{background:#fff3d8;color:#805c16}
+.pk-project-status.approved{background:#e5f3e9;color:#28613c}
+.pk-project-draft-actions{display:flex;justify-content:flex-start;gap:7px;flex-wrap:wrap;margin-top:11px}
+.pk-project-draft-actions button{padding:6px 9px;font-size:11px}
+.pk-project-history{margin-top:9px;color:#526773;font-size:11px}
+.pk-project-history summary{cursor:pointer;font-weight:700}
+.pk-project-history ul{margin:7px 0 0;padding-left:18px}
+.pk-project-history li{margin:4px 0;line-height:1.4}
 </style>
 <style id="pk-industries-hamburger-mobile-css">
 @media (max-width: 760px) {
@@ -6751,7 +6762,159 @@ document.addEventListener("keydown", event => {
 <script src="website-studio-element-editor.js?v=20270101-editor-v12"></script>
 <script src="website-studio-github-editor.js?v=20270101-ghe-v3"></script>
 <script src="website-studio-unified.js?v=20270102-unified-v1"></script><script>
-(()=>{const dialog=document.getElementById("pkNewProjectDialog");if(!dialog)return;const form=document.getElementById("pkNewProjectForm"),fields=document.getElementById("pkNewProjectFields"),preview=document.getElementById("pkNewProjectPreview"),step=document.getElementById("pkNewProjectStep"),next=document.getElementById("pkNewProjectNext"),back=document.getElementById("pkNewProjectBack"),draftList=document.getElementById("pkProjectDraftList"),draftCount=document.getElementById("pkProjectDraftCount"),storageKey="pk_project_drafts_v1";let data=null;const readDrafts=()=>{try{const value=JSON.parse(localStorage.getItem(storageKey)||"[]");return Array.isArray(value)?value:[];}catch(error){return[];}};const renderDrafts=()=>{if(!draftList||!draftCount)return;const drafts=readDrafts();draftCount.textContent=drafts.length+" "+(drafts.length===1?"Entwurf":"Entwürfe");draftList.replaceChildren();if(!drafts.length){const empty=document.createElement("p");empty.className="pk-project-drafts-empty";empty.textContent="Noch keine Projektentwürfe vorhanden.";draftList.append(empty);return;}drafts.forEach(draft=>{const card=document.createElement("article");card.className="pk-project-draft";const title=document.createElement("h4");title.textContent=draft.name||"Unbenanntes Projekt";const desc=document.createElement("p");desc.textContent=draft.description||"Keine Beschreibung";const details=document.createElement("p");details.textContent=[draft.type,draft.hosting,draft.database].filter(Boolean).join(" · ");const meta=document.createElement("div");meta.className="pk-project-draft-meta";meta.textContent="Entwurf · "+(draft.savedAt?new Date(draft.savedAt).toLocaleString("de-DE"):"Zeitpunkt unbekannt");const actions=document.createElement("div");actions.className="pk-project-draft-actions";const remove=document.createElement("button");remove.type="button";remove.className="secondary";remove.textContent="Entwurf löschen";remove.addEventListener("click",()=>{if(!window.confirm("Diesen lokalen Projektentwurf wirklich löschen?"))return;try{localStorage.setItem(storageKey,JSON.stringify(readDrafts().filter(item=>item.id!==draft.id)));renderDrafts();}catch(error){window.alert("Der Entwurf konnte nicht gelöscht werden. Der Browser-Speicher ist möglicherweise nicht verfügbar.");}});actions.append(remove);card.append(title,desc,details,meta,actions);draftList.append(card);});};const open=()=>{dialog.hidden=false;fields.hidden=false;preview.hidden=true;step.textContent="Schritt 1 von 2 · Projektdaten";next.textContent="Projektübersicht anzeigen";next.disabled=false;back.hidden=true;document.body.style.overflow="hidden";};const close=()=>{dialog.hidden=true;document.body.style.overflow="";};document.getElementById("pkNewProjectOpen")?.addEventListener("click",open);document.getElementById("pkNewProjectClose")?.addEventListener("click",close);dialog.addEventListener("click",e=>{if(e.target===dialog)close();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!dialog.hidden)close();});back.addEventListener("click",()=>{fields.hidden=false;preview.hidden=true;step.textContent="Schritt 1 von 2 · Projektdaten";next.textContent="Projektübersicht anzeigen";back.hidden=true;});form.addEventListener("submit",e=>{e.preventDefault();if(!fields.hidden){if(!form.reportValidity()){const firstInvalid=form.querySelector(":invalid");firstInvalid?.focus();return;}data=Object.fromEntries(new FormData(form).entries());const rows=[["Projektname",data.name],["Beschreibung",data.description],["Projekttyp",data.type],["Hosting",data.hosting],["Datenbank",data.database],["Projektumfang",data.scope]];preview.replaceChildren();const h=document.createElement("h3");h.textContent="Deine Projektübersicht";preview.append(h);const dl=document.createElement("dl");rows.forEach(([k,v])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k;dd.textContent=v;dl.append(dt,dd);});preview.append(dl);const note=document.createElement("p");note.className="pk-new-project-note";note.textContent="Nach Bestätigung wird dieser Entwurf lokal in diesem Browser gespeichert. Es wird kein Repository angelegt und nichts veröffentlicht.";preview.append(note);fields.hidden=true;preview.hidden=false;step.textContent="Schritt 2 von 2 · Übersicht prüfen";next.textContent="Projektentwurf speichern";back.hidden=false;}else{const drafts=readDrafts();const draft={...data,id:"draft-"+Date.now(),savedAt:new Date().toISOString(),status:"Entwurf"};try{drafts.push(draft);localStorage.setItem(storageKey,JSON.stringify(drafts));const status=document.createElement("p");status.className="pk-new-project-note";status.textContent="Projektentwurf wurde in diesem Browser gespeichert. GitHub und Supabase wurden nicht verändert.";preview.append(status);next.disabled=true;next.textContent="Entwurf gespeichert";back.hidden=true;renderDrafts();}catch(error){const status=document.createElement("p");status.className="pk-new-project-note";status.textContent="Speichern im Browser nicht möglich. Bitte prüfe die Speichereinstellungen deines Browsers.";preview.append(status);}}});renderDrafts();})();
-</script>
+(()=> {
+  const dialog=document.getElementById("pkNewProjectDialog");
+  if(!dialog)return;
+  const form=document.getElementById("pkNewProjectForm");
+  const fields=document.getElementById("pkNewProjectFields");
+  const preview=document.getElementById("pkNewProjectPreview");
+  const step=document.getElementById("pkNewProjectStep");
+  const next=document.getElementById("pkNewProjectNext");
+  const back=document.getElementById("pkNewProjectBack");
+  const draftList=document.getElementById("pkProjectDraftList");
+  const draftCount=document.getElementById("pkProjectDraftCount");
+  const storageKey="pk_project_drafts_v1";
+  let data=null;
+  let editingId=null;
+  const readDrafts=()=>{
+    try{const value=JSON.parse(localStorage.getItem(storageKey)||"[]");return Array.isArray(value)?value:[];}
+    catch(error){return[];}
+  };
+  const writeDrafts=drafts=>localStorage.setItem(storageKey,JSON.stringify(drafts));
+  const dateText=value=>value?new Date(value).toLocaleString("de-DE"):"Nicht vorhanden";
+  const statusLabel=draft=>draft.status==="approved"?"Freigegeben · nicht veröffentlicht":draft.status==="review"?"In Prüfung":"Entwurf";
+  const makeButton=(label,action,kind="secondary")=>{
+    const button=document.createElement("button");
+    button.type="button";button.className=kind;button.textContent=label;
+    button.dataset.projectAction=action;return button;
+  };
+  const renderDrafts=()=>{
+    if(!draftList||!draftCount)return;
+    const drafts=readDrafts();
+    draftCount.textContent=drafts.length+" "+(drafts.length===1?"Entwurf":"Entwürfe");
+    draftList.replaceChildren();
+    if(!drafts.length){
+      const empty=document.createElement("p");empty.className="pk-project-drafts-empty";
+      empty.textContent="Noch keine Projektentwürfe vorhanden.";draftList.append(empty);return;
+    }
+    drafts.forEach(draft=>{
+      const card=document.createElement("article");card.className="pk-project-draft";
+      const head=document.createElement("div");head.className="pk-project-draft-title-row";
+      const title=document.createElement("h4");title.textContent=draft.name||"Unbenanntes Projekt";
+      const status=document.createElement("span");status.className="pk-project-status "+(draft.status||"draft");status.textContent=statusLabel(draft);
+      head.append(title,status);
+      const desc=document.createElement("p");desc.textContent=draft.description||"Keine Beschreibung";
+      const details=document.createElement("p");details.textContent=[draft.type,draft.hosting,draft.database,draft.scope].filter(Boolean).join(" · ");
+      const meta=document.createElement("div");meta.className="pk-project-draft-meta";
+      meta.textContent="Erstellt: "+dateText(draft.createdAt||draft.savedAt)+" · Zuletzt geändert: "+dateText(draft.updatedAt||draft.savedAt);
+      const history=document.createElement("details");history.className="pk-project-history";
+      const summary=document.createElement("summary");summary.textContent="Änderungsverlauf ("+(Array.isArray(draft.history)?draft.history.length:1)+")";
+      const historyList=document.createElement("ul");
+      const entries=Array.isArray(draft.history)&&draft.history.length?draft.history:[{at:draft.savedAt,action:"Entwurf gespeichert"}];
+      entries.slice().reverse().forEach(entry=>{const li=document.createElement("li");li.textContent=dateText(entry.at)+" – "+entry.action;historyList.append(li);});
+      history.append(summary,historyList);
+      const actions=document.createElement("div");actions.className="pk-project-draft-actions";
+      actions.append(makeButton("Bearbeiten","edit"));
+      if(draft.status!=="review"&&draft.status!=="approved")actions.append(makeButton("Zur Prüfung","review"));
+      if(draft.status==="review")actions.append(makeButton("Freigabe erteilen","approve","button"));
+      actions.append(makeButton("Löschen","delete","secondary"));
+      card.append(head,desc,details,meta,history,actions);
+      actions.addEventListener("click",event=>{
+        const button=event.target.closest("button[data-project-action]");
+        if(!button)return;
+        const action=button.dataset.projectAction;
+        const current=readDrafts().find(item=>item.id===draft.id);
+        if(!current)return;
+        if(action==="edit"){loadForEdit(current);return;}
+        if(action==="delete"){
+          if(!window.confirm("Diesen Projektentwurf einschließlich seines Änderungsverlaufs endgültig aus diesem Browser löschen?"))return;
+          writeDrafts(readDrafts().filter(item=>item.id!==current.id));renderDrafts();return;
+        }
+        if(action==="review"){
+          if(!window.confirm("Diesen Entwurf zur Admin-Prüfung vormerken? Es wird nichts veröffentlicht und kein Repository angelegt."))return;
+          updateDraft(current.id,item=>{item.status="review";item.updatedAt=new Date().toISOString();item.history=[...(item.history||[]),{at:item.updatedAt,action:"Zur Prüfung vorgemerkt"}];});
+          renderDrafts();return;
+        }
+        if(action==="approve"){
+          if(!window.confirm("Freigabe für dieses Projekt erteilen? Die Freigabe ist nur ein interner Status. Es wird NICHTS auf GitHub oder Supabase angelegt oder veröffentlicht."))return;
+          updateDraft(current.id,item=>{item.status="approved";item.approvedAt=new Date().toISOString();item.updatedAt=item.approvedAt;item.history=[...(item.history||[]),{at:item.approvedAt,action:"Admin-Freigabe erteilt (nicht veröffentlicht)"}];});
+          renderDrafts();
+        }
+      });
+      draftList.append(card);
+    });
+  };
+  const updateDraft=(id,change)=>{
+    const drafts=readDrafts();const index=drafts.findIndex(item=>item.id===id);
+    if(index<0)return;change(drafts[index]);writeDrafts(drafts);
+  };
+  const resetForm=()=>{form.reset();data=null;editingId=null;};
+  const open=()=>{
+    resetForm();fields.hidden=false;preview.hidden=true;
+    step.textContent="Schritt 1 von 2 · Projektdaten";next.textContent="Projektübersicht anzeigen";
+    next.disabled=false;back.hidden=true;dialog.hidden=false;document.body.style.overflow="hidden";
+  };
+  const close=()=>{dialog.hidden=true;document.body.style.overflow="";};
+  const loadForEdit=draft=>{
+    resetForm();
+    Object.entries({name:"name",description:"description",type:"type",hosting:"hosting",database:"database",scope:"scope"}).forEach(([key,name])=>{
+      const input=form.elements.namedItem(name);if(input)input.value=draft[key]||"";
+    });
+    editingId=draft.id;fields.hidden=false;preview.hidden=true;
+    step.textContent="Projekt bearbeiten · Schritt 1 von 2";
+    next.textContent="Änderungen prüfen";next.disabled=false;back.hidden=true;
+    dialog.hidden=false;document.body.style.overflow="hidden";
+  };
+  document.getElementById("pkNewProjectOpen")?.addEventListener("click",open);
+  document.getElementById("pkNewProjectClose")?.addEventListener("click",close);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)close();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!dialog.hidden)close();});
+  back.addEventListener("click",()=>{
+    fields.hidden=false;preview.hidden=true;
+    step.textContent=editingId?"Projekt bearbeiten · Schritt 1 von 2":"Schritt 1 von 2 · Projektdaten";
+    next.textContent=editingId?"Änderungen prüfen":"Projektübersicht anzeigen";back.hidden=true;
+  });
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!fields.hidden){
+      if(!form.reportValidity()){form.querySelector(":invalid")?.focus();return;}
+      data=Object.fromEntries(new FormData(form).entries());
+      const rows=[["Projektname",data.name],["Beschreibung",data.description],["Projekttyp",data.type],["Hosting",data.hosting],["Datenbank",data.database],["Projektumfang",data.scope]];
+      preview.replaceChildren();
+      const heading=document.createElement("h3");heading.textContent="Deine Projektübersicht";preview.append(heading);
+      const list=document.createElement("dl");
+      rows.forEach(([label,value])=>{const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;list.append(dt,dd);});
+      preview.append(list);
+      const note=document.createElement("p");note.className="pk-new-project-note";
+      note.textContent="Nach Bestätigung wird der Entwurf lokal in diesem Browser gespeichert. Auch eine spätere interne Freigabe veröffentlicht nichts und erstellt kein Repository.";
+      preview.append(note);fields.hidden=true;preview.hidden=false;
+      step.textContent=editingId?"Schritt 2 von 2 · Änderungen prüfen":"Schritt 2 von 2 · Übersicht prüfen";
+      next.textContent=editingId?"Änderungen speichern":"Projektentwurf speichern";back.hidden=false;
+    }else{
+      const now=new Date().toISOString();
+      try{
+        const drafts=readDrafts();
+        if(editingId){
+          const index=drafts.findIndex(item=>item.id===editingId);
+          if(index<0)throw new Error("Entwurf nicht gefunden");
+          const old=drafts[index];
+          drafts[index]={...old,...data,status:"draft",updatedAt:now,history:[...(old.history||[]),{at:now,action:"Projektangaben bearbeitet; Freigabestatus zurückgesetzt"}]};
+        }else{
+          drafts.push({...data,id:"draft-"+Date.now(),createdAt:now,updatedAt:now,savedAt:now,status:"draft",history:[{at:now,action:"Projektentwurf erstellt"}]});
+        }
+        writeDrafts(drafts);
+        const status=document.createElement("p");status.className="pk-new-project-note";
+        status.textContent=editingId?"Änderungen gespeichert. Der Status wurde zur Sicherheit auf „Entwurf“ zurückgesetzt.":"Projektentwurf wurde in diesem Browser gespeichert. GitHub und Supabase wurden nicht verändert.";
+        preview.append(status);next.disabled=true;next.textContent="Gespeichert";back.hidden=true;
+        renderDrafts();editingId=null;
+      }catch(error){
+        const status=document.createElement("p");status.className="pk-new-project-note";
+        status.textContent="Speichern nicht möglich. Bitte prüfe den verfügbaren Browser-Speicher.";
+        preview.append(status);
+      }
+    }
+  });
+  renderDrafts();
+})();</script>
 </body>
 </html>
