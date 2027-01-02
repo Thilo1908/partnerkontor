@@ -231,11 +231,15 @@
   const cssApplyButton=dialog.querySelector("#pkElementCssApply");
   const undoButton=dialog.querySelector("#pkElementUndo");
   const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
-  let cssEditor=null, undoStack=[];
-  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:true}}));}}
+  let cssEditor=null, undoStack=[], redoStack=[];
+  function publishHistoryState(){const detail={available:undoStack.length>0,redoAvailable:redoStack.length>0};undoButton.disabled=!detail.available;toolbarUndoButton.disabled=!detail.available;document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail}));}
+  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);redoStack=[];publishHistoryState();}}
   document.addEventListener("pk-studio-capture-undo",pushUndo);
-  document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:undoStack.length>0}}));
-  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:undoStack.length>0}}));status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
+  publishHistoryState();
+  function restoreHistorySnapshot(snapshot,message){const d=getDoc();if(!d||!snapshot)return false;d.open();d.write(snapshot);d.close();publishHistoryState();status.textContent=message+" Nur lokale Vorschau.";scheduleLocalSave();return true;}
+  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const current=serializePreview();if(current)redoStack.push(current);restoreHistorySnapshot(previous,"Änderung rückgängig gemacht.");}
+  function redoPreview(){const next=redoStack.pop();if(!next)return;const current=serializePreview();if(current)undoStack.push(current);restoreHistorySnapshot(next,"Änderung wiederhergestellt.");}
+  document.addEventListener("pk-studio-redo",redoPreview);
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
@@ -293,6 +297,19 @@
     selectedElement=null;codeBtn.disabled=true;clearBtn.disabled=true;directEditBtn.disabled=true;
     status.textContent="Noch kein Element ausgewählt.";
   }
+  document.addEventListener("pk-studio-select-section",e=>{
+    const d=getDoc();if(!d)return;
+    const selectors={
+      header:["header","#header",".site-header",".pk-header"],
+      footer:["footer","#footer",".site-footer",".pk-footer"],
+      nav:["nav","#navigation","#navbar",".main-navigation",".pk-navigation"],
+      main:["main","#main",".main-content","#content",".content"]
+    };
+    const key=e.detail?.section, candidates=selectors[key]||[];
+    const found=candidates.map(s=>{try{return d.querySelector(s);}catch(_){return null;}}).find(Boolean);
+    if(found){chooseElement(found);status.textContent="Seitenbereich ausgewählt: "+key;}
+    else status.textContent="Der Bereich „"+key+"“ wurde auf dieser Seite nicht eindeutig gefunden.";
+  });
   function chooseElement(el){
     if(!el || el.nodeType!==1)return;
     if(selectedElement && selectedElement!==el){
