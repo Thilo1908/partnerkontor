@@ -234,4 +234,68 @@
   ui.querySelector('[data-cat="elements"]').click();
   $("pkus-menu").title="Öffnet die kompakten Bearbeitungskategorien";
   status("Gemeinsamer Arbeitsplatz geladen. Wähle ein Element oder eine Kategorie.");
+
+  // Seitenprüfung: wertet die tatsächlich geladene Vorschau aus, ohne Verbindungen zu verändern.
+  function openPageReport(){
+    const d=doc();
+    if(!d){status("Die Vorschau ist nicht erreichbar. Bitte Seite neu laden.");return;}
+    const old=document.getElementById("pkus-page-report");
+    if(old)old.remove();
+    const pageUrl=d.location.href;
+    const base=d.location.origin;
+    const all=(selector)=>Array.from(d.querySelectorAll(selector));
+    const links=all("a[href]").map(a=>({label:(a.textContent||a.getAttribute("aria-label")||"Link").trim().slice(0,100),url:a.href,kind:a.href.startsWith(base)?"Intern":"Extern"}));
+    const styles=all('link[rel~="stylesheet"][href]').map(x=>x.href);
+    const scripts=all("script[src]").map(x=>x.src);
+    const images=all("img[src]").map(x=>({url:x.currentSrc||x.src,alt:x.alt||"Ohne Alternativtext"}));
+    const frames=all("iframe[src]").map(x=>x.src);
+    const forms=all("form").map(x=>({action:x.action||pageUrl,method:(x.method||"get").toUpperCase()}));
+    const inlineStyles=all("style").length;
+    const inlineScripts=all("script:not([src])").length;
+    const refs=[];
+    const source=(d.documentElement?d.documentElement.outerHTML:"");
+    ["supabase","stripe","api.","fetch(","XMLHttpRequest","websocket"].forEach(term=>{if(source.toLowerCase().includes(term.toLowerCase()))refs.push(term);});
+    const overlay=document.createElement("div");
+    overlay.id="pkus-page-report";
+    overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(10,25,38,.68);display:flex;align-items:center;justify-content:center;padding:16px;font:14px Arial,sans-serif;color:#172b3b";
+    const panel=document.createElement("div");
+    panel.style.cssText="background:#fff;border:2px solid #bd984f;border-radius:12px;width:min(900px,96vw);max-height:90vh;overflow:auto;padding:18px;box-shadow:0 12px 40px #0005";
+    const head=document.createElement("div");
+    head.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-18px;background:#fff;padding:4px 0 12px;border-bottom:1px solid #d5e2e9";
+    const title=document.createElement("h2");title.textContent="Prüfbericht der geladenen Seite";title.style.margin="0";
+    const close=document.createElement("button");close.type="button";close.textContent="Schließen";close.style.cssText="padding:8px 12px;border:1px solid #bd984f;border-radius:7px;background:#e7f3fa;cursor:pointer";
+    close.addEventListener("click",()=>overlay.remove());
+    head.append(title,close);panel.append(head);
+    const summary=document.createElement("p");
+    summary.textContent="Seite: "+(d.title||"(ohne Seitentitel)")+" | URL: "+pageUrl+" | Geprüft: "+new Date().toLocaleString("de-DE");
+    panel.append(summary);
+    const counts=document.createElement("p");
+    counts.textContent="Interne Links: "+links.filter(x=>x.kind==="Intern").length+" · Externe Links: "+links.filter(x=>x.kind==="Extern").length+" · CSS-Dateien: "+styles.length+" · JS-Dateien: "+scripts.length+" · Bilder: "+images.length+" · iFrames: "+frames.length+" · Formulare: "+forms.length+" · Inline-CSS: "+inlineStyles+" · Inline-JavaScript: "+inlineScripts;
+    panel.append(counts);
+    function section(name,items,format){
+      const h=document.createElement("h3");h.textContent=name;h.style.cssText="margin:18px 0 6px;color:#183448";panel.append(h);
+      const list=document.createElement("ul");list.style.cssText="margin:0;padding-left:22px;overflow-wrap:anywhere";
+      if(!items.length){const li=document.createElement("li");li.textContent="Keine Einträge gefunden.";list.append(li);}
+      items.forEach(item=>{const li=document.createElement("li");li.textContent=format(item);list.append(li);});
+      panel.append(list);
+    }
+    section("Interne und externe Links",links,x=>x.kind+" · "+x.label+" — "+x.url);
+    section("CSS-Dateien",styles,x=>x);
+    section("JavaScript-Dateien",scripts,x=>x);
+    section("Bilder und Medien",images,x=>x.alt+" — "+x.url);
+    section("Eingebettete Seiten (iFrames)",frames,x=>x);
+    section("Formulare",forms,x=>x.method+" → "+x.action);
+    section("Erkannte technische Hinweise",refs,x=>"Quelltext enthält Hinweis auf: "+x);
+    const note=document.createElement("p");
+    note.style.cssText="margin-top:18px;padding:10px;background:#fff6df;border-left:4px solid #bd984f";
+    note.textContent="Wichtige Einschränkung: Dieser Bericht liest die geladene Seite und ihre HTML-Referenzen aus. Er prüft nicht, ob externe Server erreichbar sind, API-Schlüssel gültig sind, Supabase-Berechtigungen/RLS funktionieren oder Formulare erfolgreich absenden. Ein gefundener Verweis ist kein erfolgreicher Verbindungstest.";
+    panel.append(note);
+    overlay.append(panel);
+    overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
+    document.addEventListener("keydown",function escReport(e){if(e.key==="Escape"&&document.getElementById("pkus-page-report")){overlay.remove();document.removeEventListener("keydown",escReport);}});
+    document.body.append(overlay);
+  }
+  const pageCheckButton=$("pkElementCheckButton");
+  pageCheckButton?.addEventListener("click",e=>{e.preventDefault();e.stopImmediatePropagation();openPageReport();},true);
+
 })();
