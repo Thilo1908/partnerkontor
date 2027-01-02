@@ -47,7 +47,7 @@
   ui.id = "pkUnifiedStudio";
   ui.innerHTML = `
     <div class="pkus-top">
-      <button type="button" id="pkus-menu" aria-expanded="false">☰ Bearbeitungsmenü</button>
+      <button type="button" id="pkus-menu" aria-expanded="false">☰ Bearbeitungsmenü</button><button type="button" id="pkus-undo" disabled>Rückgängig</button>
       <button type="button" id="pkus-select">Element auswählen</button>
       <button type="button" id="pkus-files">Dateien / HTML / CSS / JavaScript</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
@@ -85,6 +85,12 @@
     const d = doc();
     return d?.querySelector('[data-pk-editor-selected="true"]') || null;
   };
+  const undoControl=$("pkus-undo");
+  const elementUndo=$("pkElementUndoToolbar");
+  undoControl.addEventListener("click",()=>elementUndo?.click());
+  document.addEventListener("pk-studio-undo-state",e=>{undoControl.disabled=!e.detail?.available;});
+  document.addEventListener("pk-studio-record-undo",()=>{elementUndo?.dispatchEvent(new CustomEvent("pk-studio-capture-undo"));});
+  const recordUndo=()=>document.dispatchEvent(new CustomEvent("pk-studio-record-undo"));
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   function setSelecting(on){
@@ -138,13 +144,13 @@
   };
   const input=(label,id,value,type="text")=>'<label>'+label+'<input id="'+id+'" type="'+type+'" value="'+esc(value)+'"></label>';
   const select=(label,id,opts,value)=>'<label>'+label+'<select id="'+id+'">'+opts.map(x=>'<option '+(x[0]===value?'selected':'')+' value="'+esc(x[0])+'">'+esc(x[1])+'</option>').join("")+'</select></label>';
-  const apply=(fn)=>{const el=getSelected();if(!el){status("Bitte zuerst ein Element in der Vorschau auswählen.");return;}fn(el);status("Änderung in der lokalen Vorschau übernommen. Noch nicht veröffentlicht.");};
+  const apply=(fn)=>{const el=getSelected();if(!el){status("Bitte zuerst ein Element in der Vorschau auswählen.");return;}recordUndo();fn(el);status("Änderung in der lokalen Vorschau übernommen. Noch nicht veröffentlicht.");};
   function render(cat){
     const el=getSelected(), cs=el?getComputedStyle(el):null;
     const v=(prop,fallback="")=>el?(el.style[prop]||cs[prop]||fallback):fallback;
     if(cat==="elements"){
       fields("Elemente",'<div class="pkus-fields">'+select("Elementtyp","new-tag",[["div","Inhaltsbereich"],["h2","Überschrift"],["p","Textabsatz"],["button","Button"],["a","Link"],["img","Bild"],["section","Abschnitt"]],"div")+input("Beschriftung / Text","new-text","Neues Element")+'</div><div class="pkus-actions"><button id="pkus-add">Element einfügen</button><button id="pkus-copy">Ausgewähltes Element kopieren</button><button id="pkus-hide">Ein-/Ausblenden</button><button id="pkus-delete">Element aus Vorschau entfernen</button></div>');
-      $("pkus-add").onclick=()=>{const d=doc();if(!d)return;const tag=$("new-tag").value,node=d.createElement(tag);if(tag==="img"){node.alt=$("new-text").value;node.src="";node.style.maxWidth="100%";}else if(tag==="a"){node.href="#";node.textContent=$("new-text").value;}else{node.textContent=$("new-text").value;} (getSelected()||d.body).append(node);choose(node);status("Element lokal eingefügt.");};
+      $("pkus-add").onclick=()=>{const d=doc();if(!d)return;recordUndo();const tag=$("new-tag").value,node=d.createElement(tag);if(tag==="img"){node.alt=$("new-text").value;node.src="";node.style.maxWidth="100%";}else if(tag==="a"){node.href="#";node.textContent=$("new-text").value;}else{node.textContent=$("new-text").value;} (getSelected()||d.body).append(node);choose(node);status("Element lokal eingefügt.");};
       $("pkus-copy").onclick=()=>apply(e=>{const clone=e.cloneNode(true);e.after(clone);choose(clone);});
       $("pkus-hide").onclick=()=>apply(e=>{e.hidden=!e.hidden;});
       $("pkus-delete").onclick=()=>apply(e=>{if(confirm("Element aus der lokalen Vorschau entfernen?")){const p=e.parentElement;e.remove();selected=null;status("Element aus der lokalen Vorschau entfernt.");if(p)choose(p);}});

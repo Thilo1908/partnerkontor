@@ -232,8 +232,10 @@
   const undoButton=dialog.querySelector("#pkElementUndo");
   const toolbarUndoButton=toolbar.querySelector("#pkElementUndoToolbar");
   let cssEditor=null, undoStack=[];
-  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;}}
-  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
+  function pushUndo(){const snapshot=serializePreview();if(snapshot){undoStack.push(snapshot);undoButton.disabled=false;toolbarUndoButton.disabled=false;document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:true}}));}}
+  document.addEventListener("pk-studio-capture-undo",pushUndo);
+  document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:undoStack.length>0}}));
+  function undoPreview(){const previous=undoStack.pop();if(!previous)return;const d=getDoc();if(!d)return;d.open();d.write(previous);d.close();undoButton.disabled=!undoStack.length;toolbarUndoButton.disabled=!undoStack.length;document.dispatchEvent(new CustomEvent("pk-studio-undo-state",{detail:{available:undoStack.length>0}}));status.textContent="Änderung rückgängig gemacht. Nur lokale Vorschau.";scheduleLocalSave();}
   const note = dialog.querySelector("#pkElementCodeNote");
   const pageChoice = dialog.querySelector("#pkElementCodePage");
   let code = {html:"",css:"",js:"",selectionStart:-1,selectionEnd:-1};
