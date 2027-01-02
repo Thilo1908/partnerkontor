@@ -106,7 +106,7 @@
   const elementUndo=$("pkElementUndoToolbar");
   undoControl.addEventListener("click",()=>elementUndo?.click());
   document.addEventListener("pk-studio-undo-state",e=>{undoControl.disabled=!e.detail?.available;});
-  document.addEventListener("pk-studio-record-undo",()=>{elementUndo?.dispatchEvent(new CustomEvent("pk-studio-capture-undo"));});
+  document.addEventListener("pk-studio-record-undo",()=>{document.dispatchEvent(new CustomEvent("pk-studio-capture-undo"));});
   const recordUndo=()=>document.dispatchEvent(new CustomEvent("pk-studio-record-undo"));
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
