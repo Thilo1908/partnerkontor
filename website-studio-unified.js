@@ -210,10 +210,10 @@
       $("pkus-device-apply").onclick=()=>{const s=$("websiteStudioDevice");if(s){s.value=$("device-view").value;s.dispatchEvent(new Event("change",{bubbles:true}));status("Vorschauansicht geändert.");}};
     }else if(cat==="code"){
       fields("HTML / CSS / JavaScript",'<p>Quelltext wird im integrierten Datei-Editor bearbeitet. Der Editor bleibt lokal und bietet Schreibschutz, Suche, Ersetzen, Rückgängig, Vorschau und Prüfung.</p><div class="pkus-actions"><button id="pkus-open-files">Datei-Editor öffnen</button><button id="pkus-open-html">Markiertes Element im HTML zeigen</button><button id="pkus-open-css">CSS-Datei öffnen</button><button id="pkus-open-js">JavaScript-Datei öffnen</button></div>');
-      $("pkus-open-files").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");};
+      $("pkus-open-files").onclick=()=>switchTab("code");
       $("pkus-open-html").onclick=()=>{if(!getSelected()){status("Bitte zuerst ein Element in der Vorschau markieren.");return;}codeButton?.click();};
-      $("pkus-open-css").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="pk-shared.css"]')?.click();};
-      $("pkus-open-js").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="navigation.js"]')?.click();};
+      $("pkus-open-css").onclick=()=>{switchTab("code");fileEditor.querySelector('[data-path="pk-shared.css"]')?.click();};
+      $("pkus-open-js").onclick=()=>{switchTab("code");fileEditor.querySelector('[data-path="navigation.js"]')?.click();};
     }else if(cat==="save"){
       fields("Speichern und Prüfen",'<p>Die Seitenvorschau wird lokal gehalten. Quelltextdateien können über den integrierten Datei-Editor lokal gespeichert und geprüft werden.</p><div class="pkus-actions"><button id="pkus-save-local">Lokalen Entwurf speichern</button><button id="pkus-check-page">Seite prüfen</button><button id="pkus-undo">Rückgängig</button></div>',"Eine Veröffentlichung nach GitHub erfolgt nicht automatisch. Vorhandene Freigabewege und Prüfungen bleiben bestehen.");
       $("pkus-save-local").onclick=()=>$("pkElementSaveLocalButton")?.click();
