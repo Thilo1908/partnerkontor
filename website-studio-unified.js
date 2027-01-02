@@ -17,8 +17,8 @@
     #pkUnifiedStudio button,#pkUnifiedStudio input,#pkUnifiedStudio select,#pkUnifiedStudio textarea{font:inherit}
     #pkUnifiedStudio button{border:1px solid #bd984f;border-radius:8px;padding:8px 11px;background:#e7f3fa;color:#183448;font-weight:700;cursor:pointer}
     #pkUnifiedStudio button[aria-expanded=true],#pkUnifiedStudio button.pk-active{background:#183448;color:#fff;box-shadow:0 2px 0 #bd984f}
-    #pkUnifiedStudio .pkus-drawer{display:none;position:absolute;top:44px;right:0;width:min(760px,calc(100vw - 36px));max-height:min(72vh,680px);overflow:auto;background:#f7fbfd;border:2px solid #bd984f;border-radius:12px;box-shadow:0 12px 35px #102b4038;padding:12px}
-    #pkUnifiedStudio .pkus-drawer.open{display:block}
+    #pkUnifiedStudio .pkus-drawer{display:none;position:fixed;top:180px;left:calc(50% - 380px);right:auto;width:min(760px,calc(100vw - 28px));height:min(540px,calc(100vh - 210px));min-width:320px;min-height:240px;max-width:calc(100vw - 16px);max-height:calc(100vh - 110px);overflow:auto;resize:both;background:#f7fbfd;border:2px solid #bd984f;border-radius:12px;box-shadow:0 12px 35px #102b4038;padding:12px}
+    #pkUnifiedStudio .pkus-drawer.open{display:block}\n    #pkUnifiedStudio .pkus-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px -1px 10px;padding:7px 8px;background:#d9edf7;border:1px solid #bd984f;border-radius:7px;cursor:move;user-select:none;touch-action:none}\n    #pkUnifiedStudio .pkus-drawer-head strong{color:#183448}\n    #pkUnifiedStudio .pkus-drawer-head button{padding:4px 9px}
     #pkUnifiedStudio .pkus-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
     #pkUnifiedStudio .pkus-cats{display:grid;align-content:start;gap:6px}
     #pkUnifiedStudio .pkus-cats button{text-align:left}
@@ -38,7 +38,7 @@
     #pk-github-style-editor.pkus-file-editor .ghe-code textarea{min-height:260px}
     #pk-github-style-editor.pkus-file-editor .ghe-tools{gap:5px;padding:7px}
     #pk-github-style-editor.pkus-file-editor button.ghe-action{padding:6px 8px;font-size:12px}
-    @media(max-width:650px){#pkUnifiedStudio .pkus-layout{grid-template-columns:1fr}#pkUnifiedStudio .pkus-cats{grid-template-columns:repeat(2,minmax(0,1fr))}#pkUnifiedStudio .pkus-fields{grid-template-columns:1fr}#pk-github-style-editor.pkus-file-editor .ghe-work{grid-template-columns:1fr}}
+    @media(max-width:650px){#pkUnifiedStudio .pkus-drawer{left:8px;top:120px;width:calc(100vw - 16px);height:min(70vh,600px);min-width:0}#pkUnifiedStudio .pkus-layout{grid-template-columns:1fr}#pkUnifiedStudio .pkus-cats{grid-template-columns:repeat(2,minmax(0,1fr))}#pkUnifiedStudio .pkus-fields{grid-template-columns:1fr}#pk-github-style-editor.pkus-file-editor .ghe-work{grid-template-columns:1fr}}
   `;
   document.head.appendChild(style);
 
@@ -52,7 +52,7 @@
       <button type="button" id="pkus-files">Dateien / HTML / CSS / JavaScript</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
     </div>
-    <div class="pkus-drawer" id="pkus-drawer">
+    <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div>
       <div class="pkus-layout">
         <nav class="pkus-cats" aria-label="Bearbeitungskategorien">
           <button data-cat="elements">Elemente</button>
@@ -111,6 +111,26 @@
     fileEditor.classList.toggle("open");$("pkus-code").classList.toggle("open",fileEditor.classList.contains("open"));
     if(fileEditor.classList.contains("open"))fileEditor.scrollIntoView({block:"nearest",behavior:"smooth"});
   });
+
+  const drawer=$("pkus-drawer"), dragHandle=$("pkus-drawer-head");
+  $("pkus-close").addEventListener("click",()=>{drawer.classList.remove("open");$("pkus-menu").setAttribute("aria-expanded","false");});
+  let drag=null;
+  dragHandle.addEventListener("pointerdown",e=>{
+    if(e.target.closest("button"))return;
+    const rect=drawer.getBoundingClientRect();
+    drag={x:e.clientX,y:e.clientY,left:rect.left,top:rect.top};
+    dragHandle.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  dragHandle.addEventListener("pointermove",e=>{
+    if(!drag)return;
+    const left=Math.max(0,Math.min(window.innerWidth-drawer.offsetWidth,drag.left+e.clientX-drag.x));
+    const top=Math.max(0,Math.min(window.innerHeight-90,drag.top+e.clientY-drag.y));
+    drawer.style.left=left+"px";drawer.style.top=top+"px";drawer.style.right="auto";
+  });
+  const stopDrag=()=>{drag=null;};
+  dragHandle.addEventListener("pointerup",stopDrag);
+  dragHandle.addEventListener("pointercancel",stopDrag);
 
   const content=$("pkus-content");
   const fields=(title,body,note="Änderungen sind zunächst nur in der lokalen Vorschau aktiv.")=>{
