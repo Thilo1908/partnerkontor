@@ -6,7 +6,7 @@
   client.from("advertising_video_campaigns")
     .select("id,name,video_url,storage_path,placement,start_date,end_date,muted,loop,status")
     .eq("status","Freigegeben")
-    .eq("placement","Startseite")
+    .ilike("placement","startseite")
     .order("created_at",{ascending:false})
     .limit(1)
     .then(async function(result){
