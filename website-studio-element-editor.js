@@ -684,8 +684,8 @@
       const {data,error}=await window.__pkUnifiedSupabase.functions.invoke("github-release",{body:{path,content:html,confirm:true,checkPassed:true}});
       if(error)throw error;
       if(!data?.success)throw new Error(data?.error||"GitHub hat die Veröffentlichung nicht bestätigt.");
-      status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path;
-      alert("Veröffentlichung erfolgreich.\\nDatei: "+data.path+"\\nGitHub-Commit: "+(data.commit||"erstellt"));
+      status.textContent="Erfolgreich zu GitHub veröffentlicht: "+data.path+(data.mediaUsageSynced?" Medienverwendung automatisch aktualisiert.":data.mediaUsageWarning?" Achtung: Medienverwendung konnte nicht aktualisiert werden: "+data.mediaUsageWarning:"");
+      alert("Veröffentlichung erfolgreich.\\nDatei: "+data.path+"\\nGitHub-Commit: "+(data.commit||"erstellt")+(data.mediaUsageSynced?"\\n\\nSeitenverwendung der Medien wurde automatisch aktualisiert.":data.mediaUsageWarning?"\\n\\nWARNUNG: Medienverwendung konnte nicht aktualisiert werden: "+data.mediaUsageWarning:""));
     }catch(err){
       status.textContent="Veröffentlichung fehlgeschlagen: "+(err?.message||"Unbekannter Fehler");
       alert("GitHub-Veröffentlichung fehlgeschlagen: "+(err?.message||"Unbekannter Fehler"));
