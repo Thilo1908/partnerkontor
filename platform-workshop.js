@@ -34,9 +34,14 @@ if(!item.is_public)throw Error("Dieses Medium ist noch nicht öffentlich freigeg
 const stableUrl="https://gzcsqwnkusvbngljqxbd.supabase.co/functions/v1/media-public?id="+encodeURIComponent(item.id);
 const value={url:stableUrl,publicUrl:stableUrl,fileName:item.file_name,mimeType:item.mime_type,alt:item.alt_text,mediaId:item.id,mediaReference:"pk-media:"+item.id};
 localStorage.setItem("pk_pending_media_selection",JSON.stringify({...value,queuedAt:Date.now()}));
+const studio=document.getElementById("pkUnifiedStudio");
+if(!studio)throw Error("Der visuelle Editor ist noch nicht geladen. Bitte zuerst im Website-Arbeitsplatz die Vorschau laden und danach erneut übernehmen.");
 document.dispatchEvent(new CustomEvent("pk-media-selected",{detail:value}));
-let copied=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(stableUrl);copied=true}}catch(_){}
-const result=copied?"Medium übergeben. Die dauerhafte Adresse liegt zusätzlich in der Zwischenablage.":"Medium zur Übergabe vorgemerkt. Öffne den Website-Editor; dort wird es beim Laden übernommen.";
+const menu=document.getElementById("pkus-menu");
+const drawer=document.getElementById("pkus-drawer");
+if(menu&&drawer&&!drawer.classList.contains("open"))menu.click();
+studio.scrollIntoView({behavior:"smooth",block:"center"});
+const result="Bild wurde in den Website-Editor übernommen. Du findest es jetzt direkt im Bearbeitungsbereich. Bitte anschließend den Seitenentwurf speichern; veröffentlicht ist noch nichts.";
 showTransferNotice(result);msg("pkw-media-status",result,"ok");
 }catch(e){const error="Übergabe fehlgeschlagen: "+e.message;showTransferNotice(error,"bad");msg("pkw-media-status",error,"bad")}
 finally{use.disabled=false;use.textContent=originalLabel}
