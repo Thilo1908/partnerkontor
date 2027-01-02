@@ -255,6 +255,10 @@
     const refs=[];
     const source=(d.documentElement?d.documentElement.outerHTML:"");
     ["supabase","stripe","api.","fetch(","XMLHttpRequest","websocket"].forEach(term=>{if(source.toLowerCase().includes(term.toLowerCase()))refs.push(term);});
+    const supabaseWindow=d.defaultView||d.parent;
+    const supabaseClient=supabaseWindow.__pkUnifiedSupabase||supabaseWindow.supabaseClient;
+    const supabaseUrlPresent=!!supabaseWindow.PK_SUPABASE_URL;
+    const supabaseKeyPresent=!!supabaseWindow.PK_SUPABASE_KEY;
     const overlay=document.createElement("div");
     overlay.id="pkus-page-report";
     overlay.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(10,25,38,.68);display:flex;align-items:center;justify-content:center;padding:16px;font:14px Arial,sans-serif;color:#172b3b";
@@ -286,9 +290,48 @@
     section("Eingebettete Seiten (iFrames)",frames,x=>x);
     section("Formulare",forms,x=>x.method+" → "+x.action);
     section("Erkannte technische Hinweise",refs,x=>"Quelltext enthält Hinweis auf: "+x);
+    const supabaseHeading=document.createElement("h3");
+    supabaseHeading.textContent="Supabase-Verbindung";
+    supabaseHeading.style.cssText="margin:18px 0 6px;color:#183448";
+    panel.append(supabaseHeading);
+    const supabaseStatus=document.createElement("ul");
+    supabaseStatus.style.cssText="margin:0;padding-left:22px;overflow-wrap:anywhere";
+    const addSupabaseStatus=(label,value)=>{const li=document.createElement("li");li.textContent=label+": "+value;supabaseStatus.append(li);};
+    addSupabaseStatus("Projekt-URL in der geladenen Seite",supabaseUrlPresent?"Vorhanden":"Nicht gefunden");
+    addSupabaseStatus("Zugriffsschlüssel",supabaseKeyPresent?"Vorhanden (wird aus Sicherheitsgründen nicht angezeigt)":"Nicht gefunden");
+    addSupabaseStatus("Initialisierter Supabase-Client",supabaseClient?"Gefunden":"Nicht gefunden");
+    const sessionLine=document.createElement("li");sessionLine.textContent="Anmeldesitzung: Prüfung läuft …";supabaseStatus.append(sessionLine);
+    const databaseLine=document.createElement("li");databaseLine.textContent="Datenbank-Lesezugriff (business_areas): Prüfung läuft …";supabaseStatus.append(databaseLine);
+    panel.append(supabaseStatus);
+    if(supabaseClient){
+      (async()=>{
+        try{
+          if(!supabaseClient.auth||typeof supabaseClient.auth.getSession!=="function") throw new Error("AUTH_UNAVAILABLE");
+          const sessionResult=await supabaseClient.auth.getSession();
+          if(sessionResult.error) sessionLine.textContent="Anmeldesitzung: Fehler bei der Sitzungsprüfung";
+          else sessionLine.textContent="Anmeldesitzung: "+(sessionResult.data?.session?"Aktive Sitzung vorhanden":"Keine aktive Sitzung");
+        }catch(error){
+          sessionLine.textContent="Anmeldesitzung: Prüfung nicht möglich";
+        }
+        try{
+          const queryResult=await supabaseClient.from("business_areas").select("id").limit(1);
+          if(queryResult.error){
+            const code=queryResult.error.code||queryResult.error.status||"";
+            databaseLine.textContent="Datenbank-Lesezugriff (business_areas): Nicht erfolgreich"+(code?" (Code: "+String(code).slice(0,30)+")":"")+" – Berechtigung/RLS oder Abfrage prüfen";
+          }else{
+            databaseLine.textContent="Datenbank-Lesezugriff (business_areas): Erfolgreich (lesender Test, keine Änderung)";
+          }
+        }catch(error){
+          databaseLine.textContent="Datenbank-Lesezugriff (business_areas): Technischer Fehler beim lesenden Test";
+        }
+      })();
+    }else{
+      sessionLine.textContent="Anmeldesitzung: Nicht geprüft – Supabase-Client fehlt";
+      databaseLine.textContent="Datenbank-Lesezugriff: Nicht geprüft – Supabase-Client fehlt";
+    }
     const note=document.createElement("p");
     note.style.cssText="margin-top:18px;padding:10px;background:#fff6df;border-left:4px solid #bd984f";
-    note.textContent="Wichtige Einschränkung: Dieser Bericht liest die geladene Seite und ihre HTML-Referenzen aus. Er prüft nicht, ob externe Server erreichbar sind, API-Schlüssel gültig sind, Supabase-Berechtigungen/RLS funktionieren oder Formulare erfolgreich absenden. Ein gefundener Verweis ist kein erfolgreicher Verbindungstest.";
+    note.textContent="Sicherheit und Aussagekraft: Der Zugriffsschlüssel wird niemals angezeigt. Der Datenbanktest liest höchstens eine Zeile aus business_areas und verändert keine Daten. Ein fehlgeschlagener Lesezugriff kann an RLS/Berechtigungen oder an der Abfrage liegen; er beweist allein keinen Ausfall der gesamten Supabase-Verbindung. Andere Tabellen, Schreibrechte und Formulare werden dadurch nicht getestet.";
     panel.append(note);
     overlay.append(panel);
     overlay.addEventListener("click",e=>{if(e.target===overlay)overlay.remove();});
