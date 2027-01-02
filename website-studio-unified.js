@@ -77,35 +77,35 @@
   fileEditor.classList.add("pkus-file-editor");
   ui.querySelector("#pkus-code").appendChild(fileEditor);
 
-  let selected = null, selecting = false;
   const doc = () => { try { return frame.contentDocument; } catch (_) { return null; } };
-  const getSelected = () => selected && selected.isConnected ? selected : null;
+  // Gemeinsame Auswahl: der bestehende Element-Editor markiert Vorschau UND HTML-Quelltext.
+  const selectButton = $("pkElementSelectButton");
+  const codeButton = $("pkElementCodeButton");
+  const getSelected = () => {
+    const d = doc();
+    return d?.querySelector('[data-pk-editor-selected="true"]') || null;
+  };
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  function choose(el){
-    if(selected && selected!==el) selected.style.outline = selected.dataset.pkusOldOutline || "";
-    selected=el;
-    if(el){ if(el.dataset.pkusOldOutline===undefined)el.dataset.pkusOldOutline=el.style.outline||"";el.style.outline="2px solid #c69b42";status("Ausgewählt: "+el.tagName.toLowerCase()+(el.id?"#"+el.id:""));}
-  }
-  function clickSelect(e){
-    if(!selecting)return;
-    const target=e.target;
-    if(!(target instanceof Element))return;
-    e.preventDefault();e.stopPropagation();choose(target);
-  }
   function setSelecting(on){
-    selecting=on;const d=doc();
-    if(d){if(on)d.addEventListener("click",clickSelect,true);else d.removeEventListener("click",clickSelect,true);}
+    if(!selectButton){status("Der Element-Markierer ist nicht geladen.");return;}
+    const active=selectButton.getAttribute("aria-pressed")==="true";
+    if(active!==on)selectButton.click();
     $("pkus-select").classList.toggle("pk-active",on);
-    $("pkus-select").textContent=on?"Auswahl beenden":"Element auswählen";
-    if(on)status("Auswahl aktiv: Element in der Vorschau anklicken.");
+    $("pkus-select").textContent=on?"Markierung beenden":"Element auswählen";
   }
-  frame.addEventListener("load",()=>{selected=null;setSelecting(false);status("Vorschau geladen. Element auswählen.");});
+  selectButton?.addEventListener("click",()=>{
+    const active=selectButton.getAttribute("aria-pressed")==="true";
+    $("pkus-select").classList.toggle("pk-active",active);
+    $("pkus-select").textContent=active?"Markierung beenden":"Element auswählen";
+    if(active)status("Auswahl aktiv: Element in der Vorschau anklicken.");
+  });
+  frame.addEventListener("load",()=>{setSelecting(false);status("Vorschau geladen. Element auswählen.");});
   $("pkus-menu").addEventListener("click",()=>{
     const drawer=$("pkus-drawer"),open=!drawer.classList.contains("open");
     drawer.classList.toggle("open",open);$("pkus-menu").setAttribute("aria-expanded",String(open));
   });
-  $("pkus-select").addEventListener("click",()=>setSelecting(!selecting));
+  $("pkus-select").addEventListener("click",()=>setSelecting(!(selectButton?.getAttribute("aria-pressed")==="true")));
   $("pkus-files").addEventListener("click",()=>{
     $("pkus-drawer").classList.add("open");$("pkus-menu").setAttribute("aria-expanded","true");
     fileEditor.classList.toggle("open");$("pkus-code").classList.toggle("open",fileEditor.classList.contains("open"));
@@ -152,9 +152,9 @@
       fields("PC / Tablet / Handy",'<div class="pkus-fields">'+select("Ansicht","device-view",[["PC","PC"],["Tablet","Tablet"],["Handy","Handy"]],$("websiteStudioDevice")?.value||"PC")+'</div><div class="pkus-actions"><button id="pkus-device-apply">Ansicht übernehmen</button></div>');
       $("pkus-device-apply").onclick=()=>{const s=$("websiteStudioDevice");if(s){s.value=$("device-view").value;s.dispatchEvent(new Event("change",{bubbles:true}));status("Vorschauansicht geändert.");}};
     }else if(cat==="code"){
-      fields("HTML / CSS / JavaScript",'<p>Quelltext wird im integrierten Datei-Editor bearbeitet. Der Editor bleibt lokal und bietet Schreibschutz, Suche, Ersetzen, Rückgängig, Vorschau und Prüfung.</p><div class="pkus-actions"><button id="pkus-open-files">Datei-Editor öffnen</button><button id="pkus-open-html">HTML-Code anzeigen</button><button id="pkus-open-css">CSS-Datei öffnen</button><button id="pkus-open-js">JavaScript-Datei öffnen</button></div>');
+      fields("HTML / CSS / JavaScript",'<p>Quelltext wird im integrierten Datei-Editor bearbeitet. Der Editor bleibt lokal und bietet Schreibschutz, Suche, Ersetzen, Rückgängig, Vorschau und Prüfung.</p><div class="pkus-actions"><button id="pkus-open-files">Datei-Editor öffnen</button><button id="pkus-open-html">Markiertes Element im HTML zeigen</button><button id="pkus-open-css">CSS-Datei öffnen</button><button id="pkus-open-js">JavaScript-Datei öffnen</button></div>');
       $("pkus-open-files").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");};
-      $("pkus-open-html").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");$("pkElementCodeButton")?.click();};
+      $("pkus-open-html").onclick=()=>{if(!getSelected()){status("Bitte zuerst ein Element in der Vorschau markieren.");return;}codeButton?.click();};
       $("pkus-open-css").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="pk-shared.css"]')?.click();};
       $("pkus-open-js").onclick=()=>{fileEditor.classList.add("open");$("pkus-code").classList.add("open");fileEditor.querySelector('[data-path="navigation.js"]')?.click();};
     }else if(cat==="save"){
