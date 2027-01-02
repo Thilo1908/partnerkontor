@@ -178,6 +178,18 @@
     const button=$(buttonId);
     if(button)button.onclick=()=>{const el=getSelected();if(!el){status("Bitte zuerst ein Element in der Vorschau auswählen.");return;}if(!pending){recordUndo();update(el);}pending=false;status("Änderung übernommen. Sie bleibt im lokalen Seitenentwurf erhalten; veröffentlicht ist sie noch nicht.");};
   }
+  document.addEventListener("pk-media-selected",event=>{
+    const item=event.detail||{},d=doc();if(!d||!item.url)return;
+    const target=getSelected();recordUndo();
+    if(item.mimeType&&item.mimeType.startsWith("image/")){
+      let img=target&&target.tagName==="IMG"?target:null;
+      if(!img){img=d.createElement("img");img.style.maxWidth="100%";img.style.height="auto";(target||d.body).append(img);}
+      img.src=item.url;img.alt=item.alt||item.fileName||"";
+      choose(img);status("Bild aus der Medienbibliothek in die lokale Vorschau übernommen. Bitte Seitenentwurf speichern.");
+    }else if(item.mimeType==="application/pdf"){
+      const link=d.createElement("a");link.href=item.url;link.target="_blank";link.rel="noopener";link.textContent=item.fileName||"Dokument öffnen";(target||d.body).append(link);choose(link);status("PDF-Link in die lokale Vorschau übernommen. Der Vorschaulink ist zeitlich begrenzt.");
+    }else{status("Dieser Medientyp kann hier nicht eingefügt werden.");}
+  });
   let activeCategory="elements";
   document.addEventListener("pk-studio-element-selected",()=>{if(activeCategory)render(activeCategory);});
   function render(cat){
