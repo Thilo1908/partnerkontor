@@ -32,7 +32,7 @@
     #pk-github-style-editor.pkus-file-editor .ghe-main{min-height:0}
     #pk-github-style-editor.pkus-file-editor .ghe-code{min-height:0;flex:1}
     #pk-github-style-editor.pkus-file-editor .ghe-code textarea{min-height:0}
-    #pk-github-style-editor.pkus-file-editor .CodeMirror{height:100%}\n    #pkUnifiedStudio .pkus-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px -1px 10px;padding:7px 8px;background:#d9edf7;border:1px solid #bd984f;border-radius:7px;cursor:move;user-select:none;touch-action:none}\n    #pkUnifiedStudio .pkus-drawer-head strong{color:#183448}\n    #pkUnifiedStudio .pkus-drawer-head button{padding:4px 9px}
+    #pk-github-style-editor.pkus-file-editor .CodeMirror{height:100%}\n    #pkUnifiedStudio .pkus-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-1px -1px 10px;padding:7px 8px;background:#d9edf7;border:1px solid #bd984f;border-radius:7px;cursor:move;user-select:none;touch-action:none}\n    #pkUnifiedStudio .pkus-drawer-head strong{color:#183448}\n    #pkUnifiedStudio .pkus-drawer-head button{padding:4px 9px}\n    #pkUnifiedStudio .pkus-head-actions{display:flex;align-items:center;gap:6px}\n    #pkUnifiedStudio .pkus-head-actions button{min-width:34px;font-size:18px}\n    #pkUnifiedStudio .pkus-head-actions button:disabled{opacity:.4;cursor:not-allowed}
     #pkUnifiedStudio .pkus-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px}
     #pkUnifiedStudio .pkus-cats{display:grid;align-content:start;gap:6px}
     #pkUnifiedStudio .pkus-cats button{text-align:left}
@@ -68,11 +68,11 @@
       <button type="button" id="pkus-select">Element auswählen</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
     </div>
-    <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div>
+    <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><div class="pkus-head-actions"><button type="button" id="pkus-undo-head" title="Letzten Arbeitsschritt rückgängig" aria-label="Rückgängig" disabled>↶</button><button type="button" id="pkus-redo-head" title="Rückgängig gemachten Schritt wiederholen" aria-label="Wiederholen" disabled>↷</button><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div></div>
       <div class="pkus-tabs" role="tablist" aria-label="Bearbeitungsart"><button type="button" class="pkus-tab" id="pkus-tab-visual" role="tab" aria-selected="true">Visuell bearbeiten</button><button type="button" class="pkus-tab" id="pkus-tab-code" role="tab" aria-selected="false">Quelltext</button></div>
       <div class="pkus-tab-panel active" id="pkus-panel-visual" role="tabpanel"><div class="pkus-layout">
         <nav class="pkus-cats" aria-label="Bearbeitungskategorien">
-          <button data-cat="elements">Elemente</button>
+          <button data-cat="elements">Elemente</button>\n          <button data-cat="sections">Kopf, Fuß, Navigation und Main</button>
           <button data-cat="text">Schrift und Text</button>
           <button data-cat="position">Position und Größe</button>
           <button data-cat="lines">Linien und Rahmen</button>
@@ -104,8 +104,11 @@
   };
   const undoControl=$("pkus-undo");
   const elementUndo=$("pkElementUndoToolbar");
+  const redoHead=$("pkus-redo-head"), undoHead=$("pkus-undo-head");
   undoControl.addEventListener("click",()=>elementUndo?.click());
-  document.addEventListener("pk-studio-undo-state",e=>{undoControl.disabled=!e.detail?.available;});
+  undoHead.addEventListener("click",()=>elementUndo?.click());
+  redoHead.addEventListener("click",()=>document.dispatchEvent(new CustomEvent("pk-studio-redo")));
+  document.addEventListener("pk-studio-undo-state",e=>{const canUndo=!!e.detail?.available,canRedo=!!e.detail?.redoAvailable;undoControl.disabled=!canUndo;undoHead.disabled=!canUndo;redoHead.disabled=!canRedo;});
   document.addEventListener("pk-studio-record-undo",()=>{document.dispatchEvent(new CustomEvent("pk-studio-capture-undo"));});
   const recordUndo=()=>document.dispatchEvent(new CustomEvent("pk-studio-record-undo"));
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
@@ -205,6 +208,9 @@
       fields("Seitenverwaltung",'<div class="pkus-fields">'+input("Dateiname (z. B. neue-seite.html)","page-name","neue-seite.html")+input("Seitentitel","page-title","Neue PARTNERKONTOR-Seite")+'</div><div class="pkus-actions"><button id="pkus-page-new">Seitenentwurf anlegen</button><button id="pkus-page-list">Entwürfe anzeigen</button></div><div id="pkus-page-items"></div>',"Diese Funktion verwaltet lokale Seitenentwürfe. Sie legt noch keine Datei auf GitHub an und löscht keine veröffentlichte Seite.");
       $("pkus-page-new").onclick=()=>{const name=$("page-name").value.trim(),title=$("page-title").value.trim();if(!/^[a-z0-9][a-z0-9-]*\.html$/i.test(name)||name.toLowerCase()==="customer.html"){status("Bitte einen gültigen HTML-Dateinamen verwenden. customer.html ist geschützt.");return;}const all=JSON.parse(localStorage.getItem("pk_studio_page_drafts_v1")||"[]");if(all.some(x=>x.name===name)){status("Für diesen Dateinamen existiert bereits ein Entwurf.");return;}all.push({name,title,html:"<!doctype html>\n<html lang=\"de\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>"+title.replace(/[<>]/g,"")+"</title>\n<link rel=\"stylesheet\" href=\"pk-shared.css\">\n</head>\n<body>\n<main><h1>"+title.replace(/[<>]/g,"")+"</h1><p>Neuer Seiteninhalt</p></main>\n</body>\n</html>",created:new Date().toISOString()});localStorage.setItem("pk_studio_page_drafts_v1",JSON.stringify(all));status("Lokaler Seitenentwurf angelegt. Noch nicht veröffentlicht.");};
       $("pkus-page-list").onclick=()=>{const all=JSON.parse(localStorage.getItem("pk_studio_page_drafts_v1")||"[]");$("pkus-page-items").innerHTML=all.map((p,i)=>'<div class="pkus-note"><b>'+esc(p.name)+'</b> – '+esc(p.title)+' <button data-preview-page="'+i+'">Vorschau</button> <button data-delete-page="'+i+'">Entwurf löschen</button></div>').join("")||"Keine Seitenentwürfe";$("pkus-page-items").onclick=e=>{const pv=e.target.closest("[data-preview-page]"),del=e.target.closest("[data-delete-page]");if(pv){const p=all[+pv.dataset.previewPage];frame.srcdoc=p.html;status("Lokale Vorschau: "+p.name);}if(del){if(confirm("Diesen lokalen Seitenentwurf löschen?")){all.splice(+del.dataset.deletePage,1);localStorage.setItem("pk_studio_page_drafts_v1",JSON.stringify(all));$("pkus-page-list").click();}}};};
+    }else if(cat==="sections"){
+      fields("Seitenbereiche",'<p>Wähle einen Bereich. Er wird in der großen Vorschau markiert und anschließend mit den übrigen Werkzeugen bearbeitet.</p><div class="pkus-actions"><button data-pk-section="header">Kopfbereich</button><button data-pk-section="footer">Fußbereich</button><button data-pk-section="nav">Navigation</button><button data-pk-section="main">Main / Inhalt</button></div>',"Die Auswahl sucht den passenden Bereich der aktuell geladenen Vorschau. Nicht vorhandene Bereiche werden gemeldet.");
+      content.querySelectorAll("[data-pk-section]").forEach(b=>b.addEventListener("click",()=>document.dispatchEvent(new CustomEvent("pk-studio-select-section",{detail:{section:b.dataset.pkSection}}))));
     }else if(cat==="navigation"){
       fields("Navigation",'<p>Die Navigation wird zentral über navigation.js, navigation.css und die rollenbezogenen Navigationsdateien gesteuert.</p><div class="pkus-actions"><button id="pkus-open-nav">Navigationsdateien öffnen</button></div>',"Änderungen an Navigation und Rollenmenüs müssen im Quellcode geprüft werden; die Vorschau allein ändert keine Berechtigungen.");
       $("pkus-open-nav").onclick=()=>{switchTab("code");const b=fileEditor.querySelector('[data-path="navigation.js"]');if(b)b.click();};
