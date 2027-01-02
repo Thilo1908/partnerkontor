@@ -54,9 +54,8 @@
     #pk-github-style-editor.pkus-file-editor button.ghe-action{padding:6px 8px;font-size:12px}
     @media(max-width:650px){#pkUnifiedStudio .pkus-drawer{left:8px;top:120px;width:calc(100vw - 16px);height:min(70vh,600px);min-width:0}#pkUnifiedStudio .pkus-layout{grid-template-columns:1fr}#pkUnifiedStudio .pkus-cats{grid-template-columns:repeat(2,minmax(0,1fr))}#pkUnifiedStudio .pkus-fields{grid-template-columns:1fr}#pk-github-style-editor.pkus-file-editor .ghe-work{grid-template-columns:1fr}}
   `;
-  // Der sichtbare Auswahlknopf des alten Toolbars wird ausgeblendet.
-  // Seine Funktion bleibt als interne Steuerung für das neue Menü erhalten.
-  style.textContent += "\\n#pkElementEditorToolbar #pkElementSelectButton{display:none!important}";
+  // Doppelte Schaltflächen bleiben als interne Steuerung vorhanden, werden aber nicht angezeigt.
+  style.textContent += "\\n#pkElementEditorToolbar #pkElementSelectButton{display:none!important}\\n#pkus-undo,#pkus-select{display:none!important}";
   document.head.appendChild(style);
 
   const host = wrap.closest(".panel") || wrap.parentElement;
@@ -64,7 +63,8 @@
   ui.id = "pkUnifiedStudio";
   ui.innerHTML = `
     <div class="pkus-top">
-      <button type="button" id="pkus-menu" aria-expanded="false">☰ Bearbeitungsmenü</button>
+      <button type="button" id="pkus-menu" aria-expanded="false">☰ Bearbeitungsmenü</button><button type="button" id="pkus-undo" disabled>Rückgängig</button>
+      <button type="button" id="pkus-select">Element auswählen</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
     </div>
     <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><div class="pkus-head-actions"><button type="button" id="pkus-undo-head" title="Letzten Arbeitsschritt rückgängig" aria-label="Rückgängig" disabled>↶</button><button type="button" id="pkus-redo-head" title="Rückgängig gemachten Schritt wiederholen" aria-label="Wiederholen" disabled>↷</button><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div></div>
@@ -101,11 +101,13 @@
     const d = doc();
     return d?.querySelector('[data-pk-editor-selected="true"]') || null;
   };
+  const undoControl=$("pkus-undo");
   const elementUndo=$("pkElementUndoToolbar");
   const redoHead=$("pkus-redo-head"), undoHead=$("pkus-undo-head");
+  undoControl.addEventListener("click",()=>elementUndo?.click());
   undoHead.addEventListener("click",()=>elementUndo?.click());
   redoHead.addEventListener("click",()=>document.dispatchEvent(new CustomEvent("pk-studio-redo")));
-  document.addEventListener("pk-studio-undo-state",e=>{const canUndo=!!e.detail?.available,canRedo=!!e.detail?.redoAvailable;undoHead.disabled=!canUndo;redoHead.disabled=!canRedo;});
+  document.addEventListener("pk-studio-undo-state",e=>{const canUndo=!!e.detail?.available,canRedo=!!e.detail?.redoAvailable;undoControl.disabled=!canUndo;undoHead.disabled=!canUndo;redoHead.disabled=!canRedo;});
   document.addEventListener("pk-studio-record-undo",()=>{document.dispatchEvent(new CustomEvent("pk-studio-capture-undo"));});
   const recordUndo=()=>document.dispatchEvent(new CustomEvent("pk-studio-record-undo"));
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
