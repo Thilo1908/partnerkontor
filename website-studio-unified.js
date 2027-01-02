@@ -68,7 +68,7 @@
       <button type="button" id="pkus-select">Element auswählen</button>
       <span id="pkus-selected" class="pkus-note">Noch kein Element ausgewählt</span>
     </div>
-    <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><div class="pkus-head-actions"><button type="button" id="pkus-undo-head" title="Letzten Arbeitsschritt rückgängig" aria-label="Rückgängig" disabled>↶</button><button type="button" id="pkus-redo-head" title="Rückgängig gemachten Schritt wiederholen" aria-label="Wiederholen" disabled>↷</button><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div></div>
+    <div class="pkus-drawer" id="pkus-drawer"><div class="pkus-drawer-head" id="pkus-drawer-head"><strong>PARTNERKONTOR – Bearbeitungswerkzeuge</strong><div class="pkus-head-actions"><button type="button" id="pkus-mark-element" aria-pressed="false">Element markieren</button><button type="button" id="pkus-undo-head" title="Letzten Arbeitsschritt rückgängig" aria-label="Rückgängig" disabled>↶</button><button type="button" id="pkus-redo-head" title="Rückgängig gemachten Schritt wiederholen" aria-label="Wiederholen" disabled>↷</button><button type="button" id="pkus-close" aria-label="Fenster schließen">✕</button></div></div>
       <div class="pkus-tabs" role="tablist" aria-label="Bearbeitungsart"><button type="button" class="pkus-tab" id="pkus-tab-visual" role="tab" aria-selected="true">Visuell bearbeiten</button><button type="button" class="pkus-tab" id="pkus-tab-code" role="tab" aria-selected="false">Quelltext</button></div>
       <div class="pkus-tab-panel active" id="pkus-panel-visual" role="tabpanel"><div class="pkus-layout">
         <nav class="pkus-cats" aria-label="Bearbeitungskategorien">
@@ -113,6 +113,17 @@
   const recordUndo=()=>document.dispatchEvent(new CustomEvent("pk-studio-record-undo"));
   const status = text => { const s=$("pkElementEditorStatus"); if(s) s.textContent=text; $("pkus-selected").textContent=text; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("pkus-mark-element").addEventListener("click",()=>{
+    const active=selectButton?.getAttribute("aria-pressed")==="true";
+    setSelecting(!active);
+  });
+  document.addEventListener("click",e=>{
+    if(e.target?.id==="pkus-select"||e.target?.id==="pkus-mark-element"){
+      const active=selectButton?.getAttribute("aria-pressed")==="true";
+      $("pkus-mark-element").setAttribute("aria-pressed",String(active));
+      $("pkus-mark-element").textContent=active?"Markierung beenden":"Element markieren";
+    }
+  });
   function setSelecting(on){
     if(!selectButton){status("Der Element-Markierer ist nicht geladen.");return;}
     const active=selectButton.getAttribute("aria-pressed")==="true";
