@@ -178,8 +178,8 @@
     const button=$(buttonId);
     if(button)button.onclick=()=>{const el=getSelected();if(!el){status("Bitte zuerst ein Element in der Vorschau auswählen.");return;}if(!pending){recordUndo();update(el);}pending=false;status("Änderung übernommen. Sie bleibt im lokalen Seitenentwurf erhalten; veröffentlicht ist sie noch nicht.");};
   }
-  document.addEventListener("pk-media-selected",event=>{
-    const item=event.detail||{},d=doc();if(!d||!item.url)return;
+  function applySelectedMedia(item){
+    const d=doc();if(!d||!item||!item.url)return;
     const target=getSelected();recordUndo();
     if(item.mimeType&&item.mimeType.startsWith("image/")){
       let img=target&&target.tagName==="IMG"?target:null;
@@ -189,7 +189,14 @@
     }else if(item.mimeType==="application/pdf"){
       const link=d.createElement("a");link.href=item.publicUrl||item.url;link.target="_blank";link.rel="noopener";if(item.mediaId)link.setAttribute("data-pk-media-id",item.mediaId);link.textContent=item.fileName||"Dokument öffnen";(target||d.body).append(link);choose(link);status("PDF mit dauerhafter Medienadresse in die lokale Vorschau übernommen. Vor Veröffentlichung bleibt die Freigabe erforderlich.");
     }else{status("Dieser Medientyp kann hier nicht eingefügt werden.");}
-  });
+  }
+  document.addEventListener("pk-media-selected",event=>applySelectedMedia(event.detail||{}));
+  function readQueuedMedia(){
+    try{const raw=localStorage.getItem("pk_pending_media_selection");if(!raw)return;const queued=JSON.parse(raw);if(!queued||!queued.url||Date.now()-Number(queued.queuedAt||0)>30*60*1000)return;applySelectedMedia(queued);localStorage.removeItem("pk_pending_media_selection");}
+    catch(e){status("Medienübergabe konnte nicht gelesen werden: "+e.message);}
+  }
+  window.addEventListener("storage",event=>{if(event.key==="pk_pending_media_selection"&&event.newValue){try{applySelectedMedia(JSON.parse(event.newValue));localStorage.removeItem("pk_pending_media_selection");}catch(e){status("Medienübergabe fehlgeschlagen: "+e.message);}}});
+  readQueuedMedia();
   let activeCategory="elements";
   document.addEventListener("pk-studio-element-selected",()=>{if(activeCategory)render(activeCategory);});
   function render(cat){
