@@ -1707,6 +1707,8 @@ min-height:calc(100vh - var(--pk-topbar-height) - var(--pk-footer-height)); marg
   min-height:64px; margin:0 0 16px; padding:10px 18px;
   background:#f7fbfe; border:1.5px solid #c9a65b; border-radius:12px;
 }
+/* Leeren Statusrahmen am oberen Rand entfernen; Statusmeldung und Logout-Funktion bleiben erhalten. */
+.admin-account-bar { min-height:0; margin:0; padding:0; background:transparent; border:0; border-radius:0; }
 .admin-access-status {
   flex:1; margin:0; padding:0; background:transparent; border:0;
   color:#173b57; font-weight:600;
