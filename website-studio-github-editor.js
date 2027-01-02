@@ -37,6 +37,9 @@
   #pk-github-style-editor .CodeMirror-gutters{background:#f6f8fa;border-right:1px solid #d1d9e0}
   #pk-github-style-editor .ghe-status{padding:9px 12px;border-top:1px solid #d1d9e0;background:#f6f8fa;font-size:13px}
   #pk-github-style-editor button.ghe-action{border:1px solid #afb8c1;border-radius:6px;background:#fff;padding:7px 11px;cursor:pointer}
+  #pk-github-style-editor button.ghe-action.is-selected,
+  #pk-github-style-editor button.ghe-action[aria-pressed="true"]{background:#e8f3fb;border-color:#b58a36;box-shadow:0 3px 0 #b58a36,0 5px 9px rgba(0,0,0,.16);transform:translateY(-2px);font-weight:700}
+  #pk-github-style-editor button.ghe-action:focus-visible{outline:2px solid #b58a36;outline-offset:2px}
   #pk-github-style-editor button.ghe-primary{background:#1f6feb;color:#fff;border-color:#1f6feb}
   @media(max-width:720px){#pk-github-style-editor .ghe-work{grid-template-columns:1fr}#pk-github-style-editor .ghe-files{border-right:0;border-bottom:1px solid #d1d9e0;max-height:150px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
@@ -63,6 +66,7 @@
       <div class="ghe-status" id="ghe-status" role="status">Bitte links eine Datei auswählen.</div>
     </div>
   </div>`;
+  panel.addEventListener("click",e=>{const b=e.target.closest("button.ghe-action, .ghe-files button");if(!b||b.disabled)return;panel.querySelectorAll("button.ghe-action.is-selected, .ghe-files button.is-selected").forEach(x=>x.classList.remove("is-selected"));b.classList.add("is-selected");});
   const anchor = $("websiteStudioSection");
   if (!anchor || $("pk-github-style-editor")) return;
   const previewPanel = anchor.querySelector("#websiteStudioFrameWrap")?.closest(".panel");
