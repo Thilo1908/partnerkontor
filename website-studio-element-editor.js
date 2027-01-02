@@ -50,6 +50,7 @@
     <button type="button" id="pkElementCheckButton">Seite prüfen</button>
     <button type="button" id="pkElementCodeButton" disabled>Code anzeigen</button>
     <button type="button" id="pkElementDirectEditButton" disabled aria-pressed="false">Direkt bearbeiten</button>
+    <button type="button" id="pkElementSelectInEditorButton" aria-pressed="false">Element markieren</button>
     <button type="button" id="pkElementUndoToolbar" disabled>Rückgängig</button>
     <button type="button" id="pkElementSaveLocalButton">Lokal speichern</button>
     <button type="button" id="pkElementReleaseButton">Freigabe / zu GitHub</button>
@@ -650,8 +651,17 @@
     pageSelect.focus();
     status.textContent="Wähle die gewünschte Seite im Auswahlfeld direkt darunter.";
   });
+  const selectInEditorBtn=toolbar.querySelector("#pkElementSelectInEditorButton");
+  function syncSelectButtons(){
+    const label=selecting?"Markierung beenden":"Element markieren";
+    selectBtn.setAttribute("aria-pressed",String(selecting));
+    selectBtn.textContent=label;
+    selectInEditorBtn.setAttribute("aria-pressed",String(selecting));
+    selectInEditorBtn.textContent=selecting?"Markierung beenden":"Element markieren";
+  }
+  selectInEditorBtn.addEventListener("click",()=>selectBtn.click());
   selectBtn.addEventListener("click",()=>{
-    selecting=!selecting;selectBtn.setAttribute("aria-pressed",String(selecting));
+    selecting=!selecting;syncSelectButtons();
     selectBtn.textContent=selecting?"Markierung beenden":"Element markieren";
     if(selecting){attach();status.textContent="Auswahl aktiv: Element in der Vorschau anklicken.";}
     else{detach();status.textContent=selectedElement?"Element bleibt markiert.":"Auswahlmodus beendet.";}
