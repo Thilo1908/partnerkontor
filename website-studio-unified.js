@@ -176,7 +176,10 @@
     const button=$(buttonId);
     if(button)button.onclick=()=>{const el=getSelected();if(!el){status("Bitte zuerst ein Element in der Vorschau auswählen.");return;}if(!pending){recordUndo();update(el);}pending=false;status("Änderung übernommen. Sie bleibt im lokalen Seitenentwurf erhalten; veröffentlicht ist sie noch nicht.");};
   }
+  let activeCategory="elements";
+  document.addEventListener("pk-studio-element-selected",()=>{if(activeCategory)render(activeCategory);});
   function render(cat){
+    activeCategory=cat;
     const el=getSelected(), cs=el?getComputedStyle(el):null;
     const v=(prop,fallback="")=>el?(el.style[prop]||cs[prop]||fallback):fallback;
     if(cat==="elements"){
