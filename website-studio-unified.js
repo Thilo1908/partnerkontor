@@ -40,6 +40,9 @@
     #pk-github-style-editor.pkus-file-editor button.ghe-action{padding:6px 8px;font-size:12px}
     @media(max-width:650px){#pkUnifiedStudio .pkus-drawer{left:8px;top:120px;width:calc(100vw - 16px);height:min(70vh,600px);min-width:0}#pkUnifiedStudio .pkus-layout{grid-template-columns:1fr}#pkUnifiedStudio .pkus-cats{grid-template-columns:repeat(2,minmax(0,1fr))}#pkUnifiedStudio .pkus-fields{grid-template-columns:1fr}#pk-github-style-editor.pkus-file-editor .ghe-work{grid-template-columns:1fr}}
   `;
+  // Der sichtbare Auswahlknopf des alten Toolbars wird ausgeblendet.
+  // Seine Funktion bleibt als interne Steuerung für das neue Menü erhalten.
+  style.textContent += "\\n#pkElementEditorToolbar #pkElementSelectButton{display:none!important}";
   document.head.appendChild(style);
 
   const host = wrap.closest(".panel") || wrap.parentElement;
