@@ -2117,7 +2117,29 @@ footer { color:#52677b; }
 <section class="pkw-page" data-pkw-page="Datenbank" hidden><button data-pkw-action="tables">Tabellen erneut prüfen</button><div id="pkw-db-status" class="pkw-status">Noch nicht geprüft.</div><div class="pkw-scroll"><table><thead><tr><th>Tabelle</th><th>Einträge</th><th>Status</th></tr></thead><tbody id="pkw-table-rows"></tbody></table></div><p class="pkw-muted">Nur lesende Prüfung. Ein Dateneditor braucht zusätzliche RLS- und Änderungsprotokoll-Prüfungen.</p></section>
 <section class="pkw-page" data-pkw-page="Seiten & Vorschau" hidden><div class="pkw-form"><label>Projektdatei<input id="pkw-page-path" value="index.html"></label><button data-pkw-action="page">Vorschau laden</button></div><div id="pkw-page-status" class="pkw-status">Nur relative Projektpfade.</div><iframe id="pkw-page-frame" title="Seitenvorschau" src="about:blank" style="width:100%;height:380px;border:1px solid #ccd9e1"></iframe></section>
 <section class="pkw-page" data-pkw-page="Gestaltung" hidden><div class="pkw-preview"><div class="pkw-preview-banner">PARTNERKONTOR · Gestaltungsvorschau</div><p>Der vorhandene Elementmarkierer bleibt bestehen. Bearbeitbare Seitenänderungen werden später versionsgesichert angeschlossen.</p></div></section>
-<section class="pkw-page" data-pkw-page="Medien & Dateien" hidden><div class="pkw-status warn">Noch nicht freigeschaltet: allgemeine Medienbibliothek, Upload und Löschen. Dafür sind getrennte Storage-Regeln und Rollenrechte erforderlich. Der vorhandene Admin-Notizspeicher bleibt unberührt.</div></section>
+<section class="pkw-page" data-pkw-page="Medien & Dateien" hidden>
+<div class="pkw-status">Private Medienbibliothek für den Website-Editor. Dateien sind nicht öffentlich erreichbar; Vorschauen werden über zeitlich begrenzte Links geöffnet.</div>
+<div class="pkw-card" style="margin:14px 0">
+<h4>Neue Medien hochladen</h4>
+<div class="pkw-form">
+<label>Dateien auswählen (Bilder, SVG, PDF; max. 50 MB je Datei)<input id="pkw-media-files" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,application/pdf"></label>
+<label>Kategorie<select id="pkw-media-category"><option>Allgemein</option><option>Logo</option><option>Banner</option><option>Produkte</option><option>Partner</option><option>Dokumente</option><option>Hintergründe</option></select></label>
+<label>Alternativtext / Beschreibung<input id="pkw-media-alt" maxlength="300" placeholder="Kurze Beschreibung für Bild und Barrierefreiheit"></label>
+</div>
+<button type="button" data-pkw-action="media-upload">Ausgewählte Dateien hochladen</button>
+<div id="pkw-media-status" class="pkw-status" aria-live="polite">Noch keine Dateien ausgewählt.</div>
+</div>
+<div class="pkw-card">
+<div class="toolbar"><div><h4>Medienbibliothek</h4><p class="muted">Dateien suchen, ansehen, in den Editor übernehmen oder löschen.</p></div><button type="button" data-pkw-action="media-refresh">Aktualisieren</button></div>
+<div class="pkw-form">
+<label>Suche<input id="pkw-media-search" type="search" placeholder="Dateiname, Kategorie oder Beschreibung"></label>
+<label>Kategorie filtern<select id="pkw-media-filter"><option value="">Alle Kategorien</option><option>Allgemein</option><option>Logo</option><option>Banner</option><option>Produkte</option><option>Partner</option><option>Dokumente</option><option>Hintergründe</option></select></label>
+</div>
+<div id="pkw-media-list" class="pkw-cards"><p class="muted">Medienbibliothek wird geladen …</p></div>
+<div id="pkw-media-preview" class="pkw-preview" hidden></div>
+</div>
+<p class="pkw-muted">Hinweis: Diese Bibliothek ist getrennt vom Notizspeicher, Produktbilder-Speicher und Werbevideo-Speicher. Einfügen in den Editor über „In Editor übernehmen“ kopiert den zeitlich begrenzten Vorschaulink; für dauerhafte Seitenveröffentlichung wird später ein gesonderter Freigabeschritt benötigt.</p>
+</section>
 <section class="pkw-page" data-pkw-page="Vertrieb & Marketing" hidden>
 <div class="pkw-status">Zentrale Arbeitsfläche für Vertriebsplanung und Marketingkampagnen. Einträge werden zunächst als lokale Arbeitsentwürfe gespeichert; es werden keine Nachrichten versendet, Anzeigen gebucht oder Inhalte veröffentlicht.</div>
 <div class="pkw-form">
